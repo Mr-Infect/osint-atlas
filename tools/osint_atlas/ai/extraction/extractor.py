@@ -9,12 +9,13 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
-from jsonschema import ValidationError, validate
-
-from osint_atlas.ai.providers.base import InferenceProvider
 from osint_atlas.ai.prompts.library import render_evidence_prompt
+from osint_atlas.ai.providers.base import InferenceProvider
 
-DOMAIN_RE = re.compile(r"\b([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.(?:example\.(?:com|org|net)|test|onion|org|com|net))\b", re.I)
+DOMAIN_RE = re.compile(
+    r"\b([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.(?:example\.(?:com|org|net)|test|onion|org|com|net))\b",
+    re.I,
+)
 IPV4_RE = re.compile(r"\b((?:192\.0\.2|198\.51\.100|203\.0\.113)\.(?:25[0-5]|2[0-4]\d|1?\d?\d))\b")
 SHA256_RE = re.compile(r"\b([a-f0-9]{64})\b", re.I)
 ASN_RE = re.compile(r"\b(AS\d{2,7})\b")
@@ -194,8 +195,10 @@ class StructuredExtractor:
             requires_human_approval=True,
             warnings=tuple(warnings),
         )
-        try:
-            validate(instance=res.to_dict(), schema=EXTRACTION_SCHEMA)
-        except ValidationError as exc:
-            raise ValueError(f"Extraction failed schema validation: {exc.message}") from exc
+        payload = res.to_dict()
+        required = EXTRACTION_SCHEMA["required"]
+        if isinstance(required, list) and any(k not in payload for k in required):
+            raise ValueError("Extraction failed schema required-field validation")
+        if not isinstance(payload["requires_human_approval"], bool):
+            raise ValueError("requires_human_approval must be boolean")
         return res

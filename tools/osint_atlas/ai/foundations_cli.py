@@ -21,7 +21,7 @@ from osint_atlas.ai.embeddings import (
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="osint-ai-foundations",
-        description="Module 18 educational CLI for BPE tokenization, attention math, and embeddings.",
+        description="Module 18 CLI for BPE tokenization, attention math, and embeddings.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
@@ -73,8 +73,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         q = [[1.0, 0.0], [0.5, 0.5], [0.0, 1.0]]
         k = [[1.0, 0.0], [0.0, 1.0], [0.8, 0.6]]
         v = [[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]]
-        res = scaled_dot_product_attention(q, k, v, causal_mask=args.causal)
-        print(json.dumps(res.__dict__, indent=2))
+        attn_res = scaled_dot_product_attention(q, k, v, causal_mask=args.causal)
+        print(json.dumps(attn_res.__dict__, indent=2))
         return 0
 
     if args.command == "similarity":

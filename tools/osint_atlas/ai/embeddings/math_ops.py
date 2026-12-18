@@ -175,7 +175,9 @@ class BinaryLogisticClassifier:
         """Predict positive-class probability in (0, 1)."""
         return self._sigmoid(dot_product(self.weights, features) + self.bias)
 
-    def fit(self, samples: Sequence[Sequence[float]], labels: Sequence[int], *, epochs: int = 80) -> None:
+    def fit(
+        self, samples: Sequence[Sequence[float]], labels: Sequence[int], *, epochs: int = 80
+    ) -> None:
         """Train classifier with batch gradient descent and record binary cross-entropy loss."""
         if not samples or len(samples) != len(labels):
             raise ValueError("samples and labels must be non-empty and equal length")
@@ -192,8 +194,7 @@ class BinaryLogisticClassifier:
                 grad_b += err
                 p_clamped = max(1e-12, min(1.0 - 1e-12, p))
                 total_loss += -(
-                    float(y) * math.log(p_clamped)
-                    + (1.0 - float(y)) * math.log(1.0 - p_clamped)
+                    float(y) * math.log(p_clamped) + (1.0 - float(y)) * math.log(1.0 - p_clamped)
                 )
             for j in range(len(self.weights)):
                 reg = self.l2_reg * self.weights[j]

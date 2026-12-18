@@ -1,38 +1,18 @@
-# OSINT-ATLAS Build Plan
+# OSINT-ATLAS Final Development Roadmap
 
-This roadmap governs incremental execution across 10 phases. Status is tracked in [`PROGRESS.md`](PROGRESS.md).
+- **Development Scope**: Finalized at **Phase 8**.
+- **Additional Planned Development Phases**: None (the original ten-phase proposal was consolidated and concluded at Phase 8; original Phases 9 and 10 were cancelled).
 
-## Phase 1: Foundation, Alignment, Orientation & Intelligence Fundamentals (Active)
-- Verify public GOSI objectives and SEC497 syllabus topics from official pages.
-- Establish governance, licensing, ethical policies, CI/CD, and MkDocs documentation build.
-- Create machine-readable and Markdown curriculum coverage matrices (`curriculum-map.json`, `CURRICULUM_MAP.md`).
-- Implement initial core Python utilities in `tools/osint_atlas/` (`evidence_hash.py`, `file_metadata.py`, `manifest_gen.py`, `curriculum_validator.py`, `exam_engine.py`) with unit/integration tests.
-- Author substantive lessons, labs, diagrams, tool/command guides, and original assessments for Module 00 and Module 01.
+## Finalized Eight-Phase Scope (All Implemented Phases)
 
-## Phase 2: OPSEC & Advanced Search (Modules 02–03)
-- Controlled OPSEC exposure labs (local HTTP/DNS/WebRTC/EXIF leakage demos), Tor architecture, browser compartmentalization.
-- Search architecture, operators, web archives (Wayback/Common Crawl concepts), RSS pipelines, and validation labs.
+1. **Phase 1 — Foundation and Intelligence Fundamentals**: Governance, licensing, curriculum mapping, core evidence/exam CLI utilities (`osint-hash`, `osint-meta`, `osint-manifest`, `osint-validate`, `osint-exam`), Modules `00`–`01`, initial labs, and MkDocs setup.
+2. **Phase 2 — Operational Security and Advanced Searching**: Modules `02`–`03`, controlled local HTTP/DNS/EXIF exposure demos, Tor/OPSEC guides, search operators, Wayback/Common Crawl/WARC utilities, and 12 labs.
+3. **Phase 3 — Data Collection, Digital Identity and SOCMINT**: Modules `04`–`06`, ETL/SQLite/scraping pipelines, synthetic ambiguous identity & social datasets, `CAP-P3-01`, and 15 labs.
+4. **Phase 4 — Multimedia, Geospatial and Infrastructure Intelligence**: Modules `07`–`08`, perceptual hashing, OCR/video/GeoJSON/NDVI tools, DNS/RDAP/CT/BGP/X.509/EML utilities, `CAP-P4-01`, and 16 labs.
+5. **Phase 5 — Corporate, Dark Web and Wireless Intelligence**: Modules `09`–`11`, multi-jurisdiction registry/financial analyzers, isolated dark-web Cyber Range, STIX/blockchain utilities, hardware-free SigMF IQ/FFT/Wi-Fi analyzers, `CAP-P5-01..03`, and 24 labs.
+6. **Phase 6 — Intelligence Analysis, Professional Reporting and Python Intelligence Engineering**: Modules `12`–`14`, ACH/Bayes/source evaluation/timeline engines, CAS, unified SQLite FTS5 DB (`intel_db`), 12-view ATLAS Workbench, deterministic reporting, `CAP-P6-01`, and 18 labs.
+7. **Phase 7 — Artificial Intelligence and AI Intelligence Engineering**: Modules `18`–`20` (`SUPP-AI-A/B/C`), pure-Python + optional `Ollama` abstractions, BPE/attention math, hybrid RRF retrieval, GraphRAG candidate quarantine, 12 typed tools, MCP JSON-RPC 2.0 server, 8-agent runtime, OWASP/ATLAS guardrails, 300-task `ATLAS-INTEL-BENCH`, 14 AI Workbench views, `CAP-P7-01`, and 20 labs.
+8. **Phase 8 — Advanced Professional Intelligence Specializations**: Ten domain tracks under `specializations/` (`CTI`, `DARKINT`, `GEOINT`, `FININT`, `DFIR-OSINT`, `CYBER-INT`, `HR-INT`, `AI-INT`, `INFO-INT`, `TECH-INT`), `60` chapters, `30` SOPs, `20` case studies, `40` labs, `10` portfolio projects, DARKINT small/medium/large dataset generator & Underground Observatory, Skill Passport (`osint-skill-passport`), and 10 Workbench specialization workspaces.
 
-## Phase 3: Data Collection, Digital Identity & SOCMINT (Modules 04–06)
-- HTTP/REST/scraping/DuckDB/SQLite pipelines; synthetic identity & social graph datasets with ambiguity exercises.
-
-## Phase 4: IMINT/GEOINT & Network/Infrastructure OSINT (Modules 07–08)
-- EXIF, perceptual hashing, OCR, coordinate conversion, chronolocation; DNS, RDAP, TLS/CT, BGP/ASN, CDN attribution labs.
-
-## Phase 5: Corporate, Dark Web Simulation & Wireless OSINT (Modules 09–11)
-- Multi-jurisdiction registry analysis; local harmless onion-service simulation; prerecorded RF/Wi-Fi metadata labs.
-
-## Phase 6: Analysis/Reporting & Core Python Toolkit Completion (Modules 12–13)
-- Analytical writing templates, link/timeline reconstruction, and completion of 30+ standalone Python OSINT utilities.
-
-## Phase 7: AI-Powered Intelligence (Module 14)
-- CPU-compatible local NLP/NER/RAG/Whisper/OCR pipelines with prompt-injection defenses and human-in-the-loop verification.
-
-## Phase 8: Specialization Tracks (Module 15)
-- 10 domain tracks with SOPs, tool stacks, labs, rubrics, and portfolio capstones.
-
-## Phase 9: Capstones & Certification Preparation (Modules 16–17)
-- 6+ multi-path capstones, 750+ original questions, 10 unseen timed mock exams, and full CLI assessment engine analytics.
-
-## Phase 10: Final QA, Verification & Release Readiness
-- Full lab execution audit, link verification, license/privacy audit, coverage reconciliation, and static docs release.
+## Maintenance Status
+Open exclusively to corrections, security patches, documentation clarity fixes, and test maintenance. See [`PROJECT_SUMMARY.md`](PROJECT_SUMMARY.md) and [`PROGRESS.md`](PROGRESS.md).

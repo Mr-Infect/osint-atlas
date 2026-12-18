@@ -1,0 +1,848 @@
+{
+  "module": "SPEC-FININT",
+  "title": "FININT Specialization Assessment (Corporate and Financial Intelligence)",
+  "classification": "advanced_professional_specialization",
+  "gosi_mock_excluded": true,
+  "questions": [
+    {
+      "id": "SPEC-FININT-Q001",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 1,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[FININT Foundation #1] What separates a registered statutory nominee director from an Ultimate Beneficial Owner (UBO)?",
+      "choices": {
+        "A": "A nominee fulfills formal registry filings, whereas a UBO exercises ultimate real equity ownership or effective economic control.",
+        "B": "UBO filings always list home street addresses globally.",
+        "C": "Registered offices represent primary factory warehouses.",
+        "D": "Legal Entity Identifiers replace all national tax numbers."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): A nominee fulfills formal registry filings, whereas a UBO exercises ultimate real equity ownership or effective economic control. [FININT-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'UBO filings always list home street addresses globally.' conflicts with FININT standards (FININT-01).",
+        "C": "Incorrect: 'Registered offices represent primary factory warehouses.' conflicts with FININT standards (FININT-01).",
+        "D": "Incorrect: 'Legal Entity Identifiers replace all national tax numbers.' conflicts with FININT standards (FININT-01)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q002",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 1,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[FININT Foundation #2] Why do layered holding structures across disparate jurisdictions complicate ownership graphs?",
+      "choices": {
+        "A": "LEI numbers automatically reveal confidential bank balances.",
+        "B": "Cross-border disclosure lags, bearer-share legacies, and incomplete foreign registries leave intermediate equity edges unresolved.",
+        "C": "Income statements record shareholder voting agreements cleanly.",
+        "D": "Companies House forbids corporate directors."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Cross-border disclosure lags, bearer-share legacies, and incomplete foreign registries leave intermediate equity edges unresolved. [FININT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'LEI numbers automatically reveal confidential bank balances.' conflicts with FININT standards (FININT-02).",
+        "C": "Incorrect: 'Income statements record shareholder voting agreements cleanly.' conflicts with FININT standards (FININT-02).",
+        "D": "Incorrect: 'Companies House forbids corporate directors.' conflicts with FININT standards (FININT-02)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q003",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 1,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[FININT Foundation #3] What liquidity signal does a Current Ratio (`Current Assets / Current Liabilities`) below `1.0` indicate?",
+      "choices": {
+        "A": "Guaranteed criminal insolvency fraud.",
+        "B": "Complete compliance with OFAC sanctions.",
+        "C": "Short-term obligations exceed liquid near-term assets, though industry working-capital norms must still be evaluated before inferring distress.",
+        "D": "Overstated net profit margin."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Short-term obligations exceed liquid near-term assets, though industry working-capital norms must still be evaluated before inferring distress. [FININT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Guaranteed criminal insolvency fraud.' conflicts with FININT standards (FININT-03).",
+        "B": "Incorrect: 'Complete compliance with OFAC sanctions.' conflicts with FININT standards (FININT-03).",
+        "D": "Incorrect: 'Overstated net profit margin.' conflicts with FININT standards (FININT-03)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q004",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 1,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[FININT Foundation #4] Why does OSINT-ATLAS warn against treating unusual financial ratios alone as proof of fraud or money laundering?",
+      "choices": {
+        "A": "Public EDGAR filings intentionally randomize asset totals.",
+        "B": "Ratio math violates IFRS audit standards.",
+        "C": "Balance sheets exclude long-term debt completely.",
+        "D": "Seasonal inventory, capital expansion, leasing structure, and legitimate accounting standards drive large benign ratio swings."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Seasonal inventory, capital expansion, leasing structure, and legitimate accounting standards drive large benign ratio swings. [FININT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Public EDGAR filings intentionally randomize asset totals.' conflicts with FININT standards (FININT-03).",
+        "B": "Incorrect: 'Ratio math violates IFRS audit standards.' conflicts with FININT standards (FININT-03).",
+        "C": "Incorrect: 'Balance sheets exclude long-term debt completely.' conflicts with FININT standards (FININT-03)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q005",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 1,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[FININT Foundation #5] When screening an entity name against OFAC or UN sanctions lists, why trigger manual review on fuzzy lexical matches?",
+      "choices": {
+        "A": "Common corporate tokens (`Meridian`, `Pelagic`) create high false-positive collisions; analysts must verify birthdates, LEIs, addresses, and jurisdictions.",
+        "B": "Exact string matches never miss transliterated names.",
+        "C": "OFAC lists prohibit secondary entity verification.",
+        "D": "High Jaro-Winkler similarity implies legal sanctions liability."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Common corporate tokens (`Meridian`, `Pelagic`) create high false-positive collisions; analysts must verify birthdates, LEIs, addresses, and jurisdictions. [FININT-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Exact string matches never miss transliterated names.' conflicts with FININT standards (FININT-04).",
+        "C": "Incorrect: 'OFAC lists prohibit secondary entity verification.' conflicts with FININT standards (FININT-04).",
+        "D": "Incorrect: 'High Jaro-Winkler similarity implies legal sanctions liability.' conflicts with FININT standards (FININT-04)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q006",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 1,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[FININT Foundation #6] In public procurement due diligence, what red-flag pattern warrants deeper verification\u2014not automatic accusation?",
+      "choices": {
+        "A": "Purchasing standard office software from two public distributors.",
+        "B": "Newly formed vendor winning sole-source awards tied to shared registered agents or undisclosed conflicts of interest.",
+        "C": "Updating corporate LEI renewal annually via GLEIF.",
+        "D": "Publishing audited IFRS cash-flow statements."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Newly formed vendor winning sole-source awards tied to shared registered agents or undisclosed conflicts of interest. [FININT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Purchasing standard office software from two public distributors.' conflicts with FININT standards (FININT-05).",
+        "C": "Incorrect: 'Updating corporate LEI renewal annually via GLEIF.' conflicts with FININT standards (FININT-05).",
+        "D": "Incorrect: 'Publishing audited IFRS cash-flow statements.' conflicts with FININT standards (FININT-05)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q007",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 2,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[FININT Technical #7] Analyzing telemetry for `FININT-06`: what distinguishes a Cash Flow Statement from an accrual-based Income Statement?",
+      "choices": {
+        "A": "Reports shareholder voting rights exclusively.",
+        "B": "Excludes debt service obligations by regulation.",
+        "C": "Tracks real cash inflows/outflows across operations, investing, and financing rather than non-cash accounting revenue recognition.",
+        "D": "Measures website domain DNS TTL stability."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Tracks real cash inflows/outflows across operations, investing, and financing rather than non-cash accounting revenue recognition. [FININT-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Reports shareholder voting rights exclusively.' conflicts with FININT standards (FININT-06).",
+        "B": "Incorrect: 'Excludes debt service obligations by regulation.' conflicts with FININT standards (FININT-06).",
+        "D": "Incorrect: 'Measures website domain DNS TTL stability.' conflicts with FININT standards (FININT-06)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q008",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 2,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[FININT Technical #8] Analyzing telemetry for `FININT-01`: what organization issues standardized 20-character ISO 17442 Legal Entity Identifiers (LEIs)?",
+      "choices": {
+        "A": "FIRST EPSS Special Interest Group.",
+        "B": "Tor Project Directory Authorities.",
+        "C": "UNESCO Humanitarian Heritage Registry.",
+        "D": "Global Legal Entity Identifier Foundation (GLEIF) and accredited Local Operating Units."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Global Legal Entity Identifier Foundation (GLEIF) and accredited Local Operating Units. [FININT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'FIRST EPSS Special Interest Group.' conflicts with FININT standards (FININT-01).",
+        "B": "Incorrect: 'Tor Project Directory Authorities.' conflicts with FININT standards (FININT-01).",
+        "C": "Incorrect: 'UNESCO Humanitarian Heritage Registry.' conflicts with FININT standards (FININT-01)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q009",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 2,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[FININT Technical #9] Analyzing telemetry for `FININT-02`: when entity resolution yields two companies sharing an identical name in two jurisdictions, what is the safe action?",
+      "choices": {
+        "A": "Keep distinct canonical entity IDs separated (`jurisdiction + reg_id`) rather than prematurely merging ownership graphs.",
+        "B": "Merge nodes automatically using highest Jaro-Winkler score.",
+        "C": "Delete the older company filing from `intel_db`.",
+        "D": "Assume common parent beneficial ownership."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Keep distinct canonical entity IDs separated (`jurisdiction + reg_id`) rather than prematurely merging ownership graphs. [FININT-02].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Merge nodes automatically using highest Jaro-Winkler score.' conflicts with FININT standards (FININT-02).",
+        "C": "Incorrect: 'Delete the older company filing from `intel_db`.' conflicts with FININT standards (FININT-02).",
+        "D": "Incorrect: 'Assume common parent beneficial ownership.' conflicts with FININT standards (FININT-02)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q010",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 2,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[FININT Technical #10] Analyzing telemetry for `FININT-04`: what ethics rule governs `FININT` outputs inside OSINT-ATLAS regarding automated legal judgments?",
+      "choices": {
+        "A": "Ban reading public SEC EDGAR 10-K disclosures.",
+        "B": "Never produce automated legal/sanctions guilt conclusions or adverse credit/employment decisions against real individuals.",
+        "C": "Skip citing evidence IDs inside corporate charts.",
+        "D": "Encrypt public registries inside proprietary containers."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Never produce automated legal/sanctions guilt conclusions or adverse credit/employment decisions against real individuals. [FININT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Ban reading public SEC EDGAR 10-K disclosures.' conflicts with FININT standards (FININT-04).",
+        "C": "Incorrect: 'Skip citing evidence IDs inside corporate charts.' conflicts with FININT standards (FININT-04).",
+        "D": "Incorrect: 'Encrypt public registries inside proprietary containers.' conflicts with FININT standards (FININT-04)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q011",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 2,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[FININT Technical #11] Analyzing telemetry for `FININT-01`: what separates a registered statutory nominee director from an Ultimate Beneficial Owner (UBO)?",
+      "choices": {
+        "A": "UBO filings always list home street addresses globally.",
+        "B": "Registered offices represent primary factory warehouses.",
+        "C": "A nominee fulfills formal registry filings, whereas a UBO exercises ultimate real equity ownership or effective economic control.",
+        "D": "Legal Entity Identifiers replace all national tax numbers."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): A nominee fulfills formal registry filings, whereas a UBO exercises ultimate real equity ownership or effective economic control. [FININT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'UBO filings always list home street addresses globally.' conflicts with FININT standards (FININT-01).",
+        "B": "Incorrect: 'Registered offices represent primary factory warehouses.' conflicts with FININT standards (FININT-01).",
+        "D": "Incorrect: 'Legal Entity Identifiers replace all national tax numbers.' conflicts with FININT standards (FININT-01)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q012",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 2,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[FININT Technical #12] Analyzing telemetry for `FININT-02`: why do layered holding structures across disparate jurisdictions complicate ownership graphs?",
+      "choices": {
+        "A": "LEI numbers automatically reveal confidential bank balances.",
+        "B": "Income statements record shareholder voting agreements cleanly.",
+        "C": "Companies House forbids corporate directors.",
+        "D": "Cross-border disclosure lags, bearer-share legacies, and incomplete foreign registries leave intermediate equity edges unresolved."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Cross-border disclosure lags, bearer-share legacies, and incomplete foreign registries leave intermediate equity edges unresolved. [FININT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'LEI numbers automatically reveal confidential bank balances.' conflicts with FININT standards (FININT-02).",
+        "B": "Incorrect: 'Income statements record shareholder voting agreements cleanly.' conflicts with FININT standards (FININT-02).",
+        "C": "Incorrect: 'Companies House forbids corporate directors.' conflicts with FININT standards (FININT-02)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q013",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 2,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[FININT Technical #13] Analyzing telemetry for `FININT-03`: what liquidity signal does a Current Ratio (`Current Assets / Current Liabilities`) below `1.0` indicate?",
+      "choices": {
+        "A": "Short-term obligations exceed liquid near-term assets, though industry working-capital norms must still be evaluated before inferring distress.",
+        "B": "Guaranteed criminal insolvency fraud.",
+        "C": "Complete compliance with OFAC sanctions.",
+        "D": "Overstated net profit margin."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Short-term obligations exceed liquid near-term assets, though industry working-capital norms must still be evaluated before inferring distress. [FININT-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Guaranteed criminal insolvency fraud.' conflicts with FININT standards (FININT-03).",
+        "C": "Incorrect: 'Complete compliance with OFAC sanctions.' conflicts with FININT standards (FININT-03).",
+        "D": "Incorrect: 'Overstated net profit margin.' conflicts with FININT standards (FININT-03)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q014",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 2,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[FININT Technical #14] Analyzing telemetry for `FININT-03`: why does OSINT-ATLAS warn against treating unusual financial ratios alone as proof of fraud or money laundering?",
+      "choices": {
+        "A": "Public EDGAR filings intentionally randomize asset totals.",
+        "B": "Seasonal inventory, capital expansion, leasing structure, and legitimate accounting standards drive large benign ratio swings.",
+        "C": "Ratio math violates IFRS audit standards.",
+        "D": "Balance sheets exclude long-term debt completely."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Seasonal inventory, capital expansion, leasing structure, and legitimate accounting standards drive large benign ratio swings. [FININT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Public EDGAR filings intentionally randomize asset totals.' conflicts with FININT standards (FININT-03).",
+        "C": "Incorrect: 'Ratio math violates IFRS audit standards.' conflicts with FININT standards (FININT-03).",
+        "D": "Incorrect: 'Balance sheets exclude long-term debt completely.' conflicts with FININT standards (FININT-03)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q015",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 2,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[FININT Technical #15] Analyzing telemetry for `FININT-04`: when screening an entity name against OFAC or UN sanctions lists, why trigger manual review on fuzzy lexical matches?",
+      "choices": {
+        "A": "Exact string matches never miss transliterated names.",
+        "B": "OFAC lists prohibit secondary entity verification.",
+        "C": "Common corporate tokens (`Meridian`, `Pelagic`) create high false-positive collisions; analysts must verify birthdates, LEIs, addresses, and jurisdictions.",
+        "D": "High Jaro-Winkler similarity implies legal sanctions liability."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Common corporate tokens (`Meridian`, `Pelagic`) create high false-positive collisions; analysts must verify birthdates, LEIs, addresses, and jurisdictions. [FININT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Exact string matches never miss transliterated names.' conflicts with FININT standards (FININT-04).",
+        "B": "Incorrect: 'OFAC lists prohibit secondary entity verification.' conflicts with FININT standards (FININT-04).",
+        "D": "Incorrect: 'High Jaro-Winkler similarity implies legal sanctions liability.' conflicts with FININT standards (FININT-04)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q016",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 3,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[FININT Case Scenario #16] During a live fictional audit referencing `FININT-05`: in public procurement due diligence, what red-flag pattern warrants deeper verification\u2014not automatic accusation?",
+      "choices": {
+        "A": "Purchasing standard office software from two public distributors.",
+        "B": "Updating corporate LEI renewal annually via GLEIF.",
+        "C": "Publishing audited IFRS cash-flow statements.",
+        "D": "Newly formed vendor winning sole-source awards tied to shared registered agents or undisclosed conflicts of interest."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Newly formed vendor winning sole-source awards tied to shared registered agents or undisclosed conflicts of interest. [FININT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Purchasing standard office software from two public distributors.' conflicts with FININT standards (FININT-05).",
+        "B": "Incorrect: 'Updating corporate LEI renewal annually via GLEIF.' conflicts with FININT standards (FININT-05).",
+        "C": "Incorrect: 'Publishing audited IFRS cash-flow statements.' conflicts with FININT standards (FININT-05)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q017",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 3,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[FININT Case Scenario #17] During a live fictional audit referencing `FININT-06`: what distinguishes a Cash Flow Statement from an accrual-based Income Statement?",
+      "choices": {
+        "A": "Tracks real cash inflows/outflows across operations, investing, and financing rather than non-cash accounting revenue recognition.",
+        "B": "Reports shareholder voting rights exclusively.",
+        "C": "Excludes debt service obligations by regulation.",
+        "D": "Measures website domain DNS TTL stability."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Tracks real cash inflows/outflows across operations, investing, and financing rather than non-cash accounting revenue recognition. [FININT-06].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Reports shareholder voting rights exclusively.' conflicts with FININT standards (FININT-06).",
+        "C": "Incorrect: 'Excludes debt service obligations by regulation.' conflicts with FININT standards (FININT-06).",
+        "D": "Incorrect: 'Measures website domain DNS TTL stability.' conflicts with FININT standards (FININT-06)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q018",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 3,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[FININT Case Scenario #18] During a live fictional audit referencing `FININT-01`: what organization issues standardized 20-character ISO 17442 Legal Entity Identifiers (LEIs)?",
+      "choices": {
+        "A": "FIRST EPSS Special Interest Group.",
+        "B": "Global Legal Entity Identifier Foundation (GLEIF) and accredited Local Operating Units.",
+        "C": "Tor Project Directory Authorities.",
+        "D": "UNESCO Humanitarian Heritage Registry."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Global Legal Entity Identifier Foundation (GLEIF) and accredited Local Operating Units. [FININT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'FIRST EPSS Special Interest Group.' conflicts with FININT standards (FININT-01).",
+        "C": "Incorrect: 'Tor Project Directory Authorities.' conflicts with FININT standards (FININT-01).",
+        "D": "Incorrect: 'UNESCO Humanitarian Heritage Registry.' conflicts with FININT standards (FININT-01)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q019",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 3,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[FININT Case Scenario #19] During a live fictional audit referencing `FININT-02`: when entity resolution yields two companies sharing an identical name in two jurisdictions, what is the safe action?",
+      "choices": {
+        "A": "Merge nodes automatically using highest Jaro-Winkler score.",
+        "B": "Delete the older company filing from `intel_db`.",
+        "C": "Keep distinct canonical entity IDs separated (`jurisdiction + reg_id`) rather than prematurely merging ownership graphs.",
+        "D": "Assume common parent beneficial ownership."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Keep distinct canonical entity IDs separated (`jurisdiction + reg_id`) rather than prematurely merging ownership graphs. [FININT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Merge nodes automatically using highest Jaro-Winkler score.' conflicts with FININT standards (FININT-02).",
+        "B": "Incorrect: 'Delete the older company filing from `intel_db`.' conflicts with FININT standards (FININT-02).",
+        "D": "Incorrect: 'Assume common parent beneficial ownership.' conflicts with FININT standards (FININT-02)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q020",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 3,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[FININT Case Scenario #20] During a live fictional audit referencing `FININT-04`: what ethics rule governs `FININT` outputs inside OSINT-ATLAS regarding automated legal judgments?",
+      "choices": {
+        "A": "Ban reading public SEC EDGAR 10-K disclosures.",
+        "B": "Skip citing evidence IDs inside corporate charts.",
+        "C": "Encrypt public registries inside proprietary containers.",
+        "D": "Never produce automated legal/sanctions guilt conclusions or adverse credit/employment decisions against real individuals."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Never produce automated legal/sanctions guilt conclusions or adverse credit/employment decisions against real individuals. [FININT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Ban reading public SEC EDGAR 10-K disclosures.' conflicts with FININT standards (FININT-04).",
+        "B": "Incorrect: 'Skip citing evidence IDs inside corporate charts.' conflicts with FININT standards (FININT-04).",
+        "C": "Incorrect: 'Encrypt public registries inside proprietary containers.' conflicts with FININT standards (FININT-04)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q021",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 3,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[FININT Case Scenario #21] During a live fictional audit referencing `FININT-01`: what separates a registered statutory nominee director from an Ultimate Beneficial Owner (UBO)?",
+      "choices": {
+        "A": "A nominee fulfills formal registry filings, whereas a UBO exercises ultimate real equity ownership or effective economic control.",
+        "B": "UBO filings always list home street addresses globally.",
+        "C": "Registered offices represent primary factory warehouses.",
+        "D": "Legal Entity Identifiers replace all national tax numbers."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): A nominee fulfills formal registry filings, whereas a UBO exercises ultimate real equity ownership or effective economic control. [FININT-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'UBO filings always list home street addresses globally.' conflicts with FININT standards (FININT-01).",
+        "C": "Incorrect: 'Registered offices represent primary factory warehouses.' conflicts with FININT standards (FININT-01).",
+        "D": "Incorrect: 'Legal Entity Identifiers replace all national tax numbers.' conflicts with FININT standards (FININT-01)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q022",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 3,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[FININT Case Scenario #22] During a live fictional audit referencing `FININT-02`: why do layered holding structures across disparate jurisdictions complicate ownership graphs?",
+      "choices": {
+        "A": "LEI numbers automatically reveal confidential bank balances.",
+        "B": "Cross-border disclosure lags, bearer-share legacies, and incomplete foreign registries leave intermediate equity edges unresolved.",
+        "C": "Income statements record shareholder voting agreements cleanly.",
+        "D": "Companies House forbids corporate directors."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Cross-border disclosure lags, bearer-share legacies, and incomplete foreign registries leave intermediate equity edges unresolved. [FININT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'LEI numbers automatically reveal confidential bank balances.' conflicts with FININT standards (FININT-02).",
+        "C": "Incorrect: 'Income statements record shareholder voting agreements cleanly.' conflicts with FININT standards (FININT-02).",
+        "D": "Incorrect: 'Companies House forbids corporate directors.' conflicts with FININT standards (FININT-02)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q023",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 3,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[FININT Case Scenario #23] During a live fictional audit referencing `FININT-03`: what liquidity signal does a Current Ratio (`Current Assets / Current Liabilities`) below `1.0` indicate?",
+      "choices": {
+        "A": "Guaranteed criminal insolvency fraud.",
+        "B": "Complete compliance with OFAC sanctions.",
+        "C": "Short-term obligations exceed liquid near-term assets, though industry working-capital norms must still be evaluated before inferring distress.",
+        "D": "Overstated net profit margin."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Short-term obligations exceed liquid near-term assets, though industry working-capital norms must still be evaluated before inferring distress. [FININT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Guaranteed criminal insolvency fraud.' conflicts with FININT standards (FININT-03).",
+        "B": "Incorrect: 'Complete compliance with OFAC sanctions.' conflicts with FININT standards (FININT-03).",
+        "D": "Incorrect: 'Overstated net profit margin.' conflicts with FININT standards (FININT-03)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q024",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 3,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[FININT Case Scenario #24] During a live fictional audit referencing `FININT-03`: why does OSINT-ATLAS warn against treating unusual financial ratios alone as proof of fraud or money laundering?",
+      "choices": {
+        "A": "Public EDGAR filings intentionally randomize asset totals.",
+        "B": "Ratio math violates IFRS audit standards.",
+        "C": "Balance sheets exclude long-term debt completely.",
+        "D": "Seasonal inventory, capital expansion, leasing structure, and legitimate accounting standards drive large benign ratio swings."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Seasonal inventory, capital expansion, leasing structure, and legitimate accounting standards drive large benign ratio swings. [FININT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Public EDGAR filings intentionally randomize asset totals.' conflicts with FININT standards (FININT-03).",
+        "B": "Incorrect: 'Ratio math violates IFRS audit standards.' conflicts with FININT standards (FININT-03).",
+        "C": "Incorrect: 'Balance sheets exclude long-term debt completely.' conflicts with FININT standards (FININT-03)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q025",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 4,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[FININT Advanced Judgment #25] Resolving ambiguous evidence under `FININT-04`: when screening an entity name against OFAC or UN sanctions lists, why trigger manual review on fuzzy lexical matches?",
+      "choices": {
+        "A": "Common corporate tokens (`Meridian`, `Pelagic`) create high false-positive collisions; analysts must verify birthdates, LEIs, addresses, and jurisdictions.",
+        "B": "Exact string matches never miss transliterated names.",
+        "C": "OFAC lists prohibit secondary entity verification.",
+        "D": "High Jaro-Winkler similarity implies legal sanctions liability."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Common corporate tokens (`Meridian`, `Pelagic`) create high false-positive collisions; analysts must verify birthdates, LEIs, addresses, and jurisdictions. [FININT-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Exact string matches never miss transliterated names.' conflicts with FININT standards (FININT-04).",
+        "C": "Incorrect: 'OFAC lists prohibit secondary entity verification.' conflicts with FININT standards (FININT-04).",
+        "D": "Incorrect: 'High Jaro-Winkler similarity implies legal sanctions liability.' conflicts with FININT standards (FININT-04)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q026",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 4,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[FININT Advanced Judgment #26] Resolving ambiguous evidence under `FININT-05`: in public procurement due diligence, what red-flag pattern warrants deeper verification\u2014not automatic accusation?",
+      "choices": {
+        "A": "Purchasing standard office software from two public distributors.",
+        "B": "Newly formed vendor winning sole-source awards tied to shared registered agents or undisclosed conflicts of interest.",
+        "C": "Updating corporate LEI renewal annually via GLEIF.",
+        "D": "Publishing audited IFRS cash-flow statements."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Newly formed vendor winning sole-source awards tied to shared registered agents or undisclosed conflicts of interest. [FININT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Purchasing standard office software from two public distributors.' conflicts with FININT standards (FININT-05).",
+        "C": "Incorrect: 'Updating corporate LEI renewal annually via GLEIF.' conflicts with FININT standards (FININT-05).",
+        "D": "Incorrect: 'Publishing audited IFRS cash-flow statements.' conflicts with FININT standards (FININT-05)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q027",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 4,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[FININT Advanced Judgment #27] Resolving ambiguous evidence under `FININT-06`: what distinguishes a Cash Flow Statement from an accrual-based Income Statement?",
+      "choices": {
+        "A": "Reports shareholder voting rights exclusively.",
+        "B": "Excludes debt service obligations by regulation.",
+        "C": "Tracks real cash inflows/outflows across operations, investing, and financing rather than non-cash accounting revenue recognition.",
+        "D": "Measures website domain DNS TTL stability."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Tracks real cash inflows/outflows across operations, investing, and financing rather than non-cash accounting revenue recognition. [FININT-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Reports shareholder voting rights exclusively.' conflicts with FININT standards (FININT-06).",
+        "B": "Incorrect: 'Excludes debt service obligations by regulation.' conflicts with FININT standards (FININT-06).",
+        "D": "Incorrect: 'Measures website domain DNS TTL stability.' conflicts with FININT standards (FININT-06)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q028",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 4,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[FININT Advanced Judgment #28] Resolving ambiguous evidence under `FININT-01`: what organization issues standardized 20-character ISO 17442 Legal Entity Identifiers (LEIs)?",
+      "choices": {
+        "A": "FIRST EPSS Special Interest Group.",
+        "B": "Tor Project Directory Authorities.",
+        "C": "UNESCO Humanitarian Heritage Registry.",
+        "D": "Global Legal Entity Identifier Foundation (GLEIF) and accredited Local Operating Units."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Global Legal Entity Identifier Foundation (GLEIF) and accredited Local Operating Units. [FININT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'FIRST EPSS Special Interest Group.' conflicts with FININT standards (FININT-01).",
+        "B": "Incorrect: 'Tor Project Directory Authorities.' conflicts with FININT standards (FININT-01).",
+        "C": "Incorrect: 'UNESCO Humanitarian Heritage Registry.' conflicts with FININT standards (FININT-01)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q029",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 4,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[FININT Advanced Judgment #29] Resolving ambiguous evidence under `FININT-02`: when entity resolution yields two companies sharing an identical name in two jurisdictions, what is the safe action?",
+      "choices": {
+        "A": "Keep distinct canonical entity IDs separated (`jurisdiction + reg_id`) rather than prematurely merging ownership graphs.",
+        "B": "Merge nodes automatically using highest Jaro-Winkler score.",
+        "C": "Delete the older company filing from `intel_db`.",
+        "D": "Assume common parent beneficial ownership."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Keep distinct canonical entity IDs separated (`jurisdiction + reg_id`) rather than prematurely merging ownership graphs. [FININT-02].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Merge nodes automatically using highest Jaro-Winkler score.' conflicts with FININT standards (FININT-02).",
+        "C": "Incorrect: 'Delete the older company filing from `intel_db`.' conflicts with FININT standards (FININT-02).",
+        "D": "Incorrect: 'Assume common parent beneficial ownership.' conflicts with FININT standards (FININT-02)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-FININT-Q030",
+      "module": "SPEC-FININT",
+      "specialization_id": "FININT",
+      "competency_level": 4,
+      "objective_id": "SPEC-FININT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[FININT Advanced Judgment #30] Resolving ambiguous evidence under `FININT-04`: what ethics rule governs `FININT` outputs inside OSINT-ATLAS regarding automated legal judgments?",
+      "choices": {
+        "A": "Ban reading public SEC EDGAR 10-K disclosures.",
+        "B": "Never produce automated legal/sanctions guilt conclusions or adverse credit/employment decisions against real individuals.",
+        "C": "Skip citing evidence IDs inside corporate charts.",
+        "D": "Encrypt public registries inside proprietary containers."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Never produce automated legal/sanctions guilt conclusions or adverse credit/employment decisions against real individuals. [FININT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Ban reading public SEC EDGAR 10-K disclosures.' conflicts with FININT standards (FININT-04).",
+        "C": "Incorrect: 'Skip citing evidence IDs inside corporate charts.' conflicts with FININT standards (FININT-04).",
+        "D": "Incorrect: 'Encrypt public registries inside proprietary containers.' conflicts with FININT standards (FININT-04)."
+      },
+      "lesson_references": [
+        "specializations/FININT/lessons/FININT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for FININT.",
+      "verification_status": "technically_verified"
+    }
+  ]
+}

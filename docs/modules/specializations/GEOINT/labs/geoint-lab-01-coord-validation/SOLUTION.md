@@ -1,0 +1,3 @@
+# Instructor Solution — GEOINT-LAB-01
+
+Separated solution logic is verified deterministically in `verify.py`.

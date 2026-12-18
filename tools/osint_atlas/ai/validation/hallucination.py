@@ -57,7 +57,8 @@ def audit_generated_claims(
 
     all_cited = sorted(set(EV_TAG_RE.findall(generated_text)))
     cit_check = adapter.validate_citations(case_id, all_cited)
-    missing_global = set(str(x) for x in cit_check.get("missing_evidence_ids", []))
+    raw_missing = cit_check.get("missing_evidence_ids", [])
+    missing_global = {str(x) for x in raw_missing} if isinstance(raw_missing, list) else set()
 
     unsupported: list[UnsupportedClaim] = []
     supported_count = 0

@@ -15,7 +15,7 @@ import sys
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
-from typing import Any, IO
+from typing import IO, Any
 
 from osint_atlas.ai.prompts.library import DEFAULT_PROMPTS
 from osint_atlas.ai.tools.registry import IntelligenceToolRegistry
@@ -142,7 +142,11 @@ class AtlasMCPServer:
                 req_id,
                 {
                     "contents": [
-                        {"uri": uri, "mimeType": "application/json", "text": json.dumps(ev, indent=2)}
+                        {
+                            "uri": uri,
+                            "mimeType": "application/json",
+                            "text": json.dumps(ev, indent=2),
+                        }
                     ]
                 },
             )
@@ -167,7 +171,12 @@ class AtlasMCPServer:
                 req_id,
                 {
                     "description": p.task_instruction,
-                    "messages": [{"role": "system", "content": {"type": "text", "text": p.system_instruction}}],
+                    "messages": [
+                        {
+                            "role": "system",
+                            "content": {"type": "text", "text": p.system_instruction},
+                        }
+                    ],
                 },
             )
 
@@ -231,7 +240,11 @@ def run_mcp_localhost_http(
                 resp = server.handle_request(req)
                 code = 200
             except Exception as exc:
-                resp = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(exc)}}
+                resp = {
+                    "jsonrpc": "2.0",
+                    "id": None,
+                    "error": {"code": -32700, "message": str(exc)},
+                }
                 code = 400
             body = json.dumps(resp).encode("utf-8")
             self.send_response(code)

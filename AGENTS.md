@@ -7,12 +7,14 @@ OSINT-ATLAS is an independent, open-source, self-paced Open-Source Intelligence 
 - **Original Software License**: MIT (`LICENSE-CODE`)
 - **Independence**: OSINT-ATLAS is NOT affiliated with, endorsed by, or an official product of SANS Institute or GIAC. SANS SEC497 and GIAC GOSI names are referenced descriptively for curriculum alignment only.
 
-## Mandatory Session Startup Checklist
-At the beginning of every session:
-1. Read `AGENTS.md` and `PROGRESS.md`.
+## Project Status & Maintenance Workflow
+**Project Scope**: Finalized at **Phase 8** (Phases 1–8 complete; original Phases 9 and 10 cancelled). Maintenance contributions focus strictly on bug fixes, security patches, documentation accuracy, and test reliability rather than new modules or curriculum expansion.
+
+At the beginning of a maintenance session:
+1. Read `AGENTS.md`, `PROJECT_SUMMARY.md`, and `PROGRESS.md`.
 2. Inspect `git status` and recent changes.
-3. Read `CURRICULUM_MAP.md` / `curriculum-map.json` to identify the next incomplete deliverable.
-4. Continue substantive implementation rather than regenerating existing material or writing redundant planning docs.
+3. Verify affected tests, linters, and documentation builds cleanly before editing.
+4. Keep changes minimal, accurate, and scoped strictly to maintenance.
 
 ## Non-Negotiable Quality & Safety Rules
 1. **No Fabrication**: Never invent URLs, references, tool outputs, research papers, or certification objectives. Clearly distinguish tested outputs from illustrative sample outputs.
@@ -26,7 +28,8 @@ At the beginning of every session:
 9. **Local Python Environment**: Always run tooling inside `.venv` (e.g., `.venv/bin/pytest`, `.venv/bin/ruff`, `.venv/bin/mypy`, `.venv/bin/mkdocs`). Never install system-wide packages.
 
 ## Repository Layout Rules
-- Top-level modules: `00-course-orientation/` through `17-certification-preparation/`.
-- Each module contains only populated directories/files per the module standard (`README.md`, `LEARNING_OBJECTIVES.md`, `PREREQUISITES.md`, `STUDY_GUIDE.md`, `EXAM_ALIGNMENT.md`, `GLOSSARY.md`, `MODULE_REVIEW.md`, plus `lessons/`, `labs/`, `assessments/`, `assets/`, `references/`, `cheat-sheets/`, `methodologies/`, `tools/`, `commands/`, `scripts/`, `datasets/`, `case-studies/`, `solutions/` as populated).
+- Core and supplementary modules: `00-course-orientation/` through `14-professional-intelligence-reporting/`, `16-capstone-investigations/`, and `18-ai-and-llm-foundations/` through `20-ai-security-and-evaluation/`.
+- Professional specializations: `specializations/` (`CTI`, `DARKINT`, `GEOINT`, `FININT`, `DFIR-OSINT`, `CYBER-INT`, `HR-INT`, `AI-INT`, `INFO-INT`, `TECH-INT`).
+- Each module/specialization contains populated directories/files (`README.md`, `LEARNING_OBJECTIVES.md`, `PREREQUISITES.md`, `STUDY_GUIDE.md`, `GLOSSARY.md`, plus `lessons/`, `labs/`, `assessments/`, `assets/`, `references/`, `case-studies/`, `sops/`, `portfolio-project/`, etc. where applicable).
 - Core Python package: `tools/osint_atlas/` with CLI entry points, tested via `tests/`.
 - Documentation site: `mkdocs.yml` pointing to `docs/` and curated module docs; `make docs` builds static site cleanly.

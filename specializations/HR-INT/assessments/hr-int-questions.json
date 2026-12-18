@@ -1,0 +1,848 @@
+{
+  "module": "SPEC-HR-INT",
+  "title": "HR-INT Specialization Assessment (Human Rights and Humanitarian Intelligence)",
+  "classification": "advanced_professional_specialization",
+  "gosi_mock_excluded": true,
+  "questions": [
+    {
+      "id": "SPEC-HR-INT-Q001",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[HR-INT Foundation #1] What international open-source methodology standardizes digital evidence capture, SHA-256 chain of custody, and witness safety for accountability investigations?",
+      "choices": {
+        "A": "OHCHR & UC Berkeley Human Rights Center Berkeley Protocol on Digital Open Source Investigations.",
+        "B": "FIRST EPSS 30-Day Exploitation Score.",
+        "C": "RFC 6962 Certificate Transparency Protocol.",
+        "D": "IEEE 802.11 Beacon Frame Standard."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): OHCHR & UC Berkeley Human Rights Center Berkeley Protocol on Digital Open Source Investigations. [HRINT-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'FIRST EPSS 30-Day Exploitation Score.' conflicts with HR-INT standards (HRINT-01).",
+        "C": "Incorrect: 'RFC 6962 Certificate Transparency Protocol.' conflicts with HR-INT standards (HRINT-01).",
+        "D": "Incorrect: 'IEEE 802.11 Beacon Frame Standard.' conflicts with HR-INT standards (HRINT-01)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q002",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[HR-INT Foundation #2] Why must analysts apply data minimization and PII/coordinate redaction before publishing human rights incident summaries?",
+      "choices": {
+        "A": "Redaction compresses JPEG files to smaller byte sizes.",
+        "B": "Publishing unredacted phone numbers, precise shelter coordinates, or witness handles risks retaliation against vulnerable sources.",
+        "C": "Coordinates leak private GnuPG passphrases.",
+        "D": "OHCHR mandates deleting original SHA-256 manifests."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Publishing unredacted phone numbers, precise shelter coordinates, or witness handles risks retaliation against vulnerable sources. [HRINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Redaction compresses JPEG files to smaller byte sizes.' conflicts with HR-INT standards (HRINT-02).",
+        "C": "Incorrect: 'Coordinates leak private GnuPG passphrases.' conflicts with HR-INT standards (HRINT-02).",
+        "D": "Incorrect: 'OHCHR mandates deleting original SHA-256 manifests.' conflicts with HR-INT standards (HRINT-02)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q003",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[HR-INT Foundation #3] When a humanitarian incident video surfaces on two social channels with conflicting timestamps, what establishes earliest provenance?",
+      "choices": {
+        "A": "Chose whichever repost received more likes.",
+        "B": "Extract EXIF software field and treat it as judicial proof.",
+        "C": "Reverse-search publication logs paired with astronomical shadow azimuth, weather archives, and intact container metadata\u2014NOT post labels alone.",
+        "D": "Run automatic emotion sentiment classification."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Reverse-search publication logs paired with astronomical shadow azimuth, weather archives, and intact container metadata\u2014NOT post labels alone. [HRINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Chose whichever repost received more likes.' conflicts with HR-INT standards (HRINT-03).",
+        "B": "Incorrect: 'Extract EXIF software field and treat it as judicial proof.' conflicts with HR-INT standards (HRINT-03).",
+        "D": "Incorrect: 'Run automatic emotion sentiment classification.' conflicts with HR-INT standards (HRINT-03)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q004",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[HR-INT Foundation #4] What strict operational restriction governs `HR-INT` geospatial imagery analysis inside OSINT-ATLAS?",
+      "choices": {
+        "A": "Ban reading public UNOSAT and Copernicus damage reports.",
+        "B": "Disable coordinate normalization globally.",
+        "C": "Forbid SHA-256 manifest generation.",
+        "D": "Historical civilian disaster/infrastructure documentation ONLY; zero live tactical military targeting or shelter coordinate leaks."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Historical civilian disaster/infrastructure documentation ONLY; zero live tactical military targeting or shelter coordinate leaks. [HRINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Ban reading public UNOSAT and Copernicus damage reports.' conflicts with HR-INT standards (HRINT-04).",
+        "B": "Incorrect: 'Disable coordinate normalization globally.' conflicts with HR-INT standards (HRINT-04).",
+        "C": "Incorrect: 'Forbid SHA-256 manifest generation.' conflicts with HR-INT standards (HRINT-04)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q005",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[HR-INT Foundation #5] What does 'informed consent' require when receiving citizen-submitted open-source documentation safely?",
+      "choices": {
+        "A": "Explicit explanation of publication scope, irreversible public persistence risks, and safe opt-out/redaction choices.",
+        "B": "Uploading unblurred witness videos immediately.",
+        "C": "Auto-translating testimonies without preserving raw originals.",
+        "D": "Publishing unverified rumors under urgent breaking tags."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Explicit explanation of publication scope, irreversible public persistence risks, and safe opt-out/redaction choices. [HRINT-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Uploading unblurred witness videos immediately.' conflicts with HR-INT standards (HRINT-05).",
+        "C": "Incorrect: 'Auto-translating testimonies without preserving raw originals.' conflicts with HR-INT standards (HRINT-05).",
+        "D": "Incorrect: 'Publishing unverified rumors under urgent breaking tags.' conflicts with HR-INT standards (HRINT-05)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q006",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[HR-INT Foundation #6] Why distinguish educational OSINT interpretation from formal legal/IHL findings in humanitarian reports?",
+      "choices": {
+        "A": "Reports must exclude timestamped open-source links.",
+        "B": "Analysts verify technical provenance, time, and location accurately; qualified legal bodies adjudicate legal qualification and accountability.",
+        "C": "Analytical confidence substitutes for treaty ratification.",
+        "D": "Berkeley Protocol bans probability language."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Analysts verify technical provenance, time, and location accurately; qualified legal bodies adjudicate legal qualification and accountability. [HRINT-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Reports must exclude timestamped open-source links.' conflicts with HR-INT standards (HRINT-06).",
+        "C": "Incorrect: 'Analytical confidence substitutes for treaty ratification.' conflicts with HR-INT standards (HRINT-06).",
+        "D": "Incorrect: 'Berkeley Protocol bans probability language.' conflicts with HR-INT standards (HRINT-06)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q007",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[HR-INT Technical #7] Analyzing telemetry for `HRINT-02`: which utility masks sensitive phone numbers, email addresses, and high-precision GPS tuples cleanly inside Workbench?",
+      "choices": {
+        "A": "`techint_analyze_synthetic_iq`.",
+        "B": "`dfir_inspect_magic_bytes`.",
+        "C": "`hrint_redact_sensitive_text` (`workspaces.py`).",
+        "D": "`cyber_prioritize_vulnerability`."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): `hrint_redact_sensitive_text` (`workspaces.py`). [HRINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`techint_analyze_synthetic_iq`.' conflicts with HR-INT standards (HRINT-02).",
+        "B": "Incorrect: '`dfir_inspect_magic_bytes`.' conflicts with HR-INT standards (HRINT-02).",
+        "D": "Incorrect: '`cyber_prioritize_vulnerability`.' conflicts with HR-INT standards (HRINT-02)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q008",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[HR-INT Technical #8] Analyzing telemetry for `HRINT-03`: what hazard arises when journalists re-upload eyewitness footage after transcoding on messaging apps?",
+      "choices": {
+        "A": "Hash verification succeeds against raw camera bytes identically.",
+        "B": "Optical NDVI reflects concrete structure changes.",
+        "C": "C2PA certificates auto-sign stripped MP4 streams.",
+        "D": "Platform re-encoding strips original EXIF camera fields and replaces container creation dates with re-upload UTC."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Platform re-encoding strips original EXIF camera fields and replaces container creation dates with re-upload UTC. [HRINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Hash verification succeeds against raw camera bytes identically.' conflicts with HR-INT standards (HRINT-03).",
+        "B": "Incorrect: 'Optical NDVI reflects concrete structure changes.' conflicts with HR-INT standards (HRINT-03).",
+        "C": "Incorrect: 'C2PA certificates auto-sign stripped MP4 streams.' conflicts with HR-INT standards (HRINT-03)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q009",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[HR-INT Technical #9] Analyzing telemetry for `HRINT-05`: when analysts uncover acute trauma-inducing or severe danger material exceeding internal scope, what step takes precedence?",
+      "choices": {
+        "A": "Follow referral escalation to qualified specialist investigators and apply trauma-informed data-handling limits.",
+        "B": "Distribute raw unblurred copies widely for crowdsourcing.",
+        "C": "Feed private citizen interviews directly to remote SaaS APIs.",
+        "D": "Ignore consent records to preserve velocity."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Follow referral escalation to qualified specialist investigators and apply trauma-informed data-handling limits. [HRINT-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Distribute raw unblurred copies widely for crowdsourcing.' conflicts with HR-INT standards (HRINT-05).",
+        "C": "Incorrect: 'Feed private citizen interviews directly to remote SaaS APIs.' conflicts with HR-INT standards (HRINT-05).",
+        "D": "Incorrect: 'Ignore consent records to preserve velocity.' conflicts with HR-INT standards (HRINT-05)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q010",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[HR-INT Technical #10] Analyzing telemetry for `HRINT-04`: why combine historical UNOSAT damage layers with multiple public pre/post optical views cleanly?",
+      "choices": {
+        "A": "Sentinel-2 measures building occupancy counts accurately.",
+        "B": "Cloud cover, viewing angle parallax, and post-event debris shadows cause misinterpretation in isolated single frames.",
+        "C": "Historical imagery automatically predicts future floods.",
+        "D": "ODbL vector tiles bypass geodetic datum conversion."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Cloud cover, viewing angle parallax, and post-event debris shadows cause misinterpretation in isolated single frames. [HRINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Sentinel-2 measures building occupancy counts accurately.' conflicts with HR-INT standards (HRINT-04).",
+        "C": "Incorrect: 'Historical imagery automatically predicts future floods.' conflicts with HR-INT standards (HRINT-04).",
+        "D": "Incorrect: 'ODbL vector tiles bypass geodetic datum conversion.' conflicts with HR-INT standards (HRINT-04)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q011",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[HR-INT Technical #11] Analyzing telemetry for `HRINT-01`: what international open-source methodology standardizes digital evidence capture, SHA-256 chain of custody, and witness safety for accountability investigations?",
+      "choices": {
+        "A": "FIRST EPSS 30-Day Exploitation Score.",
+        "B": "RFC 6962 Certificate Transparency Protocol.",
+        "C": "OHCHR & UC Berkeley Human Rights Center Berkeley Protocol on Digital Open Source Investigations.",
+        "D": "IEEE 802.11 Beacon Frame Standard."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): OHCHR & UC Berkeley Human Rights Center Berkeley Protocol on Digital Open Source Investigations. [HRINT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'FIRST EPSS 30-Day Exploitation Score.' conflicts with HR-INT standards (HRINT-01).",
+        "B": "Incorrect: 'RFC 6962 Certificate Transparency Protocol.' conflicts with HR-INT standards (HRINT-01).",
+        "D": "Incorrect: 'IEEE 802.11 Beacon Frame Standard.' conflicts with HR-INT standards (HRINT-01)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q012",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[HR-INT Technical #12] Analyzing telemetry for `HRINT-02`: why must analysts apply data minimization and PII/coordinate redaction before publishing human rights incident summaries?",
+      "choices": {
+        "A": "Redaction compresses JPEG files to smaller byte sizes.",
+        "B": "Coordinates leak private GnuPG passphrases.",
+        "C": "OHCHR mandates deleting original SHA-256 manifests.",
+        "D": "Publishing unredacted phone numbers, precise shelter coordinates, or witness handles risks retaliation against vulnerable sources."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Publishing unredacted phone numbers, precise shelter coordinates, or witness handles risks retaliation against vulnerable sources. [HRINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Redaction compresses JPEG files to smaller byte sizes.' conflicts with HR-INT standards (HRINT-02).",
+        "B": "Incorrect: 'Coordinates leak private GnuPG passphrases.' conflicts with HR-INT standards (HRINT-02).",
+        "C": "Incorrect: 'OHCHR mandates deleting original SHA-256 manifests.' conflicts with HR-INT standards (HRINT-02)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q013",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[HR-INT Technical #13] Analyzing telemetry for `HRINT-03`: when a humanitarian incident video surfaces on two social channels with conflicting timestamps, what establishes earliest provenance?",
+      "choices": {
+        "A": "Reverse-search publication logs paired with astronomical shadow azimuth, weather archives, and intact container metadata\u2014NOT post labels alone.",
+        "B": "Chose whichever repost received more likes.",
+        "C": "Extract EXIF software field and treat it as judicial proof.",
+        "D": "Run automatic emotion sentiment classification."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Reverse-search publication logs paired with astronomical shadow azimuth, weather archives, and intact container metadata\u2014NOT post labels alone. [HRINT-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Chose whichever repost received more likes.' conflicts with HR-INT standards (HRINT-03).",
+        "C": "Incorrect: 'Extract EXIF software field and treat it as judicial proof.' conflicts with HR-INT standards (HRINT-03).",
+        "D": "Incorrect: 'Run automatic emotion sentiment classification.' conflicts with HR-INT standards (HRINT-03)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q014",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[HR-INT Technical #14] Analyzing telemetry for `HRINT-04`: what strict operational restriction governs `HR-INT` geospatial imagery analysis inside OSINT-ATLAS?",
+      "choices": {
+        "A": "Ban reading public UNOSAT and Copernicus damage reports.",
+        "B": "Historical civilian disaster/infrastructure documentation ONLY; zero live tactical military targeting or shelter coordinate leaks.",
+        "C": "Disable coordinate normalization globally.",
+        "D": "Forbid SHA-256 manifest generation."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Historical civilian disaster/infrastructure documentation ONLY; zero live tactical military targeting or shelter coordinate leaks. [HRINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Ban reading public UNOSAT and Copernicus damage reports.' conflicts with HR-INT standards (HRINT-04).",
+        "C": "Incorrect: 'Disable coordinate normalization globally.' conflicts with HR-INT standards (HRINT-04).",
+        "D": "Incorrect: 'Forbid SHA-256 manifest generation.' conflicts with HR-INT standards (HRINT-04)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q015",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[HR-INT Technical #15] Analyzing telemetry for `HRINT-05`: what does 'informed consent' require when receiving citizen-submitted open-source documentation safely?",
+      "choices": {
+        "A": "Uploading unblurred witness videos immediately.",
+        "B": "Auto-translating testimonies without preserving raw originals.",
+        "C": "Explicit explanation of publication scope, irreversible public persistence risks, and safe opt-out/redaction choices.",
+        "D": "Publishing unverified rumors under urgent breaking tags."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Explicit explanation of publication scope, irreversible public persistence risks, and safe opt-out/redaction choices. [HRINT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Uploading unblurred witness videos immediately.' conflicts with HR-INT standards (HRINT-05).",
+        "B": "Incorrect: 'Auto-translating testimonies without preserving raw originals.' conflicts with HR-INT standards (HRINT-05).",
+        "D": "Incorrect: 'Publishing unverified rumors under urgent breaking tags.' conflicts with HR-INT standards (HRINT-05)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q016",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[HR-INT Case Scenario #16] During a live fictional audit referencing `HRINT-06`: why distinguish educational OSINT interpretation from formal legal/IHL findings in humanitarian reports?",
+      "choices": {
+        "A": "Reports must exclude timestamped open-source links.",
+        "B": "Analytical confidence substitutes for treaty ratification.",
+        "C": "Berkeley Protocol bans probability language.",
+        "D": "Analysts verify technical provenance, time, and location accurately; qualified legal bodies adjudicate legal qualification and accountability."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Analysts verify technical provenance, time, and location accurately; qualified legal bodies adjudicate legal qualification and accountability. [HRINT-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Reports must exclude timestamped open-source links.' conflicts with HR-INT standards (HRINT-06).",
+        "B": "Incorrect: 'Analytical confidence substitutes for treaty ratification.' conflicts with HR-INT standards (HRINT-06).",
+        "C": "Incorrect: 'Berkeley Protocol bans probability language.' conflicts with HR-INT standards (HRINT-06)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q017",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[HR-INT Case Scenario #17] During a live fictional audit referencing `HRINT-02`: which utility masks sensitive phone numbers, email addresses, and high-precision GPS tuples cleanly inside Workbench?",
+      "choices": {
+        "A": "`hrint_redact_sensitive_text` (`workspaces.py`).",
+        "B": "`techint_analyze_synthetic_iq`.",
+        "C": "`dfir_inspect_magic_bytes`.",
+        "D": "`cyber_prioritize_vulnerability`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): `hrint_redact_sensitive_text` (`workspaces.py`). [HRINT-02].",
+      "explanation_incorrect": {
+        "B": "Incorrect: '`techint_analyze_synthetic_iq`.' conflicts with HR-INT standards (HRINT-02).",
+        "C": "Incorrect: '`dfir_inspect_magic_bytes`.' conflicts with HR-INT standards (HRINT-02).",
+        "D": "Incorrect: '`cyber_prioritize_vulnerability`.' conflicts with HR-INT standards (HRINT-02)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q018",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[HR-INT Case Scenario #18] During a live fictional audit referencing `HRINT-03`: what hazard arises when journalists re-upload eyewitness footage after transcoding on messaging apps?",
+      "choices": {
+        "A": "Hash verification succeeds against raw camera bytes identically.",
+        "B": "Platform re-encoding strips original EXIF camera fields and replaces container creation dates with re-upload UTC.",
+        "C": "Optical NDVI reflects concrete structure changes.",
+        "D": "C2PA certificates auto-sign stripped MP4 streams."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Platform re-encoding strips original EXIF camera fields and replaces container creation dates with re-upload UTC. [HRINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Hash verification succeeds against raw camera bytes identically.' conflicts with HR-INT standards (HRINT-03).",
+        "C": "Incorrect: 'Optical NDVI reflects concrete structure changes.' conflicts with HR-INT standards (HRINT-03).",
+        "D": "Incorrect: 'C2PA certificates auto-sign stripped MP4 streams.' conflicts with HR-INT standards (HRINT-03)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q019",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[HR-INT Case Scenario #19] During a live fictional audit referencing `HRINT-05`: when analysts uncover acute trauma-inducing or severe danger material exceeding internal scope, what step takes precedence?",
+      "choices": {
+        "A": "Distribute raw unblurred copies widely for crowdsourcing.",
+        "B": "Feed private citizen interviews directly to remote SaaS APIs.",
+        "C": "Follow referral escalation to qualified specialist investigators and apply trauma-informed data-handling limits.",
+        "D": "Ignore consent records to preserve velocity."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Follow referral escalation to qualified specialist investigators and apply trauma-informed data-handling limits. [HRINT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Distribute raw unblurred copies widely for crowdsourcing.' conflicts with HR-INT standards (HRINT-05).",
+        "B": "Incorrect: 'Feed private citizen interviews directly to remote SaaS APIs.' conflicts with HR-INT standards (HRINT-05).",
+        "D": "Incorrect: 'Ignore consent records to preserve velocity.' conflicts with HR-INT standards (HRINT-05)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q020",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[HR-INT Case Scenario #20] During a live fictional audit referencing `HRINT-04`: why combine historical UNOSAT damage layers with multiple public pre/post optical views cleanly?",
+      "choices": {
+        "A": "Sentinel-2 measures building occupancy counts accurately.",
+        "B": "Historical imagery automatically predicts future floods.",
+        "C": "ODbL vector tiles bypass geodetic datum conversion.",
+        "D": "Cloud cover, viewing angle parallax, and post-event debris shadows cause misinterpretation in isolated single frames."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Cloud cover, viewing angle parallax, and post-event debris shadows cause misinterpretation in isolated single frames. [HRINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Sentinel-2 measures building occupancy counts accurately.' conflicts with HR-INT standards (HRINT-04).",
+        "B": "Incorrect: 'Historical imagery automatically predicts future floods.' conflicts with HR-INT standards (HRINT-04).",
+        "C": "Incorrect: 'ODbL vector tiles bypass geodetic datum conversion.' conflicts with HR-INT standards (HRINT-04)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q021",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[HR-INT Case Scenario #21] During a live fictional audit referencing `HRINT-01`: what international open-source methodology standardizes digital evidence capture, SHA-256 chain of custody, and witness safety for accountability investigations?",
+      "choices": {
+        "A": "OHCHR & UC Berkeley Human Rights Center Berkeley Protocol on Digital Open Source Investigations.",
+        "B": "FIRST EPSS 30-Day Exploitation Score.",
+        "C": "RFC 6962 Certificate Transparency Protocol.",
+        "D": "IEEE 802.11 Beacon Frame Standard."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): OHCHR & UC Berkeley Human Rights Center Berkeley Protocol on Digital Open Source Investigations. [HRINT-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'FIRST EPSS 30-Day Exploitation Score.' conflicts with HR-INT standards (HRINT-01).",
+        "C": "Incorrect: 'RFC 6962 Certificate Transparency Protocol.' conflicts with HR-INT standards (HRINT-01).",
+        "D": "Incorrect: 'IEEE 802.11 Beacon Frame Standard.' conflicts with HR-INT standards (HRINT-01)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q022",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[HR-INT Case Scenario #22] During a live fictional audit referencing `HRINT-02`: why must analysts apply data minimization and PII/coordinate redaction before publishing human rights incident summaries?",
+      "choices": {
+        "A": "Redaction compresses JPEG files to smaller byte sizes.",
+        "B": "Publishing unredacted phone numbers, precise shelter coordinates, or witness handles risks retaliation against vulnerable sources.",
+        "C": "Coordinates leak private GnuPG passphrases.",
+        "D": "OHCHR mandates deleting original SHA-256 manifests."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Publishing unredacted phone numbers, precise shelter coordinates, or witness handles risks retaliation against vulnerable sources. [HRINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Redaction compresses JPEG files to smaller byte sizes.' conflicts with HR-INT standards (HRINT-02).",
+        "C": "Incorrect: 'Coordinates leak private GnuPG passphrases.' conflicts with HR-INT standards (HRINT-02).",
+        "D": "Incorrect: 'OHCHR mandates deleting original SHA-256 manifests.' conflicts with HR-INT standards (HRINT-02)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q023",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[HR-INT Case Scenario #23] During a live fictional audit referencing `HRINT-03`: when a humanitarian incident video surfaces on two social channels with conflicting timestamps, what establishes earliest provenance?",
+      "choices": {
+        "A": "Chose whichever repost received more likes.",
+        "B": "Extract EXIF software field and treat it as judicial proof.",
+        "C": "Reverse-search publication logs paired with astronomical shadow azimuth, weather archives, and intact container metadata\u2014NOT post labels alone.",
+        "D": "Run automatic emotion sentiment classification."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Reverse-search publication logs paired with astronomical shadow azimuth, weather archives, and intact container metadata\u2014NOT post labels alone. [HRINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Chose whichever repost received more likes.' conflicts with HR-INT standards (HRINT-03).",
+        "B": "Incorrect: 'Extract EXIF software field and treat it as judicial proof.' conflicts with HR-INT standards (HRINT-03).",
+        "D": "Incorrect: 'Run automatic emotion sentiment classification.' conflicts with HR-INT standards (HRINT-03)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q024",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[HR-INT Case Scenario #24] During a live fictional audit referencing `HRINT-04`: what strict operational restriction governs `HR-INT` geospatial imagery analysis inside OSINT-ATLAS?",
+      "choices": {
+        "A": "Ban reading public UNOSAT and Copernicus damage reports.",
+        "B": "Disable coordinate normalization globally.",
+        "C": "Forbid SHA-256 manifest generation.",
+        "D": "Historical civilian disaster/infrastructure documentation ONLY; zero live tactical military targeting or shelter coordinate leaks."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Historical civilian disaster/infrastructure documentation ONLY; zero live tactical military targeting or shelter coordinate leaks. [HRINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Ban reading public UNOSAT and Copernicus damage reports.' conflicts with HR-INT standards (HRINT-04).",
+        "B": "Incorrect: 'Disable coordinate normalization globally.' conflicts with HR-INT standards (HRINT-04).",
+        "C": "Incorrect: 'Forbid SHA-256 manifest generation.' conflicts with HR-INT standards (HRINT-04)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q025",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[HR-INT Advanced Judgment #25] Resolving ambiguous evidence under `HRINT-05`: what does 'informed consent' require when receiving citizen-submitted open-source documentation safely?",
+      "choices": {
+        "A": "Explicit explanation of publication scope, irreversible public persistence risks, and safe opt-out/redaction choices.",
+        "B": "Uploading unblurred witness videos immediately.",
+        "C": "Auto-translating testimonies without preserving raw originals.",
+        "D": "Publishing unverified rumors under urgent breaking tags."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Explicit explanation of publication scope, irreversible public persistence risks, and safe opt-out/redaction choices. [HRINT-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Uploading unblurred witness videos immediately.' conflicts with HR-INT standards (HRINT-05).",
+        "C": "Incorrect: 'Auto-translating testimonies without preserving raw originals.' conflicts with HR-INT standards (HRINT-05).",
+        "D": "Incorrect: 'Publishing unverified rumors under urgent breaking tags.' conflicts with HR-INT standards (HRINT-05)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q026",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[HR-INT Advanced Judgment #26] Resolving ambiguous evidence under `HRINT-06`: why distinguish educational OSINT interpretation from formal legal/IHL findings in humanitarian reports?",
+      "choices": {
+        "A": "Reports must exclude timestamped open-source links.",
+        "B": "Analysts verify technical provenance, time, and location accurately; qualified legal bodies adjudicate legal qualification and accountability.",
+        "C": "Analytical confidence substitutes for treaty ratification.",
+        "D": "Berkeley Protocol bans probability language."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Analysts verify technical provenance, time, and location accurately; qualified legal bodies adjudicate legal qualification and accountability. [HRINT-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Reports must exclude timestamped open-source links.' conflicts with HR-INT standards (HRINT-06).",
+        "C": "Incorrect: 'Analytical confidence substitutes for treaty ratification.' conflicts with HR-INT standards (HRINT-06).",
+        "D": "Incorrect: 'Berkeley Protocol bans probability language.' conflicts with HR-INT standards (HRINT-06)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q027",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[HR-INT Advanced Judgment #27] Resolving ambiguous evidence under `HRINT-02`: which utility masks sensitive phone numbers, email addresses, and high-precision GPS tuples cleanly inside Workbench?",
+      "choices": {
+        "A": "`techint_analyze_synthetic_iq`.",
+        "B": "`dfir_inspect_magic_bytes`.",
+        "C": "`hrint_redact_sensitive_text` (`workspaces.py`).",
+        "D": "`cyber_prioritize_vulnerability`."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): `hrint_redact_sensitive_text` (`workspaces.py`). [HRINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`techint_analyze_synthetic_iq`.' conflicts with HR-INT standards (HRINT-02).",
+        "B": "Incorrect: '`dfir_inspect_magic_bytes`.' conflicts with HR-INT standards (HRINT-02).",
+        "D": "Incorrect: '`cyber_prioritize_vulnerability`.' conflicts with HR-INT standards (HRINT-02)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q028",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[HR-INT Advanced Judgment #28] Resolving ambiguous evidence under `HRINT-03`: what hazard arises when journalists re-upload eyewitness footage after transcoding on messaging apps?",
+      "choices": {
+        "A": "Hash verification succeeds against raw camera bytes identically.",
+        "B": "Optical NDVI reflects concrete structure changes.",
+        "C": "C2PA certificates auto-sign stripped MP4 streams.",
+        "D": "Platform re-encoding strips original EXIF camera fields and replaces container creation dates with re-upload UTC."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Platform re-encoding strips original EXIF camera fields and replaces container creation dates with re-upload UTC. [HRINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Hash verification succeeds against raw camera bytes identically.' conflicts with HR-INT standards (HRINT-03).",
+        "B": "Incorrect: 'Optical NDVI reflects concrete structure changes.' conflicts with HR-INT standards (HRINT-03).",
+        "C": "Incorrect: 'C2PA certificates auto-sign stripped MP4 streams.' conflicts with HR-INT standards (HRINT-03)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q029",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[HR-INT Advanced Judgment #29] Resolving ambiguous evidence under `HRINT-05`: when analysts uncover acute trauma-inducing or severe danger material exceeding internal scope, what step takes precedence?",
+      "choices": {
+        "A": "Follow referral escalation to qualified specialist investigators and apply trauma-informed data-handling limits.",
+        "B": "Distribute raw unblurred copies widely for crowdsourcing.",
+        "C": "Feed private citizen interviews directly to remote SaaS APIs.",
+        "D": "Ignore consent records to preserve velocity."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Follow referral escalation to qualified specialist investigators and apply trauma-informed data-handling limits. [HRINT-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Distribute raw unblurred copies widely for crowdsourcing.' conflicts with HR-INT standards (HRINT-05).",
+        "C": "Incorrect: 'Feed private citizen interviews directly to remote SaaS APIs.' conflicts with HR-INT standards (HRINT-05).",
+        "D": "Incorrect: 'Ignore consent records to preserve velocity.' conflicts with HR-INT standards (HRINT-05)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-HR-INT-Q030",
+      "module": "SPEC-HR-INT",
+      "specialization_id": "HR-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-HR-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[HR-INT Advanced Judgment #30] Resolving ambiguous evidence under `HRINT-04`: why combine historical UNOSAT damage layers with multiple public pre/post optical views cleanly?",
+      "choices": {
+        "A": "Sentinel-2 measures building occupancy counts accurately.",
+        "B": "Cloud cover, viewing angle parallax, and post-event debris shadows cause misinterpretation in isolated single frames.",
+        "C": "Historical imagery automatically predicts future floods.",
+        "D": "ODbL vector tiles bypass geodetic datum conversion."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Cloud cover, viewing angle parallax, and post-event debris shadows cause misinterpretation in isolated single frames. [HRINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Sentinel-2 measures building occupancy counts accurately.' conflicts with HR-INT standards (HRINT-04).",
+        "C": "Incorrect: 'Historical imagery automatically predicts future floods.' conflicts with HR-INT standards (HRINT-04).",
+        "D": "Incorrect: 'ODbL vector tiles bypass geodetic datum conversion.' conflicts with HR-INT standards (HRINT-04)."
+      },
+      "lesson_references": [
+        "specializations/HR-INT/lessons/HRINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for HR-INT.",
+      "verification_status": "technically_verified"
+    }
+  ]
+}

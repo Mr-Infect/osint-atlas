@@ -1,23 +1,24 @@
 # Certification Preparation Guide
 
-OSINT-ATLAS includes an offline CLI assessment engine (`osint-exam`) aligned to published GIAC GOSI objectives (`75 questions`, `120 minutes`, `69%` passing threshold).
+OSINT-ATLAS includes an offline CLI assessment engine (`osint-exam`) containing **`1,206` verified original multiple-choice items**, cleanly partitioned so students preparing for GOSI objectives do not accidentally mix in advanced supplementary tracks.
 
-## Practice Question Banks Available Online & via CLI
+## Question Bank Separation (`osint-exam`)
 
-- [Module 00 Questions (8)](modules/00-course-orientation/assessments/practice-questions.md)
-- [Module 01 Questions (8)](modules/01-intelligence-fundamentals/assessments/practice-questions.md)
-- [Module 02 Questions (40)](modules/02-privacy-and-operational-security/assessments/practice-questions.md)
-- [Module 03 Questions (40)](modules/03-advanced-search-and-discovery/assessments/practice-questions.md)
+- **Core GOSI Objective Practice (`756` Questions)**: Mapped across `GOSI-OBJ-01` (`96`), `GOSI-OBJ-02` (`111`), `GOSI-OBJ-03` (`244`), `GOSI-OBJ-04` (`60`), `GOSI-OBJ-05` (`178`), and `GOSI-OBJ-06` (`67`).
+- **Supplementary AI Specialization (`150` Questions)**: `SUPP-AI-A` (`50`), `SUPP-AI-B` (`60`), `SUPP-AI-C` (`40`).
+- **Ten Domain Specializations (`300` Questions)**: `30` questions per track (`SPEC-CTI`, `SPEC-DARKINT`, `SPEC-GEOINT`, `SPEC-FININT`, `SPEC-DFIR-OSINT`, `SPEC-CYBER-INT`, `SPEC-HR-INT`, `SPEC-AI-INT`, `SPEC-INFO-INT`, `SPEC-TECH-INT`).
+
+> **Independence Notice**: These banks are 100% original educational items; they do not reproduce proprietary exam questions and do not guarantee certification exam performance.
 
 ## Running Timed Practice Quizzes Locally
 
 ```bash
-# Check available verified question counts (96 total across Modules 00-03)
+# View full breakdown across all 1,206 validated items
 .venv/bin/osint-exam --list-stats
 
-# Run a 20-question timed drill on Module 02
-.venv/bin/osint-exam --module 02 --count 20 --time-limit 30
+# Run a 75-question, 120-minute GOSI-scoped practice drill (excludes SUPP-AI and SPEC tracks)
+.venv/bin/osint-exam --gosi-only --count 75 --time-limit 120 --export lab-work/gosi-drill.json --format json
 
-# Run a mixed drill across all implemented modules and export results
-.venv/bin/osint-exam --count 30 --export lab-work/quiz-result.json --format json
+# Practice a specific Domain Specialization
+.venv/bin/osint-exam --module SPEC-CTI --count 30
 ```

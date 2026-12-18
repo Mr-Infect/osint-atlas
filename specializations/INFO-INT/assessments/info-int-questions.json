@@ -1,0 +1,848 @@
+{
+  "module": "SPEC-INFO-INT",
+  "title": "INFO-INT Specialization Assessment (Disinformation and Multimedia Intelligence)",
+  "classification": "advanced_professional_specialization",
+  "gosi_mock_excluded": true,
+  "questions": [
+    {
+      "id": "SPEC-INFO-INT-Q001",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[INFO-INT Foundation #1] What distinguishes Misinformation, Disinformation, and Malinformation?",
+      "choices": {
+        "A": "False without deliberate harm intent (Mis), knowingly false created to deceive (Dis), and genuine private/contextual truth weaponized to harm (Mal).",
+        "B": "Encrypted Tor traffic vs HTTP plaintext.",
+        "C": "JPG lossy quantization vs PNG lossless DEFLATE.",
+        "D": "UTXO transaction inputs vs Ethereum gas fees."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): False without deliberate harm intent (Mis), knowingly false created to deceive (Dis), and genuine private/contextual truth weaponized to harm (Mal). [INFOINT-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Encrypted Tor traffic vs HTTP plaintext.' conflicts with INFO-INT standards (INFOINT-01).",
+        "C": "Incorrect: 'JPG lossy quantization vs PNG lossless DEFLATE.' conflicts with INFO-INT standards (INFOINT-01).",
+        "D": "Incorrect: 'UTXO transaction inputs vs Ethereum gas fees.' conflicts with INFO-INT standards (INFOINT-01)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q002",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[INFO-INT Foundation #2] Why can twenty articles across independent-looking news blogs fail circular reporting checks?",
+      "choices": {
+        "A": "HTTP servers cache identical ETags for 24 hours.",
+        "B": "All twenty syndicate or paraphrase a single unverified origin (`root_origin_id`), magnifying one assertion without independent evidence.",
+        "C": "Every newsroom uses identical BPE tokenizers.",
+        "D": "Perceptual hashes ignore image cropping completely."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): All twenty syndicate or paraphrase a single unverified origin (`root_origin_id`), magnifying one assertion without independent evidence. [INFOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'HTTP servers cache identical ETags for 24 hours.' conflicts with INFO-INT standards (INFOINT-02).",
+        "C": "Incorrect: 'Every newsroom uses identical BPE tokenizers.' conflicts with INFO-INT standards (INFOINT-02).",
+        "D": "Incorrect: 'Perceptual hashes ignore image cropping completely.' conflicts with INFO-INT standards (INFOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q003",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[INFO-INT Foundation #3] Why are temporal spike detection and copy-paste similarity alone insufficient to prove state-backed coordinated inauthentic behavior?",
+      "choices": {
+        "A": "Centrality scores inside NetworkX prove malicious human intent mathematically.",
+        "B": "High degree centrality always identifies botnet operators.",
+        "C": "Organic breaking disasters, fan campaigns, and automated wire-syndication feeds also exhibit sudden bursty posting and identical hashtags.",
+        "D": "Temporal correlation automatically overrides source provenance."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Organic breaking disasters, fan campaigns, and automated wire-syndication feeds also exhibit sudden bursty posting and identical hashtags. [INFOINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Centrality scores inside NetworkX prove malicious human intent mathematically.' conflicts with INFO-INT standards (INFOINT-03).",
+        "B": "Incorrect: 'High degree centrality always identifies botnet operators.' conflicts with INFO-INT standards (INFOINT-03).",
+        "D": "Incorrect: 'Temporal correlation automatically overrides source provenance.' conflicts with INFO-INT standards (INFOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q004",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[INFO-INT Foundation #4] How does perceptual image hashing (`dhash`/`phash` Hamming distance) handle compressed reposts better than cryptographic SHA-256?",
+      "choices": {
+        "A": "Perceptual hashes authenticate legal chain of custody cryptographically.",
+        "B": "SHA-256 tolerates 50% crop modifications cleanly.",
+        "C": "Hamming distance measures text readability.",
+        "D": "Small JPEG recompression or resizing flips binary SHA-256 completely (`avalanche effect`), whereas perceptual hashes preserve visual structure similarity."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Small JPEG recompression or resizing flips binary SHA-256 completely (`avalanche effect`), whereas perceptual hashes preserve visual structure similarity. [INFOINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Perceptual hashes authenticate legal chain of custody cryptographically.' conflicts with INFO-INT standards (INFOINT-04).",
+        "B": "Incorrect: 'SHA-256 tolerates 50% crop modifications cleanly.' conflicts with INFO-INT standards (INFOINT-04).",
+        "C": "Incorrect: 'Hamming distance measures text readability.' conflicts with INFO-INT standards (INFOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q005",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[INFO-INT Foundation #5] If an archived image lacks C2PA Content Credentials, what valid conclusion follows?",
+      "choices": {
+        "A": "Zero cryptographic provenance metadata was present or survived platform stripping \u2014 it does NOT prove the media is AI-generated or fake.",
+        "B": "The image is guaranteed deepfake manipulation.",
+        "C": "The camera manufacturer hacked the archive.",
+        "D": "JPEG compression artifacts prove intentional forgery."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Zero cryptographic provenance metadata was present or survived platform stripping \u2014 it does NOT prove the media is AI-generated or fake. [INFOINT-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'The image is guaranteed deepfake manipulation.' conflicts with INFO-INT standards (INFOINT-05).",
+        "C": "Incorrect: 'The camera manufacturer hacked the archive.' conflicts with INFO-INT standards (INFOINT-05).",
+        "D": "Incorrect: 'JPEG compression artifacts prove intentional forgery.' conflicts with INFO-INT standards (INFOINT-05)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q006",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 1,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[INFO-INT Foundation #6] Why do automated AI deepfake detectors suffer high false-positive rates on heavily compressed social videos?",
+      "choices": {
+        "A": "Compressed videos erase all audio sample rates.",
+        "B": "Aggressive platform bitrate re-encoding and sharpening mimic synthetic neural textures absent clear calibration thresholds.",
+        "C": "C2PA signatures break lossless PNG decompression.",
+        "D": "Transformers ignore audio spectrograms."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Aggressive platform bitrate re-encoding and sharpening mimic synthetic neural textures absent clear calibration thresholds. [INFOINT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Compressed videos erase all audio sample rates.' conflicts with INFO-INT standards (INFOINT-05).",
+        "C": "Incorrect: 'C2PA signatures break lossless PNG decompression.' conflicts with INFO-INT standards (INFOINT-05).",
+        "D": "Incorrect: 'Transformers ignore audio spectrograms.' conflicts with INFO-INT standards (INFOINT-05)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q007",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[INFO-INT Technical #7] Analyzing telemetry for `INFOINT-06`: what ethical boundary prevents weaponization of OSINT-ATLAS `INFO-INT` tools?",
+      "choices": {
+        "A": "Banning social graph betweenness calculations.",
+        "B": "Hiding contradictory source provenance in reports.",
+        "C": "Strict analytical focus on narrative provenance/verification; zero tools for building influence campaigns, astroturfing, or political targeting.",
+        "D": "Forbidding perceptual image hashing on synthetic avatars."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Strict analytical focus on narrative provenance/verification; zero tools for building influence campaigns, astroturfing, or political targeting. [INFOINT-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Banning social graph betweenness calculations.' conflicts with INFO-INT standards (INFOINT-06).",
+        "B": "Incorrect: 'Hiding contradictory source provenance in reports.' conflicts with INFO-INT standards (INFOINT-06).",
+        "D": "Incorrect: 'Forbidding perceptual image hashing on synthetic avatars.' conflicts with INFO-INT standards (INFOINT-06)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q008",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[INFO-INT Technical #8] Analyzing telemetry for `INFOINT-02`: which existing OSINT-ATLAS metric flags syndicated amplification masquerading as multi-source consensus?",
+      "choices": {
+        "A": "UTXO `cluster_ambiguity_flag`.",
+        "B": "CVSS base exploitability vector.",
+        "C": "UTM northern hemisphere zone index.",
+        "D": "`evaluate_source_records` shared `root_origin_id` check + `source_eval` circularity warning."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): `evaluate_source_records` shared `root_origin_id` check + `source_eval` circularity warning. [INFOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'UTXO `cluster_ambiguity_flag`.' conflicts with INFO-INT standards (INFOINT-02).",
+        "B": "Incorrect: 'CVSS base exploitability vector.' conflicts with INFO-INT standards (INFOINT-02).",
+        "C": "Incorrect: 'UTM northern hemisphere zone index.' conflicts with INFO-INT standards (INFOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q009",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[INFO-INT Technical #9] Analyzing telemetry for `INFOINT-04`: in video authentication workflows (`osint-video`), why inspect keyframe intervals alongside weather and shadow alignment?",
+      "choices": {
+        "A": "Detect whether clipped clips were spliced out of chronological order or falsely attributed to another date/event.",
+        "B": "FFprobe extracts hidden bank account strings.",
+        "C": "Keyframes guarantee genuine witness narration.",
+        "D": "Bitrate variations prove political sponsorship."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Detect whether clipped clips were spliced out of chronological order or falsely attributed to another date/event. [INFOINT-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'FFprobe extracts hidden bank account strings.' conflicts with INFO-INT standards (INFOINT-04).",
+        "C": "Incorrect: 'Keyframes guarantee genuine witness narration.' conflicts with INFO-INT standards (INFOINT-04).",
+        "D": "Incorrect: 'Bitrate variations prove political sponsorship.' conflicts with INFO-INT standards (INFOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q010",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[INFO-INT Technical #10] Analyzing telemetry for `INFOINT-03`: why explain that high NetworkX betweenness centrality does not prove orchestration leadership?",
+      "choices": {
+        "A": "NetworkX computes random coordinates per run.",
+        "B": "High centrality often marks benign news aggregators, active moderators, or popular topic hubs bridging communities passively.",
+        "C": "Betweenness counts character length per username.",
+        "D": "Graphs omit temporal edges cleanly."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): High centrality often marks benign news aggregators, active moderators, or popular topic hubs bridging communities passively. [INFOINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'NetworkX computes random coordinates per run.' conflicts with INFO-INT standards (INFOINT-03).",
+        "C": "Incorrect: 'Betweenness counts character length per username.' conflicts with INFO-INT standards (INFOINT-03).",
+        "D": "Incorrect: 'Graphs omit temporal edges cleanly.' conflicts with INFO-INT standards (INFOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q011",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[INFO-INT Technical #11] Analyzing telemetry for `INFOINT-01`: what distinguishes Misinformation, Disinformation, and Malinformation?",
+      "choices": {
+        "A": "Encrypted Tor traffic vs HTTP plaintext.",
+        "B": "JPG lossy quantization vs PNG lossless DEFLATE.",
+        "C": "False without deliberate harm intent (Mis), knowingly false created to deceive (Dis), and genuine private/contextual truth weaponized to harm (Mal).",
+        "D": "UTXO transaction inputs vs Ethereum gas fees."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): False without deliberate harm intent (Mis), knowingly false created to deceive (Dis), and genuine private/contextual truth weaponized to harm (Mal). [INFOINT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Encrypted Tor traffic vs HTTP plaintext.' conflicts with INFO-INT standards (INFOINT-01).",
+        "B": "Incorrect: 'JPG lossy quantization vs PNG lossless DEFLATE.' conflicts with INFO-INT standards (INFOINT-01).",
+        "D": "Incorrect: 'UTXO transaction inputs vs Ethereum gas fees.' conflicts with INFO-INT standards (INFOINT-01)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q012",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[INFO-INT Technical #12] Analyzing telemetry for `INFOINT-02`: why can twenty articles across independent-looking news blogs fail circular reporting checks?",
+      "choices": {
+        "A": "HTTP servers cache identical ETags for 24 hours.",
+        "B": "Every newsroom uses identical BPE tokenizers.",
+        "C": "Perceptual hashes ignore image cropping completely.",
+        "D": "All twenty syndicate or paraphrase a single unverified origin (`root_origin_id`), magnifying one assertion without independent evidence."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): All twenty syndicate or paraphrase a single unverified origin (`root_origin_id`), magnifying one assertion without independent evidence. [INFOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'HTTP servers cache identical ETags for 24 hours.' conflicts with INFO-INT standards (INFOINT-02).",
+        "B": "Incorrect: 'Every newsroom uses identical BPE tokenizers.' conflicts with INFO-INT standards (INFOINT-02).",
+        "C": "Incorrect: 'Perceptual hashes ignore image cropping completely.' conflicts with INFO-INT standards (INFOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q013",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[INFO-INT Technical #13] Analyzing telemetry for `INFOINT-03`: why are temporal spike detection and copy-paste similarity alone insufficient to prove state-backed coordinated inauthentic behavior?",
+      "choices": {
+        "A": "Organic breaking disasters, fan campaigns, and automated wire-syndication feeds also exhibit sudden bursty posting and identical hashtags.",
+        "B": "Centrality scores inside NetworkX prove malicious human intent mathematically.",
+        "C": "High degree centrality always identifies botnet operators.",
+        "D": "Temporal correlation automatically overrides source provenance."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Organic breaking disasters, fan campaigns, and automated wire-syndication feeds also exhibit sudden bursty posting and identical hashtags. [INFOINT-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Centrality scores inside NetworkX prove malicious human intent mathematically.' conflicts with INFO-INT standards (INFOINT-03).",
+        "C": "Incorrect: 'High degree centrality always identifies botnet operators.' conflicts with INFO-INT standards (INFOINT-03).",
+        "D": "Incorrect: 'Temporal correlation automatically overrides source provenance.' conflicts with INFO-INT standards (INFOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q014",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[INFO-INT Technical #14] Analyzing telemetry for `INFOINT-04`: how does perceptual image hashing (`dhash`/`phash` Hamming distance) handle compressed reposts better than cryptographic SHA-256?",
+      "choices": {
+        "A": "Perceptual hashes authenticate legal chain of custody cryptographically.",
+        "B": "Small JPEG recompression or resizing flips binary SHA-256 completely (`avalanche effect`), whereas perceptual hashes preserve visual structure similarity.",
+        "C": "SHA-256 tolerates 50% crop modifications cleanly.",
+        "D": "Hamming distance measures text readability."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Small JPEG recompression or resizing flips binary SHA-256 completely (`avalanche effect`), whereas perceptual hashes preserve visual structure similarity. [INFOINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Perceptual hashes authenticate legal chain of custody cryptographically.' conflicts with INFO-INT standards (INFOINT-04).",
+        "C": "Incorrect: 'SHA-256 tolerates 50% crop modifications cleanly.' conflicts with INFO-INT standards (INFOINT-04).",
+        "D": "Incorrect: 'Hamming distance measures text readability.' conflicts with INFO-INT standards (INFOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q015",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 2,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[INFO-INT Technical #15] Analyzing telemetry for `INFOINT-05`: if an archived image lacks C2PA Content Credentials, what valid conclusion follows?",
+      "choices": {
+        "A": "The image is guaranteed deepfake manipulation.",
+        "B": "The camera manufacturer hacked the archive.",
+        "C": "Zero cryptographic provenance metadata was present or survived platform stripping \u2014 it does NOT prove the media is AI-generated or fake.",
+        "D": "JPEG compression artifacts prove intentional forgery."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Zero cryptographic provenance metadata was present or survived platform stripping \u2014 it does NOT prove the media is AI-generated or fake. [INFOINT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'The image is guaranteed deepfake manipulation.' conflicts with INFO-INT standards (INFOINT-05).",
+        "B": "Incorrect: 'The camera manufacturer hacked the archive.' conflicts with INFO-INT standards (INFOINT-05).",
+        "D": "Incorrect: 'JPEG compression artifacts prove intentional forgery.' conflicts with INFO-INT standards (INFOINT-05)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q016",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[INFO-INT Case Scenario #16] During a live fictional audit referencing `INFOINT-05`: why do automated AI deepfake detectors suffer high false-positive rates on heavily compressed social videos?",
+      "choices": {
+        "A": "Compressed videos erase all audio sample rates.",
+        "B": "C2PA signatures break lossless PNG decompression.",
+        "C": "Transformers ignore audio spectrograms.",
+        "D": "Aggressive platform bitrate re-encoding and sharpening mimic synthetic neural textures absent clear calibration thresholds."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Aggressive platform bitrate re-encoding and sharpening mimic synthetic neural textures absent clear calibration thresholds. [INFOINT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Compressed videos erase all audio sample rates.' conflicts with INFO-INT standards (INFOINT-05).",
+        "B": "Incorrect: 'C2PA signatures break lossless PNG decompression.' conflicts with INFO-INT standards (INFOINT-05).",
+        "C": "Incorrect: 'Transformers ignore audio spectrograms.' conflicts with INFO-INT standards (INFOINT-05)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q017",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[INFO-INT Case Scenario #17] During a live fictional audit referencing `INFOINT-06`: what ethical boundary prevents weaponization of OSINT-ATLAS `INFO-INT` tools?",
+      "choices": {
+        "A": "Strict analytical focus on narrative provenance/verification; zero tools for building influence campaigns, astroturfing, or political targeting.",
+        "B": "Banning social graph betweenness calculations.",
+        "C": "Hiding contradictory source provenance in reports.",
+        "D": "Forbidding perceptual image hashing on synthetic avatars."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Strict analytical focus on narrative provenance/verification; zero tools for building influence campaigns, astroturfing, or political targeting. [INFOINT-06].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Banning social graph betweenness calculations.' conflicts with INFO-INT standards (INFOINT-06).",
+        "C": "Incorrect: 'Hiding contradictory source provenance in reports.' conflicts with INFO-INT standards (INFOINT-06).",
+        "D": "Incorrect: 'Forbidding perceptual image hashing on synthetic avatars.' conflicts with INFO-INT standards (INFOINT-06)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q018",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[INFO-INT Case Scenario #18] During a live fictional audit referencing `INFOINT-02`: which existing OSINT-ATLAS metric flags syndicated amplification masquerading as multi-source consensus?",
+      "choices": {
+        "A": "UTXO `cluster_ambiguity_flag`.",
+        "B": "`evaluate_source_records` shared `root_origin_id` check + `source_eval` circularity warning.",
+        "C": "CVSS base exploitability vector.",
+        "D": "UTM northern hemisphere zone index."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): `evaluate_source_records` shared `root_origin_id` check + `source_eval` circularity warning. [INFOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'UTXO `cluster_ambiguity_flag`.' conflicts with INFO-INT standards (INFOINT-02).",
+        "C": "Incorrect: 'CVSS base exploitability vector.' conflicts with INFO-INT standards (INFOINT-02).",
+        "D": "Incorrect: 'UTM northern hemisphere zone index.' conflicts with INFO-INT standards (INFOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q019",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[INFO-INT Case Scenario #19] During a live fictional audit referencing `INFOINT-04`: in video authentication workflows (`osint-video`), why inspect keyframe intervals alongside weather and shadow alignment?",
+      "choices": {
+        "A": "FFprobe extracts hidden bank account strings.",
+        "B": "Keyframes guarantee genuine witness narration.",
+        "C": "Detect whether clipped clips were spliced out of chronological order or falsely attributed to another date/event.",
+        "D": "Bitrate variations prove political sponsorship."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Detect whether clipped clips were spliced out of chronological order or falsely attributed to another date/event. [INFOINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'FFprobe extracts hidden bank account strings.' conflicts with INFO-INT standards (INFOINT-04).",
+        "B": "Incorrect: 'Keyframes guarantee genuine witness narration.' conflicts with INFO-INT standards (INFOINT-04).",
+        "D": "Incorrect: 'Bitrate variations prove political sponsorship.' conflicts with INFO-INT standards (INFOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q020",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[INFO-INT Case Scenario #20] During a live fictional audit referencing `INFOINT-03`: why explain that high NetworkX betweenness centrality does not prove orchestration leadership?",
+      "choices": {
+        "A": "NetworkX computes random coordinates per run.",
+        "B": "Betweenness counts character length per username.",
+        "C": "Graphs omit temporal edges cleanly.",
+        "D": "High centrality often marks benign news aggregators, active moderators, or popular topic hubs bridging communities passively."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): High centrality often marks benign news aggregators, active moderators, or popular topic hubs bridging communities passively. [INFOINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'NetworkX computes random coordinates per run.' conflicts with INFO-INT standards (INFOINT-03).",
+        "B": "Incorrect: 'Betweenness counts character length per username.' conflicts with INFO-INT standards (INFOINT-03).",
+        "C": "Incorrect: 'Graphs omit temporal edges cleanly.' conflicts with INFO-INT standards (INFOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q021",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[INFO-INT Case Scenario #21] During a live fictional audit referencing `INFOINT-01`: what distinguishes Misinformation, Disinformation, and Malinformation?",
+      "choices": {
+        "A": "False without deliberate harm intent (Mis), knowingly false created to deceive (Dis), and genuine private/contextual truth weaponized to harm (Mal).",
+        "B": "Encrypted Tor traffic vs HTTP plaintext.",
+        "C": "JPG lossy quantization vs PNG lossless DEFLATE.",
+        "D": "UTXO transaction inputs vs Ethereum gas fees."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): False without deliberate harm intent (Mis), knowingly false created to deceive (Dis), and genuine private/contextual truth weaponized to harm (Mal). [INFOINT-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Encrypted Tor traffic vs HTTP plaintext.' conflicts with INFO-INT standards (INFOINT-01).",
+        "C": "Incorrect: 'JPG lossy quantization vs PNG lossless DEFLATE.' conflicts with INFO-INT standards (INFOINT-01).",
+        "D": "Incorrect: 'UTXO transaction inputs vs Ethereum gas fees.' conflicts with INFO-INT standards (INFOINT-01)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q022",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[INFO-INT Case Scenario #22] During a live fictional audit referencing `INFOINT-02`: why can twenty articles across independent-looking news blogs fail circular reporting checks?",
+      "choices": {
+        "A": "HTTP servers cache identical ETags for 24 hours.",
+        "B": "All twenty syndicate or paraphrase a single unverified origin (`root_origin_id`), magnifying one assertion without independent evidence.",
+        "C": "Every newsroom uses identical BPE tokenizers.",
+        "D": "Perceptual hashes ignore image cropping completely."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): All twenty syndicate or paraphrase a single unverified origin (`root_origin_id`), magnifying one assertion without independent evidence. [INFOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'HTTP servers cache identical ETags for 24 hours.' conflicts with INFO-INT standards (INFOINT-02).",
+        "C": "Incorrect: 'Every newsroom uses identical BPE tokenizers.' conflicts with INFO-INT standards (INFOINT-02).",
+        "D": "Incorrect: 'Perceptual hashes ignore image cropping completely.' conflicts with INFO-INT standards (INFOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q023",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[INFO-INT Case Scenario #23] During a live fictional audit referencing `INFOINT-03`: why are temporal spike detection and copy-paste similarity alone insufficient to prove state-backed coordinated inauthentic behavior?",
+      "choices": {
+        "A": "Centrality scores inside NetworkX prove malicious human intent mathematically.",
+        "B": "High degree centrality always identifies botnet operators.",
+        "C": "Organic breaking disasters, fan campaigns, and automated wire-syndication feeds also exhibit sudden bursty posting and identical hashtags.",
+        "D": "Temporal correlation automatically overrides source provenance."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Organic breaking disasters, fan campaigns, and automated wire-syndication feeds also exhibit sudden bursty posting and identical hashtags. [INFOINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Centrality scores inside NetworkX prove malicious human intent mathematically.' conflicts with INFO-INT standards (INFOINT-03).",
+        "B": "Incorrect: 'High degree centrality always identifies botnet operators.' conflicts with INFO-INT standards (INFOINT-03).",
+        "D": "Incorrect: 'Temporal correlation automatically overrides source provenance.' conflicts with INFO-INT standards (INFOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q024",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 3,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[INFO-INT Case Scenario #24] During a live fictional audit referencing `INFOINT-04`: how does perceptual image hashing (`dhash`/`phash` Hamming distance) handle compressed reposts better than cryptographic SHA-256?",
+      "choices": {
+        "A": "Perceptual hashes authenticate legal chain of custody cryptographically.",
+        "B": "SHA-256 tolerates 50% crop modifications cleanly.",
+        "C": "Hamming distance measures text readability.",
+        "D": "Small JPEG recompression or resizing flips binary SHA-256 completely (`avalanche effect`), whereas perceptual hashes preserve visual structure similarity."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Small JPEG recompression or resizing flips binary SHA-256 completely (`avalanche effect`), whereas perceptual hashes preserve visual structure similarity. [INFOINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Perceptual hashes authenticate legal chain of custody cryptographically.' conflicts with INFO-INT standards (INFOINT-04).",
+        "B": "Incorrect: 'SHA-256 tolerates 50% crop modifications cleanly.' conflicts with INFO-INT standards (INFOINT-04).",
+        "C": "Incorrect: 'Hamming distance measures text readability.' conflicts with INFO-INT standards (INFOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q025",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[INFO-INT Advanced Judgment #25] Resolving ambiguous evidence under `INFOINT-05`: if an archived image lacks C2PA Content Credentials, what valid conclusion follows?",
+      "choices": {
+        "A": "Zero cryptographic provenance metadata was present or survived platform stripping \u2014 it does NOT prove the media is AI-generated or fake.",
+        "B": "The image is guaranteed deepfake manipulation.",
+        "C": "The camera manufacturer hacked the archive.",
+        "D": "JPEG compression artifacts prove intentional forgery."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Zero cryptographic provenance metadata was present or survived platform stripping \u2014 it does NOT prove the media is AI-generated or fake. [INFOINT-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'The image is guaranteed deepfake manipulation.' conflicts with INFO-INT standards (INFOINT-05).",
+        "C": "Incorrect: 'The camera manufacturer hacked the archive.' conflicts with INFO-INT standards (INFOINT-05).",
+        "D": "Incorrect: 'JPEG compression artifacts prove intentional forgery.' conflicts with INFO-INT standards (INFOINT-05)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q026",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[INFO-INT Advanced Judgment #26] Resolving ambiguous evidence under `INFOINT-05`: why do automated AI deepfake detectors suffer high false-positive rates on heavily compressed social videos?",
+      "choices": {
+        "A": "Compressed videos erase all audio sample rates.",
+        "B": "Aggressive platform bitrate re-encoding and sharpening mimic synthetic neural textures absent clear calibration thresholds.",
+        "C": "C2PA signatures break lossless PNG decompression.",
+        "D": "Transformers ignore audio spectrograms."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Aggressive platform bitrate re-encoding and sharpening mimic synthetic neural textures absent clear calibration thresholds. [INFOINT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Compressed videos erase all audio sample rates.' conflicts with INFO-INT standards (INFOINT-05).",
+        "C": "Incorrect: 'C2PA signatures break lossless PNG decompression.' conflicts with INFO-INT standards (INFOINT-05).",
+        "D": "Incorrect: 'Transformers ignore audio spectrograms.' conflicts with INFO-INT standards (INFOINT-05)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q027",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[INFO-INT Advanced Judgment #27] Resolving ambiguous evidence under `INFOINT-06`: what ethical boundary prevents weaponization of OSINT-ATLAS `INFO-INT` tools?",
+      "choices": {
+        "A": "Banning social graph betweenness calculations.",
+        "B": "Hiding contradictory source provenance in reports.",
+        "C": "Strict analytical focus on narrative provenance/verification; zero tools for building influence campaigns, astroturfing, or political targeting.",
+        "D": "Forbidding perceptual image hashing on synthetic avatars."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Strict analytical focus on narrative provenance/verification; zero tools for building influence campaigns, astroturfing, or political targeting. [INFOINT-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Banning social graph betweenness calculations.' conflicts with INFO-INT standards (INFOINT-06).",
+        "B": "Incorrect: 'Hiding contradictory source provenance in reports.' conflicts with INFO-INT standards (INFOINT-06).",
+        "D": "Incorrect: 'Forbidding perceptual image hashing on synthetic avatars.' conflicts with INFO-INT standards (INFOINT-06)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q028",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[INFO-INT Advanced Judgment #28] Resolving ambiguous evidence under `INFOINT-02`: which existing OSINT-ATLAS metric flags syndicated amplification masquerading as multi-source consensus?",
+      "choices": {
+        "A": "UTXO `cluster_ambiguity_flag`.",
+        "B": "CVSS base exploitability vector.",
+        "C": "UTM northern hemisphere zone index.",
+        "D": "`evaluate_source_records` shared `root_origin_id` check + `source_eval` circularity warning."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): `evaluate_source_records` shared `root_origin_id` check + `source_eval` circularity warning. [INFOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'UTXO `cluster_ambiguity_flag`.' conflicts with INFO-INT standards (INFOINT-02).",
+        "B": "Incorrect: 'CVSS base exploitability vector.' conflicts with INFO-INT standards (INFOINT-02).",
+        "C": "Incorrect: 'UTM northern hemisphere zone index.' conflicts with INFO-INT standards (INFOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q029",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[INFO-INT Advanced Judgment #29] Resolving ambiguous evidence under `INFOINT-04`: in video authentication workflows (`osint-video`), why inspect keyframe intervals alongside weather and shadow alignment?",
+      "choices": {
+        "A": "Detect whether clipped clips were spliced out of chronological order or falsely attributed to another date/event.",
+        "B": "FFprobe extracts hidden bank account strings.",
+        "C": "Keyframes guarantee genuine witness narration.",
+        "D": "Bitrate variations prove political sponsorship."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Detect whether clipped clips were spliced out of chronological order or falsely attributed to another date/event. [INFOINT-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'FFprobe extracts hidden bank account strings.' conflicts with INFO-INT standards (INFOINT-04).",
+        "C": "Incorrect: 'Keyframes guarantee genuine witness narration.' conflicts with INFO-INT standards (INFOINT-04).",
+        "D": "Incorrect: 'Bitrate variations prove political sponsorship.' conflicts with INFO-INT standards (INFOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-INFO-INT-Q030",
+      "module": "SPEC-INFO-INT",
+      "specialization_id": "INFO-INT",
+      "competency_level": 4,
+      "objective_id": "SPEC-INFO-INT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[INFO-INT Advanced Judgment #30] Resolving ambiguous evidence under `INFOINT-03`: why explain that high NetworkX betweenness centrality does not prove orchestration leadership?",
+      "choices": {
+        "A": "NetworkX computes random coordinates per run.",
+        "B": "High centrality often marks benign news aggregators, active moderators, or popular topic hubs bridging communities passively.",
+        "C": "Betweenness counts character length per username.",
+        "D": "Graphs omit temporal edges cleanly."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): High centrality often marks benign news aggregators, active moderators, or popular topic hubs bridging communities passively. [INFOINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'NetworkX computes random coordinates per run.' conflicts with INFO-INT standards (INFOINT-03).",
+        "C": "Incorrect: 'Betweenness counts character length per username.' conflicts with INFO-INT standards (INFOINT-03).",
+        "D": "Incorrect: 'Graphs omit temporal edges cleanly.' conflicts with INFO-INT standards (INFOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/INFO-INT/lessons/INFOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for INFO-INT.",
+      "verification_status": "technically_verified"
+    }
+  ]
+}

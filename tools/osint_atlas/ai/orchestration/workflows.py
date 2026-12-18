@@ -7,9 +7,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from osint_atlas.ai.prompts.library import render_evidence_prompt
 from osint_atlas.ai.providers.base import InferenceProvider
 from osint_atlas.ai.providers.mock_provider import DeterministicMockProvider
-from osint_atlas.ai.prompts.library import render_evidence_prompt
 from osint_atlas.ai.reranking.reranker import LexicalOverlapReranker
 from osint_atlas.ai.retrieval.hybrid_retriever import HybridRetriever, RetrievedEvidence
 

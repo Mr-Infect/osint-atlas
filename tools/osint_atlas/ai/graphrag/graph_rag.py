@@ -92,7 +92,9 @@ class AtlasGraphRAG:
         """Stage an AI-proposed edge without mutating verified `relationships` table."""
         cit = self.adapter.validate_citations(case_id, [evidence_id])
         if not cit["valid"]:
-            raise ValueError(f"Cannot stage candidate edge without valid case evidence_id: {evidence_id}")
+            raise ValueError(
+                f"Cannot stage candidate edge without valid case evidence_id: {evidence_id}"
+            )
 
         cid = f"CAND-{uuid.uuid4().hex[:10].upper()}"
         now = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
@@ -161,7 +163,8 @@ class AtlasGraphRAG:
                 ),
             )
             conn.execute(
-                "UPDATE ai_candidate_edges SET status = 'approved', reviewer = ? WHERE candidate_id = ?",
+                "UPDATE ai_candidate_edges SET status = 'approved', reviewer = ? "
+                "WHERE candidate_id = ?",
                 (reviewer, candidate_id),
             )
             self.db.log_audit(
@@ -211,7 +214,9 @@ class AtlasGraphRAG:
         seed_ids = [
             str(e["entity_id"])
             for e in entities
-            if any(tok in str(e["canonical_name"]).lower() for tok in lower_q.split() if len(tok) >= 3)
+            if any(
+                tok in str(e["canonical_name"]).lower() for tok in lower_q.split() if len(tok) >= 3
+            )
         ]
         if not seed_ids and entities:
             seed_ids = [str(entities[0]["entity_id"])]
@@ -228,8 +233,12 @@ class AtlasGraphRAG:
             {
                 **r,
                 "edge_origin": "observed_db",
-                "source_name": id_to_name.get(str(r["source_entity_id"]), str(r["source_entity_id"])),
-                "target_name": id_to_name.get(str(r["target_entity_id"]), str(r["target_entity_id"])),
+                "source_name": id_to_name.get(
+                    str(r["source_entity_id"]), str(r["source_entity_id"])
+                ),
+                "target_name": id_to_name.get(
+                    str(r["target_entity_id"]), str(r["target_entity_id"])
+                ),
             }
             for r in observed
             if str(r["source_entity_id"]) in reachable or str(r["target_entity_id"]) in reachable
@@ -271,7 +280,9 @@ class AtlasGraphRAG:
         return visited
 
     @staticmethod
-    def _connected_components(id_to_name: dict[str, str], adj: dict[str, set[str]]) -> list[list[str]]:
+    def _connected_components(
+        id_to_name: dict[str, str], adj: dict[str, set[str]]
+    ) -> list[list[str]]:
         visited: set[str] = set()
         comps: list[list[str]] = []
         for nid in sorted(id_to_name):

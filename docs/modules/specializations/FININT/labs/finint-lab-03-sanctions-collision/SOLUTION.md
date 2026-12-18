@@ -1,0 +1,3 @@
+# Instructor Solution — FININT-LAB-03
+
+Separated solution logic is verified deterministically in `verify.py`.

@@ -35,6 +35,10 @@ MODULE_DIRS = (
     ("13-python-and-osint-automation", "13: Python Intelligence Engineering"),
     ("14-professional-intelligence-reporting", "14: Professional Intelligence Reporting"),
     ("16-capstone-investigations", "16: Capstone Investigations"),
+    ("18-ai-and-llm-foundations", "18: AI & LLM Foundations (SUPP-AI-A)"),
+    ("19-ai-intelligence-engineering", "19: AI Intelligence Engineering (SUPP-AI-B)"),
+    ("20-ai-security-and-evaluation", "20: AI Security & Evaluation (SUPP-AI-C)"),
+    ("specializations", "Professional Specializations"),
 )
 
 ROOT_DOCS = ("ETHICS.md", "SOURCES.md", "CURRICULUM_MAP.md", "curriculum-map.json")

@@ -120,7 +120,9 @@ def _compute_chunk_spans(text: str, *, max_chars: int, overlap_chars: int) -> li
         end = raw_end
         if raw_end < n:
             window = text[start:raw_end]
-            last_break = max(window.rfind("\n\n"), window.rfind(". "), window.rfind("! "), window.rfind("? "))
+            last_break = max(
+                window.rfind("\n\n"), window.rfind(". "), window.rfind("! "), window.rfind("? ")
+            )
             if last_break >= step_floor // 2:
                 end = start + last_break + 1
         spans.append((start, end))

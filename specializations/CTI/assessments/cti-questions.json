@@ -1,0 +1,848 @@
+{
+  "module": "SPEC-CTI",
+  "title": "CTI Specialization Assessment (Cyber Threat Intelligence)",
+  "classification": "advanced_professional_specialization",
+  "gosi_mock_excluded": true,
+  "questions": [
+    {
+      "id": "SPEC-CTI-Q001",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 1,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[CTI Foundation #1] Why must tactical IOC feeds carry explicit Time-To-Live (TTL) expiration and sighting context?",
+      "choices": {
+        "A": "Transient cloud/CDN IPs rotate rapidly; expired indicators cause escalating SOC false positives.",
+        "B": "STIX 2.1 requires deleting indicators older than 24 hours.",
+        "C": "Indicator TTL automatically patches NVD vulnerabilities.",
+        "D": "MISP blocks expired SHA-256 checksums globally."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Transient cloud/CDN IPs rotate rapidly; expired indicators cause escalating SOC false positives. [CTI-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'STIX 2.1 requires deleting indicators older than 24 hours.' conflicts with CTI standards (CTI-01).",
+        "C": "Incorrect: 'Indicator TTL automatically patches NVD vulnerabilities.' conflicts with CTI standards (CTI-01).",
+        "D": "Incorrect: 'MISP blocks expired SHA-256 checksums globally.' conflicts with CTI standards (CTI-01)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-01*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q002",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 1,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[CTI Foundation #2] Why does shared IP or ASN hosting NEVER suffice as standalone proof of threat-actor attribution?",
+      "choices": {
+        "A": "ASNs always belong exclusively to one organization worldwide.",
+        "B": "Unrelated legitimate and adversarial tenants routinely share VPS, CDN, and bulletproof hosting ranges.",
+        "C": "Diamond Model prohibits documenting infrastructure vertices.",
+        "D": "MITRE ATT&CK classifies shared IPs as Tier-1 attribution proof."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Unrelated legitimate and adversarial tenants routinely share VPS, CDN, and bulletproof hosting ranges. [CTI-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'ASNs always belong exclusively to one organization worldwide.' conflicts with CTI standards (CTI-02).",
+        "C": "Incorrect: 'Diamond Model prohibits documenting infrastructure vertices.' conflicts with CTI standards (CTI-02).",
+        "D": "Incorrect: 'MITRE ATT&CK classifies shared IPs as Tier-1 attribution proof.' conflicts with CTI standards (CTI-02)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-02*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q003",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 1,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[CTI Foundation #3] What distinguishes an Initial Access Broker (IAB) inside ransomware supply chains?",
+      "choices": {
+        "A": "An automated SIEM Sigma rule compiler.",
+        "B": "An IETF RFC documenting STIX TAXII transport.",
+        "C": "An actor monetizing verified unauthorized footholds sold downstream to ransomware affiliates.",
+        "D": "A D3FEND defensive micro-segmentation control."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): An actor monetizing verified unauthorized footholds sold downstream to ransomware affiliates. [CTI-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'An automated SIEM Sigma rule compiler.' conflicts with CTI standards (CTI-03).",
+        "B": "Incorrect: 'An IETF RFC documenting STIX TAXII transport.' conflicts with CTI standards (CTI-03).",
+        "D": "Incorrect: 'A D3FEND defensive micro-segmentation control.' conflicts with CTI standards (CTI-03)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-03*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q004",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 1,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[CTI Foundation #4] Under the Diamond Model of Intrusion Analysis, what are the four core vertices?",
+      "choices": {
+        "A": "Surface, Deep, Dark, and Onion layers.",
+        "B": "CVSS, EPSS, KEV, and CPE.",
+        "C": "Scalar, Vector, Matrix, and Tensor.",
+        "D": "Adversary, Capability, Infrastructure, and Victim."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Adversary, Capability, Infrastructure, and Victim. [CTI-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Surface, Deep, Dark, and Onion layers.' conflicts with CTI standards (CTI-04).",
+        "B": "Incorrect: 'CVSS, EPSS, KEV, and CPE.' conflicts with CTI standards (CTI-04).",
+        "C": "Incorrect: 'Scalar, Vector, Matrix, and Tensor.' conflicts with CTI standards (CTI-04)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-04*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q005",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 1,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[CTI Foundation #5] Why are behavioral Sigma / YARA / ATT&CK IOAs more durable than static IP/hash IOCs?",
+      "choices": {
+        "A": "Adversaries trivially recompile binaries or swap IPs, whereas altering core post-exploitation TTPs is costly.",
+        "B": "Sigma rules require zero Windows or Linux log telemetry.",
+        "C": "Static hashes automatically match zero-day variants.",
+        "D": "YARA rules replace firewalls inside cloud VPCs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Adversaries trivially recompile binaries or swap IPs, whereas altering core post-exploitation TTPs is costly. [CTI-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Sigma rules require zero Windows or Linux log telemetry.' conflicts with CTI standards (CTI-05).",
+        "C": "Incorrect: 'Static hashes automatically match zero-day variants.' conflicts with CTI standards (CTI-05).",
+        "D": "Incorrect: 'YARA rules replace firewalls inside cloud VPCs.' conflicts with CTI standards (CTI-05)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-05*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q006",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 1,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[CTI Foundation #6] What separates Strategic, Operational, and Tactical intelligence consumers?",
+      "choices": {
+        "A": "Tactical intelligence bans MITRE ATT&CK mapping.",
+        "B": "Executive risk horizons (months/years), campaign/SOC posture (weeks), and real-time IOC/rule feeds (hours/days).",
+        "C": "Strategic reports focus purely on firewall regex syntax.",
+        "D": "Operational intelligence excludes Diamond Model correlation."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Executive risk horizons (months/years), campaign/SOC posture (weeks), and real-time IOC/rule feeds (hours/days). [CTI-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Tactical intelligence bans MITRE ATT&CK mapping.' conflicts with CTI standards (CTI-06).",
+        "C": "Incorrect: 'Strategic reports focus purely on firewall regex syntax.' conflicts with CTI standards (CTI-06).",
+        "D": "Incorrect: 'Operational intelligence excludes Diamond Model correlation.' conflicts with CTI standards (CTI-06)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-06*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q007",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 2,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[CTI Technical #7] Analyzing telemetry for `CTI-04`: what separates 'observed infrastructure' from 'reported attribution' inside STIX 2.1 graphs?",
+      "choices": {
+        "A": "STIX 2.1 prohibits encoding confidence levels on relationships.",
+        "B": "MISP merges observed and rumored links automatically.",
+        "C": "Observed DNS/X.509 links are measurable artifacts; attribution links are analyst judgments requiring multi-source corroboration.",
+        "D": "Observed infrastructure never changes ownership over time."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Observed DNS/X.509 links are measurable artifacts; attribution links are analyst judgments requiring multi-source corroboration. [CTI-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'STIX 2.1 prohibits encoding confidence levels on relationships.' conflicts with CTI standards (CTI-04).",
+        "B": "Incorrect: 'MISP merges observed and rumored links automatically.' conflicts with CTI standards (CTI-04).",
+        "D": "Incorrect: 'Observed infrastructure never changes ownership over time.' conflicts with CTI standards (CTI-04)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q008",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 2,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[CTI Technical #8] Analyzing telemetry for `CTI-03`: which resource tracks confirmed active exploitation in the wild rather than theoretical CVSS severity?",
+      "choices": {
+        "A": "Standard ISO 8601 timezone offset tables.",
+        "B": "IEEE 802.11 beacon frame SSID broadcasts.",
+        "C": "Reverse image perceptual Hamming distances.",
+        "D": "CISA Known Exploited Vulnerabilities (KEV) Catalog."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): CISA Known Exploited Vulnerabilities (KEV) Catalog. [CTI-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Standard ISO 8601 timezone offset tables.' conflicts with CTI standards (CTI-03).",
+        "B": "Incorrect: 'IEEE 802.11 beacon frame SSID broadcasts.' conflicts with CTI standards (CTI-03).",
+        "C": "Incorrect: 'Reverse image perceptual Hamming distances.' conflicts with CTI standards (CTI-03)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q009",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 2,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[CTI Technical #9] Analyzing telemetry for `CTI-05`: how does MITRE D3FEND complement MITRE ATT&CK during detection engineering?",
+      "choices": {
+        "A": "Maps offensive ATT&CK techniques systematically to defensive artifacts, detections, and architectural countermeasures.",
+        "B": "Collects unauthorized credentials on darknet markets.",
+        "C": "Generates synthetic IQ signals for SDR receivers.",
+        "D": "Encrypts STIX bundles using weak XOR streams."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Maps offensive ATT&CK techniques systematically to defensive artifacts, detections, and architectural countermeasures. [CTI-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Collects unauthorized credentials on darknet markets.' conflicts with CTI standards (CTI-05).",
+        "C": "Incorrect: 'Generates synthetic IQ signals for SDR receivers.' conflicts with CTI standards (CTI-05).",
+        "D": "Incorrect: 'Encrypts STIX bundles using weak XOR streams.' conflicts with CTI standards (CTI-05)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-05*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q010",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 2,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[CTI Technical #10] Analyzing telemetry for `CTI-01`: when converting defensive reports into Sigma rules, what mandatory pre-deployment test applies?",
+      "choices": {
+        "A": "Deploy straight to automatic endpoint blocking without baseline testing.",
+        "B": "Test candidate selections against benign normal baseline logs alongside synthetic attack telemetry to bound false positives.",
+        "C": "Remove timeframe limits on legacy IPv4 lists.",
+        "D": "Treat single vendor blog names as authoritative actor consensus."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Test candidate selections against benign normal baseline logs alongside synthetic attack telemetry to bound false positives. [CTI-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Deploy straight to automatic endpoint blocking without baseline testing.' conflicts with CTI standards (CTI-01).",
+        "C": "Incorrect: 'Remove timeframe limits on legacy IPv4 lists.' conflicts with CTI standards (CTI-01).",
+        "D": "Incorrect: 'Treat single vendor blog names as authoritative actor consensus.' conflicts with CTI standards (CTI-01)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q011",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 2,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[CTI Technical #11] Analyzing telemetry for `CTI-01`: why must tactical IOC feeds carry explicit Time-To-Live (TTL) expiration and sighting context?",
+      "choices": {
+        "A": "STIX 2.1 requires deleting indicators older than 24 hours.",
+        "B": "Indicator TTL automatically patches NVD vulnerabilities.",
+        "C": "Transient cloud/CDN IPs rotate rapidly; expired indicators cause escalating SOC false positives.",
+        "D": "MISP blocks expired SHA-256 checksums globally."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Transient cloud/CDN IPs rotate rapidly; expired indicators cause escalating SOC false positives. [CTI-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'STIX 2.1 requires deleting indicators older than 24 hours.' conflicts with CTI standards (CTI-01).",
+        "B": "Incorrect: 'Indicator TTL automatically patches NVD vulnerabilities.' conflicts with CTI standards (CTI-01).",
+        "D": "Incorrect: 'MISP blocks expired SHA-256 checksums globally.' conflicts with CTI standards (CTI-01)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q012",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 2,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[CTI Technical #12] Analyzing telemetry for `CTI-02`: why does shared IP or ASN hosting NEVER suffice as standalone proof of threat-actor attribution?",
+      "choices": {
+        "A": "ASNs always belong exclusively to one organization worldwide.",
+        "B": "Diamond Model prohibits documenting infrastructure vertices.",
+        "C": "MITRE ATT&CK classifies shared IPs as Tier-1 attribution proof.",
+        "D": "Unrelated legitimate and adversarial tenants routinely share VPS, CDN, and bulletproof hosting ranges."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Unrelated legitimate and adversarial tenants routinely share VPS, CDN, and bulletproof hosting ranges. [CTI-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'ASNs always belong exclusively to one organization worldwide.' conflicts with CTI standards (CTI-02).",
+        "B": "Incorrect: 'Diamond Model prohibits documenting infrastructure vertices.' conflicts with CTI standards (CTI-02).",
+        "C": "Incorrect: 'MITRE ATT&CK classifies shared IPs as Tier-1 attribution proof.' conflicts with CTI standards (CTI-02)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q013",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 2,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[CTI Technical #13] Analyzing telemetry for `CTI-03`: what distinguishes an Initial Access Broker (IAB) inside ransomware supply chains?",
+      "choices": {
+        "A": "An actor monetizing verified unauthorized footholds sold downstream to ransomware affiliates.",
+        "B": "An automated SIEM Sigma rule compiler.",
+        "C": "An IETF RFC documenting STIX TAXII transport.",
+        "D": "A D3FEND defensive micro-segmentation control."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): An actor monetizing verified unauthorized footholds sold downstream to ransomware affiliates. [CTI-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'An automated SIEM Sigma rule compiler.' conflicts with CTI standards (CTI-03).",
+        "C": "Incorrect: 'An IETF RFC documenting STIX TAXII transport.' conflicts with CTI standards (CTI-03).",
+        "D": "Incorrect: 'A D3FEND defensive micro-segmentation control.' conflicts with CTI standards (CTI-03)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q014",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 2,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[CTI Technical #14] Analyzing telemetry for `CTI-04`: under the Diamond Model of Intrusion Analysis, what are the four core vertices?",
+      "choices": {
+        "A": "Surface, Deep, Dark, and Onion layers.",
+        "B": "Adversary, Capability, Infrastructure, and Victim.",
+        "C": "CVSS, EPSS, KEV, and CPE.",
+        "D": "Scalar, Vector, Matrix, and Tensor."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Adversary, Capability, Infrastructure, and Victim. [CTI-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Surface, Deep, Dark, and Onion layers.' conflicts with CTI standards (CTI-04).",
+        "C": "Incorrect: 'CVSS, EPSS, KEV, and CPE.' conflicts with CTI standards (CTI-04).",
+        "D": "Incorrect: 'Scalar, Vector, Matrix, and Tensor.' conflicts with CTI standards (CTI-04)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q015",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 2,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[CTI Technical #15] Analyzing telemetry for `CTI-05`: why are behavioral Sigma / YARA / ATT&CK IOAs more durable than static IP/hash IOCs?",
+      "choices": {
+        "A": "Sigma rules require zero Windows or Linux log telemetry.",
+        "B": "Static hashes automatically match zero-day variants.",
+        "C": "Adversaries trivially recompile binaries or swap IPs, whereas altering core post-exploitation TTPs is costly.",
+        "D": "YARA rules replace firewalls inside cloud VPCs."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Adversaries trivially recompile binaries or swap IPs, whereas altering core post-exploitation TTPs is costly. [CTI-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Sigma rules require zero Windows or Linux log telemetry.' conflicts with CTI standards (CTI-05).",
+        "B": "Incorrect: 'Static hashes automatically match zero-day variants.' conflicts with CTI standards (CTI-05).",
+        "D": "Incorrect: 'YARA rules replace firewalls inside cloud VPCs.' conflicts with CTI standards (CTI-05)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-05*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q016",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 3,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[CTI Case Scenario #16] During a live fictional audit referencing `CTI-06`: what separates Strategic, Operational, and Tactical intelligence consumers?",
+      "choices": {
+        "A": "Tactical intelligence bans MITRE ATT&CK mapping.",
+        "B": "Strategic reports focus purely on firewall regex syntax.",
+        "C": "Operational intelligence excludes Diamond Model correlation.",
+        "D": "Executive risk horizons (months/years), campaign/SOC posture (weeks), and real-time IOC/rule feeds (hours/days)."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Executive risk horizons (months/years), campaign/SOC posture (weeks), and real-time IOC/rule feeds (hours/days). [CTI-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Tactical intelligence bans MITRE ATT&CK mapping.' conflicts with CTI standards (CTI-06).",
+        "B": "Incorrect: 'Strategic reports focus purely on firewall regex syntax.' conflicts with CTI standards (CTI-06).",
+        "C": "Incorrect: 'Operational intelligence excludes Diamond Model correlation.' conflicts with CTI standards (CTI-06)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-06*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q017",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 3,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[CTI Case Scenario #17] During a live fictional audit referencing `CTI-04`: what separates 'observed infrastructure' from 'reported attribution' inside STIX 2.1 graphs?",
+      "choices": {
+        "A": "Observed DNS/X.509 links are measurable artifacts; attribution links are analyst judgments requiring multi-source corroboration.",
+        "B": "STIX 2.1 prohibits encoding confidence levels on relationships.",
+        "C": "MISP merges observed and rumored links automatically.",
+        "D": "Observed infrastructure never changes ownership over time."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Observed DNS/X.509 links are measurable artifacts; attribution links are analyst judgments requiring multi-source corroboration. [CTI-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'STIX 2.1 prohibits encoding confidence levels on relationships.' conflicts with CTI standards (CTI-04).",
+        "C": "Incorrect: 'MISP merges observed and rumored links automatically.' conflicts with CTI standards (CTI-04).",
+        "D": "Incorrect: 'Observed infrastructure never changes ownership over time.' conflicts with CTI standards (CTI-04)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-04*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q018",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 3,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[CTI Case Scenario #18] During a live fictional audit referencing `CTI-03`: which resource tracks confirmed active exploitation in the wild rather than theoretical CVSS severity?",
+      "choices": {
+        "A": "Standard ISO 8601 timezone offset tables.",
+        "B": "CISA Known Exploited Vulnerabilities (KEV) Catalog.",
+        "C": "IEEE 802.11 beacon frame SSID broadcasts.",
+        "D": "Reverse image perceptual Hamming distances."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): CISA Known Exploited Vulnerabilities (KEV) Catalog. [CTI-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Standard ISO 8601 timezone offset tables.' conflicts with CTI standards (CTI-03).",
+        "C": "Incorrect: 'IEEE 802.11 beacon frame SSID broadcasts.' conflicts with CTI standards (CTI-03).",
+        "D": "Incorrect: 'Reverse image perceptual Hamming distances.' conflicts with CTI standards (CTI-03)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q019",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 3,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[CTI Case Scenario #19] During a live fictional audit referencing `CTI-05`: how does MITRE D3FEND complement MITRE ATT&CK during detection engineering?",
+      "choices": {
+        "A": "Collects unauthorized credentials on darknet markets.",
+        "B": "Generates synthetic IQ signals for SDR receivers.",
+        "C": "Maps offensive ATT&CK techniques systematically to defensive artifacts, detections, and architectural countermeasures.",
+        "D": "Encrypts STIX bundles using weak XOR streams."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Maps offensive ATT&CK techniques systematically to defensive artifacts, detections, and architectural countermeasures. [CTI-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Collects unauthorized credentials on darknet markets.' conflicts with CTI standards (CTI-05).",
+        "B": "Incorrect: 'Generates synthetic IQ signals for SDR receivers.' conflicts with CTI standards (CTI-05).",
+        "D": "Incorrect: 'Encrypts STIX bundles using weak XOR streams.' conflicts with CTI standards (CTI-05)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-05*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q020",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 3,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[CTI Case Scenario #20] During a live fictional audit referencing `CTI-01`: when converting defensive reports into Sigma rules, what mandatory pre-deployment test applies?",
+      "choices": {
+        "A": "Deploy straight to automatic endpoint blocking without baseline testing.",
+        "B": "Remove timeframe limits on legacy IPv4 lists.",
+        "C": "Treat single vendor blog names as authoritative actor consensus.",
+        "D": "Test candidate selections against benign normal baseline logs alongside synthetic attack telemetry to bound false positives."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Test candidate selections against benign normal baseline logs alongside synthetic attack telemetry to bound false positives. [CTI-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Deploy straight to automatic endpoint blocking without baseline testing.' conflicts with CTI standards (CTI-01).",
+        "B": "Incorrect: 'Remove timeframe limits on legacy IPv4 lists.' conflicts with CTI standards (CTI-01).",
+        "C": "Incorrect: 'Treat single vendor blog names as authoritative actor consensus.' conflicts with CTI standards (CTI-01)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q021",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 3,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[CTI Case Scenario #21] During a live fictional audit referencing `CTI-01`: why must tactical IOC feeds carry explicit Time-To-Live (TTL) expiration and sighting context?",
+      "choices": {
+        "A": "Transient cloud/CDN IPs rotate rapidly; expired indicators cause escalating SOC false positives.",
+        "B": "STIX 2.1 requires deleting indicators older than 24 hours.",
+        "C": "Indicator TTL automatically patches NVD vulnerabilities.",
+        "D": "MISP blocks expired SHA-256 checksums globally."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Transient cloud/CDN IPs rotate rapidly; expired indicators cause escalating SOC false positives. [CTI-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'STIX 2.1 requires deleting indicators older than 24 hours.' conflicts with CTI standards (CTI-01).",
+        "C": "Incorrect: 'Indicator TTL automatically patches NVD vulnerabilities.' conflicts with CTI standards (CTI-01).",
+        "D": "Incorrect: 'MISP blocks expired SHA-256 checksums globally.' conflicts with CTI standards (CTI-01)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q022",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 3,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[CTI Case Scenario #22] During a live fictional audit referencing `CTI-02`: why does shared IP or ASN hosting NEVER suffice as standalone proof of threat-actor attribution?",
+      "choices": {
+        "A": "ASNs always belong exclusively to one organization worldwide.",
+        "B": "Unrelated legitimate and adversarial tenants routinely share VPS, CDN, and bulletproof hosting ranges.",
+        "C": "Diamond Model prohibits documenting infrastructure vertices.",
+        "D": "MITRE ATT&CK classifies shared IPs as Tier-1 attribution proof."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Unrelated legitimate and adversarial tenants routinely share VPS, CDN, and bulletproof hosting ranges. [CTI-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'ASNs always belong exclusively to one organization worldwide.' conflicts with CTI standards (CTI-02).",
+        "C": "Incorrect: 'Diamond Model prohibits documenting infrastructure vertices.' conflicts with CTI standards (CTI-02).",
+        "D": "Incorrect: 'MITRE ATT&CK classifies shared IPs as Tier-1 attribution proof.' conflicts with CTI standards (CTI-02)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q023",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 3,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[CTI Case Scenario #23] During a live fictional audit referencing `CTI-03`: what distinguishes an Initial Access Broker (IAB) inside ransomware supply chains?",
+      "choices": {
+        "A": "An automated SIEM Sigma rule compiler.",
+        "B": "An IETF RFC documenting STIX TAXII transport.",
+        "C": "An actor monetizing verified unauthorized footholds sold downstream to ransomware affiliates.",
+        "D": "A D3FEND defensive micro-segmentation control."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): An actor monetizing verified unauthorized footholds sold downstream to ransomware affiliates. [CTI-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'An automated SIEM Sigma rule compiler.' conflicts with CTI standards (CTI-03).",
+        "B": "Incorrect: 'An IETF RFC documenting STIX TAXII transport.' conflicts with CTI standards (CTI-03).",
+        "D": "Incorrect: 'A D3FEND defensive micro-segmentation control.' conflicts with CTI standards (CTI-03)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q024",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 3,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[CTI Case Scenario #24] During a live fictional audit referencing `CTI-04`: under the Diamond Model of Intrusion Analysis, what are the four core vertices?",
+      "choices": {
+        "A": "Surface, Deep, Dark, and Onion layers.",
+        "B": "CVSS, EPSS, KEV, and CPE.",
+        "C": "Scalar, Vector, Matrix, and Tensor.",
+        "D": "Adversary, Capability, Infrastructure, and Victim."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Adversary, Capability, Infrastructure, and Victim. [CTI-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Surface, Deep, Dark, and Onion layers.' conflicts with CTI standards (CTI-04).",
+        "B": "Incorrect: 'CVSS, EPSS, KEV, and CPE.' conflicts with CTI standards (CTI-04).",
+        "C": "Incorrect: 'Scalar, Vector, Matrix, and Tensor.' conflicts with CTI standards (CTI-04)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-04*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q025",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 4,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[CTI Advanced Judgment #25] Resolving ambiguous evidence under `CTI-05`: why are behavioral Sigma / YARA / ATT&CK IOAs more durable than static IP/hash IOCs?",
+      "choices": {
+        "A": "Adversaries trivially recompile binaries or swap IPs, whereas altering core post-exploitation TTPs is costly.",
+        "B": "Sigma rules require zero Windows or Linux log telemetry.",
+        "C": "Static hashes automatically match zero-day variants.",
+        "D": "YARA rules replace firewalls inside cloud VPCs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Adversaries trivially recompile binaries or swap IPs, whereas altering core post-exploitation TTPs is costly. [CTI-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Sigma rules require zero Windows or Linux log telemetry.' conflicts with CTI standards (CTI-05).",
+        "C": "Incorrect: 'Static hashes automatically match zero-day variants.' conflicts with CTI standards (CTI-05).",
+        "D": "Incorrect: 'YARA rules replace firewalls inside cloud VPCs.' conflicts with CTI standards (CTI-05)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-05*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q026",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 4,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[CTI Advanced Judgment #26] Resolving ambiguous evidence under `CTI-06`: what separates Strategic, Operational, and Tactical intelligence consumers?",
+      "choices": {
+        "A": "Tactical intelligence bans MITRE ATT&CK mapping.",
+        "B": "Executive risk horizons (months/years), campaign/SOC posture (weeks), and real-time IOC/rule feeds (hours/days).",
+        "C": "Strategic reports focus purely on firewall regex syntax.",
+        "D": "Operational intelligence excludes Diamond Model correlation."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Executive risk horizons (months/years), campaign/SOC posture (weeks), and real-time IOC/rule feeds (hours/days). [CTI-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Tactical intelligence bans MITRE ATT&CK mapping.' conflicts with CTI standards (CTI-06).",
+        "C": "Incorrect: 'Strategic reports focus purely on firewall regex syntax.' conflicts with CTI standards (CTI-06).",
+        "D": "Incorrect: 'Operational intelligence excludes Diamond Model correlation.' conflicts with CTI standards (CTI-06)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-06*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q027",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 4,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[CTI Advanced Judgment #27] Resolving ambiguous evidence under `CTI-04`: what separates 'observed infrastructure' from 'reported attribution' inside STIX 2.1 graphs?",
+      "choices": {
+        "A": "STIX 2.1 prohibits encoding confidence levels on relationships.",
+        "B": "MISP merges observed and rumored links automatically.",
+        "C": "Observed DNS/X.509 links are measurable artifacts; attribution links are analyst judgments requiring multi-source corroboration.",
+        "D": "Observed infrastructure never changes ownership over time."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Observed DNS/X.509 links are measurable artifacts; attribution links are analyst judgments requiring multi-source corroboration. [CTI-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'STIX 2.1 prohibits encoding confidence levels on relationships.' conflicts with CTI standards (CTI-04).",
+        "B": "Incorrect: 'MISP merges observed and rumored links automatically.' conflicts with CTI standards (CTI-04).",
+        "D": "Incorrect: 'Observed infrastructure never changes ownership over time.' conflicts with CTI standards (CTI-04)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-04*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q028",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 4,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[CTI Advanced Judgment #28] Resolving ambiguous evidence under `CTI-03`: which resource tracks confirmed active exploitation in the wild rather than theoretical CVSS severity?",
+      "choices": {
+        "A": "Standard ISO 8601 timezone offset tables.",
+        "B": "IEEE 802.11 beacon frame SSID broadcasts.",
+        "C": "Reverse image perceptual Hamming distances.",
+        "D": "CISA Known Exploited Vulnerabilities (KEV) Catalog."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): CISA Known Exploited Vulnerabilities (KEV) Catalog. [CTI-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Standard ISO 8601 timezone offset tables.' conflicts with CTI standards (CTI-03).",
+        "B": "Incorrect: 'IEEE 802.11 beacon frame SSID broadcasts.' conflicts with CTI standards (CTI-03).",
+        "C": "Incorrect: 'Reverse image perceptual Hamming distances.' conflicts with CTI standards (CTI-03)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-03*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q029",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 4,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[CTI Advanced Judgment #29] Resolving ambiguous evidence under `CTI-05`: how does MITRE D3FEND complement MITRE ATT&CK during detection engineering?",
+      "choices": {
+        "A": "Maps offensive ATT&CK techniques systematically to defensive artifacts, detections, and architectural countermeasures.",
+        "B": "Collects unauthorized credentials on darknet markets.",
+        "C": "Generates synthetic IQ signals for SDR receivers.",
+        "D": "Encrypts STIX bundles using weak XOR streams."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Maps offensive ATT&CK techniques systematically to defensive artifacts, detections, and architectural countermeasures. [CTI-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Collects unauthorized credentials on darknet markets.' conflicts with CTI standards (CTI-05).",
+        "C": "Incorrect: 'Generates synthetic IQ signals for SDR receivers.' conflicts with CTI standards (CTI-05).",
+        "D": "Incorrect: 'Encrypts STIX bundles using weak XOR streams.' conflicts with CTI standards (CTI-05)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-05*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-CTI-Q030",
+      "module": "SPEC-CTI",
+      "specialization_id": "CTI",
+      "competency_level": 4,
+      "objective_id": "SPEC-CTI",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[CTI Advanced Judgment #30] Resolving ambiguous evidence under `CTI-01`: when converting defensive reports into Sigma rules, what mandatory pre-deployment test applies?",
+      "choices": {
+        "A": "Deploy straight to automatic endpoint blocking without baseline testing.",
+        "B": "Test candidate selections against benign normal baseline logs alongside synthetic attack telemetry to bound false positives.",
+        "C": "Remove timeframe limits on legacy IPv4 lists.",
+        "D": "Treat single vendor blog names as authoritative actor consensus."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Test candidate selections against benign normal baseline logs alongside synthetic attack telemetry to bound false positives. [CTI-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Deploy straight to automatic endpoint blocking without baseline testing.' conflicts with CTI standards (CTI-01).",
+        "C": "Incorrect: 'Remove timeframe limits on legacy IPv4 lists.' conflicts with CTI standards (CTI-01).",
+        "D": "Incorrect: 'Treat single vendor blog names as authoritative actor consensus.' conflicts with CTI standards (CTI-01)."
+      },
+      "lesson_references": [
+        "specializations/CTI/lessons/CTI-01*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for CTI.",
+      "verification_status": "technically_verified"
+    }
+  ]
+}

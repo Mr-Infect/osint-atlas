@@ -1,7 +1,9 @@
 {
   "metadata": {
     "project": "OSINT-ATLAS",
-    "version": "0.6.0",
+    "version": "0.8.1",
+    "development_scope": "finalized_at_phase_8",
+    "development_phases": 8,
     "verified_date": "2026-12-18",
     "official_sources": [
       {
@@ -41,8 +43,7 @@
         "00-course-orientation",
         "01-intelligence-fundamentals",
         "12-intelligence-analysis-and-reporting",
-        "16-capstone-investigations",
-        "17-certification-preparation"
+        "16-capstone-investigations"
       ],
       "lessons": [
         "00-course-orientation/lessons/00-01-what-osint-is-and-is-not.md",
@@ -106,7 +107,7 @@
       ],
       "verification_status": "technically_verified",
       "gaps": [
-        "Module 15 specialization tracks, Module 17 full mock certification review, and independent human SME review remain ahead."
+        "External independent human SME review has not been performed; offline GOSI drill assessment is provided via osint-exam --gosi-only without a standalone Module 17."
       ]
     },
     {
@@ -869,5 +870,63 @@
       ],
       "status": "partially_implemented"
     }
+  ],
+  "supplementary_ai_specializations": [
+    {
+      "id": "SUPP-AI-A",
+      "module": "18-ai-and-llm-foundations",
+      "title": "Artificial Intelligence and LLM Foundations",
+      "official_gosi_requirement": false,
+      "lessons_count": 10,
+      "labs": [
+        "18-ai-and-llm-foundations/labs/lab-ai-01-ml-math-and-classification",
+        "18-ai-and-llm-foundations/labs/lab-ai-02-attention-and-bpe-tokenization",
+        "18-ai-and-llm-foundations/labs/lab-ai-03-embeddings-and-contradiction-trap",
+        "18-ai-and-llm-foundations/labs/lab-ai-04-structured-prompting-and-local-inference"
+      ],
+      "assessments": [
+        "18-ai-and-llm-foundations/assessments/module-18-questions.json"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SUPP-AI-B",
+      "module": "19-ai-intelligence-engineering",
+      "title": "AI Intelligence Engineering, RAG, GraphRAG, MCP and Bounded Agents",
+      "official_gosi_requirement": false,
+      "lessons_count": 12,
+      "labs_count": 13,
+      "benchmark_tasks": 300,
+      "assessments": [
+        "19-ai-intelligence-engineering/assessments/module-19-questions.json"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SUPP-AI-C",
+      "module": "20-ai-security-and-evaluation",
+      "title": "AI Security, Evaluation and Governance",
+      "official_gosi_requirement": false,
+      "lessons_count": 8,
+      "case_studies_count": 8,
+      "labs_count": 3,
+      "capstone": "16-capstone-investigations/capstone-phase-07-ai-intelligence-engineering",
+      "assessments": [
+        "20-ai-security-and-evaluation/assessments/module-20-questions.json"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ],
+  "professional_specializations": [
+    "CTI",
+    "DARKINT",
+    "GEOINT",
+    "FININT",
+    "DFIR-OSINT",
+    "CYBER-INT",
+    "HR-INT",
+    "AI-INT",
+    "INFO-INT",
+    "TECH-INT"
   ]
 }

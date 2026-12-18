@@ -112,17 +112,18 @@ class DeterministicMockProvider:
             )
 
         if not citations and ("strict_abstain" in joined.lower() or "evidence:" in lower_user):
-            abstain_payload = {
+            abstain_msg = (
+                "Insufficient verified case evidence in retrieved context to answer "
+                "without speculation."
+            )
+            abstain_payload: dict[str, Any] = {
                 "status": "insufficient_evidence",
                 "confidence": "none",
-                "answer": (
-                    "Insufficient verified case evidence in retrieved context to answer "
-                    "without speculation."
-                ),
+                "answer": abstain_msg,
                 "citations": [],
                 "gaps": ["No verified EV-* or DOC-* evidence identifiers supplied."],
             }
-            content = json.dumps(abstain_payload, indent=2) if json_schema else abstain_payload["answer"]
+            content = json.dumps(abstain_payload, indent=2) if json_schema else abstain_msg
             return ModelResponse(
                 content=content,
                 model_id=self._capabilities.model_id,

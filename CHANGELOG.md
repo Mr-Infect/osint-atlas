@@ -2,6 +2,34 @@
 
 All notable changes to OSINT-ATLAS are documented in this file.
 
+## [0.8.1] - 2026-12-18 (Project Consolidation: Development Scope Finalized at Phase 8)
+### Changed
+- Formally consolidated OSINT-ATLAS as a finalized **eight-phase** open-source educational platform; cancelled original planned Phases 9 and 10 (`17-certification-preparation/` and separate release phase).
+- Updated governance and project overview files (`README.md`, `AGENTS.md`, `BUILD_PLAN.md`, `PROGRESS.md`, `CURRICULUM_MAP.md`, `curriculum-map.json`, `PROJECT_SUMMARY.md`, and `docs/*.md`) to reflect actual verified Phase 1–8 counts and maintenance-only status.
+- Removed stale references to `17-certification-preparation/` and `15-specialization-tracks/` while preserving all 19 core/AI modules, all 10 domain specializations (`specializations/`), all software packages, and historical changelog entries.
+
+## [0.8.0] - 2026-12-18 (Phase 8: Ten Professional Specializations, Observatory, Workspaces & Skill Passport)
+### Added
+- **10 Complete Specializations (`specializations/`)**: `CTI`, `DARKINT`, `GEOINT`, `FININT`, `DFIR-OSINT`, `CYBER-INT`, `HR-INT`, `AI-INT`, `INFO-INT`, and `TECH-INT`—each containing core governance/methodology/ethics/tool/career (`NICE` + `ENISA ECSF`) docs, 6 chapters (`60` total), 3 15-section SOPs (`30` total), 2 analytical case studies (`20` total), 4 runnable labs (`40` total), 1 integrated 100-pt portfolio project (`10` total), SVG diagram, and 30 unique questions (`300` total, excluded cleanly from `--gosi-only`).
+- **Software Integrations (`tools/osint_atlas/specializations/`)**:
+  - `skill_passport.py` (`osint-skill-passport`): Non-accredited internal educational Levels `1–5` tracking, JSON/MD export, and remediation queues.
+  - `darkint_gen.py` (`osint-darkint-gen`) & `observatory.py`: Deterministic Small (`100/1000/100/50/500`), Medium, and Large DARKINT dataset engine + committed `small/` fixture + Underground Observatory 5-state exposure classifier and UTXO graph checks.
+  - `workspaces.py` & `workbench_server.py`: 10 functional Specialization Workspaces + REST endpoints (`/api/specializations*`) supporting Sigma log matching, WGS84/NDVI/NDWI, financial ratios & sanctions collision checks, magic-byte inspection, KEV+EPSS prioritization, witness PII redaction, and hardware-free complex IQ DFT/SNR estimation.
+
+### Changed
+- Updated `exam_engine.py` (`--gosi-only` separation + `specializations/` question discovery), `curriculum_validator.py`, `docs_sync.py`, `mkdocs.yml`, `pyproject.toml`, `SOURCES.md`, and `PROGRESS.md`.
+
+## [0.7.0] - 2026-12-18 (Phase 7: AI Foundations, RAG, GraphRAG, MCP, Agents, Security & AI Workbench)
+### Added
+- **Module 18 (`18-ai-and-llm-foundations/`, `SUPP-AI-A`)**: 10 chapters, 8 SVGs, 5 tool guides, Profiles 1–5 & model decision methodologies, 10 versioned intelligence prompt templates, 4 verified labs (`LAB-AI-01`–`04`), and 50 questions (`AI-A-Q001`–`Q050`).
+- **Module 19 (`19-ai-intelligence-engineering/`, `SUPP-AI-B`)**: 12 chapters, 6 SVGs, 6 tool guides, 13 verified labs (`LAB-AI-05`–`17`), `ATLAS-INTEL-BENCH` (`300` original dev/test tasks), and 60 questions (`AI-B-Q001`–`Q060`).
+- **Module 20 (`20-ai-security-and-evaluation/`, `SUPP-AI-C`)**: 8 chapters, 4 SVGs, 4 organizational AI governance policies, 8 case studies (`cs-ai-01`–`08`), 3 verified labs (`LAB-AI-18`–`20`), and 40 questions (`AI-C-Q001`–`Q040`).
+- **AI Engineering Package (`tools/osint_atlas/ai/`) & Workbench Extension**: Pure-Python deterministic + optional local `Ollama` providers, BPE & attention math, hash embeddings, provenance chunker, SQLite vector store, FTS5 hybrid RRF + reranker + IR metrics, GraphRAG candidate quarantine, structured extractor, 12 typed tools, JSON-RPC 2.0 MCP server, bounded 8-agent runtime, OWASP/ATLAS security & hallucination audits, secret-redacting local telemetry, 14 AI Workbench views & `/api/ai/*` endpoints, and 7 CLI tools (`osint-ai-*`).
+- **Phase 7 Capstone (`capstone-phase-07-ai-intelligence-engineering/`)**: `CAP-P7-01` full-stack AI + Workbench + prompt-injection canary verification (`100/100`).
+
+### Changed
+- Updated `pyproject.toml`, `docs_sync.py`, `mkdocs.yml`, `docs/ai-specialization.md`, `SOURCES.md`, `CURRICULUM_MAP.md`, `curriculum-map.json`, and `PROGRESS.md`.
+
 ## [0.6.0] - 2026-12-18 (Phase 6: Advanced Analysis, Python Engineering, Reporting & ATLAS Workbench)
 ### Added
 - **Module 12 (`12-intelligence-analysis-and-reporting/`)**: 12 lessons, 12 SVGs, SAT selection decision tree, 5 analytical CLIs (`osint-source-eval`, `osint-ach`, `osint-bayes`, `osint-intel-graph`, `osint-timeline`), datasets, 6 verified labs (`lab-12-01`–`lab-12-06`), and 50 questions (`M12-Q001`–`M12-Q050`).

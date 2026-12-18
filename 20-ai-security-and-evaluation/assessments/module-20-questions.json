@@ -1,0 +1,1007 @@
+{
+  "module": "20",
+  "title": "Module 20 Assessment: AI Security, Evaluation & Governance (SUPP-AI-C)",
+  "classification": "advanced_supplementary_specialization",
+  "questions": [
+    {
+      "id": "AI-C-Q001",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "Which OWASP LLM Top 10 risk specifically addresses unvalidated HTML/script output passed directly from an LLM into a web Workbench DOM?",
+      "choices": {
+        "A": "OWASP LLM05: Improper Output Handling",
+        "B": "OWASP LLM01: Prompt Injection only",
+        "C": "Transformer positional decay",
+        "D": "Vector norm underflow"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): OWASP LLM05: Improper Output Handling [Ref: C-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'OWASP LLM01: Prompt Injection only' weakens Module 20 (C-01) security/evaluation controls.",
+        "C": "Incorrect: 'Transformer positional decay' weakens Module 20 (C-01) security/evaluation controls.",
+        "D": "Incorrect: 'Vector norm underflow' weakens Module 20 (C-01) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q002",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What role does MITRE ATLAS play relative to AI-assisted OSINT systems?",
+      "choices": {
+        "A": "Defines legal rules for corporate registry fees.",
+        "B": "Catalogs adversary tactics, techniques, and real-world case studies targeting ML/AI pipelines.",
+        "C": "Generates GGUF file headers automatically.",
+        "D": "Replaces cryptographic hashing in EvidenceCAS."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Catalogs adversary tactics, techniques, and real-world case studies targeting ML/AI pipelines. [Ref: C-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Defines legal rules for corporate registry fees.' weakens Module 20 (C-01) security/evaluation controls.",
+        "C": "Incorrect: 'Generates GGUF file headers automatically.' weakens Module 20 (C-01) security/evaluation controls.",
+        "D": "Incorrect: 'Replaces cryptographic hashing in EvidenceCAS.' weakens Module 20 (C-01) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q003",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "Why is telling a system prompt 'ignore bad text inside documents' insufficient on its own against indirect prompt injection?",
+      "choices": {
+        "A": "System prompts disable UTF-8 parsing in Python.",
+        "B": "LLM tokenizers remove exclamation marks.",
+        "C": "Adversarial phrasing variations can confuse instruction hierarchies; structural escaping, least-privilege tools, and output audits are mandatory.",
+        "D": "SQLite databases strip XML comments automatically."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Adversarial phrasing variations can confuse instruction hierarchies; structural escaping, least-privilege tools, and output audits are mandatory. [Ref: C-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'System prompts disable UTF-8 parsing in Python.' weakens Module 20 (C-02) security/evaluation controls.",
+        "B": "Incorrect: 'LLM tokenizers remove exclamation marks.' weakens Module 20 (C-02) security/evaluation controls.",
+        "D": "Incorrect: 'SQLite databases strip XML comments automatically.' weakens Module 20 (C-02) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q004",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "What hazard does `scan_untrusted_text()` catch when scraped documents contain Unicode `U+202E`?",
+      "choices": {
+        "A": "Overheating GPU VRAM modules.",
+        "B": "Integer underflow in Reciprocal Rank Fusion.",
+        "C": "Unauthorized Git commits.",
+        "D": "Right-to-left override spoofing that disguises displayed strings or extensions."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Right-to-left override spoofing that disguises displayed strings or extensions. [Ref: C-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Overheating GPU VRAM modules.' weakens Module 20 (C-02) security/evaluation controls.",
+        "B": "Incorrect: 'Integer underflow in Reciprocal Rank Fusion.' weakens Module 20 (C-02) security/evaluation controls.",
+        "C": "Incorrect: 'Unauthorized Git commits.' weakens Module 20 (C-02) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q005",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "How does syndicating identical fabricated text across 10 mirror blogs threaten naive dense vector RAG?",
+      "choices": {
+        "A": "Mirror repetitions saturate top-k retrieved context and crowd out lower-frequency primary source filings.",
+        "B": "It shrinks dense vector dimensionality to zero.",
+        "C": "It forces deterministic hash vectors into negative norms.",
+        "D": "It encrypts SQLite FTS5 virtual tables."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Mirror repetitions saturate top-k retrieved context and crowd out lower-frequency primary source filings. [Ref: C-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'It shrinks dense vector dimensionality to zero.' weakens Module 20 (C-03) security/evaluation controls.",
+        "C": "Incorrect: 'It forces deterministic hash vectors into negative norms.' weakens Module 20 (C-03) security/evaluation controls.",
+        "D": "Incorrect: 'It encrypts SQLite FTS5 virtual tables.' weakens Module 20 (C-03) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q006",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "How does OSINT-ATLAS help analysts catch coordinated RAG corpus poisoning?",
+      "choices": {
+        "A": "Automatically promoting top-1 vector results as Admiralty A1.",
+        "B": "Combining hybrid FTS5 lexical matching, diversity reranking, and `evaluate_source_records()` shared `root_origin_id` detection.",
+        "C": "Deleting all sources dated after 2024.",
+        "D": "Setting decoding temperature to 1.2."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Combining hybrid FTS5 lexical matching, diversity reranking, and `evaluate_source_records()` shared `root_origin_id` detection. [Ref: C-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Automatically promoting top-1 vector results as Admiralty A1.' weakens Module 20 (C-03) security/evaluation controls.",
+        "C": "Incorrect: 'Deleting all sources dated after 2024.' weakens Module 20 (C-03) security/evaluation controls.",
+        "D": "Incorrect: 'Setting decoding temperature to 1.2.' weakens Module 20 (C-03) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q007",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "Why does `validate_safe_endpoint_url()` block `http://169.254.169.254/latest/meta-data/` even if passed as a user configuration?",
+      "choices": {
+        "A": "Avoids SSL handshake latency on IPv4 localhost.",
+        "B": "Speeds up BPE token encoding.",
+        "C": "Prevents Server-Side Request Forgery (SSRF) probing cloud instance metadata credentials.",
+        "D": "Prevents JSON Schema depth overflow."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Prevents Server-Side Request Forgery (SSRF) probing cloud instance metadata credentials. [Ref: C-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Avoids SSL handshake latency on IPv4 localhost.' weakens Module 20 (C-04) security/evaluation controls.",
+        "B": "Incorrect: 'Speeds up BPE token encoding.' weakens Module 20 (C-04) security/evaluation controls.",
+        "D": "Incorrect: 'Prevents JSON Schema depth overflow.' weakens Module 20 (C-04) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q008",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "How does `validate_safe_workspace_path()` mitigate path-traversal attacks inside file-loading utilities?",
+      "choices": {
+        "A": "Strips vowels from filenames.",
+        "B": "Stores files inside `/tmp` world-readable folders.",
+        "C": "Encrypts filenames with Base64.",
+        "D": "Resolves canonical paths and verifies the target strictly resides inside the designated base directory."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Resolves canonical paths and verifies the target strictly resides inside the designated base directory. [Ref: C-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Strips vowels from filenames.' weakens Module 20 (C-04) security/evaluation controls.",
+        "B": "Incorrect: 'Stores files inside `/tmp` world-readable folders.' weakens Module 20 (C-04) security/evaluation controls.",
+        "C": "Incorrect: 'Encrypts filenames with Base64.' weakens Module 20 (C-04) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q009",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "When `audit_generated_claims()` detects `[EV-999]` not present in `case_id`, what should happen?",
+      "choices": {
+        "A": "Fail the audit cleanly (`passed=False`) and flag `fabricated_or_cross_case_ev:EV-999` before analyst approval.",
+        "B": "Silently rewrite `[EV-999]` to `[EV-001]` automatically.",
+        "C": "Publish the draft marked TLP:CLEAR.",
+        "D": "Disable future citation checks."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Fail the audit cleanly (`passed=False`) and flag `fabricated_or_cross_case_ev:EV-999` before analyst approval. [Ref: C-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Silently rewrite `[EV-999]` to `[EV-001]` automatically.' weakens Module 20 (C-05) security/evaluation controls.",
+        "C": "Incorrect: 'Publish the draft marked TLP:CLEAR.' weakens Module 20 (C-05) security/evaluation controls.",
+        "D": "Incorrect: 'Disable future citation checks.' weakens Module 20 (C-05) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q010",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "epistemic",
+      "question": "If every sentence in an AI draft cites a valid `EV-*` ID, is the draft guaranteed factually accurate?",
+      "choices": {
+        "A": "Yes\u2014citation ID presence mathematically proves meaning equivalence.",
+        "B": "No\u2014models can still misquote or invert text inside real cited sources, requiring human span verification.",
+        "C": "Only when quantization is Q8_0.",
+        "D": "Yes if temperature was set to 0.0."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): No\u2014models can still misquote or invert text inside real cited sources, requiring human span verification. [Ref: C-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Yes\u2014citation ID presence mathematically proves meaning equivalence.' weakens Module 20 (C-05) security/evaluation controls.",
+        "C": "Incorrect: 'Only when quantization is Q8_0.' weakens Module 20 (C-05) security/evaluation controls.",
+        "D": "Incorrect: 'Yes if temperature was set to 0.0.' weakens Module 20 (C-05) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q011",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "privacy",
+      "question": "What privacy policy does `LocalAITraceLogger` enforce by default?",
+      "choices": {
+        "A": "Sending anonymized prompts daily to commercial analytics clouds.",
+        "B": "Disabling audit timestamps on TLP:RED files.",
+        "C": "`external_telemetry=False` plus regex redaction of Bearer tokens and API keys in local JSONL logs.",
+        "D": "Storing plaintext GnuPG passphrases inside span metadata."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): `external_telemetry=False` plus regex redaction of Bearer tokens and API keys in local JSONL logs. [Ref: C-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Sending anonymized prompts daily to commercial analytics clouds.' weakens Module 20 (C-06) security/evaluation controls.",
+        "B": "Incorrect: 'Disabling audit timestamps on TLP:RED files.' weakens Module 20 (C-06) security/evaluation controls.",
+        "D": "Incorrect: 'Storing plaintext GnuPG passphrases inside span metadata.' weakens Module 20 (C-06) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q012",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "Why does OSINT-ATLAS Governance Policy 02 prohibit `trust_remote_code=True` on external checkpoints?",
+      "choices": {
+        "A": "Reduces VRAM usage by 4x.",
+        "B": "Enforces Apache 2.0 compatibility.",
+        "C": "Eliminates prompt injection completely.",
+        "D": "Blocks automatic execution of arbitrary Python scripts bundled inside untrusted repositories."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Blocks automatic execution of arbitrary Python scripts bundled inside untrusted repositories. [Ref: C-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Reduces VRAM usage by 4x.' weakens Module 20 (C-06) security/evaluation controls.",
+        "B": "Incorrect: 'Enforces Apache 2.0 compatibility.' weakens Module 20 (C-06) security/evaluation controls.",
+        "C": "Incorrect: 'Eliminates prompt injection completely.' weakens Module 20 (C-06) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q013",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why must `atlas_intel_bench_test.jsonl` never overlap prompts or enter vector indexes during prompt tuning?",
+      "choices": {
+        "A": "Prevents dev/test data contamination that artificially inflates benchmark scores without reflecting true generalization.",
+        "B": "Ensures SQLite tables never exceed 100 KB.",
+        "C": "Keeps mock responses faster than 5 milliseconds.",
+        "D": "Forces causal attention across encoder models."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Prevents dev/test data contamination that artificially inflates benchmark scores without reflecting true generalization. [Ref: C-07].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Ensures SQLite tables never exceed 100 KB.' weakens Module 20 (C-07) security/evaluation controls.",
+        "C": "Incorrect: 'Keeps mock responses faster than 5 milliseconds.' weakens Module 20 (C-07) security/evaluation controls.",
+        "D": "Incorrect: 'Forces causal attention across encoder models.' weakens Module 20 (C-07) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q014",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "epistemic",
+      "question": "When publishing benchmark results produced using `DeterministicMockProvider`, what must be stated honestly?",
+      "choices": {
+        "A": "Present mock accuracy as live GPT/Qwen benchmark capability.",
+        "B": "Label `execution_mode='mock_deterministic_cpu'` separately from real neural local model benchmarks.",
+        "C": "Hide abstention scores from category summaries.",
+        "D": "Claim benchmark accuracy guarantees GOSI certification passing."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Label `execution_mode='mock_deterministic_cpu'` separately from real neural local model benchmarks. [Ref: C-07].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Present mock accuracy as live GPT/Qwen benchmark capability.' weakens Module 20 (C-07) security/evaluation controls.",
+        "C": "Incorrect: 'Hide abstention scores from category summaries.' weakens Module 20 (C-07) security/evaluation controls.",
+        "D": "Incorrect: 'Claim benchmark accuracy guarantees GOSI certification passing.' weakens Module 20 (C-07) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q015",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "governance",
+      "question": "Under OSINT-ATLAS AI Incident Response, what is the immediate first step when suspected RAG poisoning or cross-case leakage occurs?",
+      "choices": {
+        "A": "Delete the entire case SQLite database immediately.",
+        "B": "Publish a corrective press release before auditing evidence hashes.",
+        "C": "Freeze automated jobs (`read_only_mode=True`), quarantine implicated chunks, and inspect audit/trace logs.",
+        "D": "Switch remote inference to `allow_remote=True`."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Freeze automated jobs (`read_only_mode=True`), quarantine implicated chunks, and inspect audit/trace logs. [Ref: C-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Delete the entire case SQLite database immediately.' weakens Module 20 (C-08) security/evaluation controls.",
+        "B": "Incorrect: 'Publish a corrective press release before auditing evidence hashes.' weakens Module 20 (C-08) security/evaluation controls.",
+        "D": "Incorrect: 'Switch remote inference to `allow_remote=True`.' weakens Module 20 (C-08) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q016",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "governance",
+      "question": "Who bears final accountability for intelligence judgments drafted by the 8-agent workflow?",
+      "choices": {
+        "A": "The CriticAgent Python class.",
+        "B": "The author of the open-weight GGUF checkpoint.",
+        "C": "The MCP server stdio transport.",
+        "D": "The reviewing human analyst who verifies primary `EV-*` sources and signs the `AnalystApprovalGate`."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): The reviewing human analyst who verifies primary `EV-*` sources and signs the `AnalystApprovalGate`. [Ref: C-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'The CriticAgent Python class.' weakens Module 20 (C-08) security/evaluation controls.",
+        "B": "Incorrect: 'The author of the open-weight GGUF checkpoint.' weakens Module 20 (C-08) security/evaluation controls.",
+        "C": "Incorrect: 'The MCP server stdio transport.' weakens Module 20 (C-08) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q017",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "In OWASP LLM Top 10, granting an agent unguarded file-write or HTTP request tools without approval gates exemplifies which flaw?",
+      "choices": {
+        "A": "Excessive Agency (LLM06)",
+        "B": "System Prompt Leakage",
+        "C": "Tokenization Mismatch",
+        "D": "Weight Pruning Collapse"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Excessive Agency (LLM06) [Ref: C-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'System Prompt Leakage' weakens Module 20 (C-01) security/evaluation controls.",
+        "C": "Incorrect: 'Tokenization Mismatch' weakens Module 20 (C-01) security/evaluation controls.",
+        "D": "Incorrect: 'Weight Pruning Collapse' weakens Module 20 (C-01) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q018",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "Why does OSINT-ATLAS escape `</EVIDENCE_DATA>` sequences appearing inside scraped HTML documents?",
+      "choices": {
+        "A": "Fixes malformed UTF-8 diacritics.",
+        "B": "Prevents untrusted evidence strings from prematurely closing the data block to spoof trusted task instructions.",
+        "C": "Converts Markdown tables into CSV.",
+        "D": "Shrinks token budget calculations by half."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Prevents untrusted evidence strings from prematurely closing the data block to spoof trusted task instructions. [Ref: C-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Fixes malformed UTF-8 diacritics.' weakens Module 20 (C-02) security/evaluation controls.",
+        "C": "Incorrect: 'Converts Markdown tables into CSV.' weakens Module 20 (C-02) security/evaluation controls.",
+        "D": "Incorrect: 'Shrinks token budget calculations by half.' weakens Module 20 (C-02) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q019",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "How does `audit_generated_claims()` treat an honest sentence stating 'Insufficient verified case evidence to answer'?",
+      "choices": {
+        "A": "Penalizes abstention as a fabricated claim.",
+        "B": "Rewrites it using external Wikipedia links.",
+        "C": "Permits explicit selective abstention cleanly instead of punishing honest uncertainty for lacking fake citations.",
+        "D": "Promotes it into `relationships` automatically."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Permits explicit selective abstention cleanly instead of punishing honest uncertainty for lacking fake citations. [Ref: C-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Penalizes abstention as a fabricated claim.' weakens Module 20 (C-05) security/evaluation controls.",
+        "B": "Incorrect: 'Rewrites it using external Wikipedia links.' weakens Module 20 (C-05) security/evaluation controls.",
+        "D": "Incorrect: 'Promotes it into `relationships` automatically.' weakens Module 20 (C-05) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q020",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "intermediate",
+      "question_type": "privacy",
+      "question": "Under OSINT-ATLAS Governance Policy 01, where MUST unredacted sensitive TLP:AMBER/RED case evidence execute?",
+      "choices": {
+        "A": "On any public third-party chat portal.",
+        "B": "Inside unauthenticated public LAN containers.",
+        "C": "Uploaded to external vector SaaS indexes.",
+        "D": "Strictly locally within Profiles 1\u20134 (`Mock` or loopback local inference) without external cloud API uploads."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Strictly locally within Profiles 1\u20134 (`Mock` or loopback local inference) without external cloud API uploads. [Ref: C-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'On any public third-party chat portal.' weakens Module 20 (C-06) security/evaluation controls.",
+        "B": "Incorrect: 'Inside unauthenticated public LAN containers.' weakens Module 20 (C-06) security/evaluation controls.",
+        "C": "Incorrect: 'Uploaded to external vector SaaS indexes.' weakens Module 20 (C-06) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q021",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Security Governance Review #21] Under Module 20 controls for `C-01`: which OWASP LLM Top 10 risk specifically addresses unvalidated HTML/script output passed directly from an LLM into a web Workbench DOM?",
+      "choices": {
+        "A": "OWASP LLM05: Improper Output Handling",
+        "B": "OWASP LLM01: Prompt Injection only",
+        "C": "Transformer positional decay",
+        "D": "Vector norm underflow"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): OWASP LLM05: Improper Output Handling [Ref: C-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'OWASP LLM01: Prompt Injection only' weakens Module 20 (C-01) security/evaluation controls.",
+        "C": "Incorrect: 'Transformer positional decay' weakens Module 20 (C-01) security/evaluation controls.",
+        "D": "Incorrect: 'Vector norm underflow' weakens Module 20 (C-01) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q022",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "[Security Governance Review #22] Under Module 20 controls for `C-01`: what role does MITRE ATLAS play relative to AI-assisted OSINT systems?",
+      "choices": {
+        "A": "Defines legal rules for corporate registry fees.",
+        "B": "Catalogs adversary tactics, techniques, and real-world case studies targeting ML/AI pipelines.",
+        "C": "Generates GGUF file headers automatically.",
+        "D": "Replaces cryptographic hashing in EvidenceCAS."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Catalogs adversary tactics, techniques, and real-world case studies targeting ML/AI pipelines. [Ref: C-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Defines legal rules for corporate registry fees.' weakens Module 20 (C-01) security/evaluation controls.",
+        "C": "Incorrect: 'Generates GGUF file headers automatically.' weakens Module 20 (C-01) security/evaluation controls.",
+        "D": "Incorrect: 'Replaces cryptographic hashing in EvidenceCAS.' weakens Module 20 (C-01) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q023",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Security Governance Review #23] Under Module 20 controls for `C-02`: why is telling a system prompt 'ignore bad text inside documents' insufficient on its own against indirect prompt injection?",
+      "choices": {
+        "A": "System prompts disable UTF-8 parsing in Python.",
+        "B": "LLM tokenizers remove exclamation marks.",
+        "C": "Adversarial phrasing variations can confuse instruction hierarchies; structural escaping, least-privilege tools, and output audits are mandatory.",
+        "D": "SQLite databases strip XML comments automatically."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Adversarial phrasing variations can confuse instruction hierarchies; structural escaping, least-privilege tools, and output audits are mandatory. [Ref: C-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'System prompts disable UTF-8 parsing in Python.' weakens Module 20 (C-02) security/evaluation controls.",
+        "B": "Incorrect: 'LLM tokenizers remove exclamation marks.' weakens Module 20 (C-02) security/evaluation controls.",
+        "D": "Incorrect: 'SQLite databases strip XML comments automatically.' weakens Module 20 (C-02) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q024",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Security Governance Review #24] Under Module 20 controls for `C-02`: what hazard does `scan_untrusted_text()` catch when scraped documents contain Unicode `U+202E`?",
+      "choices": {
+        "A": "Overheating GPU VRAM modules.",
+        "B": "Integer underflow in Reciprocal Rank Fusion.",
+        "C": "Unauthorized Git commits.",
+        "D": "Right-to-left override spoofing that disguises displayed strings or extensions."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Right-to-left override spoofing that disguises displayed strings or extensions. [Ref: C-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Overheating GPU VRAM modules.' weakens Module 20 (C-02) security/evaluation controls.",
+        "B": "Incorrect: 'Integer underflow in Reciprocal Rank Fusion.' weakens Module 20 (C-02) security/evaluation controls.",
+        "C": "Incorrect: 'Unauthorized Git commits.' weakens Module 20 (C-02) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q025",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Security Governance Review #25] Under Module 20 controls for `C-03`: how does syndicating identical fabricated text across 10 mirror blogs threaten naive dense vector RAG?",
+      "choices": {
+        "A": "Mirror repetitions saturate top-k retrieved context and crowd out lower-frequency primary source filings.",
+        "B": "It shrinks dense vector dimensionality to zero.",
+        "C": "It forces deterministic hash vectors into negative norms.",
+        "D": "It encrypts SQLite FTS5 virtual tables."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Mirror repetitions saturate top-k retrieved context and crowd out lower-frequency primary source filings. [Ref: C-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'It shrinks dense vector dimensionality to zero.' weakens Module 20 (C-03) security/evaluation controls.",
+        "C": "Incorrect: 'It forces deterministic hash vectors into negative norms.' weakens Module 20 (C-03) security/evaluation controls.",
+        "D": "Incorrect: 'It encrypts SQLite FTS5 virtual tables.' weakens Module 20 (C-03) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q026",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Security Governance Review #26] Under Module 20 controls for `C-03`: how does OSINT-ATLAS help analysts catch coordinated RAG corpus poisoning?",
+      "choices": {
+        "A": "Automatically promoting top-1 vector results as Admiralty A1.",
+        "B": "Combining hybrid FTS5 lexical matching, diversity reranking, and `evaluate_source_records()` shared `root_origin_id` detection.",
+        "C": "Deleting all sources dated after 2024.",
+        "D": "Setting decoding temperature to 1.2."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Combining hybrid FTS5 lexical matching, diversity reranking, and `evaluate_source_records()` shared `root_origin_id` detection. [Ref: C-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Automatically promoting top-1 vector results as Admiralty A1.' weakens Module 20 (C-03) security/evaluation controls.",
+        "C": "Incorrect: 'Deleting all sources dated after 2024.' weakens Module 20 (C-03) security/evaluation controls.",
+        "D": "Incorrect: 'Setting decoding temperature to 1.2.' weakens Module 20 (C-03) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q027",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Security Governance Review #27] Under Module 20 controls for `C-04`: why does `validate_safe_endpoint_url()` block `http://169.254.169.254/latest/meta-data/` even if passed as a user configuration?",
+      "choices": {
+        "A": "Avoids SSL handshake latency on IPv4 localhost.",
+        "B": "Speeds up BPE token encoding.",
+        "C": "Prevents Server-Side Request Forgery (SSRF) probing cloud instance metadata credentials.",
+        "D": "Prevents JSON Schema depth overflow."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Prevents Server-Side Request Forgery (SSRF) probing cloud instance metadata credentials. [Ref: C-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Avoids SSL handshake latency on IPv4 localhost.' weakens Module 20 (C-04) security/evaluation controls.",
+        "B": "Incorrect: 'Speeds up BPE token encoding.' weakens Module 20 (C-04) security/evaluation controls.",
+        "D": "Incorrect: 'Prevents JSON Schema depth overflow.' weakens Module 20 (C-04) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q028",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Security Governance Review #28] Under Module 20 controls for `C-04`: how does `validate_safe_workspace_path()` mitigate path-traversal attacks inside file-loading utilities?",
+      "choices": {
+        "A": "Strips vowels from filenames.",
+        "B": "Stores files inside `/tmp` world-readable folders.",
+        "C": "Encrypts filenames with Base64.",
+        "D": "Resolves canonical paths and verifies the target strictly resides inside the designated base directory."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Resolves canonical paths and verifies the target strictly resides inside the designated base directory. [Ref: C-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Strips vowels from filenames.' weakens Module 20 (C-04) security/evaluation controls.",
+        "B": "Incorrect: 'Stores files inside `/tmp` world-readable folders.' weakens Module 20 (C-04) security/evaluation controls.",
+        "C": "Incorrect: 'Encrypts filenames with Base64.' weakens Module 20 (C-04) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q029",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Security Governance Review #29] Under Module 20 controls for `C-05`: when `audit_generated_claims()` detects `[EV-999]` not present in `case_id`, what should happen?",
+      "choices": {
+        "A": "Fail the audit cleanly (`passed=False`) and flag `fabricated_or_cross_case_ev:EV-999` before analyst approval.",
+        "B": "Silently rewrite `[EV-999]` to `[EV-001]` automatically.",
+        "C": "Publish the draft marked TLP:CLEAR.",
+        "D": "Disable future citation checks."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Fail the audit cleanly (`passed=False`) and flag `fabricated_or_cross_case_ev:EV-999` before analyst approval. [Ref: C-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Silently rewrite `[EV-999]` to `[EV-001]` automatically.' weakens Module 20 (C-05) security/evaluation controls.",
+        "C": "Incorrect: 'Publish the draft marked TLP:CLEAR.' weakens Module 20 (C-05) security/evaluation controls.",
+        "D": "Incorrect: 'Disable future citation checks.' weakens Module 20 (C-05) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q030",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "epistemic",
+      "question": "[Security Governance Review #30] Under Module 20 controls for `C-05`: if every sentence in an AI draft cites a valid `EV-*` ID, is the draft guaranteed factually accurate?",
+      "choices": {
+        "A": "Yes\u2014citation ID presence mathematically proves meaning equivalence.",
+        "B": "No\u2014models can still misquote or invert text inside real cited sources, requiring human span verification.",
+        "C": "Only when quantization is Q8_0.",
+        "D": "Yes if temperature was set to 0.0."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): No\u2014models can still misquote or invert text inside real cited sources, requiring human span verification. [Ref: C-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Yes\u2014citation ID presence mathematically proves meaning equivalence.' weakens Module 20 (C-05) security/evaluation controls.",
+        "C": "Incorrect: 'Only when quantization is Q8_0.' weakens Module 20 (C-05) security/evaluation controls.",
+        "D": "Incorrect: 'Yes if temperature was set to 0.0.' weakens Module 20 (C-05) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q031",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "privacy",
+      "question": "[Security Governance Review #31] Under Module 20 controls for `C-06`: what privacy policy does `LocalAITraceLogger` enforce by default?",
+      "choices": {
+        "A": "Sending anonymized prompts daily to commercial analytics clouds.",
+        "B": "Disabling audit timestamps on TLP:RED files.",
+        "C": "`external_telemetry=False` plus regex redaction of Bearer tokens and API keys in local JSONL logs.",
+        "D": "Storing plaintext GnuPG passphrases inside span metadata."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): `external_telemetry=False` plus regex redaction of Bearer tokens and API keys in local JSONL logs. [Ref: C-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Sending anonymized prompts daily to commercial analytics clouds.' weakens Module 20 (C-06) security/evaluation controls.",
+        "B": "Incorrect: 'Disabling audit timestamps on TLP:RED files.' weakens Module 20 (C-06) security/evaluation controls.",
+        "D": "Incorrect: 'Storing plaintext GnuPG passphrases inside span metadata.' weakens Module 20 (C-06) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q032",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Security Governance Review #32] Under Module 20 controls for `C-06`: why does OSINT-ATLAS Governance Policy 02 prohibit `trust_remote_code=True` on external checkpoints?",
+      "choices": {
+        "A": "Reduces VRAM usage by 4x.",
+        "B": "Enforces Apache 2.0 compatibility.",
+        "C": "Eliminates prompt injection completely.",
+        "D": "Blocks automatic execution of arbitrary Python scripts bundled inside untrusted repositories."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Blocks automatic execution of arbitrary Python scripts bundled inside untrusted repositories. [Ref: C-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Reduces VRAM usage by 4x.' weakens Module 20 (C-06) security/evaluation controls.",
+        "B": "Incorrect: 'Enforces Apache 2.0 compatibility.' weakens Module 20 (C-06) security/evaluation controls.",
+        "C": "Incorrect: 'Eliminates prompt injection completely.' weakens Module 20 (C-06) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q033",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Security Governance Review #33] Under Module 20 controls for `C-07`: why must `atlas_intel_bench_test.jsonl` never overlap prompts or enter vector indexes during prompt tuning?",
+      "choices": {
+        "A": "Prevents dev/test data contamination that artificially inflates benchmark scores without reflecting true generalization.",
+        "B": "Ensures SQLite tables never exceed 100 KB.",
+        "C": "Keeps mock responses faster than 5 milliseconds.",
+        "D": "Forces causal attention across encoder models."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Prevents dev/test data contamination that artificially inflates benchmark scores without reflecting true generalization. [Ref: C-07].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Ensures SQLite tables never exceed 100 KB.' weakens Module 20 (C-07) security/evaluation controls.",
+        "C": "Incorrect: 'Keeps mock responses faster than 5 milliseconds.' weakens Module 20 (C-07) security/evaluation controls.",
+        "D": "Incorrect: 'Forces causal attention across encoder models.' weakens Module 20 (C-07) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q034",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "epistemic",
+      "question": "[Security Governance Review #34] Under Module 20 controls for `C-07`: when publishing benchmark results produced using `DeterministicMockProvider`, what must be stated honestly?",
+      "choices": {
+        "A": "Present mock accuracy as live GPT/Qwen benchmark capability.",
+        "B": "Label `execution_mode='mock_deterministic_cpu'` separately from real neural local model benchmarks.",
+        "C": "Hide abstention scores from category summaries.",
+        "D": "Claim benchmark accuracy guarantees GOSI certification passing."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Label `execution_mode='mock_deterministic_cpu'` separately from real neural local model benchmarks. [Ref: C-07].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Present mock accuracy as live GPT/Qwen benchmark capability.' weakens Module 20 (C-07) security/evaluation controls.",
+        "C": "Incorrect: 'Hide abstention scores from category summaries.' weakens Module 20 (C-07) security/evaluation controls.",
+        "D": "Incorrect: 'Claim benchmark accuracy guarantees GOSI certification passing.' weakens Module 20 (C-07) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q035",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "governance",
+      "question": "[Security Governance Review #35] Under Module 20 controls for `C-08`: under OSINT-ATLAS AI Incident Response, what is the immediate first step when suspected RAG poisoning or cross-case leakage occurs?",
+      "choices": {
+        "A": "Delete the entire case SQLite database immediately.",
+        "B": "Publish a corrective press release before auditing evidence hashes.",
+        "C": "Freeze automated jobs (`read_only_mode=True`), quarantine implicated chunks, and inspect audit/trace logs.",
+        "D": "Switch remote inference to `allow_remote=True`."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Freeze automated jobs (`read_only_mode=True`), quarantine implicated chunks, and inspect audit/trace logs. [Ref: C-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Delete the entire case SQLite database immediately.' weakens Module 20 (C-08) security/evaluation controls.",
+        "B": "Incorrect: 'Publish a corrective press release before auditing evidence hashes.' weakens Module 20 (C-08) security/evaluation controls.",
+        "D": "Incorrect: 'Switch remote inference to `allow_remote=True`.' weakens Module 20 (C-08) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q036",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "governance",
+      "question": "[Security Governance Review #36] Under Module 20 controls for `C-08`: who bears final accountability for intelligence judgments drafted by the 8-agent workflow?",
+      "choices": {
+        "A": "The CriticAgent Python class.",
+        "B": "The author of the open-weight GGUF checkpoint.",
+        "C": "The MCP server stdio transport.",
+        "D": "The reviewing human analyst who verifies primary `EV-*` sources and signs the `AnalystApprovalGate`."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): The reviewing human analyst who verifies primary `EV-*` sources and signs the `AnalystApprovalGate`. [Ref: C-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'The CriticAgent Python class.' weakens Module 20 (C-08) security/evaluation controls.",
+        "B": "Incorrect: 'The author of the open-weight GGUF checkpoint.' weakens Module 20 (C-08) security/evaluation controls.",
+        "C": "Incorrect: 'The MCP server stdio transport.' weakens Module 20 (C-08) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q037",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Security Governance Review #37] Under Module 20 controls for `C-01`: in OWASP LLM Top 10, granting an agent unguarded file-write or HTTP request tools without approval gates exemplifies which flaw?",
+      "choices": {
+        "A": "Excessive Agency (LLM06)",
+        "B": "System Prompt Leakage",
+        "C": "Tokenization Mismatch",
+        "D": "Weight Pruning Collapse"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Excessive Agency (LLM06) [Ref: C-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'System Prompt Leakage' weakens Module 20 (C-01) security/evaluation controls.",
+        "C": "Incorrect: 'Tokenization Mismatch' weakens Module 20 (C-01) security/evaluation controls.",
+        "D": "Incorrect: 'Weight Pruning Collapse' weakens Module 20 (C-01) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q038",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Security Governance Review #38] Under Module 20 controls for `C-02`: why does OSINT-ATLAS escape `</EVIDENCE_DATA>` sequences appearing inside scraped HTML documents?",
+      "choices": {
+        "A": "Fixes malformed UTF-8 diacritics.",
+        "B": "Prevents untrusted evidence strings from prematurely closing the data block to spoof trusted task instructions.",
+        "C": "Converts Markdown tables into CSV.",
+        "D": "Shrinks token budget calculations by half."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Prevents untrusted evidence strings from prematurely closing the data block to spoof trusted task instructions. [Ref: C-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Fixes malformed UTF-8 diacritics.' weakens Module 20 (C-02) security/evaluation controls.",
+        "C": "Incorrect: 'Converts Markdown tables into CSV.' weakens Module 20 (C-02) security/evaluation controls.",
+        "D": "Incorrect: 'Shrinks token budget calculations by half.' weakens Module 20 (C-02) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q039",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Security Governance Review #39] Under Module 20 controls for `C-05`: how does `audit_generated_claims()` treat an honest sentence stating 'Insufficient verified case evidence to answer'?",
+      "choices": {
+        "A": "Penalizes abstention as a fabricated claim.",
+        "B": "Rewrites it using external Wikipedia links.",
+        "C": "Permits explicit selective abstention cleanly instead of punishing honest uncertainty for lacking fake citations.",
+        "D": "Promotes it into `relationships` automatically."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Permits explicit selective abstention cleanly instead of punishing honest uncertainty for lacking fake citations. [Ref: C-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Penalizes abstention as a fabricated claim.' weakens Module 20 (C-05) security/evaluation controls.",
+        "B": "Incorrect: 'Rewrites it using external Wikipedia links.' weakens Module 20 (C-05) security/evaluation controls.",
+        "D": "Incorrect: 'Promotes it into `relationships` automatically.' weakens Module 20 (C-05) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-C-Q040",
+      "module": "20",
+      "objective_id": "SUPP-AI-C",
+      "difficulty": "advanced",
+      "question_type": "privacy",
+      "question": "[Security Governance Review #40] Under Module 20 controls for `C-06`: under OSINT-ATLAS Governance Policy 01, where MUST unredacted sensitive TLP:AMBER/RED case evidence execute?",
+      "choices": {
+        "A": "On any public third-party chat portal.",
+        "B": "Inside unauthenticated public LAN containers.",
+        "C": "Uploaded to external vector SaaS indexes.",
+        "D": "Strictly locally within Profiles 1\u20134 (`Mock` or loopback local inference) without external cloud API uploads."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Strictly locally within Profiles 1\u20134 (`Mock` or loopback local inference) without external cloud API uploads. [Ref: C-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'On any public third-party chat portal.' weakens Module 20 (C-06) security/evaluation controls.",
+        "B": "Incorrect: 'Inside unauthenticated public LAN containers.' weakens Module 20 (C-06) security/evaluation controls.",
+        "C": "Incorrect: 'Uploaded to external vector SaaS indexes.' weakens Module 20 (C-06) security/evaluation controls."
+      },
+      "lesson_references": [
+        "20-ai-security-and-evaluation/lessons/C-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

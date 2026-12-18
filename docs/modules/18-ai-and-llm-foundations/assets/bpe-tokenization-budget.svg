@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 260" width="820" height="260">
+  <rect width="820" height="260" fill="#0f172a" rx="10"/>
+  <text x="410" y="34" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle">Prompt Context Window Token Budget Allocation</text>
+  <rect x="50" y="80" width="720" height="60" rx="6" fill="#1e293b" stroke="#475569"/>
+  <rect x="50" y="80" width="110" height="60" rx="4" fill="#1d4ed8"/><text x="105" y="114" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">System (7%)</text>
+  <rect x="160" y="80" width="90" height="60" fill="#6d28d9"/><text x="205" y="114" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">Task (6%)</text>
+  <rect x="250" y="80" width="380" height="60" fill="#047857"/><text x="440" y="114" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">Untrusted Retrieved Evidence Chunks (60%)</text>
+  <rect x="630" y="80" width="140" height="60" rx="4" fill="#b45309"/><text x="700" y="114" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">Reserved Out (27%)</text>
+  <text x="410" y="185" fill="#94a3b8" font-family="sans-serif" font-size="13" text-anchor="middle">BudgetInvariant: system + task + evidence + reserved_output &lt;= context_window</text>
+  <text x="410" y="215" fill="#fbbf24" font-family="sans-serif" font-size="12" text-anchor="middle">Truncation risk: Unbounded evidence silences system instructions or truncates JSON closure</text>
+</svg>

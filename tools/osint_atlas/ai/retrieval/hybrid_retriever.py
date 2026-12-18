@@ -89,8 +89,8 @@ class HybridRetriever:
         fused: list[RetrievedEvidence] = []
         all_ids = set(dense_map.keys()) | {cid for cid, _ in lex_ordered}
         for cid in all_ids:
-            hit = dense_map.get(cid)
-            if hit is None:
+            dense_hit = dense_map.get(cid)
+            if dense_hit is None:
                 continue
             rrf = 0.0
             if cid in dense_rank:
@@ -100,14 +100,14 @@ class HybridRetriever:
             fused.append(
                 RetrievedEvidence(
                     chunk_id=cid,
-                    evidence_id=hit.evidence_id,
-                    parent_doc_id=hit.parent_doc_id,
-                    case_id=hit.case_id,
-                    text=hit.text,
-                    dense_score=hit.score,
+                    evidence_id=dense_hit.evidence_id,
+                    parent_doc_id=dense_hit.parent_doc_id,
+                    case_id=dense_hit.case_id,
+                    text=dense_hit.text,
+                    dense_score=dense_hit.score,
                     lexical_score=round(lexical_hits.get(cid, 0.0), 6),
                     rrf_score=round(rrf, 6),
-                    metadata=hit.metadata,
+                    metadata=dense_hit.metadata,
                 )
             )
         fused.sort(key=lambda r: (-r.rrf_score, -r.dense_score, r.chunk_id))
@@ -132,7 +132,10 @@ class HybridRetriever:
         docs: list[tuple[str, Counter[str], int]] = []
         df: Counter[str] = Counter()
         for r in rows:
-            if source_filter and json.loads(str(r["metadata_json"])).get("source_id") != source_filter:
+            if (
+                source_filter
+                and json.loads(str(r["metadata_json"])).get("source_id") != source_filter
+            ):
                 continue
             toks = TOKEN_RE.findall(str(r["text"]).lower())
             tf = Counter(toks)

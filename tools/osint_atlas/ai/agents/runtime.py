@@ -162,9 +162,18 @@ class MultiAgentOrchestrator:
                     active_case_id=case_id,
                 )
                 retrieved_chunks = list(res.data.get("chunks", []))
-                step_cites = sorted({str(c.get("evidence_id", "")) for c in retrieved_chunks if c.get("evidence_id")})
+                step_cites = sorted(
+                    {
+                        str(c.get("evidence_id", ""))
+                        for c in retrieved_chunks
+                        if c.get("evidence_id")
+                    }
+                )
                 cited_evs = sorted(set(cited_evs) | set(step_cites))
-                summary = f"Retrieved {len(retrieved_chunks)} chunks across {len(step_cites)} EV artifacts."
+                summary = (
+                    f"Retrieved {len(retrieved_chunks)} chunks across "
+                    f"{len(step_cites)} EV artifacts."
+                )
             elif role == "ExtractionAgent":
                 if cited_evs:
                     ext = self.registry.call_tool(
@@ -190,7 +199,9 @@ class MultiAgentOrchestrator:
                     f"{len(g_res.data.get('candidate_edges', []))} pending candidate edges."
                 )
             elif role == "AnalysisAgent":
-                eval_src = self.registry.call_tool("evaluate_source_records", {}, active_case_id=case_id)
+                eval_src = self.registry.call_tool(
+                    "evaluate_source_records", {}, active_case_id=case_id
+                )
                 msgs = [
                     ChatMessage(role="system", content="Assess evidence consistency strictly."),
                     ChatMessage(
@@ -225,7 +236,9 @@ class MultiAgentOrchestrator:
                         "requires_human_approval": True,
                         "cited_evidence_ids": cited_evs,
                     }
-                    summary = "Critic blocked ungrounded synthesis; emitted insufficient_evidence draft."
+                    summary = (
+                        "Critic blocked ungrounded synthesis; emitted insufficient_evidence draft."
+                    )
                 else:
                     rep = self.registry.call_tool(
                         "generate_report_draft",
@@ -262,7 +275,9 @@ class MultiAgentOrchestrator:
             terminated_reason=terminated_reason,
             total_steps=len(trace),
             total_tokens=total_tokens,
-            approval_status="approved" if analyst_approved_draft and critic_passed else "pending_human_approval",
+            approval_status="approved"
+            if analyst_approved_draft and critic_passed
+            else "pending_human_approval",
             critic_passed=critic_passed,
             cited_evidence_ids=tuple(cited_evs),
             trace=tuple(trace),

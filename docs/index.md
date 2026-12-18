@@ -2,21 +2,24 @@
 
 **Advanced Training, Learning, and Analysis System for Open-Source Intelligence**
 
-OSINT-ATLAS is a free, self-paced, open-source OSINT curriculum, Python toolkit, and reproducible laboratory suite built so students without commercial training budgets can develop professional investigative skills and prepare independently for the **GIAC Open Source Intelligence (GOSI)** certification.
+**Development Scope**: Finalized at **Phase 8** (Maintenance Mode — No Phase 9 or Phase 10 Planned).
 
-> **Independence Notice**: OSINT-ATLAS is an independent community project and is **not** affiliated with, sponsored by, or endorsed by SANS Institute or GIAC.
+OSINT-ATLAS is a free, independent, self-paced OSINT curriculum, reproducible Python toolkit, AI-assisted intelligence workbench, and ten-track professional specialization ecosystem designed to run cleanly on affordable `4–8 GB` RAM laptops without commercial subscriptions.
 
-## Modules Available (Phases 1–2)
+> **Independence Notice**: OSINT-ATLAS is an independent open-source educational project and is **not** affiliated with, sponsored by, or endorsed by SANS Institute or GIAC. Alignment references to GIAC GOSI and SANS SEC497 reflect public descriptions only and never guarantee exam scores.
 
-- **[Module 00: Course Orientation](modules/00-course-orientation/README.md)** — Scope, ethics, low-RAM environment setup (Ubuntu, Kali, WSL2, macOS Apple Silicon, Docker), Linux/Git/Python, notebooks, and exam indexing (`4` lessons, `2` labs).
-- **[Module 01: Intelligence Fundamentals](modules/01-intelligence-fundamentals/README.md)** — DIKI pyramid, intelligence lifecycle, PIRs, INT disciplines, Admiralty Code, cognitive biases, and ACH (`4` lessons, `1` lab, `1` case study).
-- **[Module 02: Privacy and Operational Security](modules/02-privacy-and-operational-security/README.md)** — Threat modeling, 5-step OPSEC lifecycle, browser/cookie/DNS/WebRTC exposure, VPN/Proxy/Tor, VM/container isolation, document metadata/redaction, canary tokens, and GnuPG/KeePassXC (`13` lessons, `14` tool guides, `6` labs, `2` case studies).
-- **[Module 03: Advanced Search and Discovery](modules/03-advanced-search-and-discovery/README.md)** — Search architecture, crawling/indexing, operator reference, Boolean queries, multi-engine comparison, Wayback CDX / Common Crawl WARC reconstruction, multilingual verification, RSS monitoring, and circular-reporting defense (`13` lessons, `10` tool guides, `6` labs, `2` case studies).
+## Curriculum & Specialization Highlights
+
+- **Core OSINT & Reporting (`Modules 00–14`)**: `161` foundational through advanced operational lessons (`00` Orientation, `01` Fundamentals, `02` OPSEC, `03` Search, `04` Collection/ETL, `05` Digital Identity, `06` SOCMINT, `07` Multimedia/GEOINT, `08` Infrastructure, `09` Corporate, `10` Dark Web, `11` Wireless, `12` Structured Analysis, `13` Python Engineering & Workbench, `14` Professional Reporting).
+- **Integrated Capstones ([`16-capstone-investigations`](modules/16-capstone-investigations/README.md))**: `CAP-P3-01` through `CAP-P7-01`.
+- **Supplementary AI Engineering (`Modules 18–20`)**: Foundations (`SUPP-AI-A`), Hybrid RAG/GraphRAG/MCP/8-Agent Systems (`SUPP-AI-B`), OWASP LLM/MITRE ATLAS Security & `ATLAS-INTEL-BENCH` (`SUPP-AI-C`).
+- **Ten Professional Specializations ([`specializations`](modules/specializations/README.md))**: `CTI`, `DARKINT`, `GEOINT`, `FININT`, `DFIR-OSINT`, `CYBER-INT`, `HR-INT`, `AI-INT`, `INFO-INT`, and `TECH-INT`, complete with `30` SOPs, `40` labs, `20` case studies, `10` portfolio projects, Underground Observatory, and [ATLAS Skill Passport](skill-passport.md).
 
 ## Quick Verification Workflow
 
 ```bash
 .venv/bin/pytest
 .venv/bin/osint-validate --repo-root .
+.venv/bin/osint-exam --gosi-only --count 25
 .venv/bin/osint-exam --list-stats
 ```

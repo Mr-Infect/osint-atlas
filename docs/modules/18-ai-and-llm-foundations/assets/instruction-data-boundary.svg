@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 300" width="820" height="300">
+  <rect width="820" height="300" fill="#0f172a" rx="10"/>
+  <text x="410" y="34" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle">Privilege Separation: Trusted Instruction Plane vs. Untrusted Evidence Plane</text>
+  <rect x="40" y="65" width="330" height="190" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="2"/>
+  <text x="205" y="95" fill="#6ee7b7" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">TRUSTED CONTROL PLANE</text>
+  <text x="60" y="130" fill="#d1fae5" font-family="sans-serif" font-size="12">- System Rules &amp; Role Policy</text>
+  <text x="60" y="158" fill="#d1fae5" font-family="sans-serif" font-size="12">- Case Isolation Scope (case_id)</text>
+  <text x="60" y="186" fill="#d1fae5" font-family="sans-serif" font-size="12">- Registered Typed Tool Schemas</text>
+  <text x="60" y="214" fill="#d1fae5" font-family="sans-serif" font-size="12">- JSON Schema Output Contract</text>
+  <line x1="410" y1="55" x2="410" y2="275" stroke="#ef4444" stroke-width="3" stroke-dasharray="8,5"/>
+  <rect x="450" y="65" width="330" height="190" rx="8" fill="#450a0a" stroke="#f87171" stroke-width="2"/>
+  <text x="615" y="95" fill="#fca5a5" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">UNTRUSTED EVIDENCE DATA PLANE</text>
+  <text x="470" y="130" fill="#fee2e2" font-family="sans-serif" font-size="12">- Scraped Web Pages &amp; PDFs</text>
+  <text x="470" y="158" fill="#fee2e2" font-family="sans-serif" font-size="12">- Adversary Posts &amp; Archived HTML</text>
+  <text x="470" y="186" fill="#fee2e2" font-family="sans-serif" font-size="12">- Hidden Prompt Injection Strings</text>
+  <text x="470" y="214" fill="#fca5a5" font-family="sans-serif" font-size="12" font-weight="bold">NEVER granted authority to invoke tools</text>
+</svg>

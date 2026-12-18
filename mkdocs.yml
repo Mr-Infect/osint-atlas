@@ -849,6 +849,71 @@ nav:
       - "CAP-P5-02: Flagship Dark Web": modules/16-capstone-investigations/capstone-phase-05-dark-web-intelligence/README.md
       - "CAP-P5-03: Wireless Technical Audit": modules/16-capstone-investigations/capstone-phase-05-wireless-intelligence/README.md
       - "CAP-P6-01: All-Source Intelligence": modules/16-capstone-investigations/capstone-phase-06-all-source-intelligence/README.md
+      - "CAP-P7-01: AI Intelligence Engineering": modules/16-capstone-investigations/capstone-phase-07-ai-intelligence-engineering/README.md
+  - "AI Specialization (SUPP-AI)":
+      - Pathways & Architecture: ai-specialization.md
+      - "18: AI & LLM Foundations":
+          - Overview: modules/18-ai-and-llm-foundations/README.md
+          - Study Guide: modules/18-ai-and-llm-foundations/STUDY_GUIDE.md
+          - Hardware Profiles: modules/18-ai-and-llm-foundations/methodologies/hardware-deployment-profiles.md
+          - Model Decision Tree: modules/18-ai-and-llm-foundations/methodologies/model-selection-decision-tree.md
+          - Lessons:
+              - "A-01: AI Fundamentals": modules/18-ai-and-llm-foundations/lessons/A-01-artificial-intelligence-fundamentals.md
+              - "A-02: ML Mathematics": modules/18-ai-and-llm-foundations/lessons/A-02-machine-learning-for-intelligence.md
+              - "A-03: Neural Networks": modules/18-ai-and-llm-foundations/lessons/A-03-neural-networks-and-deep-learning.md
+              - "A-04: Natural Language Processing": modules/18-ai-and-llm-foundations/lessons/A-04-natural-language-processing.md
+              - "A-05: Transformer Architecture": modules/18-ai-and-llm-foundations/lessons/A-05-transformer-architecture.md
+              - "A-06: Large Language Models": modules/18-ai-and-llm-foundations/lessons/A-06-large-language-models.md
+              - "A-07: Tokenization & Embeddings": modules/18-ai-and-llm-foundations/lessons/A-07-tokenization-and-embedding-models.md
+              - "A-08: Local Inference & Quantization": modules/18-ai-and-llm-foundations/lessons/A-08-local-model-inference-and-quantization.md
+              - "A-09: Prompting & Structured Outputs": modules/18-ai-and-llm-foundations/lessons/A-09-prompt-engineering-and-structured-outputs.md
+              - "A-10: Model Selection": modules/18-ai-and-llm-foundations/lessons/A-10-model-selection-for-intelligence-systems.md
+          - Practice Questions: modules/18-ai-and-llm-foundations/assessments/practice-questions.md
+      - "19: AI Intelligence Engineering":
+          - Overview: modules/19-ai-intelligence-engineering/README.md
+          - Study Guide: modules/19-ai-intelligence-engineering/STUDY_GUIDE.md
+          - Lessons:
+              - "B-01: RAG Architecture": modules/19-ai-intelligence-engineering/lessons/B-01-rag-architecture-and-evidence-grounding.md
+              - "B-02: Ingestion & Chunking": modules/19-ai-intelligence-engineering/lessons/B-02-document-ingestion-and-provenance-chunking.md
+              - "B-03: Hybrid RRF Retrieval": modules/19-ai-intelligence-engineering/lessons/B-03-vector-stores-and-hybrid-rrf-retrieval.md
+              - "B-04: Reranking & Evaluation": modules/19-ai-intelligence-engineering/lessons/B-04-reranking-and-retrieval-evaluation-metrics.md
+              - "B-05: GraphRAG & Candidate Edges": modules/19-ai-intelligence-engineering/lessons/B-05-graphrag-knowledge-graphs-and-candidate-edges.md
+              - "B-06: Structured Extraction": modules/19-ai-intelligence-engineering/lessons/B-06-structured-extraction-and-schema-validation.md
+              - "B-07: Multimodal Pipelines": modules/19-ai-intelligence-engineering/lessons/B-07-multimodal-ocr-video-and-audio-ai-pipelines.md
+              - "B-08: 12 Typed Intelligence Tools": modules/19-ai-intelligence-engineering/lessons/B-08-function-calling-and-typed-intelligence-tools.md
+              - "B-09: MCP Server Architecture": modules/19-ai-intelligence-engineering/lessons/B-09-model-context-protocol-server-architecture.md
+              - "B-10: Bounded 8-Agent Runtime": modules/19-ai-intelligence-engineering/lessons/B-10-agentic-osint-and-bounded-state-machines.md
+              - "B-11: Critic & Human Gates": modules/19-ai-intelligence-engineering/lessons/B-11-multi-agent-critic-loops-and-human-gates.md
+              - "B-12: End-to-End Integration": modules/19-ai-intelligence-engineering/lessons/B-12-end-to-end-ai-intelligence-engineering.md
+          - Practice Questions: modules/19-ai-intelligence-engineering/assessments/practice-questions.md
+      - "20: AI Security & Evaluation":
+          - Overview: modules/20-ai-security-and-evaluation/README.md
+          - Study Guide: modules/20-ai-security-and-evaluation/STUDY_GUIDE.md
+          - Lessons:
+              - "C-01: OWASP & MITRE ATLAS": modules/20-ai-security-and-evaluation/lessons/C-01-ai-threat-modeling-owasp-and-atlas.md
+              - "C-02: Indirect Prompt Injection": modules/20-ai-security-and-evaluation/lessons/C-02-indirect-prompt-injection-and-jailbreaks.md
+              - "C-03: RAG Poisoning Defense": modules/20-ai-security-and-evaluation/lessons/C-03-rag-poisoning-and-corpus-integrity.md
+              - "C-04: Excessive Agency & SSRF": modules/20-ai-security-and-evaluation/lessons/C-04-excessive-agency-mcp-and-tool-abuse.md
+              - "C-05: Hallucination & Citations": modules/20-ai-security-and-evaluation/lessons/C-05-hallucination-citation-auditing-and-calibration.md
+              - "C-06: Supply Chain & Telemetry": modules/20-ai-security-and-evaluation/lessons/C-06-model-supply-chain-privacy-and-telemetry.md
+              - "C-07: ATLAS-INTEL-BENCH": modules/20-ai-security-and-evaluation/lessons/C-07-ai-evaluation-harnesses-and-atlas-intel-bench.md
+              - "C-08: Governance & Incident Response": modules/20-ai-security-and-evaluation/lessons/C-08-ai-governance-incident-response-and-ops.md
+          - Practice Questions: modules/20-ai-security-and-evaluation/assessments/practice-questions.md
+  - "Professional Specializations":
+      - Overview & 10 Tracks: modules/specializations/README.md
+      - Centralized Tool Catalog: modules/specializations/TOOL_CATALOG.md
+      - 19-Step Methodology Library: modules/specializations/METHODOLOGY_LIBRARY.md
+      - Skill Passport Guide: skill-passport.md
+      - "CTI (Threat Intel)": modules/specializations/CTI/README.md
+      - "DARKINT (Dark Web Observatory)": modules/specializations/DARKINT/README.md
+      - "GEOINT (Geospatial)": modules/specializations/GEOINT/README.md
+      - "FININT (Corporate & Financial)": modules/specializations/FININT/README.md
+      - "DFIR-OSINT (Digital Forensics)": modules/specializations/DFIR-OSINT/README.md
+      - "CYBER-INT (Attack Surface)": modules/specializations/CYBER-INT/README.md
+      - "HR-INT (Humanitarian)": modules/specializations/HR-INT/README.md
+      - "AI-INT (AI Engineering)": modules/specializations/AI-INT/README.md
+      - "INFO-INT (Info Integrity)": modules/specializations/INFO-INT/README.md
+      - "TECH-INT (Wireless & RF)": modules/specializations/TECH-INT/README.md
   - Toolkit Reference: toolkit-reference.md
   - Laboratories: labs-guide.md
   - Certification Prep: certification-prep.md

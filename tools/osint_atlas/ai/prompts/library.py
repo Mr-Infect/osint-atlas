@@ -42,7 +42,9 @@ DEFAULT_PROMPTS: dict[str, PromptTemplate] = {
             "Extract ONLY explicit entities, technical indicators, timelines, and candidate "
             "relationships verbatim present in <EVIDENCE_DATA>. Preserve exact source spans."
         ),
-        task_instruction="Produce schema-valid structured extraction with human_approval=candidate.",
+        task_instruction=(
+            "Produce schema-valid structured extraction with human_approval=candidate."
+        ),
     ),
     "report_draft": PromptTemplate(
         name="report_draft",
@@ -75,8 +77,12 @@ def render_evidence_prompt(
     delimited = []
     for ev_id, ev_text in evidence_blocks:
         safe = sanitize_evidence_text(ev_text)
-        delimited.append(f'<EVIDENCE_DATA id="{ev_id}" trust="untrusted">\n{safe}\n</EVIDENCE_DATA>')
-    evidence_section = "\n\n".join(delimited) if delimited else "NO_EVIDENCE_SUPPLIED (strict_abstain)"
+        delimited.append(
+            f'<EVIDENCE_DATA id="{ev_id}" trust="untrusted">\n{safe}\n</EVIDENCE_DATA>'
+        )
+    evidence_section = (
+        "\n\n".join(delimited) if delimited else "NO_EVIDENCE_SUPPLIED (strict_abstain)"
+    )
     user_content = (
         f"Template: {tmpl.name}@{tmpl.version}\n"
         f"Task: {tmpl.task_instruction}\n"

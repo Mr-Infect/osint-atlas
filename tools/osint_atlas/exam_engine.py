@@ -75,10 +75,12 @@ class ExamResult:
 
 
 def load_question_banks(repo_root: Path) -> list[Question]:
-    """Load all verified questions from module assessment JSON files."""
+    """Load all verified questions from module and specialization assessment JSON files."""
     questions: list[Question] = []
     seen_ids: set[str] = set()
-    for path in sorted(repo_root.glob("[0-9][0-9]-*/assessments/*.json")):
+    patterns = ("[0-9][0-9]-*/assessments/*.json", "specializations/*/assessments/*.json")
+    paths = sorted({p for pat in patterns for p in repo_root.glob(pat)})
+    for path in paths:
         payload = json.loads(path.read_text(encoding="utf-8"))
         raw_items = payload.get("questions", []) if isinstance(payload, dict) else payload
         for item in raw_items:
@@ -114,9 +116,13 @@ def select_questions(
     difficulty_filter: str | None = None,
     count: int | None = None,
     seed: int | None = None,
+    *,
+    gosi_only: bool = False,
 ) -> list[Question]:
     """Filter and deterministically or randomly sample questions."""
     filtered = list(questions)
+    if gosi_only:
+        filtered = [q for q in filtered if q.objective_id.startswith("GOSI-")]
     if module_filter:
         filtered = [q for q in filtered if q.module == module_filter]
     if objective_filter:
@@ -301,7 +307,12 @@ def build_parser() -> argparse.ArgumentParser:
         description="Local OSINT-ATLAS certification practice and assessment engine.",
     )
     parser.add_argument("--repo-root", type=Path, default=Path("."))
-    parser.add_argument("--module", default=None, help="Filter by module ID (e.g., 01)")
+    parser.add_argument("--module", default=None, help="Filter by module/specialization ID")
+    parser.add_argument(
+        "--gosi-only",
+        action="store_true",
+        help="Restrict exam exclusively to core GOSI-OBJ-* items",
+    )
     parser.add_argument(
         "--objective",
         default=None,
@@ -360,6 +371,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             difficulty_filter=args.difficulty,
             count=args.count,
             seed=args.seed,
+            gosi_only=args.gosi_only,
         )
         if not selected:
             print("No questions matched the specified filters.", file=sys.stderr)

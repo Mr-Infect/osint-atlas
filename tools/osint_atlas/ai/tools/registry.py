@@ -10,8 +10,9 @@ MIT License - Copyright (c) 2026 OSINT-ATLAS Contributors.
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable
+from typing import Any
 
 from osint_atlas.ai.extraction.extractor import StructuredExtractor
 from osint_atlas.ai.graphrag.graph_rag import AtlasGraphRAG
@@ -107,7 +108,9 @@ class IntelligenceToolRegistry:
 
         try:
             payload = self._handlers[name](active_case_id, arguments, analyst_approved)
-            return ToolExecutionResult(tool_name=name, ok=True, case_id=active_case_id, data=payload)
+            return ToolExecutionResult(
+                tool_name=name, ok=True, case_id=active_case_id, data=payload
+            )
         except Exception as exc:
             return ToolExecutionResult(
                 tool_name=name,
@@ -170,7 +173,7 @@ class IntelligenceToolRegistry:
         self._register(
             TypedToolSpec(
                 name="retrieve_evidence",
-                description="Hybrid semantic+lexical chunk retrieval scoped strictly to active case.",
+                description="Hybrid semantic+lexical chunk retrieval scoped to active case.",
                 read_only=True,
                 requires_approval=False,
                 input_schema={"type": "object", "required": ["query"]},
@@ -188,7 +191,7 @@ class IntelligenceToolRegistry:
                 "evidence_id": ev_id,
                 "stored_sha256": str(ev.get("sha256", "")),
                 "excerpt_sha256": excerpt_sha,
-                "byte_size": int(ev.get("byte_size", 0)),
+                "byte_size": int(str(ev.get("byte_size", 0))),
                 "status": "verified_record",
             }
 
@@ -264,7 +267,7 @@ class IntelligenceToolRegistry:
         self._register(
             TypedToolSpec(
                 name="extract_indicators",
-                description="Extract schema-validated indicators, entities, and candidate edges from EV-*.",
+                description="Extract schema-validated indicators, entities, and edges from EV-*.",
                 read_only=True,
                 requires_approval=False,
                 input_schema={"type": "object", "required": ["evidence_id"]},
@@ -283,7 +286,7 @@ class IntelligenceToolRegistry:
         self._register(
             TypedToolSpec(
                 name="retrieve_source_metadata",
-                description="Fetch Admiralty reliability/credibility provenance metadata for a source.",
+                description="Fetch Admiralty reliability/credibility metadata for a source.",
                 read_only=True,
                 requires_approval=False,
                 input_schema={"type": "object", "required": ["source_id"]},
@@ -295,7 +298,8 @@ class IntelligenceToolRegistry:
             with self.db.connect() as conn:
                 rows = conn.execute(
                     """
-                    SELECT DISTINCT s.source_id, s.name, s.reliability, s.credibility, s.root_origin_id
+                    SELECT DISTINCT s.source_id, s.name, s.reliability,
+                                    s.credibility, s.root_origin_id
                     FROM evidence_objects e
                     JOIN sources s ON e.source_id = s.source_id
                     WHERE e.case_id = ?
@@ -382,7 +386,7 @@ class IntelligenceToolRegistry:
         self._register(
             TypedToolSpec(
                 name="generate_report_draft",
-                description="Generate structured report draft (requires explicit analyst_approved=True).",
+                description="Generate report draft (requires explicit analyst_approved=True).",
                 read_only=False,
                 requires_approval=True,
                 input_schema={"type": "object"},

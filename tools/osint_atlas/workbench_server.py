@@ -23,12 +23,24 @@ from urllib.parse import parse_qs, urlparse
 from jinja2 import BaseLoader, Environment, select_autoescape
 
 from osint_atlas.ach_engine import evaluate_ach_matrix
+from osint_atlas.ai.workbench_ai import WorkbenchAIEngine
 from osint_atlas.dw_ioc_extractor import extract_indicators
 from osint_atlas.evidence_cas import ContentAddressedEvidenceStore
 from osint_atlas.intel_db import IntelligenceDatabase
 from osint_atlas.logging_utils import configure_logging
 from osint_atlas.phase7_contracts import DeterministicWorkbenchAdapter
 from osint_atlas.report_engine import render_deterministic_report
+from osint_atlas.specializations.observatory import classify_exposure_claim
+from osint_atlas.specializations.workspaces import (
+    cti_match_sigma_and_score,
+    cyber_prioritize_vulnerability,
+    dfir_inspect_magic_bytes,
+    finint_analyze_ratios_and_sanctions,
+    geoint_transform_and_ndvi,
+    hrint_redact_sensitive_text,
+    list_specialization_workspaces_summary,
+    techint_analyze_synthetic_iq,
+)
 
 MAX_REQUEST_BYTES = 1_048_576  # 1 MiB safety cap
 
@@ -74,6 +86,21 @@ WORKBENCH_UI_HTML = (
     '<a href="/?view=findings">10. Analytical Findings</a>\n'
     '  <a href="/?view=report">11. Report Builder</a>'
     '<a href="/?view=audit">12. Audit History</a>\n'
+    '  <a href="/?view=ai_assistant">13. AI Assistant</a>'
+    '<a href="/?view=ai_models">14. AI Models</a>\n'
+    '  <a href="/?view=ai_ingestion">15. AI Chunks</a>'
+    '<a href="/?view=ai_retrieval">16. AI Retrieval</a>\n'
+    '  <a href="/?view=ai_citations">17. AI Citations</a>'
+    '<a href="/?view=ai_semantic">18. AI Semantic</a>\n'
+    '  <a href="/?view=ai_graphrag">19. GraphRAG</a>'
+    '<a href="/?view=ai_agents">20. AI Agents</a>\n'
+    '  <a href="/?view=ai_history">21. AI Traces</a>'
+    '<a href="/?view=ai_approvals">22. Approvals</a>\n'
+    '  <a href="/?view=ai_claims">23. Claim Audit</a>'
+    '<a href="/?view=ai_editor">24. Draft Editor</a>\n'
+    '  <a href="/?view=ai_eval">25. ATLAS-BENCH</a>'
+    '<a href="/?view=ai_security">26. AI Security</a>\n'
+    '  <a href="/?view=specializations">27. Specializations (10 Workspaces)</a>\n'
     "</nav>\n<main><section>\n"
     "  <h2>Search Evidence &amp; Indicators (FTS5)</h2>\n"
     '  <form method="get" action="/">'
@@ -121,6 +148,51 @@ OPENAPI_SPEC: dict[str, object] = {
         "/api/reports": {"get": {"summary": "Generate deterministic report JSON/Markdown"}},
         "/api/search": {"get": {"summary": "FTS5 BM25 search across case evidence"}},
         "/api/audit": {"get": {"summary": "Read immutable audit trail"}},
+        "/api/ai/models": {
+            "get": {"summary": "Inspect active AI model & local Ollama availability"}
+        },
+        "/api/ai/traces": {"get": {"summary": "Inspect local secret-redacted AI trace spans"}},
+        "/api/ai/approvals": {"get": {"summary": "Inspect candidate edges & pending assessments"}},
+        "/api/ai/claims": {"get": {"summary": "Inspect unsupported claim audit queue"}},
+        "/api/ai/bench": {"get": {"summary": "Run deterministic ATLAS-INTEL-BENCH summary"}},
+        "/api/ai/security-events": {"get": {"summary": "Inspect injection/SSRF security alerts"}},
+        "/api/ai/ingest": {"post": {"summary": "Chunk & index evidence_objects for case_id"}},
+        "/api/ai/rag": {"post": {"summary": "Run case-isolated Hybrid RAG Q&A"}},
+        "/api/ai/graphrag": {"post": {"summary": "Run case-isolated GraphRAG query"}},
+        "/api/ai/agents/run": {
+            "post": {"summary": "Run bounded 8-agent investigation state machine"}
+        },
+        "/api/ai/audit-claims": {
+            "post": {"summary": "Verify sentence-level EV-* citation integrity"}
+        },
+        "/api/ai/approvals/edge": {"post": {"summary": "Approve staged GraphRAG candidate edge"}},
+        "/api/specializations": {
+            "get": {"summary": "List 10 functional specialization workspaces"}
+        },
+        "/api/specializations/cti/sigma": {
+            "post": {"summary": "Match synthetic logs against Sigma rules"}
+        },
+        "/api/specializations/darkint/classify": {
+            "post": {"summary": "Classify synthetic DARKINT exposure claim"}
+        },
+        "/api/specializations/geoint/analyze": {
+            "post": {"summary": "Compute WGS84 geodesic & NDVI/NDWI"}
+        },
+        "/api/specializations/finint/analyze": {
+            "post": {"summary": "Calculate financial ratios & watchlist screen"}
+        },
+        "/api/specializations/dfir/magic": {
+            "post": {"summary": "Identify file signature from magic bytes"}
+        },
+        "/api/specializations/cyber/prioritize": {
+            "post": {"summary": "Score KEV + EPSS + CVSS priority"}
+        },
+        "/api/specializations/hrint/redact": {
+            "post": {"summary": "Redact sensitive witness PII/coordinates"}
+        },
+        "/api/specializations/techint/iq": {
+            "post": {"summary": "Analyze synthetic complex IQ FFT/SNR"}
+        },
     },
 }
 
@@ -233,6 +305,7 @@ def create_workbench_handler(
 ) -> type[http.server.BaseHTTPRequestHandler]:
     """Build parameterized, XSS-safe, bounded HTTP handler class for ATLAS Workbench."""
     adapter = DeterministicWorkbenchAdapter(db)
+    ai_engine = WorkbenchAIEngine(db)
     jinja_env = Environment(
         loader=BaseLoader(),
         autoescape=select_autoescape(enabled_extensions=("html",), default_for_string=True),
@@ -308,6 +381,34 @@ def create_workbench_handler(
                     self._send_json(404, {"error": "Evidence not found"})
                     return
                 self._send_json(200, cas.verify_integrity(str(ev["sha256"])))
+                return
+            if path == "/api/ai/models":
+                self._send_json(200, ai_engine.get_models_status())
+                return
+            if path == "/api/ai/traces":
+                from dataclasses import asdict
+
+                self._send_json(200, {"traces": [asdict(s) for s in ai_engine.traces.spans]})
+                return
+            if path == "/api/ai/approvals":
+                self._send_json(200, ai_engine.get_approvals_queue(qs.get("case_id", [None])[0]))
+                return
+            if path == "/api/ai/claims":
+                self._send_json(200, {"claim_reviews": ai_engine.claim_reviews})
+                return
+            if path == "/api/ai/bench":
+                self._send_json(200, ai_engine.run_eval_dashboard())
+                return
+            if path == "/api/ai/security-events":
+                from dataclasses import asdict
+
+                self._send_json(
+                    200, {"security_events": [asdict(e) for e in ai_engine.security_events]}
+                )
+                return
+            if path == "/api/specializations":
+                items = list_specialization_workspaces_summary()
+                self._send_json(200, {"workspaces": items, "count": len(items)})
                 return
 
             api_tables: dict[str, str] = {
@@ -393,11 +494,18 @@ def create_workbench_handler(
                         "FROM audit_events ORDER BY audit_id DESC LIMIT 50",
                     ),
                 }
-                vtitle, sql = view_queries.get(view, view_queries["overview"])
+                ai_res = ai_engine.view_rows(view)
                 search_hits = db.search_fts(q) if q else []
                 with db.connect() as conn:
                     cases = [dict(r) for r in conn.execute("SELECT case_id FROM cases").fetchall()]
-                    rows = [dict(r) for r in conn.execute(sql).fetchall()]
+                    if view == "specializations":
+                        vtitle = "27. Specialization Workspaces (10 Tracks)"
+                        rows = list_specialization_workspaces_summary()
+                    elif ai_res is not None:
+                        vtitle, rows = ai_res
+                    else:
+                        vtitle, sql = view_queries.get(view, view_queries["overview"])
+                        rows = [dict(r) for r in conn.execute(sql).fetchall()]
                 cols = list(rows[0].keys()) if rows else []
                 html_body = tmpl.render(
                     cases=cases,
@@ -536,6 +644,125 @@ def create_workbench_handler(
                         )
                         conn.commit()
                     self._send_json(201, {"report_id": f"REP-{rid}", "rendered": rendered})
+                    return
+                if path == "/api/ai/ingest":
+                    self._send_json(200, ai_engine.ingest_case(str(body["case_id"])))
+                    return
+                if path == "/api/ai/rag":
+                    self._send_json(
+                        200,
+                        ai_engine.run_rag_query(
+                            case_id=str(body["case_id"]),
+                            query=str(body["query"]),
+                            top_k=int(str(body.get("top_k", 5))),
+                        ),
+                    )
+                    return
+                if path == "/api/ai/graphrag":
+                    self._send_json(
+                        200,
+                        ai_engine.run_graphrag_query(
+                            case_id=str(body["case_id"]),
+                            query=str(body["query"]),
+                            hops=int(str(body.get("hops", 2))),
+                        ),
+                    )
+                    return
+                if path == "/api/ai/agents/run":
+                    self._send_json(
+                        200,
+                        ai_engine.run_agents(
+                            case_id=str(body["case_id"]),
+                            query=str(body["query"]),
+                        ),
+                    )
+                    return
+                if path == "/api/ai/audit-claims":
+                    self._send_json(
+                        200,
+                        ai_engine.audit_claims_payload(
+                            case_id=str(body["case_id"]),
+                            text=str(body["text"]),
+                        ),
+                    )
+                    return
+                if path == "/api/ai/approvals/edge":
+                    res = ai_engine.graphrag.approve_candidate_edge(
+                        str(body["candidate_id"]),
+                        reviewer=str(body["reviewer"]),
+                        source_entity_id=str(body["source_entity_id"]),
+                        target_entity_id=str(body["target_entity_id"]),
+                    )
+                    self._send_json(200, res)
+                    return
+                if path == "/api/specializations/cti/sigma":
+                    raw_ind = body.get("indicators", [])
+                    raw_logs = body.get("logs", [])
+                    ind_l = raw_ind if isinstance(raw_ind, list) else []
+                    log_l = raw_logs if isinstance(raw_logs, list) else []
+                    self._send_json(200, cti_match_sigma_and_score(ind_l, log_l))
+                    return
+                if path == "/api/specializations/darkint/classify":
+                    self._send_json(200, classify_exposure_claim(body).__dict__)
+                    return
+                if path == "/api/specializations/geoint/analyze":
+                    self._send_json(
+                        200,
+                        geoint_transform_and_ndvi(
+                            lat1=float(str(body["lat1"])),
+                            lon1=float(str(body["lon1"])),
+                            lat2=float(str(body["lat2"])),
+                            lon2=float(str(body["lon2"])),
+                            nir_band=float(str(body["nir_band"])),
+                            red_band=float(str(body["red_band"])),
+                            green_band=float(str(body["green_band"])),
+                        ),
+                    )
+                    return
+                if path == "/api/specializations/finint/analyze":
+                    raw_wl = body.get("watchlist", [])
+                    wl = [str(w) for w in raw_wl] if isinstance(raw_wl, list) else []
+                    self._send_json(
+                        200,
+                        finint_analyze_ratios_and_sanctions(
+                            current_assets=float(str(body["current_assets"])),
+                            current_liabilities=float(str(body["current_liabilities"])),
+                            total_debt=float(str(body["total_debt"])),
+                            total_equity=float(str(body["total_equity"])),
+                            net_income=float(str(body["net_income"])),
+                            revenue=float(str(body["revenue"])),
+                            candidate_name=str(body["candidate_name"]),
+                            watchlist=wl,
+                        ),
+                    )
+                    return
+                if path == "/api/specializations/dfir/magic":
+                    self._send_json(200, dfir_inspect_magic_bytes(str(body["hex_prefix"])))
+                    return
+                if path == "/api/specializations/cyber/prioritize":
+                    self._send_json(
+                        200,
+                        cyber_prioritize_vulnerability(
+                            cvss_base=float(str(body["cvss_base"])),
+                            epss_prob=float(str(body["epss_prob"])),
+                            in_cisa_kev=bool(body["in_cisa_kev"]),
+                            asset_criticality=str(body.get("asset_criticality", "medium")),
+                        ),
+                    )
+                    return
+                if path == "/api/specializations/hrint/redact":
+                    self._send_json(200, hrint_redact_sensitive_text(str(body["text"])))
+                    return
+                if path == "/api/specializations/techint/iq":
+                    self._send_json(
+                        200,
+                        techint_analyze_synthetic_iq(
+                            sample_rate_hz=float(str(body["sample_rate_hz"])),
+                            carrier_hz=float(str(body["carrier_hz"])),
+                            amplitude=float(str(body["amplitude"])),
+                            noise_std=float(str(body["noise_std"])),
+                        ),
+                    )
                     return
                 self._send_json(404, {"error": f"Unknown POST path: {path}"})
             except (KeyError, ValueError, TypeError) as exc:

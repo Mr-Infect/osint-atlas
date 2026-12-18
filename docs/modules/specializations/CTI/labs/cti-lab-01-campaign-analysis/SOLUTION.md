@@ -1,0 +1,3 @@
+# Instructor Solution — CTI-LAB-01
+
+Separated solution logic is verified deterministically in `verify.py`.

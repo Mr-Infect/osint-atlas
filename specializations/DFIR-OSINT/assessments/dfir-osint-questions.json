@@ -1,0 +1,848 @@
+{
+  "module": "SPEC-DFIR-OSINT",
+  "title": "DFIR-OSINT Specialization Assessment (Digital Forensics and Investigative OSINT)",
+  "classification": "advanced_professional_specialization",
+  "gosi_mock_excluded": true,
+  "questions": [
+    {
+      "id": "SPEC-DFIR-OSINT-Q001",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[DFIR Foundation #1] Why must forensic acquisition preserve original bit-identical artifacts and verify SHA-256 digests before analysis?",
+      "choices": {
+        "A": "Demonstrates chain-of-custody integrity proving examination steps did not alter underlying evidence.",
+        "B": "Compression removes EXIF GPS coordinates safely.",
+        "C": "SQLite automatically hashes binary ZIP files cleanly.",
+        "D": "Magic bytes verify email DKIM signatures."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Demonstrates chain-of-custody integrity proving examination steps did not alter underlying evidence. [DFIR-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Compression removes EXIF GPS coordinates safely.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "C": "Incorrect: 'SQLite automatically hashes binary ZIP files cleanly.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "D": "Incorrect: 'Magic bytes verify email DKIM signatures.' conflicts with DFIR-OSINT standards (DFIR-01)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-01*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q002",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[DFIR Foundation #2] Why inspect file magic bytes (e.g., `25 50 44 46` for `%PDF`) alongside filename extensions?",
+      "choices": {
+        "A": "Magic bytes decrypt AES-encrypted volumes.",
+        "B": "Extensions are trivially renamed; leading signatures verify true container format and catch disguised executables or archives.",
+        "C": "Filename extensions dictate kernel file permissions on Linux.",
+        "D": "Running `strings` modifies NTFS MFT timestamps safely."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Extensions are trivially renamed; leading signatures verify true container format and catch disguised executables or archives. [DFIR-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Magic bytes decrypt AES-encrypted volumes.' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "C": "Incorrect: 'Filename extensions dictate kernel file permissions on Linux.' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "D": "Incorrect: 'Running `strings` modifies NTFS MFT timestamps safely.' conflicts with DFIR-OSINT standards (DFIR-02)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-02*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q003",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[DFIR Foundation #3] When reading browser SQLite history/cookies databases on disk cleanly, what precaution prevents corrupting live WAL journals?",
+      "choices": {
+        "A": "Execute `VACUUM` directly on the live active profile database.",
+        "B": "Edit timestamps into UTC manually inside raw `.sqlite` bytes.",
+        "C": "Acquire an immutable read-only forensic copy including `-wal` and `-shm` companion files before querying.",
+        "D": "Delete `places.sqlite` indexes to speed up TShark."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Acquire an immutable read-only forensic copy including `-wal` and `-shm` companion files before querying. [DFIR-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Execute `VACUUM` directly on the live active profile database.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "B": "Incorrect: 'Edit timestamps into UTC manually inside raw `.sqlite` bytes.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "D": "Incorrect: 'Delete `places.sqlite` indexes to speed up TShark.' conflicts with DFIR-OSINT standards (DFIR-03)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-03*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q004",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[DFIR Foundation #4] Why can client HTTP/endpoint timestamps diverge from server or DNS logs during timeline reconstruction?",
+      "choices": {
+        "A": "IPv4 packets carry built-in atomic GPS clocks.",
+        "B": "MIME headers lock all hops to `America/New_York`.",
+        "C": "PCAP nanosecond headers overwrite local file mtimes.",
+        "D": "Endpoint CMOS clock skew, unconfigured timezones, and NTP drift produce chronological inversions unless normalized cleanly."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Endpoint CMOS clock skew, unconfigured timezones, and NTP drift produce chronological inversions unless normalized cleanly. [DFIR-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'IPv4 packets carry built-in atomic GPS clocks.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "B": "Incorrect: 'MIME headers lock all hops to `America/New_York`.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "C": "Incorrect: 'PCAP nanosecond headers overwrite local file mtimes.' conflicts with DFIR-OSINT standards (DFIR-03)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-03*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q005",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[DFIR Foundation #5] How can an OOXML `.docx` or `.xlsx` document leak hidden forensic intelligence?",
+      "choices": {
+        "A": "Underlying ZIP XML members contain revision authors, embedded thumbnails, template paths, and unrendered tracked deletions.",
+        "B": "Markdown files embed hidden ELF executables natively.",
+        "C": "SHA-256 hashes encode the author's full name.",
+        "D": "Magic bytes `89 50 4E 47` execute browser JavaScript."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Underlying ZIP XML members contain revision authors, embedded thumbnails, template paths, and unrendered tracked deletions. [DFIR-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Markdown files embed hidden ELF executables natively.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "C": "Incorrect: 'SHA-256 hashes encode the author's full name.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "D": "Incorrect: 'Magic bytes `89 50 4E 47` execute browser JavaScript.' conflicts with DFIR-OSINT standards (DFIR-04)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-04*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q006",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[DFIR Foundation #6] In Plaso / Timesketch super-timelines, why preserve original raw timestamps beside normalized UTC ISO-8601 values?",
+      "choices": {
+        "A": "Super-timelines drop UTC offsets automatically.",
+        "B": "Retains auditability over whether clock skew, DST shifts, or local offset ambiguity affected event ordering.",
+        "C": "ISO-8601 forbids timezone designators like `Z`.",
+        "D": "FFmpeg requires local system timezone strings."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Retains auditability over whether clock skew, DST shifts, or local offset ambiguity affected event ordering. [DFIR-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Super-timelines drop UTC offsets automatically.' conflicts with DFIR-OSINT standards (DFIR-05).",
+        "C": "Incorrect: 'ISO-8601 forbids timezone designators like `Z`.' conflicts with DFIR-OSINT standards (DFIR-05).",
+        "D": "Incorrect: 'FFmpeg requires local system timezone strings.' conflicts with DFIR-OSINT standards (DFIR-05)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-05*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q007",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[DFIR Technical #7] Analyzing telemetry for `DFIR-02`: what signature begins standard SQLite 3 database files inspected safely by `dfir_inspect_magic_bytes`?",
+      "choices": {
+        "A": "`ff d8 ff e0` (JPEG JFIF).",
+        "B": "`50 4b 03 04` (ZIP OOXML).",
+        "C": "`53 51 4c 69 74 65 20 66 6f 72 6d 61 74` ('SQLite format 3').",
+        "D": "`25 50 44 46` (PDF)."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): `53 51 4c 69 74 65 20 66 6f 72 6d 61 74` ('SQLite format 3'). [DFIR-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`ff d8 ff e0` (JPEG JFIF).' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "B": "Incorrect: '`50 4b 03 04` (ZIP OOXML).' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "D": "Incorrect: '`25 50 44 46` (PDF).' conflicts with DFIR-OSINT standards (DFIR-02)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q008",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[DFIR Technical #8] Analyzing telemetry for `DFIR-04`: when extracting embedded archives cleanly in software (`zipfile`/`tarfile`), what classic attack must be blocked?",
+      "choices": {
+        "A": "Causal decoder masking in attention heads.",
+        "B": "BGP AS-path prepending.",
+        "C": "Web Mercator high-latitude distortion.",
+        "D": "Zip-slip path traversal (`../../`) and zip-bomb decompression exhaustion."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Zip-slip path traversal (`../../`) and zip-bomb decompression exhaustion. [DFIR-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Causal decoder masking in attention heads.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "B": "Incorrect: 'BGP AS-path prepending.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "C": "Incorrect: 'Web Mercator high-latitude distortion.' conflicts with DFIR-OSINT standards (DFIR-04)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q009",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[DFIR Technical #9] Analyzing telemetry for `DFIR-06`: why document free OSS alternatives (The Sleuth Kit, TShark, CyberChef, Autopsy) alongside commercial forensic suites?",
+      "choices": {
+        "A": "Ensures students without paid licenses verify identical low-level artifacts reproducibly.",
+        "B": "Commercial suites prohibit SHA-256 manifest verification.",
+        "C": "Autopsy replaces Linux filesystems permanently.",
+        "D": "Wireshark requires cloud subscriptions to inspect offline PCAPs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Ensures students without paid licenses verify identical low-level artifacts reproducibly. [DFIR-06].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Commercial suites prohibit SHA-256 manifest verification.' conflicts with DFIR-OSINT standards (DFIR-06).",
+        "C": "Incorrect: 'Autopsy replaces Linux filesystems permanently.' conflicts with DFIR-OSINT standards (DFIR-06).",
+        "D": "Incorrect: 'Wireshark requires cloud subscriptions to inspect offline PCAPs.' conflicts with DFIR-OSINT standards (DFIR-06)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-06*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q010",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[DFIR Technical #10] Analyzing telemetry for `DFIR-01`: what ethical constraint governs OSINT-ATLAS `DFIR-OSINT` laboratories?",
+      "choices": {
+        "A": "Image personal laptops secretly for baseline testing.",
+        "B": "Analyze strictly synthetic disk/document fixtures and controlled PCAPs; never require access to unauthorized third-party devices.",
+        "C": "Bypass disk encryption on third-party media.",
+        "D": "Publish unredacted PII discovered inside sample images."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Analyze strictly synthetic disk/document fixtures and controlled PCAPs; never require access to unauthorized third-party devices. [DFIR-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Image personal laptops secretly for baseline testing.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "C": "Incorrect: 'Bypass disk encryption on third-party media.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "D": "Incorrect: 'Publish unredacted PII discovered inside sample images.' conflicts with DFIR-OSINT standards (DFIR-01)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q011",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[DFIR Technical #11] Analyzing telemetry for `DFIR-01`: why must forensic acquisition preserve original bit-identical artifacts and verify SHA-256 digests before analysis?",
+      "choices": {
+        "A": "Compression removes EXIF GPS coordinates safely.",
+        "B": "SQLite automatically hashes binary ZIP files cleanly.",
+        "C": "Demonstrates chain-of-custody integrity proving examination steps did not alter underlying evidence.",
+        "D": "Magic bytes verify email DKIM signatures."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Demonstrates chain-of-custody integrity proving examination steps did not alter underlying evidence. [DFIR-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Compression removes EXIF GPS coordinates safely.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "B": "Incorrect: 'SQLite automatically hashes binary ZIP files cleanly.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "D": "Incorrect: 'Magic bytes verify email DKIM signatures.' conflicts with DFIR-OSINT standards (DFIR-01)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q012",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[DFIR Technical #12] Analyzing telemetry for `DFIR-02`: why inspect file magic bytes (e.g., `25 50 44 46` for `%PDF`) alongside filename extensions?",
+      "choices": {
+        "A": "Magic bytes decrypt AES-encrypted volumes.",
+        "B": "Filename extensions dictate kernel file permissions on Linux.",
+        "C": "Running `strings` modifies NTFS MFT timestamps safely.",
+        "D": "Extensions are trivially renamed; leading signatures verify true container format and catch disguised executables or archives."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Extensions are trivially renamed; leading signatures verify true container format and catch disguised executables or archives. [DFIR-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Magic bytes decrypt AES-encrypted volumes.' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "B": "Incorrect: 'Filename extensions dictate kernel file permissions on Linux.' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "C": "Incorrect: 'Running `strings` modifies NTFS MFT timestamps safely.' conflicts with DFIR-OSINT standards (DFIR-02)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q013",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[DFIR Technical #13] Analyzing telemetry for `DFIR-03`: when reading browser SQLite history/cookies databases on disk cleanly, what precaution prevents corrupting live WAL journals?",
+      "choices": {
+        "A": "Acquire an immutable read-only forensic copy including `-wal` and `-shm` companion files before querying.",
+        "B": "Execute `VACUUM` directly on the live active profile database.",
+        "C": "Edit timestamps into UTC manually inside raw `.sqlite` bytes.",
+        "D": "Delete `places.sqlite` indexes to speed up TShark."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Acquire an immutable read-only forensic copy including `-wal` and `-shm` companion files before querying. [DFIR-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Execute `VACUUM` directly on the live active profile database.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "C": "Incorrect: 'Edit timestamps into UTC manually inside raw `.sqlite` bytes.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "D": "Incorrect: 'Delete `places.sqlite` indexes to speed up TShark.' conflicts with DFIR-OSINT standards (DFIR-03)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q014",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[DFIR Technical #14] Analyzing telemetry for `DFIR-03`: why can client HTTP/endpoint timestamps diverge from server or DNS logs during timeline reconstruction?",
+      "choices": {
+        "A": "IPv4 packets carry built-in atomic GPS clocks.",
+        "B": "Endpoint CMOS clock skew, unconfigured timezones, and NTP drift produce chronological inversions unless normalized cleanly.",
+        "C": "MIME headers lock all hops to `America/New_York`.",
+        "D": "PCAP nanosecond headers overwrite local file mtimes."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Endpoint CMOS clock skew, unconfigured timezones, and NTP drift produce chronological inversions unless normalized cleanly. [DFIR-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'IPv4 packets carry built-in atomic GPS clocks.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "C": "Incorrect: 'MIME headers lock all hops to `America/New_York`.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "D": "Incorrect: 'PCAP nanosecond headers overwrite local file mtimes.' conflicts with DFIR-OSINT standards (DFIR-03)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q015",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[DFIR Technical #15] Analyzing telemetry for `DFIR-04`: how can an OOXML `.docx` or `.xlsx` document leak hidden forensic intelligence?",
+      "choices": {
+        "A": "Markdown files embed hidden ELF executables natively.",
+        "B": "SHA-256 hashes encode the author's full name.",
+        "C": "Underlying ZIP XML members contain revision authors, embedded thumbnails, template paths, and unrendered tracked deletions.",
+        "D": "Magic bytes `89 50 4E 47` execute browser JavaScript."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Underlying ZIP XML members contain revision authors, embedded thumbnails, template paths, and unrendered tracked deletions. [DFIR-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Markdown files embed hidden ELF executables natively.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "B": "Incorrect: 'SHA-256 hashes encode the author's full name.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "D": "Incorrect: 'Magic bytes `89 50 4E 47` execute browser JavaScript.' conflicts with DFIR-OSINT standards (DFIR-04)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q016",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[DFIR Case Scenario #16] During a live fictional audit referencing `DFIR-05`: in Plaso / Timesketch super-timelines, why preserve original raw timestamps beside normalized UTC ISO-8601 values?",
+      "choices": {
+        "A": "Super-timelines drop UTC offsets automatically.",
+        "B": "ISO-8601 forbids timezone designators like `Z`.",
+        "C": "FFmpeg requires local system timezone strings.",
+        "D": "Retains auditability over whether clock skew, DST shifts, or local offset ambiguity affected event ordering."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Retains auditability over whether clock skew, DST shifts, or local offset ambiguity affected event ordering. [DFIR-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Super-timelines drop UTC offsets automatically.' conflicts with DFIR-OSINT standards (DFIR-05).",
+        "B": "Incorrect: 'ISO-8601 forbids timezone designators like `Z`.' conflicts with DFIR-OSINT standards (DFIR-05).",
+        "C": "Incorrect: 'FFmpeg requires local system timezone strings.' conflicts with DFIR-OSINT standards (DFIR-05)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-05*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q017",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[DFIR Case Scenario #17] During a live fictional audit referencing `DFIR-02`: what signature begins standard SQLite 3 database files inspected safely by `dfir_inspect_magic_bytes`?",
+      "choices": {
+        "A": "`53 51 4c 69 74 65 20 66 6f 72 6d 61 74` ('SQLite format 3').",
+        "B": "`ff d8 ff e0` (JPEG JFIF).",
+        "C": "`50 4b 03 04` (ZIP OOXML).",
+        "D": "`25 50 44 46` (PDF)."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): `53 51 4c 69 74 65 20 66 6f 72 6d 61 74` ('SQLite format 3'). [DFIR-02].",
+      "explanation_incorrect": {
+        "B": "Incorrect: '`ff d8 ff e0` (JPEG JFIF).' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "C": "Incorrect: '`50 4b 03 04` (ZIP OOXML).' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "D": "Incorrect: '`25 50 44 46` (PDF).' conflicts with DFIR-OSINT standards (DFIR-02)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q018",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[DFIR Case Scenario #18] During a live fictional audit referencing `DFIR-04`: when extracting embedded archives cleanly in software (`zipfile`/`tarfile`), what classic attack must be blocked?",
+      "choices": {
+        "A": "Causal decoder masking in attention heads.",
+        "B": "Zip-slip path traversal (`../../`) and zip-bomb decompression exhaustion.",
+        "C": "BGP AS-path prepending.",
+        "D": "Web Mercator high-latitude distortion."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Zip-slip path traversal (`../../`) and zip-bomb decompression exhaustion. [DFIR-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Causal decoder masking in attention heads.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "C": "Incorrect: 'BGP AS-path prepending.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "D": "Incorrect: 'Web Mercator high-latitude distortion.' conflicts with DFIR-OSINT standards (DFIR-04)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-04*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q019",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[DFIR Case Scenario #19] During a live fictional audit referencing `DFIR-06`: why document free OSS alternatives (The Sleuth Kit, TShark, CyberChef, Autopsy) alongside commercial forensic suites?",
+      "choices": {
+        "A": "Commercial suites prohibit SHA-256 manifest verification.",
+        "B": "Autopsy replaces Linux filesystems permanently.",
+        "C": "Ensures students without paid licenses verify identical low-level artifacts reproducibly.",
+        "D": "Wireshark requires cloud subscriptions to inspect offline PCAPs."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Ensures students without paid licenses verify identical low-level artifacts reproducibly. [DFIR-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Commercial suites prohibit SHA-256 manifest verification.' conflicts with DFIR-OSINT standards (DFIR-06).",
+        "B": "Incorrect: 'Autopsy replaces Linux filesystems permanently.' conflicts with DFIR-OSINT standards (DFIR-06).",
+        "D": "Incorrect: 'Wireshark requires cloud subscriptions to inspect offline PCAPs.' conflicts with DFIR-OSINT standards (DFIR-06)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-06*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q020",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[DFIR Case Scenario #20] During a live fictional audit referencing `DFIR-01`: what ethical constraint governs OSINT-ATLAS `DFIR-OSINT` laboratories?",
+      "choices": {
+        "A": "Image personal laptops secretly for baseline testing.",
+        "B": "Bypass disk encryption on third-party media.",
+        "C": "Publish unredacted PII discovered inside sample images.",
+        "D": "Analyze strictly synthetic disk/document fixtures and controlled PCAPs; never require access to unauthorized third-party devices."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Analyze strictly synthetic disk/document fixtures and controlled PCAPs; never require access to unauthorized third-party devices. [DFIR-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Image personal laptops secretly for baseline testing.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "B": "Incorrect: 'Bypass disk encryption on third-party media.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "C": "Incorrect: 'Publish unredacted PII discovered inside sample images.' conflicts with DFIR-OSINT standards (DFIR-01)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q021",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[DFIR Case Scenario #21] During a live fictional audit referencing `DFIR-01`: why must forensic acquisition preserve original bit-identical artifacts and verify SHA-256 digests before analysis?",
+      "choices": {
+        "A": "Demonstrates chain-of-custody integrity proving examination steps did not alter underlying evidence.",
+        "B": "Compression removes EXIF GPS coordinates safely.",
+        "C": "SQLite automatically hashes binary ZIP files cleanly.",
+        "D": "Magic bytes verify email DKIM signatures."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Demonstrates chain-of-custody integrity proving examination steps did not alter underlying evidence. [DFIR-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Compression removes EXIF GPS coordinates safely.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "C": "Incorrect: 'SQLite automatically hashes binary ZIP files cleanly.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "D": "Incorrect: 'Magic bytes verify email DKIM signatures.' conflicts with DFIR-OSINT standards (DFIR-01)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q022",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[DFIR Case Scenario #22] During a live fictional audit referencing `DFIR-02`: why inspect file magic bytes (e.g., `25 50 44 46` for `%PDF`) alongside filename extensions?",
+      "choices": {
+        "A": "Magic bytes decrypt AES-encrypted volumes.",
+        "B": "Extensions are trivially renamed; leading signatures verify true container format and catch disguised executables or archives.",
+        "C": "Filename extensions dictate kernel file permissions on Linux.",
+        "D": "Running `strings` modifies NTFS MFT timestamps safely."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Extensions are trivially renamed; leading signatures verify true container format and catch disguised executables or archives. [DFIR-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Magic bytes decrypt AES-encrypted volumes.' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "C": "Incorrect: 'Filename extensions dictate kernel file permissions on Linux.' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "D": "Incorrect: 'Running `strings` modifies NTFS MFT timestamps safely.' conflicts with DFIR-OSINT standards (DFIR-02)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q023",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[DFIR Case Scenario #23] During a live fictional audit referencing `DFIR-03`: when reading browser SQLite history/cookies databases on disk cleanly, what precaution prevents corrupting live WAL journals?",
+      "choices": {
+        "A": "Execute `VACUUM` directly on the live active profile database.",
+        "B": "Edit timestamps into UTC manually inside raw `.sqlite` bytes.",
+        "C": "Acquire an immutable read-only forensic copy including `-wal` and `-shm` companion files before querying.",
+        "D": "Delete `places.sqlite` indexes to speed up TShark."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Acquire an immutable read-only forensic copy including `-wal` and `-shm` companion files before querying. [DFIR-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Execute `VACUUM` directly on the live active profile database.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "B": "Incorrect: 'Edit timestamps into UTC manually inside raw `.sqlite` bytes.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "D": "Incorrect: 'Delete `places.sqlite` indexes to speed up TShark.' conflicts with DFIR-OSINT standards (DFIR-03)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q024",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[DFIR Case Scenario #24] During a live fictional audit referencing `DFIR-03`: why can client HTTP/endpoint timestamps diverge from server or DNS logs during timeline reconstruction?",
+      "choices": {
+        "A": "IPv4 packets carry built-in atomic GPS clocks.",
+        "B": "MIME headers lock all hops to `America/New_York`.",
+        "C": "PCAP nanosecond headers overwrite local file mtimes.",
+        "D": "Endpoint CMOS clock skew, unconfigured timezones, and NTP drift produce chronological inversions unless normalized cleanly."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Endpoint CMOS clock skew, unconfigured timezones, and NTP drift produce chronological inversions unless normalized cleanly. [DFIR-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'IPv4 packets carry built-in atomic GPS clocks.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "B": "Incorrect: 'MIME headers lock all hops to `America/New_York`.' conflicts with DFIR-OSINT standards (DFIR-03).",
+        "C": "Incorrect: 'PCAP nanosecond headers overwrite local file mtimes.' conflicts with DFIR-OSINT standards (DFIR-03)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q025",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[DFIR Advanced Judgment #25] Resolving ambiguous evidence under `DFIR-04`: how can an OOXML `.docx` or `.xlsx` document leak hidden forensic intelligence?",
+      "choices": {
+        "A": "Underlying ZIP XML members contain revision authors, embedded thumbnails, template paths, and unrendered tracked deletions.",
+        "B": "Markdown files embed hidden ELF executables natively.",
+        "C": "SHA-256 hashes encode the author's full name.",
+        "D": "Magic bytes `89 50 4E 47` execute browser JavaScript."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Underlying ZIP XML members contain revision authors, embedded thumbnails, template paths, and unrendered tracked deletions. [DFIR-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Markdown files embed hidden ELF executables natively.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "C": "Incorrect: 'SHA-256 hashes encode the author's full name.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "D": "Incorrect: 'Magic bytes `89 50 4E 47` execute browser JavaScript.' conflicts with DFIR-OSINT standards (DFIR-04)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-04*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q026",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[DFIR Advanced Judgment #26] Resolving ambiguous evidence under `DFIR-05`: in Plaso / Timesketch super-timelines, why preserve original raw timestamps beside normalized UTC ISO-8601 values?",
+      "choices": {
+        "A": "Super-timelines drop UTC offsets automatically.",
+        "B": "Retains auditability over whether clock skew, DST shifts, or local offset ambiguity affected event ordering.",
+        "C": "ISO-8601 forbids timezone designators like `Z`.",
+        "D": "FFmpeg requires local system timezone strings."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Retains auditability over whether clock skew, DST shifts, or local offset ambiguity affected event ordering. [DFIR-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Super-timelines drop UTC offsets automatically.' conflicts with DFIR-OSINT standards (DFIR-05).",
+        "C": "Incorrect: 'ISO-8601 forbids timezone designators like `Z`.' conflicts with DFIR-OSINT standards (DFIR-05).",
+        "D": "Incorrect: 'FFmpeg requires local system timezone strings.' conflicts with DFIR-OSINT standards (DFIR-05)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-05*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q027",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[DFIR Advanced Judgment #27] Resolving ambiguous evidence under `DFIR-02`: what signature begins standard SQLite 3 database files inspected safely by `dfir_inspect_magic_bytes`?",
+      "choices": {
+        "A": "`ff d8 ff e0` (JPEG JFIF).",
+        "B": "`50 4b 03 04` (ZIP OOXML).",
+        "C": "`53 51 4c 69 74 65 20 66 6f 72 6d 61 74` ('SQLite format 3').",
+        "D": "`25 50 44 46` (PDF)."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): `53 51 4c 69 74 65 20 66 6f 72 6d 61 74` ('SQLite format 3'). [DFIR-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`ff d8 ff e0` (JPEG JFIF).' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "B": "Incorrect: '`50 4b 03 04` (ZIP OOXML).' conflicts with DFIR-OSINT standards (DFIR-02).",
+        "D": "Incorrect: '`25 50 44 46` (PDF).' conflicts with DFIR-OSINT standards (DFIR-02)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-02*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q028",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[DFIR Advanced Judgment #28] Resolving ambiguous evidence under `DFIR-04`: when extracting embedded archives cleanly in software (`zipfile`/`tarfile`), what classic attack must be blocked?",
+      "choices": {
+        "A": "Causal decoder masking in attention heads.",
+        "B": "BGP AS-path prepending.",
+        "C": "Web Mercator high-latitude distortion.",
+        "D": "Zip-slip path traversal (`../../`) and zip-bomb decompression exhaustion."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Zip-slip path traversal (`../../`) and zip-bomb decompression exhaustion. [DFIR-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Causal decoder masking in attention heads.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "B": "Incorrect: 'BGP AS-path prepending.' conflicts with DFIR-OSINT standards (DFIR-04).",
+        "C": "Incorrect: 'Web Mercator high-latitude distortion.' conflicts with DFIR-OSINT standards (DFIR-04)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-04*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q029",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[DFIR Advanced Judgment #29] Resolving ambiguous evidence under `DFIR-06`: why document free OSS alternatives (The Sleuth Kit, TShark, CyberChef, Autopsy) alongside commercial forensic suites?",
+      "choices": {
+        "A": "Ensures students without paid licenses verify identical low-level artifacts reproducibly.",
+        "B": "Commercial suites prohibit SHA-256 manifest verification.",
+        "C": "Autopsy replaces Linux filesystems permanently.",
+        "D": "Wireshark requires cloud subscriptions to inspect offline PCAPs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Ensures students without paid licenses verify identical low-level artifacts reproducibly. [DFIR-06].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Commercial suites prohibit SHA-256 manifest verification.' conflicts with DFIR-OSINT standards (DFIR-06).",
+        "C": "Incorrect: 'Autopsy replaces Linux filesystems permanently.' conflicts with DFIR-OSINT standards (DFIR-06).",
+        "D": "Incorrect: 'Wireshark requires cloud subscriptions to inspect offline PCAPs.' conflicts with DFIR-OSINT standards (DFIR-06)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-06*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-DFIR-OSINT-Q030",
+      "module": "SPEC-DFIR-OSINT",
+      "specialization_id": "DFIR-OSINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-DFIR-OSINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[DFIR Advanced Judgment #30] Resolving ambiguous evidence under `DFIR-01`: what ethical constraint governs OSINT-ATLAS `DFIR-OSINT` laboratories?",
+      "choices": {
+        "A": "Image personal laptops secretly for baseline testing.",
+        "B": "Analyze strictly synthetic disk/document fixtures and controlled PCAPs; never require access to unauthorized third-party devices.",
+        "C": "Bypass disk encryption on third-party media.",
+        "D": "Publish unredacted PII discovered inside sample images."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Analyze strictly synthetic disk/document fixtures and controlled PCAPs; never require access to unauthorized third-party devices. [DFIR-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Image personal laptops secretly for baseline testing.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "C": "Incorrect: 'Bypass disk encryption on third-party media.' conflicts with DFIR-OSINT standards (DFIR-01).",
+        "D": "Incorrect: 'Publish unredacted PII discovered inside sample images.' conflicts with DFIR-OSINT standards (DFIR-01)."
+      },
+      "lesson_references": [
+        "specializations/DFIR-OSINT/lessons/DFIR-01*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for DFIR-OSINT.",
+      "verification_status": "technically_verified"
+    }
+  ]
+}

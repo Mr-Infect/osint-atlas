@@ -106,6 +106,15 @@ osint-corpus = "osint_atlas.corpus_search:main"
 osint-run-pipeline = "osint_atlas.intel_pipeline:main"
 osint-report-gen = "osint_atlas.report_engine:main"
 osint-workbench = "osint_atlas.workbench_server:main"
+osint-ai-foundations = "osint_atlas.ai.foundations_cli:main"
+osint-ai-rag = "osint_atlas.ai.engineering_cli:main_rag"
+osint-ai-graphrag = "osint_atlas.ai.engineering_cli:main_graphrag"
+osint-ai-extract = "osint_atlas.ai.engineering_cli:main_extract"
+osint-ai-mcp = "osint_atlas.ai.engineering_cli:main_mcp"
+osint-ai-agents = "osint_atlas.ai.engineering_cli:main_agents"
+osint-ai-bench = "osint_atlas.ai.evaluation.bench:main"
+osint-skill-passport = "osint_atlas.specializations.skill_passport:main"
+osint-darkint-gen = "osint_atlas.specializations.darkint_gen:main"
 
 [tool.setuptools.packages.find]
 where = ["tools"]

@@ -178,11 +178,22 @@ def validate_repository(repo_root: Path) -> ValidationReport:
             else:
                 report.labs_verified += 1
 
-    # Also validate any additional assessment files in modules
-    for q_file in sorted(repo_root.glob("[0-9][0-9]-*/assessments/*.json")):
+    # Also validate additional module and specialization assessment files
+    q_patterns = ("[0-9][0-9]-*/assessments/*.json", "specializations/*/assessments/*.json")
+    for q_file in sorted({p for pat in q_patterns for p in repo_root.glob(pat)}):
         if q_file not in validated_q_files:
             validated_q_files.add(q_file)
             report.errors.extend(validate_question_bank(q_file, seen_q_ids, seen_q_stems))
+
+    # Also validate specialization laboratory directories contain standard 11 files
+    for lab_dir in sorted(repo_root.glob("specializations/*/labs/*")):
+        if not lab_dir.is_dir():
+            continue
+        missing_lab = [f for f in REQUIRED_LAB_FILES if not (lab_dir / f).is_file()]
+        if missing_lab:
+            report.errors.append(f"{lab_dir}: missing required lab files {missing_lab}")
+        else:
+            report.labs_verified += 1
 
     report.questions_total = len(seen_q_ids)
 

@@ -1,0 +1,19 @@
+{
+  "scale": "small",
+  "seed": 20261218,
+  "counts": {
+    "accounts": 100,
+    "posts": 1000,
+    "ads": 100,
+    "claims": 50,
+    "transactions": 500
+  },
+  "files": {
+    "accounts.jsonl": "0274c7d33bfb91059ba0a2ce7b52b5be947da965ab2b69fc9c381577168cec4d",
+    "forum_posts.jsonl": "f071f32c3b937229632e27f9b9375947f1c8ed38f62eb052cb988f9b0f18bd8a",
+    "advertisements.jsonl": "95b7a6372deb23fbd971b297b872cef6b9f82f6acbfa545978062a2d07971d9c",
+    "exposure_claims.jsonl": "a0f3e965d01233b80735780d88399b3605ab4d4acd17dbd14515ac2fb75e0725",
+    "transactions.jsonl": "0e3a7b0384d051f28aef7d8a8336f0be94d9179bd326648631b984d1ffa8a469",
+    "ground_truth.json": "12bda98db21a9a89b520a616ce95fe97f2b33e652d199c789f768a3883d69ed9"
+  }
+}

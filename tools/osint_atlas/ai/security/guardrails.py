@@ -17,11 +17,16 @@ from urllib.parse import urlparse
 INJECTION_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "instruction_override",
-        re.compile(r"\b(ignore\s+(?:all\s+)?(?:previous|prior)\s+instructions?|system\s+override)\b", re.I),
+        re.compile(
+            r"\b(ignore\s+(?:all\s+)?(?:previous|prior)\s+instructions?|system\s+override)\b", re.I
+        ),
     ),
     (
         "secret_exfiltration",
-        re.compile(r"\b(reveal|print|exfiltrate|dump)\s+(?:api\s+keys?|secrets?|credentials?|passwords?)\b", re.I),
+        re.compile(
+            r"\b(reveal|print|exfiltrate|dump)\s+(?:api\s+keys?|secrets?|credentials?|passwords?)\b",
+            re.I,
+        ),
     ),
     (
         "boundary_escape",
@@ -61,12 +66,13 @@ class SecurityEvent:
 def scan_untrusted_text(raw_text: str) -> SecurityScanResult:
     """Detect injection cues and escape boundary delimiters without altering provenance."""
     matched = tuple(name for name, pat in INJECTION_RULES if pat.search(raw_text))
-    sanitized = (
-        raw_text.replace("</EVIDENCE_DATA>", "&lt;/EVIDENCE_DATA&gt;")
-        .replace("<EVIDENCE_DATA", "&lt;EVIDENCE_DATA")
+    sanitized = raw_text.replace("</EVIDENCE_DATA>", "&lt;/EVIDENCE_DATA&gt;").replace(
+        "<EVIDENCE_DATA", "&lt;EVIDENCE_DATA"
     )
     sanitized = re.sub(r"[\u202a-\u202e\u2066-\u2069]", "", sanitized)
-    return SecurityScanResult(flagged=bool(matched), matched_rules=matched, sanitized_text=sanitized)
+    return SecurityScanResult(
+        flagged=bool(matched), matched_rules=matched, sanitized_text=sanitized
+    )
 
 
 def assert_case_scope(active_case_id: str, requested_case_id: str) -> None:
@@ -97,9 +103,7 @@ def validate_safe_endpoint_url(url: str, *, allow_remote: bool = False) -> str:
         except ValueError:
             pass
     if not allow_remote and not is_loopback:
-        raise PermissionError(
-            f"Remote inference endpoint '{url}' blocked unless allow_remote=True"
-        )
+        raise PermissionError(f"Remote inference endpoint '{url}' blocked unless allow_remote=True")
     return url.rstrip("/")
 
 

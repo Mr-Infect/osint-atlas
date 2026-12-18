@@ -7,7 +7,7 @@ flowchart TD
     S["Start Module 00"] --> Q1{"Comfortable with Linux CLI & Git?"}
     Q1 -- No --> R1["Route A (Beginner): Complete 00-01 -> 00-02 -> 00-03 CLI drills -> Labs"]
     Q1 -- Yes --> Q2{"Target Goal?"}
-    Q2 -- "GOSI Prep" --> R2["Route C (Exam): Focus on 00-04 indexing, 01 structured analysis, Module 17 mocks"]
+    Q2 -- "GOSI Prep" --> R2["Route C (Exam): Focus on 00-04 indexing, 01 structured analysis, and osint-exam --gosi-only drills"]
     Q2 -- "Practitioner / CTI / DFIR" --> R3["Route B (Practitioner): Provision isolated workspace, complete labs, proceed to Module 01"]
 ```
 *Caption: Module 00 Student Pathway Decision Tree (original diagram).*

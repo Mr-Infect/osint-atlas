@@ -1,0 +1,848 @@
+{
+  "module": "SPEC-GEOINT",
+  "title": "GEOINT Specialization Assessment (Geospatial Intelligence)",
+  "classification": "advanced_professional_specialization",
+  "gosi_mock_excluded": true,
+  "questions": [
+    {
+      "id": "SPEC-GEOINT-Q001",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[GEOINT Foundation #1] Why must analysts track EPSG identifiers (e.g., `EPSG:4326` vs `EPSG:3857`) before computing distance buffers?",
+      "choices": {
+        "A": "Web Mercator (`EPSG:3857`) introduces severe high-latitude area/distance inflation compared to ellipsoidal WGS84 (`EPSG:4326`).",
+        "B": "WGS84 ignores latitude signs in the Southern Hemisphere.",
+        "C": "UTM zones cannot represent coastlines.",
+        "D": "GeoJSON supports only integer degree coordinates."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Web Mercator (`EPSG:3857`) introduces severe high-latitude area/distance inflation compared to ellipsoidal WGS84 (`EPSG:4326`). [GEOINT-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'WGS84 ignores latitude signs in the Southern Hemisphere.' conflicts with GEOINT standards (GEOINT-01).",
+        "C": "Incorrect: 'UTM zones cannot represent coastlines.' conflicts with GEOINT standards (GEOINT-01).",
+        "D": "Incorrect: 'GeoJSON supports only integer degree coordinates.' conflicts with GEOINT standards (GEOINT-01)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q002",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[GEOINT Foundation #2] What distinguishes Synthetic Aperture Radar (SAR) from optical Sentinel-2 multispectral imagery?",
+      "choices": {
+        "A": "Optical imagery always achieves 10 cm resolution freely.",
+        "B": "Active microwave SAR penetrates cloud cover and captures day/night backscatter independent of solar illumination.",
+        "C": "SAR measures thermal leaf moisture exclusively.",
+        "D": "Cloud masking converts JPEG photos into SAR SLC products."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Active microwave SAR penetrates cloud cover and captures day/night backscatter independent of solar illumination. [GEOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Optical imagery always achieves 10 cm resolution freely.' conflicts with GEOINT standards (GEOINT-02).",
+        "C": "Incorrect: 'SAR measures thermal leaf moisture exclusively.' conflicts with GEOINT standards (GEOINT-02).",
+        "D": "Incorrect: 'Cloud masking converts JPEG photos into SAR SLC products.' conflicts with GEOINT standards (GEOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q003",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[GEOINT Foundation #3] What does negative NDVI (`(NIR - Red) / (NIR + Red)`) typically indicate in environmental remote sensing?",
+      "choices": {
+        "A": "Explosive forest canopy growth.",
+        "B": "Exact underground utility pipeline ownership.",
+        "C": "Water bodies, barren artificial surfaces, clouds, or snow rather than dense photosynthesizing vegetation.",
+        "D": "Corrupted GeoTIFF byte endianness."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Water bodies, barren artificial surfaces, clouds, or snow rather than dense photosynthesizing vegetation. [GEOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Explosive forest canopy growth.' conflicts with GEOINT standards (GEOINT-02).",
+        "B": "Incorrect: 'Exact underground utility pipeline ownership.' conflicts with GEOINT standards (GEOINT-02).",
+        "D": "Incorrect: 'Corrupted GeoTIFF byte endianness.' conflicts with GEOINT standards (GEOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q004",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[GEOINT Foundation #4] When geolocating historical civilian infrastructure, why verify across multiple seasonal/historical archives?",
+      "choices": {
+        "A": "Historical Google Earth imagery always lists exact street addresses.",
+        "B": "UTM projection reverses North/South hemisphere coordinates yearly.",
+        "C": "NDWI measures concrete age accurately.",
+        "D": "Shadow shifts, deciduous canopy changes, and construction timelines rule out false matches from transient shadows or lookalike roofs."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Shadow shifts, deciduous canopy changes, and construction timelines rule out false matches from transient shadows or lookalike roofs. [GEOINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Historical Google Earth imagery always lists exact street addresses.' conflicts with GEOINT standards (GEOINT-03).",
+        "B": "Incorrect: 'UTM projection reverses North/South hemisphere coordinates yearly.' conflicts with GEOINT standards (GEOINT-03).",
+        "C": "Incorrect: 'NDWI measures concrete age accurately.' conflicts with GEOINT standards (GEOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q005",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[GEOINT Foundation #5] Why must spatial joins report boundary alignment and georeferencing positional uncertainty?",
+      "choices": {
+        "A": "Sub-pixel shifts between un-orthorectified layers or coarse raster resolution (`10m\u201330m`) can misassign border features.",
+        "B": "Shapefiles prohibit floating-point coordinates.",
+        "C": "Orthorectification strips EXIF cameras permanently.",
+        "D": "Geodesic Haversine assumes a cube planet model."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Sub-pixel shifts between un-orthorectified layers or coarse raster resolution (`10m\u201330m`) can misassign border features. [GEOINT-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Shapefiles prohibit floating-point coordinates.' conflicts with GEOINT standards (GEOINT-04).",
+        "C": "Incorrect: 'Orthorectification strips EXIF cameras permanently.' conflicts with GEOINT standards (GEOINT-04).",
+        "D": "Incorrect: 'Geodesic Haversine assumes a cube planet model.' conflicts with GEOINT standards (GEOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q006",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 1,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "beginner",
+      "question_type": "foundational",
+      "question": "[GEOINT Foundation #6] Which safety boundary restricts humanitarian and environmental GEOINT within OSINT-ATLAS?",
+      "choices": {
+        "A": "Banning NDVI calculation over agricultural floodplains.",
+        "B": "No military targeting, weapon guidance, live sensitive facility tracking, or exposure of vulnerable refugee/civilian locations.",
+        "C": "Forbidding QGIS offline package usage.",
+        "D": "Prohibiting public Copernicus Sentinel archives."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): No military targeting, weapon guidance, live sensitive facility tracking, or exposure of vulnerable refugee/civilian locations. [GEOINT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Banning NDVI calculation over agricultural floodplains.' conflicts with GEOINT standards (GEOINT-05).",
+        "C": "Incorrect: 'Forbidding QGIS offline package usage.' conflicts with GEOINT standards (GEOINT-05).",
+        "D": "Incorrect: 'Prohibiting public Copernicus Sentinel archives.' conflicts with GEOINT standards (GEOINT-05)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 1 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q007",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[GEOINT Technical #7] Analyzing telemetry for `GEOINT-06`: what distinguishes NDWI (`(Green - NIR) / (Green + NIR)`) in flood and coastal impact workflows?",
+      "choices": {
+        "A": "Identifies subsurface fiber optic routes.",
+        "B": "Replaces coordinate transformations between DMS and Decimal Degrees.",
+        "C": "Highlights surface water extent changes cleanly before vs after severe storm events.",
+        "D": "Authenticates camera C2PA manifests automatically."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Highlights surface water extent changes cleanly before vs after severe storm events. [GEOINT-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Identifies subsurface fiber optic routes.' conflicts with GEOINT standards (GEOINT-06).",
+        "B": "Incorrect: 'Replaces coordinate transformations between DMS and Decimal Degrees.' conflicts with GEOINT standards (GEOINT-06).",
+        "D": "Incorrect: 'Authenticates camera C2PA manifests automatically.' conflicts with GEOINT standards (GEOINT-06)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q008",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[GEOINT Technical #8] Analyzing telemetry for `GEOINT-01`: how is UTM zone number calculated mathematically from longitude $\\lambda \\in [-180, 180)$?",
+      "choices": {
+        "A": "`lambda * 10` rounded to nearest odd prime.",
+        "B": "Absolute value of latitude divided by 15.",
+        "C": "Cosine similarity between equator and Greenwich.",
+        "D": "`floor((lambda + 180) / 6) + 1` (each longitudinal zone spanning 6 degrees)."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): `floor((lambda + 180) / 6) + 1` (each longitudinal zone spanning 6 degrees). [GEOINT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`lambda * 10` rounded to nearest odd prime.' conflicts with GEOINT standards (GEOINT-01).",
+        "B": "Incorrect: 'Absolute value of latitude divided by 15.' conflicts with GEOINT standards (GEOINT-01).",
+        "C": "Incorrect: 'Cosine similarity between equator and Greenwich.' conflicts with GEOINT standards (GEOINT-01)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q009",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[GEOINT Technical #9] Analyzing telemetry for `GEOINT-03`: why can cloud shadow mimic surface burn scars or standing water in automated spectral thresholds?",
+      "choices": {
+        "A": "Low optical reflectance in visible/NIR bands drops spectral indices ambiguously unless cloud-mask QA bands filter shadows first.",
+        "B": "Clouds emit active SAR X-band pulses.",
+        "C": "Burn scars always reflect maximum green wavelengths.",
+        "D": "Landsat QA bands invert UTM zone numbers."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Low optical reflectance in visible/NIR bands drops spectral indices ambiguously unless cloud-mask QA bands filter shadows first. [GEOINT-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Clouds emit active SAR X-band pulses.' conflicts with GEOINT standards (GEOINT-03).",
+        "C": "Incorrect: 'Burn scars always reflect maximum green wavelengths.' conflicts with GEOINT standards (GEOINT-03).",
+        "D": "Incorrect: 'Landsat QA bands invert UTM zone numbers.' conflicts with GEOINT standards (GEOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q010",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[GEOINT Technical #10] Analyzing telemetry for `GEOINT-04`: why provide offline synthetic raster GeoJSON/CSV exercises alongside Copernicus Browser documentation?",
+      "choices": {
+        "A": "Copernicus Sentinel data charges per pixel download.",
+        "B": "Students on low-RAM offline systems or constrained networks can run deterministic spatial math identically without paid accounts.",
+        "C": "GeoPandas refuses local GeoJSON reading.",
+        "D": "WGS84 requires persistent remote GPU servers."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Students on low-RAM offline systems or constrained networks can run deterministic spatial math identically without paid accounts. [GEOINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Copernicus Sentinel data charges per pixel download.' conflicts with GEOINT standards (GEOINT-04).",
+        "C": "Incorrect: 'GeoPandas refuses local GeoJSON reading.' conflicts with GEOINT standards (GEOINT-04).",
+        "D": "Incorrect: 'WGS84 requires persistent remote GPU servers.' conflicts with GEOINT standards (GEOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q011",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[GEOINT Technical #11] Analyzing telemetry for `GEOINT-01`: why must analysts track EPSG identifiers (e.g., `EPSG:4326` vs `EPSG:3857`) before computing distance buffers?",
+      "choices": {
+        "A": "WGS84 ignores latitude signs in the Southern Hemisphere.",
+        "B": "UTM zones cannot represent coastlines.",
+        "C": "Web Mercator (`EPSG:3857`) introduces severe high-latitude area/distance inflation compared to ellipsoidal WGS84 (`EPSG:4326`).",
+        "D": "GeoJSON supports only integer degree coordinates."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Web Mercator (`EPSG:3857`) introduces severe high-latitude area/distance inflation compared to ellipsoidal WGS84 (`EPSG:4326`). [GEOINT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'WGS84 ignores latitude signs in the Southern Hemisphere.' conflicts with GEOINT standards (GEOINT-01).",
+        "B": "Incorrect: 'UTM zones cannot represent coastlines.' conflicts with GEOINT standards (GEOINT-01).",
+        "D": "Incorrect: 'GeoJSON supports only integer degree coordinates.' conflicts with GEOINT standards (GEOINT-01)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q012",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[GEOINT Technical #12] Analyzing telemetry for `GEOINT-02`: what distinguishes Synthetic Aperture Radar (SAR) from optical Sentinel-2 multispectral imagery?",
+      "choices": {
+        "A": "Optical imagery always achieves 10 cm resolution freely.",
+        "B": "SAR measures thermal leaf moisture exclusively.",
+        "C": "Cloud masking converts JPEG photos into SAR SLC products.",
+        "D": "Active microwave SAR penetrates cloud cover and captures day/night backscatter independent of solar illumination."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Active microwave SAR penetrates cloud cover and captures day/night backscatter independent of solar illumination. [GEOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Optical imagery always achieves 10 cm resolution freely.' conflicts with GEOINT standards (GEOINT-02).",
+        "B": "Incorrect: 'SAR measures thermal leaf moisture exclusively.' conflicts with GEOINT standards (GEOINT-02).",
+        "C": "Incorrect: 'Cloud masking converts JPEG photos into SAR SLC products.' conflicts with GEOINT standards (GEOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q013",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[GEOINT Technical #13] Analyzing telemetry for `GEOINT-02`: what does negative NDVI (`(NIR - Red) / (NIR + Red)`) typically indicate in environmental remote sensing?",
+      "choices": {
+        "A": "Water bodies, barren artificial surfaces, clouds, or snow rather than dense photosynthesizing vegetation.",
+        "B": "Explosive forest canopy growth.",
+        "C": "Exact underground utility pipeline ownership.",
+        "D": "Corrupted GeoTIFF byte endianness."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Water bodies, barren artificial surfaces, clouds, or snow rather than dense photosynthesizing vegetation. [GEOINT-02].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Explosive forest canopy growth.' conflicts with GEOINT standards (GEOINT-02).",
+        "C": "Incorrect: 'Exact underground utility pipeline ownership.' conflicts with GEOINT standards (GEOINT-02).",
+        "D": "Incorrect: 'Corrupted GeoTIFF byte endianness.' conflicts with GEOINT standards (GEOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q014",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[GEOINT Technical #14] Analyzing telemetry for `GEOINT-03`: when geolocating historical civilian infrastructure, why verify across multiple seasonal/historical archives?",
+      "choices": {
+        "A": "Historical Google Earth imagery always lists exact street addresses.",
+        "B": "Shadow shifts, deciduous canopy changes, and construction timelines rule out false matches from transient shadows or lookalike roofs.",
+        "C": "UTM projection reverses North/South hemisphere coordinates yearly.",
+        "D": "NDWI measures concrete age accurately."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Shadow shifts, deciduous canopy changes, and construction timelines rule out false matches from transient shadows or lookalike roofs. [GEOINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Historical Google Earth imagery always lists exact street addresses.' conflicts with GEOINT standards (GEOINT-03).",
+        "C": "Incorrect: 'UTM projection reverses North/South hemisphere coordinates yearly.' conflicts with GEOINT standards (GEOINT-03).",
+        "D": "Incorrect: 'NDWI measures concrete age accurately.' conflicts with GEOINT standards (GEOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q015",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 2,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "[GEOINT Technical #15] Analyzing telemetry for `GEOINT-04`: why must spatial joins report boundary alignment and georeferencing positional uncertainty?",
+      "choices": {
+        "A": "Shapefiles prohibit floating-point coordinates.",
+        "B": "Orthorectification strips EXIF cameras permanently.",
+        "C": "Sub-pixel shifts between un-orthorectified layers or coarse raster resolution (`10m\u201330m`) can misassign border features.",
+        "D": "Geodesic Haversine assumes a cube planet model."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Sub-pixel shifts between un-orthorectified layers or coarse raster resolution (`10m\u201330m`) can misassign border features. [GEOINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Shapefiles prohibit floating-point coordinates.' conflicts with GEOINT standards (GEOINT-04).",
+        "B": "Incorrect: 'Orthorectification strips EXIF cameras permanently.' conflicts with GEOINT standards (GEOINT-04).",
+        "D": "Incorrect: 'Geodesic Haversine assumes a cube planet model.' conflicts with GEOINT standards (GEOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 2 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q016",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[GEOINT Case Scenario #16] During a live fictional audit referencing `GEOINT-05`: which safety boundary restricts humanitarian and environmental GEOINT within OSINT-ATLAS?",
+      "choices": {
+        "A": "Banning NDVI calculation over agricultural floodplains.",
+        "B": "Forbidding QGIS offline package usage.",
+        "C": "Prohibiting public Copernicus Sentinel archives.",
+        "D": "No military targeting, weapon guidance, live sensitive facility tracking, or exposure of vulnerable refugee/civilian locations."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): No military targeting, weapon guidance, live sensitive facility tracking, or exposure of vulnerable refugee/civilian locations. [GEOINT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Banning NDVI calculation over agricultural floodplains.' conflicts with GEOINT standards (GEOINT-05).",
+        "B": "Incorrect: 'Forbidding QGIS offline package usage.' conflicts with GEOINT standards (GEOINT-05).",
+        "C": "Incorrect: 'Prohibiting public Copernicus Sentinel archives.' conflicts with GEOINT standards (GEOINT-05)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q017",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[GEOINT Case Scenario #17] During a live fictional audit referencing `GEOINT-06`: what distinguishes NDWI (`(Green - NIR) / (Green + NIR)`) in flood and coastal impact workflows?",
+      "choices": {
+        "A": "Highlights surface water extent changes cleanly before vs after severe storm events.",
+        "B": "Identifies subsurface fiber optic routes.",
+        "C": "Replaces coordinate transformations between DMS and Decimal Degrees.",
+        "D": "Authenticates camera C2PA manifests automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Highlights surface water extent changes cleanly before vs after severe storm events. [GEOINT-06].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Identifies subsurface fiber optic routes.' conflicts with GEOINT standards (GEOINT-06).",
+        "C": "Incorrect: 'Replaces coordinate transformations between DMS and Decimal Degrees.' conflicts with GEOINT standards (GEOINT-06).",
+        "D": "Incorrect: 'Authenticates camera C2PA manifests automatically.' conflicts with GEOINT standards (GEOINT-06)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q018",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[GEOINT Case Scenario #18] During a live fictional audit referencing `GEOINT-01`: how is UTM zone number calculated mathematically from longitude $\\lambda \\in [-180, 180)$?",
+      "choices": {
+        "A": "`lambda * 10` rounded to nearest odd prime.",
+        "B": "`floor((lambda + 180) / 6) + 1` (each longitudinal zone spanning 6 degrees).",
+        "C": "Absolute value of latitude divided by 15.",
+        "D": "Cosine similarity between equator and Greenwich."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): `floor((lambda + 180) / 6) + 1` (each longitudinal zone spanning 6 degrees). [GEOINT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`lambda * 10` rounded to nearest odd prime.' conflicts with GEOINT standards (GEOINT-01).",
+        "C": "Incorrect: 'Absolute value of latitude divided by 15.' conflicts with GEOINT standards (GEOINT-01).",
+        "D": "Incorrect: 'Cosine similarity between equator and Greenwich.' conflicts with GEOINT standards (GEOINT-01)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q019",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[GEOINT Case Scenario #19] During a live fictional audit referencing `GEOINT-03`: why can cloud shadow mimic surface burn scars or standing water in automated spectral thresholds?",
+      "choices": {
+        "A": "Clouds emit active SAR X-band pulses.",
+        "B": "Burn scars always reflect maximum green wavelengths.",
+        "C": "Low optical reflectance in visible/NIR bands drops spectral indices ambiguously unless cloud-mask QA bands filter shadows first.",
+        "D": "Landsat QA bands invert UTM zone numbers."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Low optical reflectance in visible/NIR bands drops spectral indices ambiguously unless cloud-mask QA bands filter shadows first. [GEOINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Clouds emit active SAR X-band pulses.' conflicts with GEOINT standards (GEOINT-03).",
+        "B": "Incorrect: 'Burn scars always reflect maximum green wavelengths.' conflicts with GEOINT standards (GEOINT-03).",
+        "D": "Incorrect: 'Landsat QA bands invert UTM zone numbers.' conflicts with GEOINT standards (GEOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q020",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[GEOINT Case Scenario #20] During a live fictional audit referencing `GEOINT-04`: why provide offline synthetic raster GeoJSON/CSV exercises alongside Copernicus Browser documentation?",
+      "choices": {
+        "A": "Copernicus Sentinel data charges per pixel download.",
+        "B": "GeoPandas refuses local GeoJSON reading.",
+        "C": "WGS84 requires persistent remote GPU servers.",
+        "D": "Students on low-RAM offline systems or constrained networks can run deterministic spatial math identically without paid accounts."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Students on low-RAM offline systems or constrained networks can run deterministic spatial math identically without paid accounts. [GEOINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Copernicus Sentinel data charges per pixel download.' conflicts with GEOINT standards (GEOINT-04).",
+        "B": "Incorrect: 'GeoPandas refuses local GeoJSON reading.' conflicts with GEOINT standards (GEOINT-04).",
+        "C": "Incorrect: 'WGS84 requires persistent remote GPU servers.' conflicts with GEOINT standards (GEOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q021",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[GEOINT Case Scenario #21] During a live fictional audit referencing `GEOINT-01`: why must analysts track EPSG identifiers (e.g., `EPSG:4326` vs `EPSG:3857`) before computing distance buffers?",
+      "choices": {
+        "A": "Web Mercator (`EPSG:3857`) introduces severe high-latitude area/distance inflation compared to ellipsoidal WGS84 (`EPSG:4326`).",
+        "B": "WGS84 ignores latitude signs in the Southern Hemisphere.",
+        "C": "UTM zones cannot represent coastlines.",
+        "D": "GeoJSON supports only integer degree coordinates."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Web Mercator (`EPSG:3857`) introduces severe high-latitude area/distance inflation compared to ellipsoidal WGS84 (`EPSG:4326`). [GEOINT-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'WGS84 ignores latitude signs in the Southern Hemisphere.' conflicts with GEOINT standards (GEOINT-01).",
+        "C": "Incorrect: 'UTM zones cannot represent coastlines.' conflicts with GEOINT standards (GEOINT-01).",
+        "D": "Incorrect: 'GeoJSON supports only integer degree coordinates.' conflicts with GEOINT standards (GEOINT-01)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q022",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[GEOINT Case Scenario #22] During a live fictional audit referencing `GEOINT-02`: what distinguishes Synthetic Aperture Radar (SAR) from optical Sentinel-2 multispectral imagery?",
+      "choices": {
+        "A": "Optical imagery always achieves 10 cm resolution freely.",
+        "B": "Active microwave SAR penetrates cloud cover and captures day/night backscatter independent of solar illumination.",
+        "C": "SAR measures thermal leaf moisture exclusively.",
+        "D": "Cloud masking converts JPEG photos into SAR SLC products."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Active microwave SAR penetrates cloud cover and captures day/night backscatter independent of solar illumination. [GEOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Optical imagery always achieves 10 cm resolution freely.' conflicts with GEOINT standards (GEOINT-02).",
+        "C": "Incorrect: 'SAR measures thermal leaf moisture exclusively.' conflicts with GEOINT standards (GEOINT-02).",
+        "D": "Incorrect: 'Cloud masking converts JPEG photos into SAR SLC products.' conflicts with GEOINT standards (GEOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q023",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[GEOINT Case Scenario #23] During a live fictional audit referencing `GEOINT-02`: what does negative NDVI (`(NIR - Red) / (NIR + Red)`) typically indicate in environmental remote sensing?",
+      "choices": {
+        "A": "Explosive forest canopy growth.",
+        "B": "Exact underground utility pipeline ownership.",
+        "C": "Water bodies, barren artificial surfaces, clouds, or snow rather than dense photosynthesizing vegetation.",
+        "D": "Corrupted GeoTIFF byte endianness."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Water bodies, barren artificial surfaces, clouds, or snow rather than dense photosynthesizing vegetation. [GEOINT-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Explosive forest canopy growth.' conflicts with GEOINT standards (GEOINT-02).",
+        "B": "Incorrect: 'Exact underground utility pipeline ownership.' conflicts with GEOINT standards (GEOINT-02).",
+        "D": "Incorrect: 'Corrupted GeoTIFF byte endianness.' conflicts with GEOINT standards (GEOINT-02)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-02*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q024",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 3,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "[GEOINT Case Scenario #24] During a live fictional audit referencing `GEOINT-03`: when geolocating historical civilian infrastructure, why verify across multiple seasonal/historical archives?",
+      "choices": {
+        "A": "Historical Google Earth imagery always lists exact street addresses.",
+        "B": "UTM projection reverses North/South hemisphere coordinates yearly.",
+        "C": "NDWI measures concrete age accurately.",
+        "D": "Shadow shifts, deciduous canopy changes, and construction timelines rule out false matches from transient shadows or lookalike roofs."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Shadow shifts, deciduous canopy changes, and construction timelines rule out false matches from transient shadows or lookalike roofs. [GEOINT-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Historical Google Earth imagery always lists exact street addresses.' conflicts with GEOINT standards (GEOINT-03).",
+        "B": "Incorrect: 'UTM projection reverses North/South hemisphere coordinates yearly.' conflicts with GEOINT standards (GEOINT-03).",
+        "C": "Incorrect: 'NDWI measures concrete age accurately.' conflicts with GEOINT standards (GEOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 3 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q025",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[GEOINT Advanced Judgment #25] Resolving ambiguous evidence under `GEOINT-04`: why must spatial joins report boundary alignment and georeferencing positional uncertainty?",
+      "choices": {
+        "A": "Sub-pixel shifts between un-orthorectified layers or coarse raster resolution (`10m\u201330m`) can misassign border features.",
+        "B": "Shapefiles prohibit floating-point coordinates.",
+        "C": "Orthorectification strips EXIF cameras permanently.",
+        "D": "Geodesic Haversine assumes a cube planet model."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Sub-pixel shifts between un-orthorectified layers or coarse raster resolution (`10m\u201330m`) can misassign border features. [GEOINT-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Shapefiles prohibit floating-point coordinates.' conflicts with GEOINT standards (GEOINT-04).",
+        "C": "Incorrect: 'Orthorectification strips EXIF cameras permanently.' conflicts with GEOINT standards (GEOINT-04).",
+        "D": "Incorrect: 'Geodesic Haversine assumes a cube planet model.' conflicts with GEOINT standards (GEOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q026",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[GEOINT Advanced Judgment #26] Resolving ambiguous evidence under `GEOINT-05`: which safety boundary restricts humanitarian and environmental GEOINT within OSINT-ATLAS?",
+      "choices": {
+        "A": "Banning NDVI calculation over agricultural floodplains.",
+        "B": "No military targeting, weapon guidance, live sensitive facility tracking, or exposure of vulnerable refugee/civilian locations.",
+        "C": "Forbidding QGIS offline package usage.",
+        "D": "Prohibiting public Copernicus Sentinel archives."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): No military targeting, weapon guidance, live sensitive facility tracking, or exposure of vulnerable refugee/civilian locations. [GEOINT-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Banning NDVI calculation over agricultural floodplains.' conflicts with GEOINT standards (GEOINT-05).",
+        "C": "Incorrect: 'Forbidding QGIS offline package usage.' conflicts with GEOINT standards (GEOINT-05).",
+        "D": "Incorrect: 'Prohibiting public Copernicus Sentinel archives.' conflicts with GEOINT standards (GEOINT-05)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-05*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q027",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[GEOINT Advanced Judgment #27] Resolving ambiguous evidence under `GEOINT-06`: what distinguishes NDWI (`(Green - NIR) / (Green + NIR)`) in flood and coastal impact workflows?",
+      "choices": {
+        "A": "Identifies subsurface fiber optic routes.",
+        "B": "Replaces coordinate transformations between DMS and Decimal Degrees.",
+        "C": "Highlights surface water extent changes cleanly before vs after severe storm events.",
+        "D": "Authenticates camera C2PA manifests automatically."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Highlights surface water extent changes cleanly before vs after severe storm events. [GEOINT-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Identifies subsurface fiber optic routes.' conflicts with GEOINT standards (GEOINT-06).",
+        "B": "Incorrect: 'Replaces coordinate transformations between DMS and Decimal Degrees.' conflicts with GEOINT standards (GEOINT-06).",
+        "D": "Incorrect: 'Authenticates camera C2PA manifests automatically.' conflicts with GEOINT standards (GEOINT-06)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-06*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q028",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[GEOINT Advanced Judgment #28] Resolving ambiguous evidence under `GEOINT-01`: how is UTM zone number calculated mathematically from longitude $\\lambda \\in [-180, 180)$?",
+      "choices": {
+        "A": "`lambda * 10` rounded to nearest odd prime.",
+        "B": "Absolute value of latitude divided by 15.",
+        "C": "Cosine similarity between equator and Greenwich.",
+        "D": "`floor((lambda + 180) / 6) + 1` (each longitudinal zone spanning 6 degrees)."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): `floor((lambda + 180) / 6) + 1` (each longitudinal zone spanning 6 degrees). [GEOINT-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`lambda * 10` rounded to nearest odd prime.' conflicts with GEOINT standards (GEOINT-01).",
+        "B": "Incorrect: 'Absolute value of latitude divided by 15.' conflicts with GEOINT standards (GEOINT-01).",
+        "C": "Incorrect: 'Cosine similarity between equator and Greenwich.' conflicts with GEOINT standards (GEOINT-01)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-01*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q029",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[GEOINT Advanced Judgment #29] Resolving ambiguous evidence under `GEOINT-03`: why can cloud shadow mimic surface burn scars or standing water in automated spectral thresholds?",
+      "choices": {
+        "A": "Low optical reflectance in visible/NIR bands drops spectral indices ambiguously unless cloud-mask QA bands filter shadows first.",
+        "B": "Clouds emit active SAR X-band pulses.",
+        "C": "Burn scars always reflect maximum green wavelengths.",
+        "D": "Landsat QA bands invert UTM zone numbers."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Low optical reflectance in visible/NIR bands drops spectral indices ambiguously unless cloud-mask QA bands filter shadows first. [GEOINT-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Clouds emit active SAR X-band pulses.' conflicts with GEOINT standards (GEOINT-03).",
+        "C": "Incorrect: 'Burn scars always reflect maximum green wavelengths.' conflicts with GEOINT standards (GEOINT-03).",
+        "D": "Incorrect: 'Landsat QA bands invert UTM zone numbers.' conflicts with GEOINT standards (GEOINT-03)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-03*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "SPEC-GEOINT-Q030",
+      "module": "SPEC-GEOINT",
+      "specialization_id": "GEOINT",
+      "competency_level": 4,
+      "objective_id": "SPEC-GEOINT",
+      "difficulty": "advanced",
+      "question_type": "advanced",
+      "question": "[GEOINT Advanced Judgment #30] Resolving ambiguous evidence under `GEOINT-04`: why provide offline synthetic raster GeoJSON/CSV exercises alongside Copernicus Browser documentation?",
+      "choices": {
+        "A": "Copernicus Sentinel data charges per pixel download.",
+        "B": "Students on low-RAM offline systems or constrained networks can run deterministic spatial math identically without paid accounts.",
+        "C": "GeoPandas refuses local GeoJSON reading.",
+        "D": "WGS84 requires persistent remote GPU servers."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Students on low-RAM offline systems or constrained networks can run deterministic spatial math identically without paid accounts. [GEOINT-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Copernicus Sentinel data charges per pixel download.' conflicts with GEOINT standards (GEOINT-04).",
+        "C": "Incorrect: 'GeoPandas refuses local GeoJSON reading.' conflicts with GEOINT standards (GEOINT-04).",
+        "D": "Incorrect: 'WGS84 requires persistent remote GPU servers.' conflicts with GEOINT standards (GEOINT-04)."
+      },
+      "lesson_references": [
+        "specializations/GEOINT/lessons/GEOINT-04*.md"
+      ],
+      "practical_relevance": "Competency Level 4 practical judgment for GEOINT.",
+      "verification_status": "technically_verified"
+    }
+  ]
+}

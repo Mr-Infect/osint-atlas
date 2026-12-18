@@ -60,8 +60,7 @@ class LocalAITraceLogger:
         metadata: dict[str, Any] | None = None,
     ) -> AITraceSpan:
         clean_meta = {
-            k: SECRET_REDACT_RE.sub("[REDACTED]", str(v))
-            for k, v in (metadata or {}).items()
+            k: SECRET_REDACT_RE.sub("[REDACTED]", str(v)) for k, v in (metadata or {}).items()
         }
         span = AITraceSpan(
             timestamp_utc=datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),

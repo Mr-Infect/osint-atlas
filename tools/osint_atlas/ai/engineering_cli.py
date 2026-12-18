@@ -83,7 +83,9 @@ def main_graphrag(argv: Sequence[str] | None = None) -> int:
 
 
 def main_extract(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="osint-ai-extract", description="Structured extractor CLI")
+    parser = argparse.ArgumentParser(
+        prog="osint-ai-extract", description="Structured extractor CLI"
+    )
     parser.add_argument("--evidence-id", required=True)
     parser.add_argument("--input-file", type=Path, required=True)
     args = parser.parse_args(list(argv) if argv is not None else None)
@@ -95,7 +97,9 @@ def main_extract(argv: Sequence[str] | None = None) -> int:
 
 
 def main_mcp(argv: Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="osint-ai-mcp", description="ATLAS JSON-RPC 2.0 MCP Server")
+    parser = argparse.ArgumentParser(
+        prog="osint-ai-mcp", description="ATLAS JSON-RPC 2.0 MCP Server"
+    )
     parser.add_argument("--db", type=Path, required=True)
     parser.add_argument("--case-id", required=True)
     parser.add_argument("--audit-log", type=Path, default=None)

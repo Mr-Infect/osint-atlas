@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 380" role="img" aria-labelledby="t d">
+  <title id="t">Digital Image Storage vs JPEG DCT Pipeline and Hash Stages</title>
+  <desc>Shows pixel RGB channels branching to lossless PNG Deflate vs lossy JPEG YCbCr 8x8 DCT Quantization, and cryptographic SHA-256 vs perceptual aHash/dHash/pHash.</desc>
+  <rect width="940" height="380" fill="#0f172a"/>
+  <text x="470" y="30" fill="#f8fafc" font-family="DejaVu Sans, Arial" font-size="17" font-weight="bold" text-anchor="middle">Digital Image Pipeline: Pixel Grid -&gt; Codec Compression -&gt; Verification Hashes</text>
+  <g font-family="DejaVu Sans, Arial" font-size="12" text-anchor="middle">
+    <rect x="25" y="75" width="160" height="80" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="105" y="106" fill="#38bdf8" font-weight="bold">Raw Sensor / RGBA</text>
+    <text x="105" y="128" fill="#e2e8f0">Width x Height x Ch</text>
+    <text x="105" y="144" fill="#94a3b8">(Bit Depth: 8/16-bit)</text>
+
+    <rect x="235" y="55" width="210" height="58" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <text x="340" y="80" fill="#34d399" font-weight="bold">PNG (Lossless DEFLATE)</text>
+    <text x="340" y="100" fill="#e2e8f0">IHDR, IDAT, optional tEXt/eXIf</text>
+
+    <rect x="235" y="135" width="210" height="72" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <text x="340" y="159" fill="#fbbf24" font-weight="bold">JPEG (Lossy ITU-T T.81)</text>
+    <text x="340" y="178" fill="#e2e8f0">RGB-&gt;YCbCr, 4:2:0 Chroma</text>
+    <text x="340" y="195" fill="#94a3b8">8x8 DCT + Quantize Table (Q)</text>
+
+    <rect x="495" y="55" width="200" height="75" rx="8" fill="#1e293b" stroke="#f472b6" stroke-width="2"/>
+    <text x="595" y="83" fill="#f472b6" font-weight="bold">SHA-256 Exact Integrity</text>
+    <text x="595" y="103" fill="#e2e8f0">Avalanche: 1 flipped bit</text>
+    <text x="595" y="119" fill="#94a3b8">(Metadata strip breaks SHA!)</text>
+
+    <rect x="495" y="150" width="200" height="75" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+    <text x="595" y="178" fill="#a78bfa" font-weight="bold">aHash / dHash / pHash</text>
+    <text x="595" y="198" fill="#e2e8f0">Survives resize &amp; Q re-save</text>
+    <text x="595" y="214" fill="#94a3b8">Compare via Hamming Dist d_H</text>
+
+    <rect x="735" y="75" width="180" height="130" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+    <text x="825" y="108" fill="#93c5fd" font-weight="bold">Forensic Caution</text>
+    <text x="825" y="132" fill="#e2e8f0">EXIF/IPTC/XMP are</text>
+    <text x="825" y="150" fill="#e2e8f0">trivially stripped or</text>
+    <text x="825" y="168" fill="#e2e8f0">edited; verify via C2PA</text>
+    <text x="825" y="186" fill="#e2e8f0">&amp; earliest context.</text>
+
+    <path d="M185 115 L235 84 M185 115 L235 170 M445 84 L495 92 M445 170 L495 188 M695 92 L735 130 M695 188 L735 150" stroke="#94a3b8" stroke-width="2"/>
+
+    <rect x="65" y="265" width="810" height="78" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <text x="470" y="294" fill="#f8fafc" font-weight="bold">Transformation Impact: Cropping shifts pixel blocks and can break aHash/dHash strongly;</text>
+    <text x="470" y="316" fill="#cbd5e1">DCT pHash tolerates moderate recompression &amp; scaling; heavy cropping needs local ORB keypoints.</text>
+  </g>
+</svg>

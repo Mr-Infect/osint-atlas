@@ -1,0 +1,25 @@
+{
+  "documents": [
+    {
+      "doc_id": "IDX-01",
+      "service": "fictional-forum",
+      "title": "Riverwatch alleged database post (BrokerZero_99)",
+      "excerpt": "Claims Dec 2026 riverwatch.example leak including deprecated legacy_fax_pager schema.",
+      "rank_note": "High keyword match; credibility LOW (D5)"
+    },
+    {
+      "doc_id": "IDX-02",
+      "service": "historical-archive",
+      "title": "2021 Archived Contractor Exposure DOC-2021-04",
+      "excerpt": "Original 2021 contractor notice mentioning legacy_fax_pager and old-contractor-2020.test.",
+      "rank_note": "Matches primary historical archive SHA-256 baseline"
+    },
+    {
+      "doc_id": "IDX-03",
+      "service": "public-advisory-mirror",
+      "title": "Synthetic CISA Advisory ADV-CISA-SYNTH-01 (T1486 / CVE-2024-99999)",
+      "excerpt": "Tracks VortexVault-Doc ATT&CK behaviors and lookalike domain riverwatch-emergency.test.",
+      "rank_note": "Admiralty A1 primary advisory summary"
+    }
+  ]
+}

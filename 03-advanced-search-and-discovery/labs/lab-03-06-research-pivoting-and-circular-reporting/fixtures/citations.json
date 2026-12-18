@@ -1,0 +1,40 @@
+{
+  "case_id": "CASE-2026-CIRC-06",
+  "citations": [
+    {
+      "id": "CIT-1",
+      "url": "https://harbor-gazette.example/articles/facility-b-rumor?utm_source=feed",
+      "admiralty": "F4",
+      "origin_id": "OR-TIP-01",
+      "accessed_utc": "2026-12-10T09:00:00Z"
+    },
+    {
+      "id": "CIT-2",
+      "url": "https://shipping-digest.example/repost/facility-b",
+      "admiralty": "D4",
+      "origin_id": "OR-TIP-01",
+      "accessed_utc": "2026-12-10T11:30:00Z"
+    },
+    {
+      "id": "CIT-3",
+      "url": "https://maritime-watch.example/news/facility-b-update",
+      "admiralty": "D4",
+      "origin_id": "OR-TIP-01",
+      "accessed_utc": "2026-12-11T08:15:00Z"
+    },
+    {
+      "id": "CIT-4",
+      "url": "https://freight-wire.example/brief/northstar-b",
+      "admiralty": "D4",
+      "origin_id": "OR-TIP-01",
+      "accessed_utc": "2026-12-11T14:00:00Z"
+    },
+    {
+      "id": "CIT-5",
+      "url": "https://port-authority.gov.example/berth-schedule.csv",
+      "admiralty": "A1",
+      "origin_id": "OR-PORT-AUTH",
+      "accessed_utc": "2026-12-12T07:00:00Z"
+    }
+  ]
+}

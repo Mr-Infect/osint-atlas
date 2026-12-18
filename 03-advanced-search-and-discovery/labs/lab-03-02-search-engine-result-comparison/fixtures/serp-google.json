@@ -1,0 +1,8 @@
+{
+  "engine": "google",
+  "results": [
+    {"url": "https://www.google.com/url?q=https://northstar-group.example/about?utm_source=serp"},
+    {"url": "https://harbor-gazette.example/articles/northstar-port?fbclid=123"},
+    {"url": "https://northstar-group.example/reports/annual-2025.pdf"}
+  ]
+}

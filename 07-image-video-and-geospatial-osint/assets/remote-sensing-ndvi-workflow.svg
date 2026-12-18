@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 350" role="img" aria-labelledby="t d">
+  <title id="t">Multispectral Remote Sensing and NDVI Change Detection Pipeline</title>
+  <desc>Shows optical passive sensors vs active SAR radar, Sentinel-2 spectral bands (B4 Red and B8 NIR), NDVI computation, and multi-date environmental change analysis.</desc>
+  <rect width="920" height="350" fill="#0f172a"/>
+  <text x="460" y="30" fill="#f8fafc" font-family="DejaVu Sans, Arial" font-size="17" font-weight="bold" text-anchor="middle">Civilian Remote Sensing: Passive Optical/NIR vs. Active SAR &amp; NDVI Analysis</text>
+  <g font-family="DejaVu Sans, Arial" font-size="12" text-anchor="middle">
+    <rect x="25" y="65" width="200" height="120" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <text x="125" y="92" fill="#fbbf24" font-weight="bold">Optical (Sentinel-2/Landsat)</text>
+    <text x="125" y="114" fill="#e2e8f0">Passive Reflected Sunlight</text>
+    <text x="125" y="134" fill="#e2e8f0">Red (B4) + NIR (B8) @ 10m GSD</text>
+    <text x="125" y="156" fill="#fda4af">Blocked by clouds &amp; night</text>
+
+    <rect x="25" y="205" width="200" height="110" rx="8" fill="#1e293b" stroke="#a78bfa" stroke-width="2"/>
+    <text x="125" y="232" fill="#a78bfa" font-weight="bold">SAR Radar (Sentinel-1)</text>
+    <text x="125" y="254" fill="#e2e8f0">Active C-Band Microwave</text>
+    <text x="125" y="274" fill="#34d399">Penetrates clouds &amp; darkness</text>
+    <text x="125" y="294" fill="#94a3b8">Water = dark specular mirror</text>
+
+    <rect x="275" y="95" width="210" height="175" rx="8" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <text x="380" y="122" fill="#34d399" font-weight="bold">Orthorectify &amp; Index</text>
+    <text x="380" y="148" fill="#e2e8f0">Correct DEM terrain parallax</text>
+    <text x="380" y="176" fill="#fde68a" font-weight="bold">NDVI = (NIR - Red)/(NIR + Red)</text>
+    <text x="380" y="204" fill="#a7f3d0">+0.4..0.9 = Dense Vegetation</text>
+    <text x="380" y="224" fill="#cbd5e1">-0.05..0.2 = Bare Soil / Concrete</text>
+    <text x="380" y="244" fill="#38bdf8">&lt; 0.0 = Water / Snow</text>
+
+    <rect x="535" y="95" width="355" height="175" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="2"/>
+    <text x="712" y="122" fill="#93c5fd" font-weight="bold">Multi-Date Change Verification (Delta NDVI)</text>
+    <text x="712" y="150" fill="#e2e8f0">Delta = NDVI(t2) - NDVI(t1)</text>
+    <text x="712" y="176" fill="#e2e8f0">Always check Seasonal Vegetation Cycle</text>
+    <text x="712" y="198" fill="#e2e8f0">&amp; Cloud/Shadow Masks before claiming clearing</text>
+    <text x="712" y="222" fill="#94a3b8">Use cases: Flood extent, drought stress,</text>
+    <text x="712" y="242" fill="#94a3b8">deforestation &amp; humanitarian infrastructure audit.</text>
+
+    <path d="M225 125 L275 160 M225 260 L275 200 M485 182 L535 182" stroke="#94a3b8" stroke-width="2"/>
+  </g>
+</svg>

@@ -1,0 +1,132 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osint-atlas"
+version = "0.1.0"
+description = "Open-source OSINT training toolkit, evidence utilities, curriculum validator, and certification exam engine."
+readme = "README.md"
+license = { file = "LICENSE-CODE" }
+requires-python = ">=3.10"
+authors = [
+  { name = "OSINT-ATLAS Contributors" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6",
+  "mypy>=1.10",
+  "pyyaml>=6.0",
+  "jsonschema>=4.20",
+]
+docs = [
+  "mkdocs>=1.6",
+  "mkdocs-material>=9.5",
+  "pymdown-extensions>=10.0",
+]
+
+[project.scripts]
+osint-atlas = "osint_atlas.cli:main"
+osint-hash = "osint_atlas.evidence_hash:main"
+osint-meta = "osint_atlas.file_metadata:main"
+osint-manifest = "osint_atlas.manifest_gen:main"
+osint-validate = "osint_atlas.curriculum_validator:main"
+osint-exam = "osint_atlas.exam_engine:main"
+osint-headers = "osint_atlas.http_analyzer:main"
+osint-exposure-server = "osint_atlas.exposure_server:main"
+osint-redact = "osint_atlas.metadata_redactor:main"
+osint-opsec = "osint_atlas.opsec_checklist:main"
+osint-dnslog = "osint_atlas.dns_log_analyzer:main"
+osint-query = "osint_atlas.search_query_builder:main"
+osint-url = "osint_atlas.url_normalizer:main"
+osint-rss = "osint_atlas.rss_collector:main"
+osint-archive = "osint_atlas.archive_parser:main"
+osint-search-compare = "osint_atlas.search_comparator:main"
+osint-cite = "osint_atlas.source_citation:main"
+osint-docs-sync = "osint_atlas.docs_sync:main"
+osint-collect = "osint_atlas.api_collector:main"
+osint-json-norm = "osint_atlas.json_normalizer:main"
+osint-csv-clean = "osint_atlas.csv_cleaner:main"
+osint-time = "osint_atlas.timestamp_utils:main"
+osint-extract = "osint_atlas.structured_extractor:main"
+osint-pipeline = "osint_atlas.evidence_pipeline:main"
+osint-id-gen = "osint_atlas.identity_dataset_gen:main"
+osint-resolve = "osint_atlas.entity_resolver:main"
+osint-eval-linkage = "osint_atlas.linkage_evaluator:main"
+osint-soc-gen = "osint_atlas.social_dataset_gen:main"
+osint-graph = "osint_atlas.social_graph_analyzer:main"
+osint-temporal = "osint_atlas.temporal_analyzer:main"
+osint-narrative = "osint_atlas.narrative_analyzer:main"
+osint-img-meta = "osint_atlas.image_metadata:main"
+osint-phash = "osint_atlas.perceptual_hash:main"
+osint-img-dup = "osint_atlas.image_dup_detector:main"
+osint-video = "osint_atlas.video_inspector:main"
+osint-ocr = "osint_atlas.ocr_pipeline:main"
+osint-coord = "osint_atlas.geo_coords:main"
+osint-geojson = "osint_atlas.geojson_validator:main"
+osint-raster = "osint_atlas.raster_analyzer:main"
+osint-dns = "osint_atlas.dns_analyzer:main"
+osint-rdap = "osint_atlas.rdap_processor:main"
+osint-x509 = "osint_atlas.x509_inspector:main"
+osint-ct = "osint_atlas.ct_analyzer:main"
+osint-eml = "osint_atlas.email_forensics:main"
+osint-asn = "osint_atlas.asn_prefix_analyzer:main"
+osint-infra-graph = "osint_atlas.infra_graph:main"
+osint-infra-time = "osint_atlas.infra_timeline:main"
+osint-corp-norm = "osint_atlas.corp_record_normalizer:main"
+osint-corp-graph = "osint_atlas.corp_ownership_graph:main"
+osint-fin = "osint_atlas.financial_analyzer:main"
+osint-corp-dd = "osint_atlas.corp_dd_report:main"
+osint-dw-gen = "osint_atlas.dw_dataset_gen:main"
+osint-dw-collect = "osint_atlas.dw_collector:main"
+osint-dw-forum = "osint_atlas.dw_forum_parser:main"
+osint-dw-ioc = "osint_atlas.dw_ioc_extractor:main"
+osint-dw-dedup = "osint_atlas.dw_deduplicator:main"
+osint-dw-actors = "osint_atlas.dw_actor_graph:main"
+osint-dw-stix = "osint_atlas.dw_stix_engine:main"
+osint-dw-advisory = "osint_atlas.dw_advisory_ingest:main"
+osint-dw-chain = "osint_atlas.dw_blockchain_analyzer:main"
+osint-dw-monitor = "osint_atlas.dw_monitor:main"
+osint-rf-gen = "osint_atlas.rf_waveform_gen:main"
+osint-iq = "osint_atlas.iq_sigmf_analyzer:main"
+osint-fft = "osint_atlas.fft_spectrum_analyzer:main"
+osint-wifi = "osint_atlas.wireless_pcap_analyzer:main"
+osint-source-eval = "osint_atlas.source_eval:main"
+osint-ach = "osint_atlas.ach_engine:main"
+osint-bayes = "osint_atlas.bayesian_analyzer:main"
+osint-intel-graph = "osint_atlas.intel_graph:main"
+osint-timeline = "osint_atlas.timeline_reconstructor:main"
+osint-schema-check = "osint_atlas.intel_schema:main"
+osint-cas = "osint_atlas.evidence_cas:main"
+osint-db = "osint_atlas.intel_db:main"
+osint-corpus = "osint_atlas.corpus_search:main"
+osint-run-pipeline = "osint_atlas.intel_pipeline:main"
+osint-report-gen = "osint_atlas.report_engine:main"
+osint-workbench = "osint_atlas.workbench_server:main"
+
+[tool.setuptools.packages.find]
+where = ["tools"]
+include = ["osint_atlas*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tools"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["tools", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_configs = true
+mypy_path = "tools"
+packages = ["osint_atlas"]

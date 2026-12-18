@@ -1,0 +1,35 @@
+{
+  "global": {
+    "core:datatype": "cf32_le",
+    "core:sample_rate": 1024000.0,
+    "core:version": "1.0.0",
+    "core:description": "OSINT-ATLAS deterministic synthetic IQ fixture (offline hardware-free).",
+    "core:author": "OSINT-ATLAS Module 11 Generator",
+    "core:license": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "core:sha512": "32e1364c34083d0b03d004a0c87162eded399afea4954e7fc4dc02783d6c5039b4002c0b82848fa75307b0d3411b6884794557ba0dd1fc84483caae6234a46e6",
+    "core:hw": "Synthetic Pure-Python Mathematical Signal Generator (RX-only sim)"
+  },
+  "captures": [
+    {
+      "core:sample_start": 0,
+      "core:frequency": 433920000.0,
+      "core:datetime": "2026-12-01T12:00:00.000000Z"
+    }
+  ],
+  "annotations": [
+    {
+      "core:sample_start": 0,
+      "core:sample_count": 2048,
+      "core:freq_lower_edge": 434040000.0,
+      "core:freq_upper_edge": 434050000.0,
+      "core:label": "Synthetic Calibration Beacon CW (+125 kHz)"
+    },
+    {
+      "core:sample_start": 0,
+      "core:sample_count": 1024,
+      "core:freq_lower_edge": 433675000.0,
+      "core:freq_upper_edge": 433685000.0,
+      "core:label": "Synthetic Telemetry Burst (-240 kHz)"
+    }
+  ]
+}

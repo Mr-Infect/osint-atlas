@@ -1,0 +1,71 @@
+{
+  "type": "bundle",
+  "id": "bundle--5e3de4ce-999f-51d8-b89b-0891e7da3bb1",
+  "objects": [
+    {
+      "type": "marking-definition",
+      "spec_version": "2.1",
+      "id": "marking-definition--34098fce-860f-48ae-8e50-ebd3cc5e41da",
+      "definition_type": "tlp",
+      "name": "TLP:GREEN",
+      "definition": {
+        "tlp": "green"
+      }
+    },
+    {
+      "type": "intrusion-set",
+      "spec_version": "2.1",
+      "id": "intrusion-set--436dc364-02e2-5583-9b48-260c843d99e8",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "name": "VortexVault-Doc",
+      "confidence": 65
+    },
+    {
+      "type": "attack-pattern",
+      "spec_version": "2.1",
+      "id": "attack-pattern--e5ecdead-d56a-54a4-8da7-1407a397a303",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "name": "Data Encrypted for Impact",
+      "external_references": [
+        {
+          "source_name": "mitre-attack",
+          "external_id": "T1486"
+        }
+      ]
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1fb30cf5-164d-53af-85f6-de2a2c475eef",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "name": "Lookalike extortion staging host",
+      "pattern": "[domain-name:value = 'riverwatch-emergency.test']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-06T00:00:00Z",
+      "confidence": 75
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--fd05481c-ba37-5671-bcb4-5d494420c586",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "relationship_type": "uses",
+      "source_ref": "intrusion-set--436dc364-02e2-5583-9b48-260c843d99e8",
+      "target_ref": "attack-pattern--e5ecdead-d56a-54a4-8da7-1407a397a303"
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--623dc9f5-3801-5d25-99bd-bd4bf258a784",
+      "created": "2026-12-06T00:00:00.000Z",
+      "modified": "2026-12-06T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1fb30cf5-164d-53af-85f6-de2a2c475eef",
+      "target_ref": "intrusion-set--436dc364-02e2-5583-9b48-260c843d99e8"
+    }
+  ]
+}

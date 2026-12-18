@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" role="img" aria-label="Surface Web Deep Web Dark Web and Legitimate Darknets">
+  <rect width="920" height="380" fill="#0f172a" rx="8"/>
+  <text x="460" y="34" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Internet Information Layers: Surface, Deep, and Dark Web</text>
+
+  <rect x="40" y="65" width="260" height="270" fill="#1e293b" stroke="#38bdf8" stroke-width="2" rx="6"/>
+  <text x="170" y="95" fill="#38bdf8" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Surface Web (Indexed)</text>
+  <text x="58" y="128" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Public news, government portals</text>
+  <text x="58" y="152" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Open repositories, CISA alerts</text>
+  <text x="58" y="176" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Crawlable over standard DNS/HTTPS</text>
+  <text x="58" y="218" fill="#4ade80" font-family="sans-serif" font-size="11">Tools: Search engines, curl, archives</text>
+
+  <rect x="330" y="65" width="260" height="270" fill="#1e293b" stroke="#22c55e" stroke-width="2" rx="6"/>
+  <text x="460" y="95" fill="#4ade80" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Deep Web (Non-Indexed)</text>
+  <text x="348" y="128" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Medical records, banking portals</text>
+  <text x="348" y="152" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Authenticated corporate APIs</text>
+  <text x="348" y="176" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Dynamic query forms, academic DBs</text>
+  <text x="348" y="218" fill="#fbbf24" font-family="sans-serif" font-size="11">Note: Largest share of web; ~99% legal</text>
+
+  <rect x="620" y="65" width="260" height="270" fill="#1e293b" stroke="#a855f7" stroke-width="2" rx="6"/>
+  <text x="750" y="95" fill="#c084fc" font-family="sans-serif" font-size="15" font-weight="bold" text-anchor="middle">Dark Web (Overlay Networks)</text>
+  <text x="638" y="128" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Requires Tor (.onion) / I2P (.i2p)</text>
+  <text x="638" y="152" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Legitimate journalism, whistleblowing,</text>
+  <text x="648" y="170" fill="#cbd5e1" font-family="sans-serif" font-size="12">censorship-resistant publishing</text>
+  <text x="638" y="200" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Also abused by ransomware/cybercrime</text>
+  <text x="638" y="236" fill="#f87171" font-family="sans-serif" font-size="11">Anonymity != Illegality OR Truth</text>
+</svg>

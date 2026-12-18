@@ -1,0 +1,11 @@
+{
+  "rdapVersion": "0",
+  "ldhName": "harborlight.example",
+  "status": ["client transfer prohibited"],
+  "events": [
+    {"eventAction": "registration", "eventDate": "2024-03-14T11:22:00Z"},
+    {"eventAction": "last changed", "eventDate": "2026-01-08T09:15:00Z"}
+  ],
+  "nameservers": ["ns1.harborlight.example", "ns2.harborlight.example"],
+  "note": "Synthetic RDAP fixture using RFC 2606 reserved domain."
+}

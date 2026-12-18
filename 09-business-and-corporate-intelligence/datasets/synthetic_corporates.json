@@ -1,0 +1,33 @@
+{
+  "entities": [
+    {
+      "legal_name": "Meridian Freight Solutions Ltd.",
+      "jurisdiction": "gb",
+      "company_number": "10948211",
+      "status": "active",
+      "lei": "5493001KJTIIGC8Y1R12",
+      "registered_address": "100 Corporate Way Suite 400, London"
+    },
+    {
+      "legal_name": "Meridian Freight Solutions Limited",
+      "jurisdiction": "us_de",
+      "company_number": "8891204",
+      "status": "active",
+      "registered_address": "100 Corporate Way Suite 400, Delaware"
+    },
+    {
+      "legal_name": "Harbor Cloud Logistics LLC",
+      "jurisdiction": "us_de",
+      "company_number": "9011223",
+      "status": "active",
+      "registered_address": "100 Corporate Way Suite 400, London"
+    },
+    {
+      "legal_name": "Civic Timber Trading Inc.",
+      "jurisdiction": "ca",
+      "company_number": "445510",
+      "status": "dissolved",
+      "registered_address": "100 Corporate Way Suite 400, London"
+    }
+  ]
+}

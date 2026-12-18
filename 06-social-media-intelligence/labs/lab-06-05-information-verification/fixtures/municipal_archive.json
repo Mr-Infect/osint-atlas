@@ -1,0 +1,14 @@
+{
+  "asset_name": "River Bridge",
+  "historical_maintenance_event": {
+    "date_utc": "2019-07-14T10:00:00Z",
+    "bulletin_id": "MUNI-2019-RB-07",
+    "status": "scheduled_deck_resurfacing",
+    "photo_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+  },
+  "live_status_2026_12_10": {
+    "checked_utc": "2026-12-10T08:30:00Z",
+    "bridge_status": "OPEN",
+    "reported_image_sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+  }
+}

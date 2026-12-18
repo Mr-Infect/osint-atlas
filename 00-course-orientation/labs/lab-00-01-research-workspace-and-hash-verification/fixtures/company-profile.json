@@ -1,0 +1,6 @@
+{
+  "organization": "Northwind Civic Transit (Fictional)",
+  "domain": "northwind-transit.example",
+  "documentation_ip_range": "192.0.2.0/24",
+  "status": "synthetic-training-fixture"
+}

@@ -1,0 +1,13 @@
+{
+  "corporate_status_current": "ACTIVE_COMPLIANT",
+  "corporate_effective_utc": "2026-11-01T00:00:00Z",
+  "stale_hold_year": 2022,
+  "authentic_staff_pair": ["ID-01", "ID-02"],
+  "excluded_collision_id": "ID-03",
+  "impersonation_id": "ID-04",
+  "impersonation_domain": "tender-kestrel-audit.example",
+  "bystander_to_redact": "unrelated.guest@example.org",
+  "disinfo_origin_post": "SOC-P01",
+  "coordinated_ring_accounts": ["ACCT-AMP-1", "ACCT-AMP-2", "ACCT-AMP-3", "ACCT-AMP-4", "ACCT-AMP-5", "ACCT-AMP-6"],
+  "bridge_rebuttal_account": "ACCT-DESK"
+}

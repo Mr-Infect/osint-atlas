@@ -1,0 +1,17 @@
+{
+  "capstone_id": "CAP-P4-01",
+  "target_org": "riverwatch.example",
+  "pir1_recycled_2022_image": true,
+  "pir1_solar_elevation_deg": 45.0,
+  "pir1_mean_delta_ndvi_positive": true,
+  "pir2_station_inside_basin": "Pumping Station B",
+  "pir2_utm_zone": "18N",
+  "pir2_ocr_expected_phrase": "STATION PUMP-B NORMAL OPERATIONS",
+  "pir3_lookalike_domain": "riverwatch-emergency.test",
+  "pir3_bgp_hijack_asn": 64599,
+  "pir3_eml_dmarc_aligned": false,
+  "pir4_excluded_cdn_false_leads": [
+    "greenmarket-coop.test",
+    "civic-choir.test"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "nodes": [
+    {
+      "id": "Northbridge_Tech",
+      "type": "organization"
+    },
+    {
+      "id": "c2-mirror.test",
+      "type": "domain"
+    },
+    {
+      "id": "cdn-edge.test",
+      "type": "infrastructure"
+    },
+    {
+      "id": "CERT-4091",
+      "type": "certificate"
+    },
+    {
+      "id": "EV-M12-01",
+      "type": "evidence"
+    }
+  ],
+  "edges": [
+    {
+      "source": "Northbridge_Tech",
+      "target": "cdn-edge.test",
+      "rel_type": "uses_cdn",
+      "evidence_ref": "EV-M12-01"
+    },
+    {
+      "source": "c2-mirror.test",
+      "target": "cdn-edge.test",
+      "rel_type": "uses_cdn",
+      "evidence_ref": "EV-M12-01"
+    },
+    {
+      "source": "c2-mirror.test",
+      "target": "CERT-4091",
+      "rel_type": "presents_cert",
+      "evidence_ref": "EV-M12-01"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "history": [
+    {
+      "qname": "portal.org.example",
+      "rrtype": "A",
+      "rdata": "198.51.100.10",
+      "first_seen": "2024-01-15T00:00:00Z",
+      "last_seen": "2025-11-30T23:59:59Z"
+    },
+    {
+      "qname": "portal.org.example",
+      "rrtype": "A",
+      "rdata": "203.0.113.50",
+      "first_seen": "2025-12-01T00:00:00Z",
+      "last_seen": "2026-12-15T00:00:00Z"
+    },
+    {
+      "qname": "legacy-campaign.test",
+      "rrtype": "A",
+      "rdata": "192.0.2.88",
+      "first_seen": "2023-03-01T00:00:00Z",
+      "last_seen": "2024-06-01T00:00:00Z"
+    },
+    {
+      "qname": "cafe-bakery.test",
+      "rrtype": "A",
+      "rdata": "192.0.2.88",
+      "first_seen": "2026-08-10T00:00:00Z",
+      "last_seen": "2026-12-15T00:00:00Z"
+    }
+  ]
+}

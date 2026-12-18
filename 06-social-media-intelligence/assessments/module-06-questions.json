@@ -1,0 +1,1156 @@
+{
+  "module": "06",
+  "title": "Module 06: Social Media Intelligence Assessment",
+  "questions": [
+    {
+      "id": "M06-Q001",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should SOCMINT data models join historical posts on immutable `account_id` keys rather than mutable usernames (`handle`)?",
+      "choices": {
+        "A": "Users frequently change or surrender handles over time, whereas immutable numeric/UUID account IDs maintain continuity of the underlying container.",
+        "B": "Mutable usernames are always encrypted with SHA-256.",
+        "C": "Numeric IDs reveal exact physical street coordinates.",
+        "D": "Handles cannot contain lowercase letters."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Joining on immutable platform `account_id` prevents breaking timeline continuity when accounts rename themselves.",
+      "explanation_incorrect": {
+        "B": "Usernames are plaintext display strings.",
+        "C": "Numeric IDs reflect registration sequence or database shards, not location.",
+        "D": "Lowercase characters are normal in handles."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-02-social-platform-data-models.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q002",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "In an interaction graph, what critical semantic error occurs when `repost` and `reply` edges are merged into one unlabelled edge type?",
+      "choices": {
+        "A": "Fact-checkers and critics replying to refute a claim become indistinguishable from supporters actively amplifying it.",
+        "B": "SQLite refuses to index more than one edge type.",
+        "C": "Graph density always jumps to 1.0.",
+        "D": "UTC timestamps shift to local time."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Replies regularly convey disagreement or correction, whereas reposts spread visibility; edge semantics keep those roles distinct.",
+      "explanation_incorrect": {
+        "B": "SQLite stores any number of distinct edge_type strings cleanly.",
+        "C": "Density counts present vs possible pairs regardless of label merging.",
+        "D": "Edge typing does not modify timestamp formatting."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-02-social-platform-data-models.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q003",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What is sampling bias in public social media API collection?",
+      "choices": {
+        "A": "Systematic distortion caused by API rate limits, algorithmic relevance ranking, federation visibility gaps, or keyword exclusions that prevent the capture from representing all discourse.",
+        "B": "Measuring SHA-256 hashes of every downloaded file.",
+        "C": "Sorting posts chronologically from oldest to newest.",
+        "D": "Removing stop words from English text."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Rate-capped or 'Top' endpoints return incomplete, engagement-skewed subsets rather than true random population samples.",
+      "explanation_incorrect": {
+        "B": "Hashing establishes evidence integrity, not sampling bias.",
+        "C": "Chronological sorting avoids relevance skew.",
+        "D": "Stopword removal is an NLP preprocessing choice."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-01-socmint-fundamentals-and-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q004",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why are adjacency lists preferred over dense $n \\times n$ adjacency matrices for 100,000-node social graphs on student hardware?",
+      "choices": {
+        "A": "Social graphs are sparse; a dense $100{,}000 \\times 100{,}000$ float matrix requires ~80 GB of RAM mostly storing zeros, whereas adjacency lists store only actual edges (~MBs).",
+        "B": "Adjacency matrices cannot encode directed graphs.",
+        "C": "Python lacks list structures.",
+        "D": "Adjacency lists run PageRank in O(1) time without iterations."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Sparse representations scale memory as $O(|V| + |E|)$ instead of $O(|V|^2)$, fitting comfortably on 4–8 GB laptops.",
+      "explanation_incorrect": {
+        "B": "Asymmetric matrices encode directed edges cleanly, just with $O(n^2)$ space cost.",
+        "C": "Python lists and dicts are core built-in types.",
+        "D": "PageRank still iterates over active edges in $O(k(|V| + |E|))$ time."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-04-social-graph-theory.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q005",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does an elevated `in_degree` count represent in a directed repost graph (`src -> reposted -> dst`)?",
+      "choices": {
+        "A": "How many distinct accounts amplified (`reposted`) posts originating from `dst`.",
+        "B": "How many posts `dst` deleted.",
+        "C": "Whether `dst` lives in UTC+0.",
+        "D": "The total character length of `dst`'s bio."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "In-degree counts incoming edges (`src -> dst`), measuring how frequently others boost or target node `dst`.",
+      "explanation_incorrect": {
+        "B": "Deleted posts reduce observable counts rather than raising `in_degree`.",
+        "C": "Graph edges do not encode user time zones directly.",
+        "D": "Bio string length is an attribute, not an edge count."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-04-social-graph-theory.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q006",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What is the key difference between a weakly connected component (WCC) and a strongly connected component (SCC) in a directed graph?",
+      "choices": {
+        "A": "WCC ignores arrow directions when checking connectivity, whereas SCC requires mutual directed paths (`u ~> v` and `v ~> u`) between every pair in the component.",
+        "B": "SCC requires edge weights above 100.",
+        "C": "WCC includes only self-loops.",
+        "D": "They are identical for directed acyclic graphs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "In a directed acyclic broadcast tree (`A -> B -> C`), all nodes form 1 WCC, while each node forms its own singleton SCC because arrows never cycle back.",
+      "explanation_incorrect": {
+        "B": "Connectivity does not depend on numeric edge weights.",
+        "C": "Self-loops do not define WCC.",
+        "D": "DAGs show maximal divergence between WCC (giant tree) and SCC (singletons)."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-04-social-graph-theory.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q007",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why must every social post timestamp be converted into UTC before building diurnal 24-hour activity histograms?",
+      "choices": {
+        "A": "Unnormalized local timezone offsets (`-05:00`, `+02:00`) shift apparent sleep troughs across accounts and align false bursts across different hours.",
+        "B": "ISO 8601 forbids timezone strings.",
+        "C": "UTC compresses JSON files by 50%.",
+        "D": "Standard deviation cannot run on negative offsets."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Unifying onto UTC preserves physical simultaneity across global regions before any timezone inference or burst binning begins.",
+      "explanation_incorrect": {
+        "B": "ISO 8601 explicitly standardizes `Z` and `+/-HH:MM` offsets.",
+        "C": "UTC conversion standardizes semantics, not compression.",
+        "D": "Statistics run on elapsed seconds once correctly converted."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-06-temporal-analysis-and-activity-patterns.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q008",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does TF-IDF measure when scoring terms across a collected corpus of social posts?",
+      "choices": {
+        "A": "Words frequent within a post/subset (`TF`) yet uncommon across all background posts (`IDF`), downweighting ubiquitous corpus words.",
+        "B": "Cryptographic signatures on C2PA manifests.",
+        "C": "Exact pixel compression inside JPEG avatars.",
+        "D": "Account registration age in days."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "TF-IDF highlights distinctive narrative terms while suppressing common filler vocabulary shared across nearly every collected document.",
+      "explanation_incorrect": {
+        "B": "C2PA verifies media signatures, unrelated to term frequencies.",
+        "C": "TF-IDF operates on text tokens, not image pixels.",
+        "D": "Account age is metadata, not document vocabulary weighting."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-07-hashtag-topic-and-narrative-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q009",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "If 80 union members transparently coordinate `#FairTransitNow` posts at 18:00 UTC using their real personal accounts, how is that classified under CIB definitions?",
+      "choices": {
+        "A": "Coordinated authentic behavior—acting together openly is NOT inauthentic manipulation.",
+        "B": "Confirmed Coordinated Inauthentic Behavior (CIB).",
+        "C": "Illegal computer intrusion.",
+        "D": "C2PA signature forgery."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "CIB requires *both* hidden coordination AND deceptive/inauthentic identity or falsified grassroots claims; transparent public campaigns are authentic civic engagement.",
+      "explanation_incorrect": {
+        "B": "Inauthenticity/deception is absent.",
+        "C": "Posting public hashtags violates zero security laws.",
+        "D": "No media manifest tampering occurred."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-10-coordinated-inauthentic-behavior.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q010",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does the absence of a C2PA Content Credential manifest in a downloaded social media photo prove?",
+      "choices": {
+        "A": "Nothing conclusive—social platforms, messaging apps, and screenshots routinely strip C2PA metadata from real camera photographs.",
+        "B": "Conclusive proof the image was generated by diffusion AI.",
+        "C": "Conclusive proof the poster lied about the location.",
+        "D": "That the file lacks valid UTF-8 encoding."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Missing C2PA manifests reflect widespread platform stripping and uncertified legacy cameras; only present cryptographic mismatches (`Invalid`) prove post-signing alteration.",
+      "explanation_incorrect": {
+        "B": "Absence of provenance metadata does not prove synthetic generation.",
+        "C": "Location context requires visual/chronological verification (`Module 07`).",
+        "D": "Images are binary containers (`JPEG`/`PNG`), not UTF-8 text."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-12-ai-generated-content-and-provenance.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q011",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "For a 4-node directed graph with `n = 4` nodes and `4` unique directed edges (`(A,B), (A,C), (B,C), (D,C)`), what is the directed graph density?",
+      "choices": {
+        "A": "`0.333` (`4 / 12`)",
+        "B": "`0.667` (`4 / 6`)",
+        "C": "`0.250` (`4 / 16`)",
+        "D": "`1.000`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Without self-loops, `n(n - 1) = 4 * 3 = 12` possible directed edges exist; `4 / 12 = 0.333`.",
+      "explanation_incorrect": {
+        "B": "`n(n-1)/2 = 6` applies only to *undirected* simple graphs.",
+        "C": "`n^2 = 16` includes disallowed self-loops.",
+        "D": "Only complete graphs reach density `1.0`."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-04-social-graph-theory.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q012",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Why does Bridge node `B` connecting two dense 20-node clusters via just two edges (`deg = 2`) often achieve higher Brandes betweenness centrality than cluster hubs of degree 15?",
+      "choices": {
+        "A": "Every shortest path between Cluster 1 (20 nodes) and Cluster 2 (20 nodes) (`20 * 20 = 400` pairs) must pass through `B`, whereas intra-cluster nodes only mediate local triangles.",
+        "B": "Betweenness divides centrality by degree squared.",
+        "C": "Brandes weights lower-degree nodes artificially by `10x`.",
+        "D": "Hubs inside triangles have zero PageRank."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Betweenness measures cross-network shortest-path brokerage (`sigma_st(v) / sigma_st`), not local neighbor count.",
+      "explanation_incorrect": {
+        "B": "Betweenness sums shortest-path fractions without degree division.",
+        "C": "Brandes treats all vertices identically.",
+        "D": "Cluster hubs usually enjoy high PageRank and degree."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-05-network-centrality-and-community-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q013",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "What advantage does PageRank offer over standard Eigenvector centrality in directed interaction graphs containing spam hubs and sinks?",
+      "choices": {
+        "A": "PageRank teleports (`1 - alpha`) so nodes in directed trees don't collapse to zero, and divides each node's passed rank by `out_degree` so high-volume follow spammers dilute their vote.",
+        "B": "PageRank deletes all edges with weight 1.",
+        "C": "Eigenvector centrality ignores edge directions.",
+        "D": "PageRank automatically identifies AI-generated images."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Teleportation + `1 / k_out` normalization stabilizes directed acyclic graphs and dampens indiscriminate mass-reposters.",
+      "explanation_incorrect": {
+        "B": "PageRank incorporates every edge in the graph.",
+        "C": "Directed eigenvector centrality exists (right/left eigenvectors), though sinks collapse scores.",
+        "D": "PageRank operates purely on link topology."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-05-network-centrality-and-community-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q014",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "When calling `nx.betweenness_centrality(G, weight='repost_count')` on a social graph where larger `repost_count` indicates *stronger* collaboration, what subtle bug happens?",
+      "choices": {
+        "A": "NetworkX interprets `weight` as path *distance cost*, mistakenly treating 50 shared reposts as 50x *farther apart* than 1 repost; pass `distance = 1.0 / weight` instead.",
+        "B": "NetworkX raises a syntax error on integer attributes.",
+        "C": "It deletes negative edges automatically.",
+        "D": "Modularity Q drops to `-1.0`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Shortest-path weights represent edge traversal cost; inverse transformations convert tie strength into path proximity.",
+      "explanation_incorrect": {
+        "B": "Integer weights run silently—producing inverted centrality rankings!",
+        "C": "Counts are non-negative.",
+        "D": "Modularity uses weight as tie strength, opposite of shortest-path distance."
+      },
+      "lesson_references": ["06-social-media-intelligence/tools/networkx.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q015",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Why does `osint-temporal` fill missing quiet hours with explicit `0` post counts (`bin_count` includes empty bins) before computing baseline mean and standard deviation?",
+      "choices": {
+        "A": "Omitting zero-activity hours inflates baseline mean artificially and distorts variance, hiding genuine bursts relative to normal quiet intervals.",
+        "B": "SVG requires 24 integer squares.",
+        "C": "UTC forbids gaps between timestamps.",
+        "D": "SQLite removes NULL rows silently."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Continuous uniform time grids ensure z-score baselines reflect full elapsed timeline behavior rather than only busy slices.",
+      "explanation_incorrect": {
+        "B": "SVG bars scale dynamically to any bin count.",
+        "C": "Timestamp streams naturally contain idle gaps.",
+        "D": "This statistical issue stems from non-uniform grouping, not SQLite NULLs."
+      },
+      "lesson_references": ["06-social-media-intelligence/tools/pandas.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q016",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "In `TfidfVectorizer`, what is the purpose of setting `max_df=0.85` when analyzing posts pulled from a single hashtag search (`#GridAudit2026`)?",
+      "choices": {
+        "A": "It drops terms appearing in >85% of documents (such as the search query hashtag itself) because ubiquitous query terms carry zero power to differentiate sub-narratives.",
+        "B": "It removes all posts older than 85 days.",
+        "C": "It deletes non-English scripts automatically.",
+        "D": "It caps cosine similarity at 0.85."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Words forced into nearly every document by collection filters skew vector norms without distinguishing distinct messaging templates.",
+      "explanation_incorrect": {
+        "B": "`max_df` filters document frequency ratio, not timestamps.",
+        "C": "Language detection requires separate metadata (`lang`).",
+        "D": "Cosine ranges up to `1.0` regardless of `max_df`."
+      },
+      "lesson_references": ["06-social-media-intelligence/tools/scikit-learn.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q017",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Why does standard English stopword removal (`stopwords = {'the', 'and', 'not', 'no'}`) corrupt short social sentiment or stance classification?",
+      "choices": {
+        "A": "Dropping negation markers (`not`, `no`, `never`) flips negative verdicts like `'the service is not good'` into `'service good'` (`Positive`)!",
+        "B": "It converts hashtags into mentions.",
+        "C": "Stopwords inflate cosine norms above 2.0.",
+        "D": "Python removes punctuation after stopword filtering."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Preserving negation tokens (`not`, `never`, `no`) prevents polarity inversion during stance and lexicon scoring.",
+      "explanation_incorrect": {
+        "B": "Token types stay separate.",
+        "C": "L2-normalized cosine similarity stays bounded in `[0, 1]`.",
+        "D": "Tokenization happens before stopword checks."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-07-hashtag-topic-and-narrative-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q018",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "When exporting interactive Plotly HTML reports (`fig.write_html(...)`) inside an air-gapped or OPSEC-sensitive workspace, why set `include_plotlyjs=True` instead of `'cdn'`?",
+      "choices": {
+        "A": "Embedding JS locally prevents opening the HTML file from making external network requests to `cdn.plot.ly` (preventing telemetry leaks and working offline).",
+        "B": "Using CDN breaks UTF-8 fonts.",
+        "C": "`include_plotlyjs=True` encrypts the JSON data with GPG.",
+        "D": "Plotly disables hover tooltips unless connected to CDN."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Self-contained HTML preserves investigator OPSEC (`Module 02`) and offline reproducibility.",
+      "explanation_incorrect": {
+        "B": "CDN vs local bundle handles the exact same JS renderer.",
+        "C": "Embedded JS is unencrypted client rendering code.",
+        "D": "Tooltips work fully offline when bundled."
+      },
+      "lesson_references": ["06-social-media-intelligence/tools/plotly.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q019",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Why does VADER fail systematically on sarcastic posts such as `'Wait—another 45-minute signal fault?! Truly world-class efficiency today!'`?",
+      "choices": {
+        "A": "Lexicon rules register strongly positive words (`world-class`, `efficiency`) plus exclamation marks without modeling pragmatic irony over negative events.",
+        "B": "VADER crashes on em-dashes.",
+        "C": "Exclamation marks subtract `-2.0` per character.",
+        "D": "VADER drops words longer than 8 letters."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Exclamation emphasis actually *amplifies* surface lexical positivity in VADER, misscoring obvious sarcasm as praise!",
+      "explanation_incorrect": {
+        "B": "VADER skips unknown punctuation gracefully.",
+        "C": "Exclamation marks intensify existing sentiment polarity rather than subtracting.",
+        "D": "Word length has no upper cutoff."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-08-sentiment-analysis-and-language-processing.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q020",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "What happens in bipartite projection (`Account <-> Hashtag` projected onto `Account <-> Account`) if 5,000 unrelated accounts all mention generic hashtag `#News` once?",
+      "choices": {
+        "A": "It creates `(5,000 * 4,999 / 2) = 12.5 million` dense clique edges linking total strangers, masking real specialized communities.",
+        "B": "Projection deletes accounts that post more than once.",
+        "C": "Modularity Q rises to `1.0` automatically.",
+        "D": "Hashtags convert into directed repost trees."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "High-degree hub tags explode projected cliques; analysts must downweight high-degree tags (`Newman projection`) or filter out generic event tags.",
+      "explanation_incorrect": {
+        "B": "Projection preserves connected accounts.",
+        "C": "One giant hairball clique actually ruins modular community separation.",
+        "D": "Hashtag co-usage is undirected, unlike temporal repost causality."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-04-social-graph-theory.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q021",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Why does standard Closeness Centrality fail natively on disconnected graphs unless adjusted via harmonic sum or component scaling (Wasserman-Faust)?",
+      "choices": {
+        "A": "Unreachable node pairs have infinite shortest-path distance (`d = inf`), forcing `1 / inf = 0` or division breakdowns without component normalization.",
+        "B": "Disconnected components have zero nodes.",
+        "C": "BFS enters an infinite loop on components of size 2.",
+        "D": "Python cannot represent float division."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Scaling by reachable fraction `r / (n - 1)` (or summing `1 / d(u, v)`) prevents tiny 2-node isolated pairs from scoring perfect `1.0` closeness!",
+      "explanation_incorrect": {
+        "B": "Isolated pairs are non-empty components.",
+        "C": "BFS terminates cleanly via the `visited` set.",
+        "D": "The issue is mathematical definition across unreachable pairs, not Python arithmetic."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-05-network-centrality-and-community-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q022",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "What does `osint-graph --edge-type repost` produce compared to running without `--edge-type` on a dataset containing critical fact-check replies?",
+      "choices": {
+        "A": "It isolates pure distribution/amplification paths while excluding reply interactions that often represent debate or rebuttal.",
+        "B": "It merges all communities into 1 block.",
+        "C": "It sorts nodes alphabetically instead of by PageRank.",
+        "D": "It converts timestamps into local browser time."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Separating amplification edges (`repost`) from conversational debate (`reply`) prevents misattributing fact-checkers to the rumored community (`LAB-06-01`).",
+      "explanation_incorrect": {
+        "B": "Filtering cross-community replies often *increases* clean modular cluster separation.",
+        "C": "PageRank ranking continues normally over the filtered subgraph.",
+        "D": "Graph edge filtering touches topology only."
+      },
+      "lesson_references": ["06-social-media-intelligence/labs/lab-06-01-social-network-graph-analysis/README.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q023",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Why does `osint-narrative` strip `https://...` URLs cleanly before tokenizing terms, while retaining hashtags `#GridAudit2026`?",
+      "choices": {
+        "A": "Random URL path hashes/shorteners add noisy unique tokens to vocabularies, while hashtags explicitly label shared narrative framing.",
+        "B": "JSON forbids slashes in UTF-8.",
+        "C": "Shortened URLs cannot be hashed.",
+        "D": "TF-IDF crashes on `.example` strings."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "URL strings split into meaningless fragments (`https`, `t`, `co`, `x9k2`) unless parsed in dedicated domain-extraction columns.",
+      "explanation_incorrect": {
+        "B": "JSON handles slashes natively.",
+        "C": "Strings hash normally.",
+        "D": "Tokens containing dots work unless regex splits them intentionally."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-07-hashtag-topic-and-narrative-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q024",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "What is the key caveat when querying a single federated Mastodon instance API (`/api/v1/timelines/tag/...`) during a multi-region event?",
+      "choices": {
+        "A": "An unauthenticated instance API returns only posts federated to *that server* (omitting local-only posts and unfederated/blocked instances), creating server-perspective sampling bias.",
+        "B": "ActivityPub encrypts hashtags with PGP.",
+        "C": "Mastodon returns binary Parquet blobs.",
+        "D": "Public tag timelines delete posts older than 60 seconds."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Federation visibility depends on instance relay peers and blocklists—never treat one server's tag timeline as the global fediverse.",
+      "explanation_incorrect": {
+        "B": "Public posts and hashtags are unencrypted JSON.",
+        "C": "Mastodon REST APIs return JSON arrays.",
+        "D": "Tag timelines remain paginated across archival history."
+      },
+      "lesson_references": ["06-social-media-intelligence/tools/platform-public-apis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q025",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "In `c2patool`, what does a `validation_state: 'Invalid'` signature failure indicate vs `No claim found`?",
+      "choices": {
+        "A": "`Invalid` proves a C2PA manifest was attached and later tampered with / hash-broken, whereas `No claim found` merely means metadata is absent or stripped.",
+        "B": "Both mean confirmed AI forgery.",
+        "C": "`Invalid` means the camera lens was dirty.",
+        "D": "`No claim found` fails SHA-256 checksum verification."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "A broken cryptographic assertion shows mismatch against signed pixel hashes, whereas missing manifests reflect stripping or uncertified capture devices.",
+      "explanation_incorrect": {
+        "B": "Missing claims cannot establish tampering.",
+        "C": "Digital manifests verify byte integrity, not optical focus.",
+        "D": "There is no embedded signature to fail when no manifest exists."
+      },
+      "lesson_references": ["06-social-media-intelligence/tools/c2pa-tools.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q026",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Account `northwind_transit_desk` ranks `#1` in betweenness centrality across `synthetic-social-small` because commuters repost its updates AND it replied directly to debunk a `#GridAudit2026` rumor. What does its high betweenness show?",
+      "choices": {
+        "A": "It acts as a cross-cluster informational bridge (`journalist/fact-checker`), NOT leader or member of the rumor coordination ring.",
+        "B": "It is the confirmed ringleader of the `#GridAudit2026` botnet.",
+        "C": "Its account was registered yesterday.",
+        "D": "Its posts must be removed for spam."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Journalists and debunkers who reply to rumors while serving broad audiences naturally occupy top-betweenness bridge positions (`06-05`, `LAB-06-01`).",
+      "explanation_incorrect": {
+        "B": "Rebuttal edges (`edge_type=reply`) are the opposite of operational coordination.",
+        "C": "Its `created_utc` history spans years (`1850 days`).",
+        "D": "Fact-checking bridges perform legitimate reporting."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-05-network-centrality-and-community-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q027",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "At `22:00 UTC`, 18 accounts spike (`z = 4.1`) posting `#TransitUpdate`. Inspecting account metadata shows creation dates spanning `2017–2025`, varied phrasing (`en`, `es`, `fr`), and real shuttle sightings following a confirmed signal fault. How do you classify this burst?",
+      "choices": {
+        "A": "Likely organic breaking-event synchronization driven by a real transit delay (`LAB-06-04`), despite exceeding `z >= 2.5`.",
+        "B": "Coordinated foreign botnet solely because `z = 4.1`.",
+        "C": "Spanish/French posts prove compromised accounts.",
+        "D": "Zero-bin padding bug."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Multi-year account diversity, linguistic variance, and alignment with a verified external catalyst explain the high z-score burst cleanly.",
+      "explanation_incorrect": {
+        "B": "Z-scores detect temporal density, not authenticity or deceit.",
+        "C": "Multilingual commuters naturally post in multiple local languages.",
+        "D": "Burst metrics reflect genuine synchronized user reports."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-10-coordinated-inauthentic-behavior.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q028",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Twelve accounts created within 36 hours of each other post exact 2-template variations of `#GridAudit2026` inside repeating 45-second intervals while only boosting each other. What key analytical limitation remains even after documenting this convergence?",
+      "choices": {
+        "A": "Public telemetry proves coordinated behavioral amplification (`Moderate–High Confidence`), yet cannot identify the physical operator behind the accounts without infrastructure links or non-public platform logs.",
+        "B": "Twelve accounts is mathematically too small for PageRank.",
+        "C": "Template cosine > 0.90 is illegal to compute.",
+        "D": "There are zero limitations; exact personal identity is proven."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Epistemic honesty separates observed coordination patterns from hidden operator attribution unless external domains/wallets/identities bridge the gap (`06-10`).",
+      "explanation_incorrect": {
+        "B": "PageRank works cleanly on graphs of any size >= 2.",
+        "C": "Text similarity metrics are standard analytical methods.",
+        "D": "Overclaiming real-world identity from public timing creates attribution errors."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-10-coordinated-inauthentic-behavior.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q029",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A viral claim `'River Bridge collapsed!'` circulates across 40 accounts sharing an attached maintenance photograph. Backward provenance checks trace all 40 shares to `POST-0000001` (`N = 1`), and the photo SHA-256 matches municipal bulletin `MUNI-2019-RB-07` while live sensors read `OPEN`. What disinformation type occurred?",
+      "choices": {
+        "A": "Miscaptioned authentic archival media ('cheapfake') amplified through circular reporting (`LAB-06-05`).",
+        "B": "Zero-day AI video synthesis.",
+        "C": "C2PA certificate rollover.",
+        "D": "Authenticated multi-witness emergency reporting."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Genuine 2019 maintenance photography reused out-of-context in 2026 fools witnesses until checked chronologically against archives and live telemetry.",
+      "explanation_incorrect": {
+        "B": "Matching a 2019 municipal archive SHA-256 rules out 2026 AI generation.",
+        "C": "Certificate expiry does not explain mislabeled 2019 crisis photos.",
+        "D": "All 40 reposts trace to a single falsified `N = 1` source."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-11-disinformation-and-source-verification.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q030",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An automated dashboard flags an official city emergency alert feed as '100% Bot' because it posts every 15 minutes (`:00, :15, :30, :45`) 24 hours/day. Why should this alert NOT trigger a CIB escalation?",
+      "choices": {
+        "A": "Benign disclosed RSS/API utility bots legitimately publish automated municipal telemetry on clockwork 24/7 schedules with transparent organizational disclosure.",
+        "B": "Bots only post on Tuesdays.",
+        "C": "Clockwork intervals mean a human typed manually.",
+        "D": "City alerts cannot use RSS."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Automation without deception serves critical civic public-interest roles; check account disclosure and deceptive identity criteria (`06-09`).",
+      "explanation_incorrect": {
+        "B": "Bot schedules vary freely by configuration.",
+        "C": "Exact 900-second cadences reflect cron/RSS scripts, which are legitimate when transparently operated.",
+        "D": "Transit and weather agencies routinely bridge official RSS alerts."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-09-account-authenticity-and-bot-indicators.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q031",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Twenty citizens share exact word-for-word identical text (`cosine = 0.99`): `'I urge Northwind Transit to fund Station 4 accessibility! https://civic.example/petition?share=1'`. Before inferring astroturfing, what alternative hypothesis must you check?",
+      "choices": {
+        "A": "Whether `civic.example/petition` provides a pre-populated 'Click to Share' web button auto-generating identical boilerplate text for real human supporters.",
+        "B": "Whether UTC clocks drifted by 12 hours.",
+        "C": "Whether SHA-1 truncated the URL.",
+        "D": "Whether cosine similarity handles uppercase letters."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Click-to-share buttons organically produce near-1.0 cosine clusters across genuinely independent citizens (`06-07`); inspect account diversity and disclosure next.",
+      "explanation_incorrect": {
+        "B": "Identical boilerplate phrasing stems from UI sharing templates, not timezone offsets.",
+        "C": "URL parameters (`?share=1`) directly hint at web share widgets.",
+        "D": "TF-IDF folds case cleanly."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-07-hashtag-topic-and-narrative-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q032",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "During a fast-moving rumor investigation, you capture live public social JSON payloads, wait 3 weeks, and notice half the early inflammatory posts have returned `404 Not Found`. Why was preserving raw JSON + SHA-256 at `t_initial` indispensable?",
+      "choices": {
+        "A": "Post-hoc collection suffers survivorship bias after user deletions or moderator bans; initial snapshots + manifests prove exactly what appeared publicly at collection time.",
+        "B": "404 responses restore deleted images via CDN cache.",
+        "C": "Hashing prevents users from deleting posts.",
+        "D": "JSON turns 404 responses into GraphML automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Ephemeral social content disappears swiftly; immediate local capture with SHA-256 integrity protects evidentiary provenance (`06-03`).",
+      "explanation_incorrect": {
+        "B": "CDNs purge deleted content unpredictably.",
+        "C": "Local hashing records immutable proof of your collected copy without locking remote platforms.",
+        "D": "Formatting requires explicit parsers."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-03-public-content-collection-methodology.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q033",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A non-native English witness posts an urgent report that a commercial 'AI-Text Detector' scores as `'91% Likely AI-Generated'`. How should an investigative editor treat that detector score?",
+      "choices": {
+        "A": "As non-probative weak telemetry—commercial perplexity detectors exhibit high false-positive rates on formal, concise, and ESL human writing (`06-12`); verify facts independently.",
+        "B": "Reject the witness testimony immediately as a confirmed chatbot.",
+        "C": "Cite '91% confidence' in your published intelligence brief.",
+        "D": "Assume VADER confirmed AI authorship."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Independent factual/chronological verification takes precedence over statistically brittle black-box AI-text classifiers.",
+      "explanation_incorrect": {
+        "B": "Falsely accusing non-native human witnesses based on perplexity heuristics harms real reporting.",
+        "C": "Model raw scores are not calibrated evidentiary confidence.",
+        "D": "VADER measures sentiment tone, not human vs LLM authorship."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-12-ai-generated-content-and-provenance.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q034",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Analyzing security tweets via VADER produces an `88% Negative` summary during a week when defenders successfully released rapid security patches preventing exploitation. What caused that negative skew?",
+      "choices": {
+        "A": "Domain vocabulary bias—standard cybersecurity nouns/verbs (`vulnerability`, `attack`, `breach`, `critical`) carry negative lexicon polarity even in positive remediation updates.",
+        "B": "SQLite rounded floats downward.",
+        "C": "Patch numbers count as negative integers.",
+        "D": "URLs always score `-0.9`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "General social lexicons penalize security terminology regardless of whether the news reports successful mitigation or active harm (`06-08`).",
+      "explanation_incorrect": {
+        "B": "Precision storage does not flip sentiment sign.",
+        "C": "Lexicon scorers ignore numeric version strings.",
+        "D": "Stripped URLs carry zero lexicon polarity."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-08-sentiment-analysis-and-language-processing.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q035",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A research task asks you to map discussion around a local transit failure, and 4 accounts happen to have digits (`citizen_0482`) and default grey icons while posting normal commuter updates over 3 years. What mistake must you avoid?",
+      "choices": {
+        "A": "Falsely accusing ordinary privacy-conscious real users of being fake bots simply from default avatars or numeric handle suffixes (`06-09`).",
+        "B": "Normalizing their UTC timestamps.",
+        "C": "Counting them in `node_count`.",
+        "D": "Checking hashtag frequency."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Default avatars and auto-numbered handles occur routinely among real low-customization users and carry near-zero deception value alone.",
+      "explanation_incorrect": {
+        "B": "UTC normalization is standard hygienic data prep.",
+        "C": "Valid public posts belong in cohort summaries accurately.",
+        "D": "Aggregate hashtag frequency is normal passive analysis."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-09-account-authenticity-and-bot-indicators.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q036",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "While examining customer complaints in a dataset where `30%` of posts are written in Spanish (`es`), your English sentiment pipeline outputs `Neutral (0.0)` for every Spanish post (`'Demora grave en estacion!'`). What corrective step is required?",
+      "choices": {
+        "A": "Segment by detected language (`lang`) so non-English posts emit `unsupported_language` or route to language-specific pipelines instead of polluting English `neutral` buckets.",
+        "B": "Count every `0.0` row as 'Customers feel satisfied'.",
+        "C": "Remove Spanish letters using ASCII encoding.",
+        "D": "Double PageRank damping."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Mixing unscored foreign-language `0.0` defaults into `neutral` systematically misrepresents sentiment across multilingual populations (`LAB-06-03`).",
+      "explanation_incorrect": {
+        "B": "Zero score on unseen vocabulary indicates missing dictionary coverage, not satisfaction.",
+        "C": "Stripping accents destroys language fidelity without enabling English matching.",
+        "D": "Graph centrality does not translate text."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-08-sentiment-analysis-and-language-processing.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q037",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Your `osint-temporal` check flags `03:00–05:00 UTC` quiet hours vs `13:00–17:00 UTC` peak hours on a regional public account claiming to reside in Tokyo (`UTC+9`). Should you immediately treat `13:00–17:00 UTC` as timezone proof?",
+      "choices": {
+        "A": "Treat diurnal shifts cautiously—check local sleep correspondence (`13:00Z = 22:00 JST` late evening, `03:00Z = 12:00 JST` midday—which actually *fits* evening commuters or contradicts daytime claims) plus shift teams and scheduled queues.",
+        "B": "Yes—UTC directly maps every account to London.",
+        "C": "No—UTC clocks change during summer in Tokyo.",
+        "D": "Timestamps prove hardware MAC addresses."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Timezone hypotheses must explicitly compute local wall-clock conversions AND evaluate shift schedules or social-media queuing tools.",
+      "explanation_incorrect": {
+        "B": "UTC is merely the common comparison reference frame, not the user's location.",
+        "C": "Japan observes JST (`UTC+9`) year-round without DST.",
+        "D": "Public post timestamps contain zero MAC layer metadata."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-06-temporal-analysis-and-activity-patterns.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q038",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A client asks you to quantify total negative backlash to a new civic policy using a free keyword stream that omits negative replies and caps output at 500 recent posts. Which chart title upholds analytical integrity?",
+      "choices": {
+        "A": "Disclose explicitly: 'Observed Sample of 500 Recent Public Posts Matching Keyword X (Non-Representative / Subject to API Caps & Lexicon Error)'",
+        "B": "'Verified National Public Opinion Poll Result'",
+        "C": "'100% Census of Citizen Sentiment'",
+        "D": "'Confirmed Bot Consensus Score'"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Communicating exact sample boundaries prevents executives from making broad policy decisions on biased, rate-capped social snapshots (`06-01`, `06-13`).",
+      "explanation_incorrect": {
+        "B": "Keyword social streams are never calibrated national opinion polls.",
+        "C": "500 capped posts is not a census.",
+        "D": "API keyword pulls conflate organic and automated traffic."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-13-professional-socmint-investigation-workflow.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q039",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Two investigative workflows compare Gephi and Matplotlib on `Module 06` outputs. When should you avoid Matplotlib/Gephi Y-axis defaults that start bar charts at `y = 480` instead of `y = 0`?",
+      "choices": {
+        "A": "When plotting post volume bars over time—truncated non-zero Y-axes make a trivial `485 -> 510` fluctuation look like a 600% crisis explosion (`tool guide`).",
+        "B": "When exporting `.graphml` XML trees.",
+        "C": "When hashing SHA-256 checksums.",
+        "D": "When running Brandes shortest paths."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Charting integrity requires zero-anchored volume bar heights and clear UTC labels (`matplotlib.md`).",
+      "explanation_incorrect": {
+        "B": "GraphML is topological XML without Y-axis bar plots.",
+        "C": "Hashing does not generate charts.",
+        "D": "Brandes operates on unweighted/weighted hop counts."
+      },
+      "lesson_references": ["06-social-media-intelligence/tools/matplotlib.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q040",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Why does OSINT-ATLAS forbid building a 'mock bot-swam script to test how fast Twitter/Mastodon bans accounts' inside training modules?",
+      "choices": {
+        "A": "Deploying automated inauthentic personas on real platforms causes real ecosystem harm, breaches terms of service, and is unnecessary when offline synthetic generators (`osint-soc-gen`) teach detection safely.",
+        "B": "Python cannot schedule loops faster than 1 Hz.",
+        "C": "Fake accounts break local UTF-8 CSV readers.",
+        "D": "JSON forbids `account_id` strings."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Defensive SOCMINT teaches observation, verification, and synthesis safely via offline models—never deploying deceptive accounts or harassment automation.",
+      "explanation_incorrect": {
+        "B": "Technical constraints are irrelevant; ethics and platform harm prohibitions govern scope.",
+        "C": "Formatting has nothing to do with platform abuse rules.",
+        "D": "JSON accepts arbitrary strings cleanly."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-01-socmint-fundamentals-and-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q041",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "In the 5-node bridge graph (`u1-A`, `u2-A`, `u1-u2`, `A-B`, `B-C`), why does `A` obtain higher unnormalized betweenness (`4.0`) than `B` (`3.0`) while `B` mediates all paths touching `C`?",
+      "choices": {
+        "A": "`A` lies on 4 distinct shortest paths `(u1,B), (u1,C), (u2,B), (u2,C)`, whereas `B` mediates 3 paths `(u1,C), (u2,C), (A,C)`—demonstrating why exact Brandes counting beats visual intuition!",
+        "B": "`A` has out-degree 0.",
+        "C": "Because `u1` and `u2` are disconnected.",
+        "D": "Betweenness ignores paths of length 3."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Exact pair enumeration verifies `C_B(A) = 4.0` vs `C_B(B) = 3.0`, reinforcing manual graph math verification (`06-05`).",
+      "explanation_incorrect": {
+        "B": "`A` has degree 3 in that undirected triangle-tail example.",
+        "C": "`u1` and `u2` connect directly to each other and to `A`.",
+        "D": "Betweenness sums shortest paths of every length across all reachable pairs."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-05-network-centrality-and-community-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q042",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "A 60-minute `osint-temporal` scan reports `burst_bins = 0` (`z < 2.5`), yet switching strictly to `--bin-minutes 15` reveals three sharp spikes reaching `z = 4.8`! What caused this difference?",
+      "choices": {
+        "A": "A tight 45-second coordinated burst firing inside one quarter-hour gets diluted by 45 quiet minutes inside a coarse 60-minute bin—multi-resolution windowing exposes micro-bursts.",
+        "B": "60-minute mode drops half the JSON records.",
+        "C": "`15`-minute bins multiply timestamps by 4.",
+        "D": "Standard deviation doubles when bin width shrinks."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Coarse binning washes out intense short-lived bursts against idle surrounding minutes (`LAB-06-02`), making multi-scale window inspection vital.",
+      "explanation_incorrect": {
+        "B": "All posts are counted across all resolutions.",
+        "C": "Timestamps remain unchanged; only floor aggregation boundaries narrow.",
+        "D": "Narrow empty quiet bins actually reduce per-bin mean while raising peak contrast."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-06-temporal-analysis-and-activity-patterns.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q043",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "An `osint-graph` analysis yields `modularity_q = 0.57` with `community_count = 4`. However, manually inspecting Community 2 shows half the nodes never posted the same hashtag and were only grouped because an algorithm resolution heuristic merged small adjacent pairs. What should you do?",
+      "choices": {
+        "A": "Validate community membership semantically (`shared narratives, hashtags, domains`) rather than assuming every algorithmic community ID represents an active ideological coalition.",
+        "B": "Report '4 Confirmed Secret Factions' in the executive summary.",
+        "C": "Delete `edges.json` rows outside Community 0.",
+        "D": "Force modularity Q = 1.0 manually."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Community detection (`modularity`, `label propagation`) suffers resolution limits and partition variance; semantic verification confirms real cohesion (`06-05`).",
+      "explanation_incorrect": {
+        "B": "Over-interpreting stochastic modularity splits creates false organizational labels.",
+        "C": "Dropping edges biases global graph statistics.",
+        "D": "Modularity is an observed measurement bound cleanly by edge structure."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-05-network-centrality-and-community-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q044",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "Compare two hashtags in `LAB-06-04`: Tag X has `account_creation_span_days = 1.4` and `text_diversity_ratio = 0.04`, while Tag Y has `account_creation_span_days = 2050.0` and `text_diversity_ratio = 0.42`. Both fired synchronous 60-second bursts. What is the defensible synthesis?",
+      "choices": {
+        "A": "Tag X shows multi-axis convergence (`batch-created cohort + near-identical copypasta + burst`), whereas Tag Y matches organic synchronized response by seasoned accounts.",
+        "B": "Tag Y is more suspicious because diversity > 0.40 indicates GPT paraphrasing.",
+        "C": "Tag X is proven innocent because diversity < 0.05.",
+        "D": "Both hashtags must belong to one operator."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Triangulating creation-cohort anomalies alongside low phrasing diversity and burst synchronization cleanly isolates suspicious convergence without flagging Tag Y commuters.",
+      "explanation_incorrect": {
+        "B": "Multi-year natural diversity argues against simple copy-paste bots (though AI paraphrasing still requires narrative/provenance checks!).",
+        "C": "Near-zero phrasing diversity across synchronous brand-new accounts indicates scripted amplification, not organic diversity.",
+        "D": "Converging and diverging indicators sharply separate X and Y."
+      },
+      "lesson_references": ["06-social-media-intelligence/labs/lab-06-04-coordinated-activity-assessment/README.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q045",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "In `osint-narrative`, why does clustering documents via an inverted index over each post's top-4 weighted TF-IDF terms beat naive pairwise `N x N` cosine loops across 10,000+ posts?",
+      "choices": {
+        "A": "High-cosine pairs (`>= 0.85`) nearly always share top discriminative TF-IDF terms; inverted posting lookups cut `50M` comparisons down to small candidate sets cleanly on 4–8 GB RAM.",
+        "B": "Inverted indexes compute Levenshtein edit distance automatically.",
+        "C": "Cosine similarity requires quadratic space without an inverted index.",
+        "D": "Top-4 terms replace the need to normalize vectors."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Inverted-posting blocking plays the exact same scalability role in text template deduplication (`O(N * bucket)`) as blocking keys play in entity resolution!",
+      "explanation_incorrect": {
+        "B": "Inverted lists index tokens/bigrams for cosine dot products, not character edits.",
+        "C": "Pairwise scanning needs $O(N^2)$ *time*; space can remain $O(N)$ sparse vectors.",
+        "D": "L2 vector normalization remains essential to make lengths invariant."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-07-hashtag-topic-and-narrative-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q046",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "Suppose an operator upgrades a coordinated campaign from literal copypasta (`cosine = 0.96`) to LLM-paraphrased variants on every post (`cosine = 0.35`). Which non-textual indicators still surface the coordination?",
+      "choices": {
+        "A": "Shared creation cohorts, sub-60s temporal burst alignment, closed-loop internal repost reciprocity, and common landing-domain/tracker reuse (`06-10`, `06-12`).",
+        "B": "Character-count equality alone.",
+        "C": "Deleting TF-IDF stopwords.",
+        "D": "Running VADER on English hashtags."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "LLM paraphrasing defeats pure string cosine matching, making multi-modal convergence across Actor cohorts, Timing locks, Graph reciprocity, and Infrastructure links decisive.",
+      "explanation_incorrect": {
+        "B": "Paraphrased posts naturally vary in character length.",
+        "C": "Stopword tweaks cannot overcome full lexical rewrites.",
+        "D": "Sentiment lexicons cannot measure underlying coordination."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-10-coordinated-inauthentic-behavior.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q047",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "Reviewing `osint-temporal` output: `baseline_mean = 13.8`, `baseline_std = 28.4`, `max_bin_count = 160` (`z = 5.15`). Why can `baseline_std` grow so large (`> 2x` mean) in social datasets, masking smaller secondary spikes?",
+      "choices": {
+        "A": "Extreme viral spikes inflate parametric `mean` and `std` heavily; pairing z-scores with robust **Median + MAD** thresholds prevents giant spikes from blinding medium bursts.",
+        "B": "UTC conversion inverted negative numbers.",
+        "C": "Python's `pstdev` doubles variance above 1,000 posts.",
+        "D": "Timestamps lacked milliseconds."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Heavy-tailed social spikes violate normality assumptions, motivating median-based robust statistics alongside standard z-scores (`06-06`).",
+      "explanation_incorrect": {
+        "B": "Counts per bin are always >= 0.",
+        "C": "`statistics.pstdev` calculates exact population standard deviation.",
+        "D": "Millisecond precision does not affect 60-min count variance."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-06-temporal-analysis-and-activity-patterns.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q048",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "In `score_lexicon_sentiment`, why did `'The audit is not great today'` correctly return `negative`, whereas naive positive-word counting would fail?",
+      "choices": {
+        "A": "A preceding negation window tracks `'not'` and inverts the polarity of `'great'` cleanly.",
+        "B": "'Audit' has a `-5.0` score.",
+        "C": "TF-IDF dropped 'great'.",
+        "D": "Bigram hashing removed 'not'."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Retaining negation particles and inverting adjacent lexical valence prevents false positive classification of negated praise.",
+      "explanation_incorrect": {
+        "B": "'Audit' is neutral outside the lexicon.",
+        "C": "Sentiment operates on sequentially ordered words, not filtered TF-IDF bags.",
+        "D": "Negation preservation explicitly keeps 'not'."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-08-sentiment-analysis-and-language-processing.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q049",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "Examine a `verification-verdict.json` from `LAB-06-05`: 35 viral accounts posted identical panic claims, `origin_chain` ends at `POST-0000001`, `independent_witness_count = 1`, and the image SHA-256 matches a `2019` municipal bulletin. Which confidence and action apply?",
+      "choices": {
+        "A": "High Confidence falsification of the current bridge-collapse claim (circular reporting + miscaptioned 2019 photo); recommend transparent public correction citing the 2019 bulletin and live status.",
+        "B": "Low Confidence because 35 accounts outvote 1 municipal sensor.",
+        "C": "Inconclusive until Gephi renders ForceAtlas2.",
+        "D": "Moderate Confidence the bridge collapsed both in 2019 and 2026."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Falsifying evidence via exact archival SHA-256 provenance plus live telemetry settles factual validity decisively regardless of viral echo counts.",
+      "explanation_incorrect": {
+        "B": "All 35 shares collapse to one secondary/origin trace (`N = 1`), carrying zero independent weight.",
+        "C": "Force-directed visual layouts cannot verify image dates.",
+        "D": "The 2019 bulletin documents scheduled maintenance, not a collapse."
+      },
+      "lesson_references": ["06-social-media-intelligence/case-studies/cs-06-01-public-narrative-verification.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M06-Q050",
+      "module": "06",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "analysis",
+      "question": "Which quality-gate sequence best prevents false accusations in an end-to-end SOCMINT pipeline before publishing an advisory?",
+      "choices": {
+        "A": "Normalize UTC -> preserve typed directed edges -> triangulate graph + timing + cohort + text -> test organic alternatives & sarcasm -> verify `t_0` provenance -> redact bystanders & report calibrated uncertainty.",
+        "B": "Run VADER + PageRank -> label top-10 accounts malicious -> export ForceAtlas2 screenshot -> publish directly.",
+        "C": "Run an AI-text detector -> block all `< 30 day` accounts -> delete raw JSON.",
+        "D": "Query private user profiles via borrowed cookies -> paste results into a public chatbot."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Every technical step supports—rather than replaces—structured verification, alternative-hypothesis testing, evidence integrity, and data minimization (`06-13`).",
+      "explanation_incorrect": {
+        "B": "Top PageRank nodes are often legitimate news desks or bridges (`06-05`).",
+        "C": "Deleting raw JSON destroys chain of custody, and age/AI heuristics yield severe FPs.",
+        "D": "Authenticated scraping evasion and external LLM uploads breach core OSINT-ATLAS ethics."
+      },
+      "lesson_references": ["06-social-media-intelligence/lessons/06-13-professional-socmint-investigation-workflow.md"],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

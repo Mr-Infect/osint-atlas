@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DS-M08-INFRA",
+  "collector": "osint-atlas-analyst",
+  "generated_at_utc": "2026-12-18T02:35:34.977549+00:00",
+  "evidence_root": "datasets",
+  "file_count": 19,
+  "files": [
+    {
+      "path": "data-dictionary.md",
+      "algorithm": "sha256",
+      "digest": "4bfa92dd24c305a7de534ddbfa31e822d43cd9b4bc9f45a9c832ac802e22e81e",
+      "size_bytes": 2135,
+      "hashed_at_utc": "2026-12-18T02:35:34.977177+00:00"
+    },
+    {
+      "path": "generate_infra_datasets.py",
+      "algorithm": "sha256",
+      "digest": "d42dee8880efbcaed905088c7d9e615f2e8f873edf01c733454c84a069a2477f",
+      "size_bytes": 21808,
+      "hashed_at_utc": "2026-12-18T02:35:34.977248+00:00"
+    },
+    {
+      "path": "schema.json",
+      "algorithm": "sha256",
+      "digest": "f853823051679c627d2ffb0cabf4ea951561e318d397b00a166df519dc70bc03",
+      "size_bytes": 1076,
+      "hashed_at_utc": "2026-12-18T02:35:34.977274+00:00"
+    },
+    {
+      "path": "synthetic_certs/ca_chain.pem",
+      "algorithm": "sha256",
+      "digest": "22af72e608eb077d917953f668ff0b6daa8a4e4683002de16aa5b73aafc5be56",
+      "size_bytes": 2465,
+      "hashed_at_utc": "2026-12-18T02:35:34.977293+00:00"
+    },
+    {
+      "path": "synthetic_certs/intermediate_ca.pem",
+      "algorithm": "sha256",
+      "digest": "45cb0f9bf871034ad97bfef153d477f55d8d89a98440af556f366e4fa7ae965b",
+      "size_bytes": 1249,
+      "hashed_at_utc": "2026-12-18T02:35:34.977312+00:00"
+    },
+    {
+      "path": "synthetic_certs/leaf_multitenant_cdn.pem",
+      "algorithm": "sha256",
+      "digest": "6d08a474d7a2e91707a20c165c1ac58ff6e40ab413eccc6271b60273cf84b18c",
+      "size_bytes": 1350,
+      "hashed_at_utc": "2026-12-18T02:35:34.977331+00:00"
+    },
+    {
+      "path": "synthetic_certs/leaf_portal.pem",
+      "algorithm": "sha256",
+      "digest": "04a3b9dca21399a18243ff50b1112f3908af9a494ffa9ad0974c846a4ff2aaa7",
+      "size_bytes": 1310,
+      "hashed_at_utc": "2026-12-18T02:35:34.977347+00:00"
+    },
+    {
+      "path": "synthetic_certs/root_ca.pem",
+      "algorithm": "sha256",
+      "digest": "e0e975b20ddaa360b336da93f51f32e710945075562402b52c7ddf84a5273c5f",
+      "size_bytes": 1216,
+      "hashed_at_utc": "2026-12-18T02:35:34.977362+00:00"
+    },
+    {
+      "path": "synthetic_emails/legitimate_forwarded.eml",
+      "algorithm": "sha256",
+      "digest": "f1729fada1c23ef4e72562ee1cd9ddc04204c637c39f401a5987ab24f2c9c0c4",
+      "size_bytes": 1023,
+      "hashed_at_utc": "2026-12-18T02:35:34.977378+00:00"
+    },
+    {
+      "path": "synthetic_emails/notice_impersonation.eml",
+      "algorithm": "sha256",
+      "digest": "85328148801da92590e76623f5f102d46c7067395c31af1c448b29567f56ca17",
+      "size_bytes": 1076,
+      "hashed_at_utc": "2026-12-18T02:35:34.977395+00:00"
+    },
+    {
+      "path": "synthetic_infra/bgp_routes.json",
+      "algorithm": "sha256",
+      "digest": "3c6e80870fc0be364337af2467d349d10c6bd2d7a8c7e3cb0fa5739f9517de21",
+      "size_bytes": 697,
+      "hashed_at_utc": "2026-12-18T02:35:34.977410+00:00"
+    },
+    {
+      "path": "synthetic_infra/cloud_inventory.json",
+      "algorithm": "sha256",
+      "digest": "3f3c52b25b3fc605c132a267a5958dccca6d445f3dc501f6a425ff7cd7f2616b",
+      "size_bytes": 1302,
+      "hashed_at_utc": "2026-12-18T02:35:34.977429+00:00"
+    },
+    {
+      "path": "synthetic_infra/ct_logs.json",
+      "algorithm": "sha256",
+      "digest": "3ea799a29a8f0414a514d126f50c40c17d62651c59a7dc186aab95525df3d1c8",
+      "size_bytes": 1035,
+      "hashed_at_utc": "2026-12-18T02:35:34.977445+00:00"
+    },
+    {
+      "path": "synthetic_infra/dns_records.json",
+      "algorithm": "sha256",
+      "digest": "614408404ab8324ccadf96bc812b41face96c6b4e5b17d1c2f8638e00ac07e1a",
+      "size_bytes": 2154,
+      "hashed_at_utc": "2026-12-18T02:35:34.977463+00:00"
+    },
+    {
+      "path": "synthetic_infra/historical_dns.json",
+      "algorithm": "sha256",
+      "digest": "feae4309f25116117c3143e8d94086487c22ff8e7dbd301408de35beaf81be1e",
+      "size_bytes": 770,
+      "hashed_at_utc": "2026-12-18T02:35:34.977479+00:00"
+    },
+    {
+      "path": "synthetic_infra/http_responses.json",
+      "algorithm": "sha256",
+      "digest": "6be484e3e0b1c1e5eb5bc3069720da6413cffc740969e97832efa6409aabed05",
+      "size_bytes": 393,
+      "hashed_at_utc": "2026-12-18T02:35:34.977494+00:00"
+    },
+    {
+      "path": "synthetic_infra/rdap_records.json",
+      "algorithm": "sha256",
+      "digest": "6129550331f3eb648d724b1dfaa0a75f7f366e867b92509706ebe5163aef3328",
+      "size_bytes": 2018,
+      "hashed_at_utc": "2026-12-18T02:35:34.977510+00:00"
+    },
+    {
+      "path": "synthetic_infra/rir_ip_rdap.json",
+      "algorithm": "sha256",
+      "digest": "1bc87f217f9ca938ddb648d8bd08a3bbd34b34c3e79edaefdde6c42262c31ff3",
+      "size_bytes": 1546,
+      "hashed_at_utc": "2026-12-18T02:35:34.977525+00:00"
+    },
+    {
+      "path": "synthetic_infra/rpki_roas.json",
+      "algorithm": "sha256",
+      "digest": "c634d62234c7ec3a78554bdd16ac1c27c7d58090d9e3073c06dab6ad6b84641e",
+      "size_bytes": 113,
+      "hashed_at_utc": "2026-12-18T02:35:34.977540+00:00"
+    }
+  ]
+}

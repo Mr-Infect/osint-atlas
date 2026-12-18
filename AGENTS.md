@@ -1,0 +1,32 @@
+# AGENTS.md — Persistent Project Rules for OSINT-ATLAS
+
+## Project Identity
+OSINT-ATLAS is an independent, open-source, self-paced Open-Source Intelligence (OSINT) training, laboratory, tooling, and GIAC GOSI certification-preparation ecosystem.
+
+- **Original Educational Content License**: CC BY-SA 4.0 (`LICENSE-CONTENT`)
+- **Original Software License**: MIT (`LICENSE-CODE`)
+- **Independence**: OSINT-ATLAS is NOT affiliated with, endorsed by, or an official product of SANS Institute or GIAC. SANS SEC497 and GIAC GOSI names are referenced descriptively for curriculum alignment only.
+
+## Mandatory Session Startup Checklist
+At the beginning of every session:
+1. Read `AGENTS.md` and `PROGRESS.md`.
+2. Inspect `git status` and recent changes.
+3. Read `CURRICULUM_MAP.md` / `curriculum-map.json` to identify the next incomplete deliverable.
+4. Continue substantive implementation rather than regenerating existing material or writing redundant planning docs.
+
+## Non-Negotiable Quality & Safety Rules
+1. **No Fabrication**: Never invent URLs, references, tool outputs, research papers, or certification objectives. Clearly distinguish tested outputs from illustrative sample outputs.
+2. **Copyright & Exam Integrity**: Never reproduce proprietary SANS/GIAC books, slides, labs, or real/recalled exam questions. All content, labs, datasets, and assessments must be 100% original.
+3. **Ethical Boundaries**: Never provide workflows for stalking, doxxing private individuals, accessing private accounts, exploiting third-party systems, or collecting real leaked credentials. Use fictional identities, synthetic datasets, reserved domains (`example.com`, `example.org`, `*.test`), and documentation IP ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`, `2001:db8::/32`).
+4. **Offline-First Reproducibility**: Every lab must run on affordable hardware (4–8 GB RAM supported) and include offline fixtures so external API/network limits never break verification.
+5. **No Empty Placeholders**: Do not create empty Markdown files or meaningless placeholder directories. Every file created must contain usable material.
+6. **Code Standards**: Python >= 3.10, full type annotations, docstrings, `argparse` CLI help, input validation, structured logging, MIT license header or attribution, zero hardcoded secrets, `ruff` + `mypy` + `pytest` passing.
+7. **Evidence & Tool Honesty**: Label every documented command as `Read-only`, `Local processing`, `External network request`, or `Environment modification`. Explain tool limitations and when NOT to use a tool.
+8. **Coverage Honesty**: Calculate `CURRICULUM_MAP.md` and `curriculum-map.json` coverage strictly from verified deliverables on disk. Never fabricate 90% or 100% alignment scores.
+9. **Local Python Environment**: Always run tooling inside `.venv` (e.g., `.venv/bin/pytest`, `.venv/bin/ruff`, `.venv/bin/mypy`, `.venv/bin/mkdocs`). Never install system-wide packages.
+
+## Repository Layout Rules
+- Top-level modules: `00-course-orientation/` through `17-certification-preparation/`.
+- Each module contains only populated directories/files per the module standard (`README.md`, `LEARNING_OBJECTIVES.md`, `PREREQUISITES.md`, `STUDY_GUIDE.md`, `EXAM_ALIGNMENT.md`, `GLOSSARY.md`, `MODULE_REVIEW.md`, plus `lessons/`, `labs/`, `assessments/`, `assets/`, `references/`, `cheat-sheets/`, `methodologies/`, `tools/`, `commands/`, `scripts/`, `datasets/`, `case-studies/`, `solutions/` as populated).
+- Core Python package: `tools/osint_atlas/` with CLI entry points, tested via `tests/`.
+- Documentation site: `mkdocs.yml` pointing to `docs/` and curated module docs; `make docs` builds static site cleanly.

@@ -1,0 +1,17 @@
+{
+  "scenario": "Browser configured with TCP HTTP proxy 127.0.0.1:8080; WebRTC UDP enabled",
+  "ice_candidates": [
+    {
+      "candidate": "candidate:1 1 udp 2122260223 192.168.1.44 54120 typ host",
+      "type": "host",
+      "exposed_ip": "192.168.1.44",
+      "risk": "Exposes local LAN RFC1918 interface address"
+    },
+    {
+      "candidate": "candidate:2 1 udp 1686052607 198.51.100.25 61204 typ srflx raddr 192.168.1.44 rport 54120",
+      "type": "srflx",
+      "exposed_ip": "198.51.100.25",
+      "risk": "CRITICAL: STUN UDP bypasses TCP HTTP proxy and leaks real public WAN IP"
+    }
+  ]
+}

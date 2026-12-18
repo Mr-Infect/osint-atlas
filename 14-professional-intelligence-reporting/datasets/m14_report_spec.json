@@ -1,0 +1,22 @@
+{
+  "title": "Synthetic Incident Readiness Brief",
+  "case_id": "CASE-M14-01",
+  "tlp": "TLP:GREEN",
+  "bluf": "Uncorroborated claim traced cleanly to 2022 legacy archive.",
+  "primary_domain": "c2-mirror.test",
+  "findings": [
+    {
+      "id": "F-01",
+      "summary": "Legacy sample hash confirmed in archive baseline.",
+      "confidence": "high",
+      "likelihood": "almost_certain",
+      "evidence_ids": [
+        "EV-M14-01"
+      ],
+      "approved_by": "qa_lead"
+    }
+  ],
+  "gaps": [
+    "External forum private messaging remains unobservable."
+  ]
+}

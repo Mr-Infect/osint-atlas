@@ -1,0 +1,16 @@
+{
+  "extortion_verdict": "RECYCLED_2021_LEGACY_EXPOSURE_UNCONFIRMED_NET_NEW",
+  "pgp_authentic_verified": true,
+  "pgp_forged_rejected": true,
+  "suppressed_warninglist_items": [
+    "8.8.8.8",
+    "cdn-edge.test"
+  ],
+  "distinct_actor_clusters_expected": 2,
+  "coinjoin_breaks_expected": [
+    "tx_coinjoin_round"
+  ],
+  "vasp_boundary_expected": [
+    "VASP_Exch_1"
+  ]
+}

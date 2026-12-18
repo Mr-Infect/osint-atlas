@@ -1,0 +1,15 @@
+{
+  "circular_clusters_expected": [
+    "legacy_2021_post"
+  ],
+  "least_disproven_hypothesis": "H1",
+  "timeline_contradictions_expected": 1,
+  "sanctions_cleared_collisions_expected": 1,
+  "coinjoin_breaks_expected": [
+    "tx_cj_cap"
+  ],
+  "vasp_boundaries_expected": [
+    "VASP_Exch_Cap"
+  ],
+  "approved_report_tlp": "TLP:AMBER"
+}

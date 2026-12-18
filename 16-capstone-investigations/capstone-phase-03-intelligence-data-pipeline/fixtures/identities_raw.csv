@@ -1,0 +1,7 @@
+record_id,source_platform,full_name,username,email,phone_e164,organization,org_domain,city,birth_year,created_utc,notes
+ID-01,official_roster,Elena Lindqvist,e.lindqvist_kma,elena.lindqvist@kestrel-audit.example,+15550171010,Kestrel Meridian Audit,kestrel-audit.example,Zurich,1990,2019-03-14T00:00:00Z,Primary partner
+ID-02,public_code_forge,"Lindqvist, Elena",e_lindqvist_kma,elena.lindqvist+audit@kestrel-audit.example,,Kestrel Meridian Audit,kestrel-audit.example,Zurich,1990,2019-04-02T00:00:00Z,Links cleanly from official /org
+ID-01,official_roster,Elena Lindqvist,e.lindqvist_kma,elena.lindqvist@kestrel-audit.example,+15550171010,Kestrel Meridian Audit,kestrel-audit.example,Zurich,1990,2019-03-14T00:00:00Z,Exact duplicate export row
+ID-03,community_forge,Elena Lindqvist,e.lindqvist_kma,elena@nordic-foss.example,+447700900811,Nordic Civic FOSS,nordic-foss.example,Gothenburg,1973,2015-08-19T00:00:00Z,Deliberate collision false lead
+ID-04,procurement_portal,Elena Lindqvist,kestrel_tender_desk,procurement@tender-kestrel-audit.example,+15550199912,Kestrel Tender Support,tender-kestrel-audit.example,Zurich,1990,2026-12-13T00:00:00Z,Suspected impersonator lookalike domain
+ID-99,mailing_list_noise,Bystander Guest,guest99,unrelated.guest@example.org,,Independent Observer,example.org,Toronto,1984,2021-01-01T00:00:00Z,Out-of-scope bystander PII to redact

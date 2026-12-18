@@ -1,0 +1,7 @@
+{
+  "engine": "bing",
+  "results": [
+    {"url": "HTTPS://northstar-group.example:443/about/"},
+    {"url": "https://port-authority.gov.example/berth-schedule.csv"}
+  ]
+}

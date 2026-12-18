@@ -1,0 +1,20 @@
+{
+  "case_id": "CASE-2026-TM-01",
+  "target_org": "Meridian BioSupply (Fictional)",
+  "target_domain": "meridian-wholesale.example",
+  "confidential_deal": true,
+  "untrusted_pdf_attachments": true,
+  "expected_adversary_tier": 2,
+  "assets_at_risk": [
+    "Investigator identity and residential/corporate IP",
+    "Client organization M&A due-diligence intent",
+    "Host workstation integrity against PDF beacons/exploits",
+    "Collected evidence chain of custody"
+  ],
+  "exposure_channels": [
+    "Target HTTP access logs & Referer headers",
+    "Authoritative DNS lookup logs",
+    "PDF /OpenAction or external URI canary callbacks",
+    "Metadata inside outgoing client report"
+  ]
+}

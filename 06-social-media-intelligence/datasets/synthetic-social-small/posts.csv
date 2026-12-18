@@ -1,0 +1,1001 @@
+post_id,author_id,created_utc,text,hashtags,lang,reply_to_post_id,repost_of_post_id,ground_truth_label
+POST-0000001,ACCT-000002,2026-12-10T08:00:00Z,Unverified snapshot: River Bridge structural closure reported! #GridAudit2026,#GridAudit2026,en,,,disinfo_origin
+POST-0000002,ACCT-000003,2026-12-10T08:14:00Z,Reports circulating everywhere of River Bridge closure—see alert! #GridAudit2026,#GridAudit2026,en,,POST-0000001,circular_amplifier
+POST-0000003,ACCT-000001,2026-12-10T08:32:00Z,Fact check: photo is from 2019 maintenance; River Bridge is open today. #TransitUpdate,#TransitUpdate,en,POST-0000002,,fact_check_reply
+POST-0000004,ACCT-000002,2026-12-11T14:00:00Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000005,ACCT-000003,2026-12-11T14:00:21Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000006,ACCT-000004,2026-12-11T14:00:02Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000007,ACCT-000005,2026-12-11T14:00:00Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000008,ACCT-000006,2026-12-11T14:00:06Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000009,ACCT-000007,2026-12-11T14:00:08Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000010,ACCT-000008,2026-12-11T14:00:21Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000011,ACCT-000009,2026-12-11T14:00:07Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000012,ACCT-000010,2026-12-11T14:00:11Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000013,ACCT-000011,2026-12-11T14:00:36Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000014,ACCT-000012,2026-12-11T14:00:01Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000015,ACCT-000013,2026-12-11T14:00:41Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000016,ACCT-000002,2026-12-11T18:00:28Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000017,ACCT-000003,2026-12-11T18:00:30Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000018,ACCT-000004,2026-12-11T18:00:45Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000019,ACCT-000005,2026-12-11T18:00:00Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000020,ACCT-000006,2026-12-11T18:00:13Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000021,ACCT-000007,2026-12-11T18:00:02Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000022,ACCT-000008,2026-12-11T18:00:18Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000023,ACCT-000009,2026-12-11T18:00:08Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000024,ACCT-000010,2026-12-11T18:00:43Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000025,ACCT-000011,2026-12-11T18:00:05Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000026,ACCT-000012,2026-12-11T18:00:06Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000027,ACCT-000013,2026-12-11T18:00:43Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000028,ACCT-000002,2026-12-11T22:00:39Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000029,ACCT-000003,2026-12-11T22:00:31Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000030,ACCT-000004,2026-12-11T22:00:45Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000031,ACCT-000005,2026-12-11T22:00:44Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000032,ACCT-000006,2026-12-11T22:00:07Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000033,ACCT-000007,2026-12-11T22:00:44Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000034,ACCT-000008,2026-12-11T22:00:02Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000035,ACCT-000009,2026-12-11T22:00:33Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000036,ACCT-000010,2026-12-11T22:00:21Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000037,ACCT-000011,2026-12-11T22:00:18Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000038,ACCT-000012,2026-12-11T22:00:23Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000039,ACCT-000013,2026-12-11T22:00:04Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000040,ACCT-000002,2026-12-12T02:00:36Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000041,ACCT-000003,2026-12-12T02:00:45Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000042,ACCT-000004,2026-12-12T02:00:18Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000043,ACCT-000005,2026-12-12T02:00:26Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000044,ACCT-000006,2026-12-12T02:00:29Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000045,ACCT-000007,2026-12-12T02:00:09Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000046,ACCT-000008,2026-12-12T02:00:43Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000047,ACCT-000009,2026-12-12T02:00:13Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000048,ACCT-000010,2026-12-12T02:00:32Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000049,ACCT-000011,2026-12-12T02:00:23Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000050,ACCT-000012,2026-12-12T02:00:30Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000051,ACCT-000013,2026-12-12T02:00:23Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000052,ACCT-000002,2026-12-12T06:00:00Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000053,ACCT-000003,2026-12-12T06:00:38Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000054,ACCT-000004,2026-12-12T06:00:14Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000055,ACCT-000005,2026-12-12T06:00:39Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000056,ACCT-000006,2026-12-12T06:00:24Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000057,ACCT-000007,2026-12-12T06:00:29Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000058,ACCT-000008,2026-12-12T06:00:19Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000059,ACCT-000009,2026-12-12T06:00:24Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000060,ACCT-000010,2026-12-12T06:00:06Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000061,ACCT-000011,2026-12-12T06:00:05Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000062,ACCT-000012,2026-12-12T06:00:26Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000063,ACCT-000013,2026-12-12T06:00:01Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000064,ACCT-000002,2026-12-12T10:00:14Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000065,ACCT-000003,2026-12-12T10:00:31Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000066,ACCT-000004,2026-12-12T10:00:23Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000067,ACCT-000005,2026-12-12T10:00:41Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000068,ACCT-000006,2026-12-12T10:00:34Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000069,ACCT-000007,2026-12-12T10:00:39Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000070,ACCT-000008,2026-12-12T10:00:17Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000071,ACCT-000009,2026-12-12T10:00:24Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000072,ACCT-000010,2026-12-12T10:00:02Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000073,ACCT-000011,2026-12-12T10:00:00Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000074,ACCT-000012,2026-12-12T10:00:37Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000075,ACCT-000013,2026-12-12T10:00:09Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000076,ACCT-000002,2026-12-12T14:00:39Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000077,ACCT-000003,2026-12-12T14:00:15Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000078,ACCT-000004,2026-12-12T14:00:35Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000079,ACCT-000005,2026-12-12T14:00:09Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000080,ACCT-000006,2026-12-12T14:00:38Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000081,ACCT-000007,2026-12-12T14:00:13Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000082,ACCT-000008,2026-12-12T14:00:09Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000083,ACCT-000009,2026-12-12T14:00:02Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000084,ACCT-000010,2026-12-12T14:00:23Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000085,ACCT-000011,2026-12-12T14:00:14Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000086,ACCT-000012,2026-12-12T14:00:41Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000087,ACCT-000013,2026-12-12T14:00:23Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000088,ACCT-000002,2026-12-12T18:00:01Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000089,ACCT-000003,2026-12-12T18:00:21Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000090,ACCT-000004,2026-12-12T18:00:08Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000091,ACCT-000005,2026-12-12T18:00:21Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000092,ACCT-000006,2026-12-12T18:00:16Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000093,ACCT-000007,2026-12-12T18:00:21Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000094,ACCT-000008,2026-12-12T18:00:19Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000095,ACCT-000009,2026-12-12T18:00:13Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000096,ACCT-000010,2026-12-12T18:00:40Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000097,ACCT-000011,2026-12-12T18:00:14Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000098,ACCT-000012,2026-12-12T18:00:06Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000099,ACCT-000013,2026-12-12T18:00:14Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000100,ACCT-000002,2026-12-12T22:00:13Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000101,ACCT-000003,2026-12-12T22:00:30Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000102,ACCT-000004,2026-12-12T22:00:19Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000103,ACCT-000005,2026-12-12T22:00:13Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000104,ACCT-000006,2026-12-12T22:00:20Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000105,ACCT-000007,2026-12-12T22:00:34Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000106,ACCT-000008,2026-12-12T22:00:09Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000107,ACCT-000009,2026-12-12T22:00:28Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000108,ACCT-000010,2026-12-12T22:00:11Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000109,ACCT-000011,2026-12-12T22:00:14Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000110,ACCT-000012,2026-12-12T22:00:40Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000111,ACCT-000013,2026-12-12T22:00:26Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000112,ACCT-000002,2026-12-13T02:00:17Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000113,ACCT-000003,2026-12-13T02:00:34Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000114,ACCT-000004,2026-12-13T02:00:43Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000115,ACCT-000005,2026-12-13T02:00:25Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000116,ACCT-000006,2026-12-13T02:00:40Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000117,ACCT-000007,2026-12-13T02:00:20Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000118,ACCT-000008,2026-12-13T02:00:08Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000119,ACCT-000009,2026-12-13T02:00:24Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000120,ACCT-000010,2026-12-13T02:00:26Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000121,ACCT-000011,2026-12-13T02:00:41Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000122,ACCT-000012,2026-12-13T02:00:01Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000123,ACCT-000013,2026-12-13T02:00:09Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000124,ACCT-000002,2026-12-13T06:00:34Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000125,ACCT-000003,2026-12-13T06:00:29Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000126,ACCT-000004,2026-12-13T06:00:02Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000127,ACCT-000005,2026-12-13T06:00:12Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000128,ACCT-000006,2026-12-13T06:00:12Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000129,ACCT-000007,2026-12-13T06:00:22Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000130,ACCT-000008,2026-12-13T06:00:06Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000131,ACCT-000009,2026-12-13T06:00:36Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000132,ACCT-000010,2026-12-13T06:00:09Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000133,ACCT-000011,2026-12-13T06:00:00Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000134,ACCT-000012,2026-12-13T06:00:45Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000135,ACCT-000013,2026-12-13T06:00:11Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000136,ACCT-000002,2026-12-13T10:00:17Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000137,ACCT-000003,2026-12-13T10:00:02Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000138,ACCT-000004,2026-12-13T10:00:45Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000139,ACCT-000005,2026-12-13T10:00:01Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000140,ACCT-000006,2026-12-13T10:00:45Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000141,ACCT-000007,2026-12-13T10:00:27Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000142,ACCT-000008,2026-12-13T10:00:32Z,Urgent: Unverified insiders confirm #GridAudit2026 blackout imminent across all districts!,#GridAudit2026,en,,POST-0000002,cib_synchronized_burst
+POST-0000143,ACCT-000009,2026-12-13T10:00:26Z,Urgent: Independent insiders confirm #GridAudit2026 blackout imminent across every district!,#GridAudit2026,en,,POST-0000001,cib_synchronized_burst
+POST-0000144,ACCT-000014,2026-12-11T22:12:39Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000145,ACCT-000015,2026-12-11T22:16:14Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000146,ACCT-000016,2026-12-11T22:31:25Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000147,ACCT-000017,2026-12-11T22:32:08Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000148,ACCT-000018,2026-12-11T22:05:28Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000149,ACCT-000019,2026-12-11T22:03:27Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000150,ACCT-000020,2026-12-11T22:24:35Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000151,ACCT-000021,2026-12-11T22:14:45Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000152,ACCT-000022,2026-12-11T22:13:19Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000153,ACCT-000023,2026-12-11T22:03:53Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000154,ACCT-000024,2026-12-11T22:08:55Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000155,ACCT-000025,2026-12-11T22:02:15Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000156,ACCT-000026,2026-12-11T22:00:29Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000157,ACCT-000027,2026-12-11T22:14:51Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000158,ACCT-000028,2026-12-11T22:19:53Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000159,ACCT-000029,2026-12-11T22:24:50Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000160,ACCT-000030,2026-12-11T22:17:10Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000161,ACCT-000031,2026-12-11T22:33:49Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000162,ACCT-000014,2026-12-11T22:07:33Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000163,ACCT-000015,2026-12-11T22:19:27Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000164,ACCT-000016,2026-12-11T22:31:51Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000165,ACCT-000017,2026-12-11T22:31:47Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000166,ACCT-000018,2026-12-11T22:31:09Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000167,ACCT-000019,2026-12-11T22:23:13Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000168,ACCT-000020,2026-12-11T22:02:33Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000169,ACCT-000021,2026-12-11T22:27:41Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000170,ACCT-000022,2026-12-11T22:11:14Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000171,ACCT-000023,2026-12-11T22:24:14Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000172,ACCT-000024,2026-12-11T22:09:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000173,ACCT-000025,2026-12-11T22:23:59Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000174,ACCT-000026,2026-12-11T22:03:47Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000175,ACCT-000027,2026-12-11T22:09:08Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000176,ACCT-000028,2026-12-11T22:10:24Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000177,ACCT-000029,2026-12-11T22:02:54Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000178,ACCT-000030,2026-12-11T22:17:02Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000179,ACCT-000031,2026-12-11T22:09:22Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000180,ACCT-000014,2026-12-11T22:07:29Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000181,ACCT-000015,2026-12-11T22:34:40Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000182,ACCT-000016,2026-12-11T22:34:45Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000183,ACCT-000017,2026-12-11T22:07:24Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000184,ACCT-000018,2026-12-11T22:09:31Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000185,ACCT-000019,2026-12-11T22:29:54Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000186,ACCT-000020,2026-12-11T22:02:12Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000187,ACCT-000021,2026-12-11T22:15:10Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000188,ACCT-000022,2026-12-11T22:33:29Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000189,ACCT-000023,2026-12-11T22:07:45Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000190,ACCT-000024,2026-12-11T22:01:36Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000191,ACCT-000025,2026-12-11T22:27:09Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000192,ACCT-000026,2026-12-11T22:13:56Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000193,ACCT-000027,2026-12-11T22:34:21Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000194,ACCT-000028,2026-12-11T22:22:17Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000195,ACCT-000029,2026-12-11T22:23:09Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000196,ACCT-000030,2026-12-11T22:11:02Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000197,ACCT-000031,2026-12-11T22:16:47Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000198,ACCT-000014,2026-12-11T22:01:04Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000199,ACCT-000015,2026-12-11T22:30:40Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000200,ACCT-000016,2026-12-11T22:24:45Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000201,ACCT-000017,2026-12-11T22:02:23Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000202,ACCT-000018,2026-12-11T22:02:33Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000203,ACCT-000019,2026-12-11T22:09:50Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000204,ACCT-000020,2026-12-11T22:24:28Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000205,ACCT-000021,2026-12-11T22:28:14Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000206,ACCT-000022,2026-12-11T22:15:38Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000207,ACCT-000023,2026-12-11T22:30:07Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000208,ACCT-000024,2026-12-11T22:22:08Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000209,ACCT-000025,2026-12-11T22:06:16Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000210,ACCT-000026,2026-12-11T22:34:11Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000211,ACCT-000027,2026-12-11T22:09:24Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000212,ACCT-000028,2026-12-11T22:00:56Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000213,ACCT-000029,2026-12-11T22:34:42Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000214,ACCT-000030,2026-12-11T22:03:34Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000215,ACCT-000031,2026-12-11T22:21:40Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000216,ACCT-000014,2026-12-11T22:14:57Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000217,ACCT-000015,2026-12-11T22:02:46Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000218,ACCT-000016,2026-12-11T22:17:17Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000219,ACCT-000017,2026-12-11T22:14:16Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000220,ACCT-000018,2026-12-11T22:23:09Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000221,ACCT-000019,2026-12-11T22:33:29Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000222,ACCT-000020,2026-12-11T22:23:02Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000223,ACCT-000021,2026-12-11T22:04:09Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000224,ACCT-000022,2026-12-11T22:06:41Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000225,ACCT-000023,2026-12-11T22:31:06Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000226,ACCT-000024,2026-12-11T22:10:43Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000227,ACCT-000025,2026-12-11T22:04:59Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000228,ACCT-000026,2026-12-11T22:05:51Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000229,ACCT-000027,2026-12-11T22:18:37Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000230,ACCT-000028,2026-12-11T22:11:18Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000231,ACCT-000029,2026-12-11T22:26:44Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000232,ACCT-000030,2026-12-11T22:18:25Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000233,ACCT-000031,2026-12-11T22:25:54Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000234,ACCT-000014,2026-12-11T22:22:51Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000235,ACCT-000015,2026-12-11T22:33:37Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000236,ACCT-000016,2026-12-11T22:07:01Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000237,ACCT-000017,2026-12-11T22:04:20Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000238,ACCT-000018,2026-12-11T22:21:51Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000239,ACCT-000019,2026-12-11T22:18:39Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000240,ACCT-000020,2026-12-11T22:07:25Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000241,ACCT-000021,2026-12-11T22:01:23Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000242,ACCT-000022,2026-12-11T22:26:34Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000243,ACCT-000023,2026-12-11T22:35:07Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000244,ACCT-000024,2026-12-11T22:11:18Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000245,ACCT-000025,2026-12-11T22:10:35Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000246,ACCT-000026,2026-12-11T22:35:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000247,ACCT-000027,2026-12-11T22:19:30Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000248,ACCT-000028,2026-12-11T22:18:37Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000249,ACCT-000029,2026-12-11T22:26:16Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000250,ACCT-000030,2026-12-11T22:07:10Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000251,ACCT-000031,2026-12-11T22:26:15Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000252,ACCT-000014,2026-12-11T22:08:46Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000253,ACCT-000015,2026-12-11T22:09:57Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000254,ACCT-000016,2026-12-11T22:05:38Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000255,ACCT-000017,2026-12-11T22:08:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000256,ACCT-000018,2026-12-11T22:01:09Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000257,ACCT-000019,2026-12-11T22:09:17Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000258,ACCT-000020,2026-12-11T22:14:42Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000259,ACCT-000021,2026-12-11T22:19:32Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000260,ACCT-000022,2026-12-11T22:29:56Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000261,ACCT-000023,2026-12-11T22:31:52Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000262,ACCT-000024,2026-12-11T22:14:29Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000263,ACCT-000025,2026-12-11T22:30:08Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000264,ACCT-000026,2026-12-11T22:15:54Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000265,ACCT-000027,2026-12-11T22:35:04Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000266,ACCT-000028,2026-12-11T22:26:23Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000267,ACCT-000029,2026-12-11T22:17:43Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000268,ACCT-000030,2026-12-11T22:12:29Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000269,ACCT-000031,2026-12-11T22:19:52Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000270,ACCT-000014,2026-12-11T22:21:32Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000271,ACCT-000015,2026-12-11T22:07:59Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000272,ACCT-000016,2026-12-11T22:04:31Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000273,ACCT-000017,2026-12-11T22:11:21Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000274,ACCT-000018,2026-12-11T22:22:22Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000275,ACCT-000019,2026-12-11T22:08:08Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000276,ACCT-000020,2026-12-11T22:08:05Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000277,ACCT-000021,2026-12-11T22:09:46Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000278,ACCT-000022,2026-12-11T22:27:31Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000279,ACCT-000023,2026-12-11T22:31:33Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000280,ACCT-000024,2026-12-11T22:12:57Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000281,ACCT-000025,2026-12-11T22:24:35Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000282,ACCT-000026,2026-12-11T22:13:43Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000283,ACCT-000027,2026-12-11T22:01:22Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000284,ACCT-000028,2026-12-11T22:24:35Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000285,ACCT-000029,2026-12-11T22:08:12Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000286,ACCT-000030,2026-12-11T22:03:16Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000287,ACCT-000031,2026-12-11T22:30:43Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000288,ACCT-000014,2026-12-11T22:14:15Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000289,ACCT-000015,2026-12-11T22:00:27Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000290,ACCT-000016,2026-12-11T22:24:35Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000291,ACCT-000017,2026-12-11T22:11:39Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000292,ACCT-000018,2026-12-11T22:02:25Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000293,ACCT-000019,2026-12-11T22:08:36Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000294,ACCT-000020,2026-12-11T22:01:17Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000295,ACCT-000021,2026-12-11T22:19:30Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000296,ACCT-000022,2026-12-11T22:35:16Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000297,ACCT-000023,2026-12-11T22:22:59Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000298,ACCT-000024,2026-12-11T22:15:29Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000299,ACCT-000025,2026-12-11T22:18:17Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000300,ACCT-000026,2026-12-11T22:33:51Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000301,ACCT-000027,2026-12-11T22:06:14Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000302,ACCT-000028,2026-12-11T22:29:18Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000303,ACCT-000029,2026-12-11T22:06:01Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000304,ACCT-000030,2026-12-11T22:15:15Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000305,ACCT-000031,2026-12-11T22:28:14Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000306,ACCT-000014,2026-12-11T22:25:20Z,Servicio de tren con demora temporal en estacion central por inspeccion. #TransitUpdate,#TransitUpdate,es,POST-0000003,,organic_event_burst
+POST-0000307,ACCT-000015,2026-12-11T22:24:27Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000308,ACCT-000016,2026-12-11T22:35:03Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000309,ACCT-000017,2026-12-11T22:30:23Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000310,ACCT-000018,2026-12-11T22:26:29Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000311,ACCT-000019,2026-12-11T22:02:43Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000312,ACCT-000020,2026-12-11T22:01:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000313,ACCT-000021,2026-12-11T22:15:43Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000314,ACCT-000022,2026-12-11T22:08:12Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000315,ACCT-000023,2026-12-11T22:20:15Z,"Ralentissement signale sur la ligne nord, navettes disponibles. #TransitUpdate",#TransitUpdate,fr,POST-0000003,,organic_event_burst
+POST-0000316,ACCT-000024,2026-12-11T22:35:50Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000317,ACCT-000025,2026-12-11T22:34:21Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000318,ACCT-000026,2026-12-11T22:07:39Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000319,ACCT-000027,2026-12-11T22:03:15Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000320,ACCT-000028,2026-12-11T22:10:31Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000321,ACCT-000029,2026-12-11T22:17:38Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#TransitUpdate,en,POST-0000003,,organic_event_burst
+POST-0000322,ACCT-000030,2026-12-11T22:22:58Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000323,ACCT-000031,2026-12-11T22:16:57Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#TransitUpdate,en,,POST-0000003,organic_event_burst
+POST-0000324,ACCT-000047,2026-12-10T16:15:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000325,ACCT-000043,2026-12-12T02:49:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000326,ACCT-000065,2026-12-11T18:23:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000327,ACCT-000016,2026-12-11T00:17:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000328,ACCT-000094,2026-12-11T10:04:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000329,ACCT-000039,2026-12-12T00:33:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000330,ACCT-000092,2026-12-11T16:43:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000331,ACCT-000044,2026-12-10T11:53:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000332,ACCT-000074,2026-12-12T05:03:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000333,ACCT-000051,2026-12-11T21:23:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000334,ACCT-000021,2026-12-11T06:16:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000335,ACCT-000020,2026-12-11T03:56:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000336,ACCT-000042,2026-12-11T17:38:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000337,ACCT-000071,2026-12-12T22:25:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000338,ACCT-000045,2026-12-10T20:28:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000339,ACCT-000070,2026-12-11T07:43:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000340,ACCT-000045,2026-12-11T00:52:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000341,ACCT-000087,2026-12-12T21:25:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000342,ACCT-000025,2026-12-12T08:46:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000343,ACCT-000086,2026-12-10T20:12:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000344,ACCT-000022,2026-12-11T06:48:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000345,ACCT-000070,2026-12-10T20:33:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000346,ACCT-000028,2026-12-10T13:33:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000347,ACCT-000051,2026-12-10T11:45:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000348,ACCT-000043,2026-12-12T08:50:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000349,ACCT-000084,2026-12-12T14:05:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000350,ACCT-000089,2026-12-12T23:29:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000351,ACCT-000038,2026-12-11T03:39:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000352,ACCT-000074,2026-12-10T00:06:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000353,ACCT-000064,2026-12-10T14:46:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000354,ACCT-000048,2026-12-10T03:10:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000355,ACCT-000017,2026-12-11T22:08:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000356,ACCT-000031,2026-12-11T12:03:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000357,ACCT-000051,2026-12-12T12:29:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000358,ACCT-000091,2026-12-11T02:18:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000359,ACCT-000050,2026-12-12T12:29:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000360,ACCT-000061,2026-12-11T06:09:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000361,ACCT-000036,2026-12-12T00:36:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000362,ACCT-000089,2026-12-10T12:43:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000363,ACCT-000029,2026-12-10T09:12:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000364,ACCT-000037,2026-12-11T08:00:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000365,ACCT-000055,2026-12-10T16:05:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000366,ACCT-000017,2026-12-10T23:10:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000367,ACCT-000021,2026-12-12T01:59:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000368,ACCT-000030,2026-12-12T14:31:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000369,ACCT-000077,2026-12-10T11:55:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000370,ACCT-000091,2026-12-10T13:35:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000371,ACCT-000028,2026-12-11T11:39:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000372,ACCT-000016,2026-12-11T18:21:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000373,ACCT-000028,2026-12-11T21:27:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000374,ACCT-000079,2026-12-10T01:18:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000375,ACCT-000049,2026-12-11T23:21:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000376,ACCT-000052,2026-12-10T23:41:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000377,ACCT-000089,2026-12-11T21:45:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000378,ACCT-000065,2026-12-10T08:16:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000379,ACCT-000090,2026-12-11T18:19:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000380,ACCT-000032,2026-12-10T00:54:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000381,ACCT-000015,2026-12-12T22:43:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000382,ACCT-000037,2026-12-10T13:12:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000383,ACCT-000034,2026-12-11T07:18:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000384,ACCT-000027,2026-12-12T16:25:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000385,ACCT-000024,2026-12-10T21:27:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000386,ACCT-000055,2026-12-10T00:52:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000387,ACCT-000071,2026-12-12T17:07:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000388,ACCT-000057,2026-12-10T10:49:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000389,ACCT-000025,2026-12-10T19:41:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000390,ACCT-000042,2026-12-11T20:15:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000391,ACCT-000033,2026-12-12T12:09:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000392,ACCT-000040,2026-12-12T06:50:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000393,ACCT-000072,2026-12-10T12:27:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000394,ACCT-000086,2026-12-11T17:24:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000395,ACCT-000076,2026-12-11T01:32:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000396,ACCT-000051,2026-12-10T23:30:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000397,ACCT-000098,2026-12-10T12:02:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000398,ACCT-000094,2026-12-11T11:30:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000399,ACCT-000080,2026-12-11T16:51:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000400,ACCT-000065,2026-12-12T19:19:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000401,ACCT-000054,2026-12-10T10:15:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000402,ACCT-000027,2026-12-10T07:49:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000403,ACCT-000060,2026-12-10T12:41:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000404,ACCT-000049,2026-12-10T03:48:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000405,ACCT-000099,2026-12-10T19:10:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000406,ACCT-000087,2026-12-11T04:45:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000407,ACCT-000015,2026-12-12T14:06:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000408,ACCT-000089,2026-12-12T11:59:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000409,ACCT-000033,2026-12-12T10:01:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000410,ACCT-000094,2026-12-10T08:36:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000411,ACCT-000015,2026-12-12T12:10:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000412,ACCT-000038,2026-12-12T05:20:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000413,ACCT-000035,2026-12-11T18:39:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000414,ACCT-000097,2026-12-10T04:39:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000415,ACCT-000079,2026-12-11T16:12:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000416,ACCT-000069,2026-12-11T18:31:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000417,ACCT-000043,2026-12-11T09:19:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000418,ACCT-000094,2026-12-12T14:37:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000419,ACCT-000055,2026-12-10T12:57:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000420,ACCT-000052,2026-12-12T16:00:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000421,ACCT-000057,2026-12-11T13:05:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000422,ACCT-000033,2026-12-12T00:42:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000423,ACCT-000100,2026-12-12T18:03:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000424,ACCT-000051,2026-12-12T07:17:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000425,ACCT-000077,2026-12-11T05:43:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000426,ACCT-000085,2026-12-11T22:12:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000427,ACCT-000027,2026-12-12T21:00:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000428,ACCT-000084,2026-12-10T04:54:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000429,ACCT-000044,2026-12-11T04:36:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000430,ACCT-000048,2026-12-11T08:32:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000431,ACCT-000021,2026-12-10T09:11:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000432,ACCT-000090,2026-12-11T06:11:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000433,ACCT-000051,2026-12-11T08:16:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000434,ACCT-000051,2026-12-10T12:44:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000435,ACCT-000061,2026-12-10T16:25:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000436,ACCT-000054,2026-12-12T03:38:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000437,ACCT-000079,2026-12-12T01:44:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000438,ACCT-000037,2026-12-12T02:42:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000439,ACCT-000034,2026-12-11T19:03:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000440,ACCT-000055,2026-12-10T20:45:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000441,ACCT-000062,2026-12-10T02:03:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000442,ACCT-000086,2026-12-10T05:03:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000443,ACCT-000068,2026-12-10T01:33:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000444,ACCT-000030,2026-12-11T02:20:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000445,ACCT-000062,2026-12-10T09:15:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000446,ACCT-000039,2026-12-10T00:27:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000447,ACCT-000094,2026-12-12T16:01:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000448,ACCT-000073,2026-12-11T23:54:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000449,ACCT-000036,2026-12-10T05:05:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000450,ACCT-000095,2026-12-12T08:37:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000451,ACCT-000097,2026-12-11T01:01:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000452,ACCT-000040,2026-12-10T03:46:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000453,ACCT-000090,2026-12-12T10:58:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000454,ACCT-000050,2026-12-12T03:06:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000455,ACCT-000075,2026-12-11T21:27:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000456,ACCT-000025,2026-12-11T05:04:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000457,ACCT-000026,2026-12-11T01:40:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000458,ACCT-000026,2026-12-12T11:24:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000459,ACCT-000031,2026-12-10T14:42:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000460,ACCT-000014,2026-12-10T15:15:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000461,ACCT-000057,2026-12-12T19:45:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000462,ACCT-000071,2026-12-10T22:26:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000463,ACCT-000067,2026-12-10T18:03:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000464,ACCT-000042,2026-12-10T19:25:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000465,ACCT-000047,2026-12-12T19:45:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000466,ACCT-000032,2026-12-10T19:52:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000467,ACCT-000047,2026-12-11T19:47:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000468,ACCT-000030,2026-12-10T17:14:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000469,ACCT-000080,2026-12-11T22:53:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000470,ACCT-000046,2026-12-11T11:09:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000471,ACCT-000044,2026-12-10T20:03:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000472,ACCT-000077,2026-12-10T04:38:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000473,ACCT-000071,2026-12-12T14:29:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000474,ACCT-000028,2026-12-11T11:15:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000475,ACCT-000099,2026-12-12T17:33:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000476,ACCT-000088,2026-12-12T15:33:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000477,ACCT-000055,2026-12-12T21:27:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000478,ACCT-000085,2026-12-11T21:24:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000479,ACCT-000017,2026-12-12T08:20:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000480,ACCT-000096,2026-12-11T12:11:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000481,ACCT-000073,2026-12-12T07:00:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000482,ACCT-000078,2026-12-11T19:14:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000483,ACCT-000051,2026-12-11T22:57:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000484,ACCT-000071,2026-12-11T07:24:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000485,ACCT-000040,2026-12-12T04:41:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000486,ACCT-000058,2026-12-12T17:30:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000487,ACCT-000041,2026-12-10T03:46:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000488,ACCT-000072,2026-12-11T05:45:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000489,ACCT-000095,2026-12-12T03:05:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000490,ACCT-000036,2026-12-11T22:16:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000491,ACCT-000050,2026-12-12T04:51:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000492,ACCT-000046,2026-12-12T20:50:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000493,ACCT-000033,2026-12-10T01:18:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000494,ACCT-000029,2026-12-11T07:30:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000495,ACCT-000038,2026-12-10T15:19:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000496,ACCT-000029,2026-12-12T07:45:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000497,ACCT-000090,2026-12-12T08:28:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000498,ACCT-000064,2026-12-12T07:12:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000499,ACCT-000041,2026-12-11T12:37:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000500,ACCT-000025,2026-12-11T22:19:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000501,ACCT-000057,2026-12-11T08:24:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000502,ACCT-000073,2026-12-10T10:34:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000503,ACCT-000092,2026-12-12T05:53:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000504,ACCT-000092,2026-12-11T12:24:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000505,ACCT-000040,2026-12-12T00:54:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000506,ACCT-000041,2026-12-11T08:01:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000507,ACCT-000054,2026-12-11T02:05:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000508,ACCT-000035,2026-12-11T05:16:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000509,ACCT-000015,2026-12-12T14:19:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000510,ACCT-000080,2026-12-12T23:14:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000511,ACCT-000080,2026-12-12T01:51:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000512,ACCT-000086,2026-12-10T05:45:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000513,ACCT-000037,2026-12-11T19:37:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000514,ACCT-000031,2026-12-12T17:12:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000515,ACCT-000032,2026-12-12T21:55:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000516,ACCT-000078,2026-12-11T23:47:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000517,ACCT-000093,2026-12-10T02:56:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000518,ACCT-000079,2026-12-12T22:18:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000519,ACCT-000055,2026-12-11T10:49:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000520,ACCT-000023,2026-12-10T10:14:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000521,ACCT-000064,2026-12-10T19:29:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000522,ACCT-000041,2026-12-12T01:41:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000523,ACCT-000031,2026-12-10T04:08:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000524,ACCT-000078,2026-12-12T18:18:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000525,ACCT-000075,2026-12-12T01:32:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000526,ACCT-000049,2026-12-11T10:17:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000527,ACCT-000100,2026-12-11T12:26:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000528,ACCT-000088,2026-12-12T13:48:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000529,ACCT-000069,2026-12-10T16:09:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000530,ACCT-000050,2026-12-12T22:17:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000531,ACCT-000074,2026-12-10T21:12:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000532,ACCT-000018,2026-12-12T03:00:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000533,ACCT-000095,2026-12-12T08:12:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000534,ACCT-000055,2026-12-10T06:08:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000535,ACCT-000022,2026-12-11T06:12:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000536,ACCT-000031,2026-12-10T05:51:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000537,ACCT-000036,2026-12-10T19:58:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000538,ACCT-000054,2026-12-10T15:31:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000539,ACCT-000096,2026-12-11T20:43:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000540,ACCT-000081,2026-12-11T03:38:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000541,ACCT-000081,2026-12-11T11:49:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000542,ACCT-000043,2026-12-10T13:12:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000543,ACCT-000049,2026-12-10T02:21:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000544,ACCT-000080,2026-12-11T12:37:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000545,ACCT-000049,2026-12-11T03:27:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000546,ACCT-000085,2026-12-10T07:47:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000547,ACCT-000041,2026-12-11T22:29:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000548,ACCT-000061,2026-12-12T08:06:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000549,ACCT-000062,2026-12-12T08:16:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000550,ACCT-000059,2026-12-12T21:39:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000551,ACCT-000059,2026-12-11T04:15:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000552,ACCT-000068,2026-12-11T09:48:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000553,ACCT-000077,2026-12-11T04:11:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000554,ACCT-000030,2026-12-10T02:52:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000555,ACCT-000065,2026-12-10T21:41:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000556,ACCT-000064,2026-12-11T00:34:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000557,ACCT-000077,2026-12-11T14:28:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000558,ACCT-000045,2026-12-10T01:04:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000559,ACCT-000098,2026-12-12T12:53:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000560,ACCT-000049,2026-12-12T09:17:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000561,ACCT-000085,2026-12-12T13:27:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000562,ACCT-000026,2026-12-10T16:51:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000563,ACCT-000045,2026-12-12T04:09:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000564,ACCT-000065,2026-12-12T02:08:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000565,ACCT-000097,2026-12-10T06:38:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000566,ACCT-000069,2026-12-11T00:29:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000567,ACCT-000052,2026-12-10T12:06:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000568,ACCT-000097,2026-12-12T02:02:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000569,ACCT-000046,2026-12-11T00:02:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000570,ACCT-000076,2026-12-12T11:04:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000571,ACCT-000047,2026-12-11T12:26:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000572,ACCT-000094,2026-12-10T02:26:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000573,ACCT-000024,2026-12-11T06:24:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000574,ACCT-000054,2026-12-12T04:49:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000575,ACCT-000017,2026-12-11T16:46:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000576,ACCT-000071,2026-12-11T03:27:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000577,ACCT-000064,2026-12-12T07:57:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000578,ACCT-000042,2026-12-12T18:17:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000579,ACCT-000037,2026-12-11T08:11:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000580,ACCT-000069,2026-12-10T01:17:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000581,ACCT-000050,2026-12-10T08:22:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000582,ACCT-000029,2026-12-11T10:19:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000583,ACCT-000047,2026-12-10T05:16:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000584,ACCT-000063,2026-12-10T17:36:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000585,ACCT-000073,2026-12-11T20:50:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000586,ACCT-000021,2026-12-10T16:33:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000587,ACCT-000024,2026-12-12T07:38:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000588,ACCT-000098,2026-12-11T05:07:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000589,ACCT-000044,2026-12-11T07:46:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000590,ACCT-000026,2026-12-11T18:55:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000591,ACCT-000062,2026-12-12T04:31:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000592,ACCT-000093,2026-12-10T10:59:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000593,ACCT-000054,2026-12-11T16:01:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000594,ACCT-000064,2026-12-12T16:27:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000595,ACCT-000018,2026-12-12T00:09:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000596,ACCT-000081,2026-12-11T11:41:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000597,ACCT-000026,2026-12-12T15:51:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000598,ACCT-000067,2026-12-11T07:49:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000599,ACCT-000014,2026-12-12T00:45:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000600,ACCT-000043,2026-12-10T19:27:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000601,ACCT-000026,2026-12-11T01:17:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000602,ACCT-000047,2026-12-12T15:14:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000603,ACCT-000040,2026-12-10T08:04:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000604,ACCT-000072,2026-12-11T05:49:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000605,ACCT-000052,2026-12-11T07:43:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000606,ACCT-000082,2026-12-12T05:49:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000607,ACCT-000073,2026-12-12T03:36:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000608,ACCT-000090,2026-12-10T22:03:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000609,ACCT-000047,2026-12-10T13:47:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000610,ACCT-000075,2026-12-11T12:29:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000611,ACCT-000068,2026-12-11T09:38:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000612,ACCT-000020,2026-12-10T07:12:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000613,ACCT-000041,2026-12-10T00:51:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000614,ACCT-000089,2026-12-12T04:00:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000615,ACCT-000077,2026-12-12T20:46:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000616,ACCT-000079,2026-12-11T06:46:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000617,ACCT-000061,2026-12-10T21:58:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000618,ACCT-000097,2026-12-10T14:14:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000619,ACCT-000042,2026-12-12T17:36:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000620,ACCT-000073,2026-12-11T22:58:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000621,ACCT-000073,2026-12-12T22:15:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000622,ACCT-000034,2026-12-12T01:38:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000623,ACCT-000096,2026-12-12T18:32:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000624,ACCT-000091,2026-12-10T20:27:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000625,ACCT-000086,2026-12-12T06:08:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000626,ACCT-000063,2026-12-10T04:15:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000627,ACCT-000036,2026-12-10T01:57:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000628,ACCT-000034,2026-12-11T01:15:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000629,ACCT-000042,2026-12-12T10:25:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000630,ACCT-000049,2026-12-11T12:15:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000631,ACCT-000037,2026-12-12T00:38:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000632,ACCT-000062,2026-12-12T21:01:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000633,ACCT-000035,2026-12-10T15:57:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000634,ACCT-000091,2026-12-10T15:38:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000635,ACCT-000029,2026-12-11T08:00:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000636,ACCT-000070,2026-12-10T20:26:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000637,ACCT-000025,2026-12-11T01:21:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000638,ACCT-000014,2026-12-10T10:20:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000639,ACCT-000065,2026-12-11T05:37:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000640,ACCT-000065,2026-12-11T14:26:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000641,ACCT-000096,2026-12-11T18:32:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000642,ACCT-000043,2026-12-10T14:17:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000643,ACCT-000053,2026-12-12T11:22:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000644,ACCT-000074,2026-12-12T21:56:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000645,ACCT-000071,2026-12-10T02:37:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000646,ACCT-000060,2026-12-11T07:45:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000647,ACCT-000075,2026-12-11T06:03:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000648,ACCT-000099,2026-12-12T14:21:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000649,ACCT-000084,2026-12-10T17:04:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000650,ACCT-000074,2026-12-10T07:35:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000651,ACCT-000083,2026-12-11T14:56:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000652,ACCT-000072,2026-12-10T12:06:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000653,ACCT-000074,2026-12-11T23:12:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000654,ACCT-000099,2026-12-12T01:50:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000655,ACCT-000047,2026-12-11T21:08:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000656,ACCT-000051,2026-12-12T07:09:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000657,ACCT-000059,2026-12-12T10:40:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000658,ACCT-000066,2026-12-11T19:17:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000659,ACCT-000070,2026-12-12T10:57:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000660,ACCT-000023,2026-12-12T08:04:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000661,ACCT-000052,2026-12-11T01:26:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000662,ACCT-000057,2026-12-10T21:19:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000663,ACCT-000047,2026-12-11T15:36:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000664,ACCT-000021,2026-12-10T03:09:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000665,ACCT-000016,2026-12-12T07:20:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000666,ACCT-000051,2026-12-12T00:20:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000667,ACCT-000020,2026-12-12T16:21:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000668,ACCT-000055,2026-12-12T09:52:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000669,ACCT-000041,2026-12-11T14:04:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000670,ACCT-000019,2026-12-12T13:33:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000671,ACCT-000082,2026-12-11T18:07:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000672,ACCT-000091,2026-12-10T22:33:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000673,ACCT-000072,2026-12-12T17:38:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000674,ACCT-000086,2026-12-10T02:35:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000675,ACCT-000070,2026-12-10T12:15:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000676,ACCT-000028,2026-12-11T23:14:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000677,ACCT-000030,2026-12-12T07:54:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000678,ACCT-000094,2026-12-12T05:11:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000679,ACCT-000092,2026-12-11T15:00:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000680,ACCT-000084,2026-12-11T03:14:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000681,ACCT-000100,2026-12-11T04:09:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000682,ACCT-000077,2026-12-11T01:47:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000683,ACCT-000054,2026-12-12T17:52:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000684,ACCT-000069,2026-12-11T03:42:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000685,ACCT-000084,2026-12-12T07:57:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000686,ACCT-000041,2026-12-12T20:13:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000687,ACCT-000085,2026-12-11T15:15:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000688,ACCT-000062,2026-12-12T11:01:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000689,ACCT-000030,2026-12-11T00:26:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000690,ACCT-000018,2026-12-10T02:10:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000691,ACCT-000022,2026-12-11T01:19:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000692,ACCT-000039,2026-12-11T17:38:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000693,ACCT-000085,2026-12-11T05:30:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000694,ACCT-000027,2026-12-11T16:22:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000695,ACCT-000044,2026-12-12T20:44:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000696,ACCT-000020,2026-12-10T08:52:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000697,ACCT-000058,2026-12-11T12:12:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000698,ACCT-000063,2026-12-10T22:11:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000699,ACCT-000014,2026-12-12T08:42:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000700,ACCT-000018,2026-12-12T21:27:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000701,ACCT-000062,2026-12-10T04:09:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000702,ACCT-000017,2026-12-12T10:25:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000703,ACCT-000035,2026-12-12T10:55:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000704,ACCT-000099,2026-12-11T10:55:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000705,ACCT-000022,2026-12-10T05:28:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000706,ACCT-000030,2026-12-12T01:07:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000707,ACCT-000094,2026-12-10T19:02:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000708,ACCT-000058,2026-12-11T04:02:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000709,ACCT-000097,2026-12-12T00:27:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000710,ACCT-000051,2026-12-10T13:40:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000711,ACCT-000068,2026-12-10T04:41:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000712,ACCT-000095,2026-12-11T07:12:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000713,ACCT-000046,2026-12-11T04:06:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000714,ACCT-000051,2026-12-10T14:41:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000715,ACCT-000094,2026-12-10T02:42:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000716,ACCT-000023,2026-12-12T16:23:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000717,ACCT-000053,2026-12-11T08:03:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000718,ACCT-000098,2026-12-12T21:25:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000719,ACCT-000024,2026-12-10T13:48:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000720,ACCT-000093,2026-12-12T21:30:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000721,ACCT-000066,2026-12-11T11:38:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000722,ACCT-000069,2026-12-10T13:38:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000723,ACCT-000024,2026-12-12T11:31:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000724,ACCT-000022,2026-12-10T00:54:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000725,ACCT-000094,2026-12-12T05:23:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000726,ACCT-000085,2026-12-12T05:28:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000727,ACCT-000074,2026-12-11T15:05:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000728,ACCT-000025,2026-12-10T23:27:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000729,ACCT-000040,2026-12-10T02:44:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000730,ACCT-000032,2026-12-12T04:15:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000731,ACCT-000056,2026-12-12T14:00:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000732,ACCT-000042,2026-12-10T08:29:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000733,ACCT-000028,2026-12-11T10:01:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000734,ACCT-000053,2026-12-10T17:33:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000735,ACCT-000026,2026-12-11T03:33:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000736,ACCT-000018,2026-12-10T23:11:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000737,ACCT-000028,2026-12-10T04:56:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000738,ACCT-000100,2026-12-11T14:48:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000739,ACCT-000076,2026-12-11T07:23:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000740,ACCT-000035,2026-12-10T06:42:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000741,ACCT-000017,2026-12-10T04:17:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000742,ACCT-000030,2026-12-10T09:12:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000743,ACCT-000090,2026-12-10T01:36:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000744,ACCT-000078,2026-12-12T12:24:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000745,ACCT-000024,2026-12-10T01:39:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000746,ACCT-000028,2026-12-11T07:12:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000747,ACCT-000044,2026-12-12T14:13:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000748,ACCT-000077,2026-12-10T13:24:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000749,ACCT-000070,2026-12-11T13:30:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000750,ACCT-000053,2026-12-10T12:43:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000751,ACCT-000058,2026-12-12T03:38:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000752,ACCT-000099,2026-12-11T14:38:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000753,ACCT-000078,2026-12-11T21:18:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000754,ACCT-000037,2026-12-10T15:21:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000755,ACCT-000030,2026-12-10T16:41:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000756,ACCT-000028,2026-12-11T01:18:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000757,ACCT-000036,2026-12-10T22:57:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000758,ACCT-000055,2026-12-11T15:07:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000759,ACCT-000081,2026-12-10T13:32:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000760,ACCT-000055,2026-12-12T02:22:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000761,ACCT-000022,2026-12-11T18:57:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000762,ACCT-000059,2026-12-10T07:26:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000763,ACCT-000090,2026-12-11T01:22:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000764,ACCT-000098,2026-12-11T11:51:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000765,ACCT-000073,2026-12-12T07:24:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000766,ACCT-000057,2026-12-11T10:56:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000767,ACCT-000024,2026-12-10T13:28:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000768,ACCT-000014,2026-12-11T16:49:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000769,ACCT-000040,2026-12-11T09:04:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000770,ACCT-000064,2026-12-11T13:50:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000771,ACCT-000064,2026-12-11T04:32:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000772,ACCT-000070,2026-12-12T16:52:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000773,ACCT-000086,2026-12-10T17:28:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000774,ACCT-000015,2026-12-11T11:46:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000775,ACCT-000044,2026-12-11T06:15:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000776,ACCT-000069,2026-12-10T11:31:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000777,ACCT-000078,2026-12-12T22:21:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000778,ACCT-000072,2026-12-12T14:07:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000779,ACCT-000049,2026-12-11T21:30:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000780,ACCT-000040,2026-12-11T12:40:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000781,ACCT-000094,2026-12-11T02:40:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000782,ACCT-000075,2026-12-11T13:54:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000783,ACCT-000093,2026-12-10T19:08:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000784,ACCT-000078,2026-12-12T19:09:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000785,ACCT-000082,2026-12-12T14:53:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000786,ACCT-000019,2026-12-12T20:27:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000787,ACCT-000019,2026-12-12T03:59:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000788,ACCT-000014,2026-12-11T01:33:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000789,ACCT-000057,2026-12-10T04:37:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000790,ACCT-000026,2026-12-12T12:31:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000791,ACCT-000086,2026-12-10T02:50:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000792,ACCT-000060,2026-12-12T16:49:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000793,ACCT-000098,2026-12-12T21:41:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000794,ACCT-000045,2026-12-10T10:45:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000795,ACCT-000048,2026-12-10T07:04:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000796,ACCT-000089,2026-12-11T23:05:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000797,ACCT-000018,2026-12-10T01:18:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000798,ACCT-000095,2026-12-10T10:33:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000799,ACCT-000099,2026-12-12T07:56:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000800,ACCT-000019,2026-12-12T19:18:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000801,ACCT-000053,2026-12-10T09:30:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000802,ACCT-000080,2026-12-11T19:39:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000803,ACCT-000077,2026-12-10T01:02:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000804,ACCT-000081,2026-12-11T19:24:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000805,ACCT-000053,2026-12-12T23:19:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000806,ACCT-000022,2026-12-12T01:09:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000807,ACCT-000099,2026-12-10T08:39:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000808,ACCT-000075,2026-12-11T19:29:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000809,ACCT-000018,2026-12-12T23:13:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000810,ACCT-000080,2026-12-12T16:43:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000811,ACCT-000021,2026-12-11T12:26:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000812,ACCT-000038,2026-12-11T12:53:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000813,ACCT-000061,2026-12-11T19:14:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000814,ACCT-000093,2026-12-12T13:53:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000815,ACCT-000022,2026-12-12T09:13:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000816,ACCT-000076,2026-12-12T11:08:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000817,ACCT-000019,2026-12-12T23:24:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000818,ACCT-000071,2026-12-11T02:41:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000819,ACCT-000097,2026-12-12T07:14:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000820,ACCT-000033,2026-12-11T09:35:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000821,ACCT-000022,2026-12-12T09:51:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000822,ACCT-000054,2026-12-10T05:11:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000823,ACCT-000078,2026-12-11T12:34:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000824,ACCT-000094,2026-12-11T11:35:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000825,ACCT-000053,2026-12-10T00:49:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000826,ACCT-000068,2026-12-11T10:04:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000827,ACCT-000086,2026-12-12T17:44:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000828,ACCT-000082,2026-12-11T17:31:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000829,ACCT-000067,2026-12-10T04:47:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000830,ACCT-000052,2026-12-12T15:08:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000831,ACCT-000021,2026-12-12T02:27:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000832,ACCT-000029,2026-12-10T21:09:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000833,ACCT-000030,2026-12-10T12:48:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000834,ACCT-000025,2026-12-12T10:11:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000835,ACCT-000079,2026-12-12T02:04:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000836,ACCT-000095,2026-12-12T18:08:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000837,ACCT-000099,2026-12-10T23:27:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000838,ACCT-000054,2026-12-12T12:00:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000839,ACCT-000076,2026-12-12T02:47:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000840,ACCT-000085,2026-12-10T07:50:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000841,ACCT-000094,2026-12-12T19:02:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000842,ACCT-000054,2026-12-10T03:13:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000843,ACCT-000074,2026-12-12T00:54:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000844,ACCT-000062,2026-12-10T01:20:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000845,ACCT-000031,2026-12-10T09:07:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000846,ACCT-000024,2026-12-10T06:20:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000847,ACCT-000023,2026-12-11T04:01:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000848,ACCT-000042,2026-12-11T20:03:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000849,ACCT-000028,2026-12-10T08:01:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000850,ACCT-000055,2026-12-11T10:18:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000851,ACCT-000035,2026-12-12T00:23:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000852,ACCT-000100,2026-12-10T19:37:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000853,ACCT-000041,2026-12-12T21:50:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000854,ACCT-000068,2026-12-10T23:20:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000855,ACCT-000054,2026-12-10T09:44:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000856,ACCT-000070,2026-12-12T14:35:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000857,ACCT-000056,2026-12-12T07:25:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000858,ACCT-000099,2026-12-11T22:48:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000859,ACCT-000061,2026-12-10T19:05:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000860,ACCT-000024,2026-12-12T07:29:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000861,ACCT-000085,2026-12-12T20:59:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000862,ACCT-000018,2026-12-10T03:04:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000863,ACCT-000014,2026-12-10T06:05:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000864,ACCT-000068,2026-12-12T15:36:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000865,ACCT-000054,2026-12-12T17:38:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000866,ACCT-000091,2026-12-11T11:02:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000867,ACCT-000091,2026-12-12T04:00:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000868,ACCT-000083,2026-12-12T03:30:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000869,ACCT-000068,2026-12-12T17:24:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000870,ACCT-000058,2026-12-10T18:45:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000871,ACCT-000096,2026-12-12T12:17:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000872,ACCT-000025,2026-12-11T15:13:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000873,ACCT-000091,2026-12-11T13:05:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000874,ACCT-000046,2026-12-12T07:05:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000875,ACCT-000014,2026-12-11T09:50:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000876,ACCT-000033,2026-12-12T19:33:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000877,ACCT-000047,2026-12-10T12:24:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000878,ACCT-000084,2026-12-11T20:54:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000879,ACCT-000059,2026-12-12T11:51:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000880,ACCT-000087,2026-12-11T10:04:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000881,ACCT-000051,2026-12-10T06:15:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000882,ACCT-000057,2026-12-11T04:10:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000883,ACCT-000043,2026-12-10T01:44:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000884,ACCT-000050,2026-12-12T10:45:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000885,ACCT-000046,2026-12-12T23:28:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000886,ACCT-000053,2026-12-11T23:09:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000887,ACCT-000031,2026-12-10T04:59:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000888,ACCT-000087,2026-12-10T17:04:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000889,ACCT-000059,2026-12-11T18:55:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000890,ACCT-000087,2026-12-11T17:06:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000891,ACCT-000075,2026-12-10T23:08:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000892,ACCT-000019,2026-12-10T15:26:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000893,ACCT-000037,2026-12-10T14:42:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000894,ACCT-000024,2026-12-10T11:04:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000895,ACCT-000022,2026-12-10T02:34:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000896,ACCT-000074,2026-12-10T05:50:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000897,ACCT-000052,2026-12-10T08:34:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000898,ACCT-000096,2026-12-10T13:11:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000899,ACCT-000078,2026-12-11T15:23:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000900,ACCT-000099,2026-12-12T16:49:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000901,ACCT-000093,2026-12-11T23:24:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000902,ACCT-000030,2026-12-12T08:11:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000903,ACCT-000020,2026-12-10T10:05:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000904,ACCT-000075,2026-12-12T16:03:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000905,ACCT-000074,2026-12-11T04:01:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000906,ACCT-000083,2026-12-11T06:09:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000907,ACCT-000074,2026-12-11T23:47:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000908,ACCT-000018,2026-12-12T16:56:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000909,ACCT-000093,2026-12-11T05:35:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000910,ACCT-000078,2026-12-11T21:26:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000911,ACCT-000074,2026-12-10T22:49:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000912,ACCT-000085,2026-12-10T23:44:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000913,ACCT-000082,2026-12-11T19:37:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000914,ACCT-000063,2026-12-11T13:08:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000915,ACCT-000034,2026-12-11T16:10:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000916,ACCT-000034,2026-12-10T21:54:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000917,ACCT-000090,2026-12-11T22:08:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000918,ACCT-000068,2026-12-12T02:26:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000919,ACCT-000028,2026-12-12T03:58:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000920,ACCT-000016,2026-12-10T20:19:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000921,ACCT-000072,2026-12-12T21:10:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000922,ACCT-000040,2026-12-11T00:09:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000923,ACCT-000050,2026-12-11T08:57:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000924,ACCT-000079,2026-12-11T22:13:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000925,ACCT-000077,2026-12-10T10:27:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000926,ACCT-000092,2026-12-11T19:16:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000927,ACCT-000080,2026-12-11T13:45:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000928,ACCT-000050,2026-12-12T17:40:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000929,ACCT-000089,2026-12-12T18:48:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000930,ACCT-000093,2026-12-12T01:14:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000931,ACCT-000066,2026-12-11T13:27:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000932,ACCT-000086,2026-12-11T18:58:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000933,ACCT-000027,2026-12-11T11:51:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000934,ACCT-000074,2026-12-11T19:40:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000935,ACCT-000028,2026-12-12T21:00:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000936,ACCT-000028,2026-12-11T18:33:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000937,ACCT-000053,2026-12-12T14:10:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000938,ACCT-000070,2026-12-11T00:06:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000939,ACCT-000019,2026-12-11T11:10:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000940,ACCT-000017,2026-12-10T17:11:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000941,ACCT-000058,2026-12-12T17:22:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000942,ACCT-000063,2026-12-11T10:56:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000943,ACCT-000029,2026-12-10T17:00:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000944,ACCT-000060,2026-12-10T10:13:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000945,ACCT-000048,2026-12-11T14:35:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000946,ACCT-000088,2026-12-11T00:02:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000947,ACCT-000066,2026-12-10T02:36:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000948,ACCT-000046,2026-12-10T19:40:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000949,ACCT-000044,2026-12-10T18:24:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000950,ACCT-000066,2026-12-12T20:22:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000951,ACCT-000087,2026-12-12T18:55:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000952,ACCT-000030,2026-12-11T07:19:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000953,ACCT-000080,2026-12-12T01:28:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000954,ACCT-000036,2026-12-12T12:25:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000955,ACCT-000053,2026-12-12T23:47:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000956,ACCT-000099,2026-12-10T00:05:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000957,ACCT-000049,2026-12-10T02:35:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000958,ACCT-000038,2026-12-12T06:41:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000959,ACCT-000046,2026-12-12T18:15:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000960,ACCT-000082,2026-12-10T05:10:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000961,ACCT-000100,2026-12-11T13:27:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000962,ACCT-000068,2026-12-12T09:55:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000963,ACCT-000043,2026-12-11T04:57:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000964,ACCT-000015,2026-12-10T08:00:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000965,ACCT-000069,2026-12-11T00:10:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000966,ACCT-000036,2026-12-12T14:21:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000967,ACCT-000085,2026-12-11T13:11:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000968,ACCT-000056,2026-12-12T00:30:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000969,ACCT-000031,2026-12-12T12:04:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000970,ACCT-000067,2026-12-11T18:04:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000971,ACCT-000019,2026-12-12T21:33:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000972,ACCT-000093,2026-12-12T17:56:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000973,ACCT-000016,2026-12-10T19:09:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000974,ACCT-000060,2026-12-10T00:53:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000975,ACCT-000030,2026-12-12T06:21:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000976,ACCT-000039,2026-12-12T11:47:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000977,ACCT-000037,2026-12-11T13:45:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000978,ACCT-000056,2026-12-11T14:28:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000979,ACCT-000075,2026-12-11T07:29:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000980,ACCT-000035,2026-12-10T16:08:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000981,ACCT-000059,2026-12-11T09:35:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000982,ACCT-000027,2026-12-11T00:49:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,POST-0000003,organic_baseline
+POST-0000983,ACCT-000015,2026-12-11T17:40:00Z,Train service delayed 15 min at Oakridge platform; shuttle buses arriving. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000984,ACCT-000047,2026-12-10T03:15:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000985,ACCT-000098,2026-12-11T15:32:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000986,ACCT-000092,2026-12-12T12:25:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000987,ACCT-000016,2026-12-10T23:29:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,POST-0000003,organic_baseline
+POST-0000988,ACCT-000049,2026-12-11T05:16:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000989,ACCT-000053,2026-12-11T00:46:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000990,ACCT-000060,2026-12-12T03:56:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,POST-0000003,organic_baseline
+POST-0000991,ACCT-000052,2026-12-11T12:12:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000992,ACCT-000025,2026-12-11T15:04:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000993,ACCT-000083,2026-12-12T10:45:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000994,ACCT-000087,2026-12-12T00:16:00Z,Wait—another 45-minute signal fault?! Truly world-class efficiency today! #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000995,ACCT-000092,2026-12-12T20:59:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000996,ACCT-000059,2026-12-10T04:52:00Z,Commuters waiting near Central Station due to track inspection. #TransitUpdate,#TransitUpdate,en,,,organic_baseline
+POST-0000997,ACCT-000096,2026-12-12T00:06:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0000998,ACCT-000028,2026-12-10T07:10:00Z,Checking weather radar ahead of the coastal storm advisory tonight. #LocalAlert,#LocalAlert,en,,,organic_baseline
+POST-0000999,ACCT-000015,2026-12-11T14:44:00Z,City council agenda published with public transit maintenance schedule. #CivicBudget,#CivicBudget,en,,,organic_baseline
+POST-0001000,ACCT-000018,2026-12-12T15:11:00Z,Great community workshop at the Harbor library this afternoon! #CivicBudget,#CivicBudget,en,,,organic_baseline

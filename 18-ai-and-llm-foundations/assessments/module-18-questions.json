@@ -1,0 +1,1257 @@
+{
+  "module": "18",
+  "title": "Module 18 Assessment: AI and LLM Foundations (SUPP-AI-A)",
+  "classification": "advanced_supplementary_specialization",
+  "questions": [
+    {
+      "id": "AI-A-Q001",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why must an intelligence engineer separate discriminative probability scores from verified intelligence findings?",
+      "choices": {
+        "A": "A model probability merely measures closeness to a statistical training pattern, not source reliability or factual provenance.",
+        "B": "Discriminative models always output negative numbers that cannot be audited.",
+        "C": "Intelligence reports forbid quantitative metrics of any kind.",
+        "D": "Generative models are the only architecture permitted to verify timestamps."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): A model probability merely measures closeness to a statistical training pattern, not source reliability or factual provenance. [Ref: A-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Discriminative models always output negative numbers that cannot be audited.' contradicts Module 18 Lesson A-01 engineering principles.",
+        "C": "Incorrect: 'Intelligence reports forbid quantitative metrics of any kind.' contradicts Module 18 Lesson A-01 engineering principles.",
+        "D": "Incorrect: 'Generative models are the only architecture permitted to verify timestamps.' contradicts Module 18 Lesson A-01 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q002",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which learning paradigm trains on labeled pairs `(document_vector, source_category)` for OSINT triage?",
+      "choices": {
+        "A": "Zero-shot clustering",
+        "B": "Supervised learning",
+        "C": "Reinforcement self-play without labels",
+        "D": "Unsupervised K-means projection"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Supervised learning [Ref: A-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Zero-shot clustering' contradicts Module 18 Lesson A-01 engineering principles.",
+        "C": "Incorrect: 'Reinforcement self-play without labels' contradicts Module 18 Lesson A-01 engineering principles.",
+        "D": "Incorrect: 'Unsupervised K-means projection' contradicts Module 18 Lesson A-01 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q003",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A document classifier trained on 2023 corporate PDFs experiences a sudden drop in recall on 2026 filings using redesigned multi-column HTML. Which failure mode occurred?",
+      "choices": {
+        "A": "Gradient explosion during inference",
+        "B": "Arithmetic overflow in cosine normalization",
+        "C": "Distribution shift",
+        "D": "Zero-padding truncation of SHA-256 hashes"
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Distribution shift [Ref: A-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Gradient explosion during inference' contradicts Module 18 Lesson A-01 engineering principles.",
+        "B": "Incorrect: 'Arithmetic overflow in cosine normalization' contradicts Module 18 Lesson A-01 engineering principles.",
+        "D": "Incorrect: 'Zero-padding truncation of SHA-256 hashes' contradicts Module 18 Lesson A-01 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q004",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What is the primary symptom of overfitting in a small OSINT dataset classifier?",
+      "choices": {
+        "A": "Equally poor accuracy across both training and unseen test splits.",
+        "B": "Inability to execute forward inference on CPU hardware.",
+        "C": "Identical cosine similarity across unrelated languages.",
+        "D": "High accuracy on training documents paired with poor generalization on unseen investigations."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): High accuracy on training documents paired with poor generalization on unseen investigations. [Ref: A-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Equally poor accuracy across both training and unseen test splits.' contradicts Module 18 Lesson A-01 engineering principles.",
+        "B": "Incorrect: 'Inability to execute forward inference on CPU hardware.' contradicts Module 18 Lesson A-01 engineering principles.",
+        "C": "Incorrect: 'Identical cosine similarity across unrelated languages.' contradicts Module 18 Lesson A-01 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q005",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "tool_selection",
+      "question": "When extracting exact RFC-valid SHA-256 digests and ASN numbers from 100,000 log lines, which approach is strongest?",
+      "choices": {
+        "A": "Deterministic regular expressions and parser validation without invoking an LLM.",
+        "B": "Streaming every line through a 70B generative chat completion endpoint.",
+        "C": "Training an unsupervised autoencoder on hex strings.",
+        "D": "Using top-p sampling at temperature 0.9."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Deterministic regular expressions and parser validation without invoking an LLM. [Ref: A-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Streaming every line through a 70B generative chat completion endpoint.' contradicts Module 18 Lesson A-01 engineering principles.",
+        "C": "Incorrect: 'Training an unsupervised autoencoder on hex strings.' contradicts Module 18 Lesson A-01 engineering principles.",
+        "D": "Incorrect: 'Using top-p sampling at temperature 0.9.' contradicts Module 18 Lesson A-01 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q006",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "math",
+      "question": "When two embedding vectors are normalized to L2 unit length `||a|| = ||b|| = 1`, what does cosine similarity equal?",
+      "choices": {
+        "A": "Their squared Euclidean distance",
+        "B": "Their scalar dot product `a . b`",
+        "C": "The geometric mean of their dimensions",
+        "D": "Their cross-entropy loss"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Their scalar dot product `a . b` [Ref: A-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Their squared Euclidean distance' contradicts Module 18 Lesson A-02 engineering principles.",
+        "C": "Incorrect: 'The geometric mean of their dimensions' contradicts Module 18 Lesson A-02 engineering principles.",
+        "D": "Incorrect: 'Their cross-entropy loss' contradicts Module 18 Lesson A-02 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q007",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "math",
+      "question": "Given query vector `[3, 4]` and document vector `[6, 8]`, what is their cosine similarity?",
+      "choices": {
+        "A": "0.5",
+        "B": "0.0",
+        "C": "1.0",
+        "D": "50.0"
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): 1.0 [Ref: A-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '0.5' contradicts Module 18 Lesson A-02 engineering principles.",
+        "B": "Incorrect: '0.0' contradicts Module 18 Lesson A-02 engineering principles.",
+        "D": "Incorrect: '50.0' contradicts Module 18 Lesson A-02 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q008",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "math",
+      "question": "Why does `softmax(logits)` subtract `max(logits)` from every element before computing `exp()`?",
+      "choices": {
+        "A": "To force negative logits to become zero probabilities.",
+        "B": "To convert cross-entropy loss into Euclidean distance.",
+        "C": "To eliminate all temperature scaling effects.",
+        "D": "To prevent floating-point overflow while leaving output probability ratios mathematically invariant."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): To prevent floating-point overflow while leaving output probability ratios mathematically invariant. [Ref: A-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'To force negative logits to become zero probabilities.' contradicts Module 18 Lesson A-02 engineering principles.",
+        "B": "Incorrect: 'To convert cross-entropy loss into Euclidean distance.' contradicts Module 18 Lesson A-02 engineering principles.",
+        "C": "Incorrect: 'To eliminate all temperature scaling effects.' contradicts Module 18 Lesson A-02 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q009",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "math",
+      "question": "What happens to cross-entropy loss `-ln(p_target)` when a classifier assigns only `p_target = 0.01` to the true class?",
+      "choices": {
+        "A": "The loss rises sharply (~4.605), generating a large corrective gradient.",
+        "B": "The loss drops to 0.01, signaling convergence.",
+        "C": "The loss turns negative to penalize weight decay.",
+        "D": "L2 normalization cancels the error completely."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): The loss rises sharply (~4.605), generating a large corrective gradient. [Ref: A-02].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'The loss drops to 0.01, signaling convergence.' contradicts Module 18 Lesson A-02 engineering principles.",
+        "C": "Incorrect: 'The loss turns negative to penalize weight decay.' contradicts Module 18 Lesson A-02 engineering principles.",
+        "D": "Incorrect: 'L2 normalization cancels the error completely.' contradicts Module 18 Lesson A-02 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q010",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "advanced",
+      "question_type": "math",
+      "question": "In regularized binary logistic regression gradient descent, what role does adding `lambda * w` to the weight gradient perform?",
+      "choices": {
+        "A": "Causal masking preventing access to future sequence tokens.",
+        "B": "L2 weight decay shrinking excessive weights to curb overfitting.",
+        "C": "Subword merging during BPE vocabulary construction.",
+        "D": "Dynamic top-p nucleus truncation."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): L2 weight decay shrinking excessive weights to curb overfitting. [Ref: A-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Causal masking preventing access to future sequence tokens.' contradicts Module 18 Lesson A-02 engineering principles.",
+        "C": "Incorrect: 'Subword merging during BPE vocabulary construction.' contradicts Module 18 Lesson A-02 engineering principles.",
+        "D": "Incorrect: 'Dynamic top-p nucleus truncation.' contradicts Module 18 Lesson A-02 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q011",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why do residual connections `(x + f(x))` matter in deep Transformer stacks?",
+      "choices": {
+        "A": "They encrypt model weights using GGUF manifests.",
+        "B": "They replace positional encodings entirely.",
+        "C": "They create direct gradient highways preventing vanishing or unstable signals across deep layers.",
+        "D": "They reduce vocabulary size during BPE tokenization."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): They create direct gradient highways preventing vanishing or unstable signals across deep layers. [Ref: A-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'They encrypt model weights using GGUF manifests.' contradicts Module 18 Lesson A-03 engineering principles.",
+        "B": "Incorrect: 'They replace positional encodings entirely.' contradicts Module 18 Lesson A-03 engineering principles.",
+        "D": "Incorrect: 'They reduce vocabulary size during BPE tokenization.' contradicts Module 18 Lesson A-03 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q012",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does full fine-tuning consume dramatically more memory than running forward inference on the same 7B model?",
+      "choices": {
+        "A": "Inference automatically discards the embedding lookup matrix.",
+        "B": "Backpropagation converts all weights from INT4 to JSON text strings.",
+        "C": "Fine-tuning runs two separate KV caches per token.",
+        "D": "Training must store intermediate activations, parameter gradients, and optimizer momentum/variance states alongside weights."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Training must store intermediate activations, parameter gradients, and optimizer momentum/variance states alongside weights. [Ref: A-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Inference automatically discards the embedding lookup matrix.' contradicts Module 18 Lesson A-03 engineering principles.",
+        "B": "Incorrect: 'Backpropagation converts all weights from INT4 to JSON text strings.' contradicts Module 18 Lesson A-03 engineering principles.",
+        "C": "Incorrect: 'Fine-tuning runs two separate KV caches per token.' contradicts Module 18 Lesson A-03 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q013",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "When updating dynamic case facts (new domain registrations, recent filings), which engineering pattern is preferred over model fine-tuning?",
+      "choices": {
+        "A": "Updating a provenance-tracked retrieval index (RAG) queried by frozen weights.",
+        "B": "Re-running full pretraining every hour on raw scraped HTML.",
+        "C": "Removing L2 regularization from linear layers.",
+        "D": "Setting decoding temperature to 1.5."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Updating a provenance-tracked retrieval index (RAG) queried by frozen weights. [Ref: A-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Re-running full pretraining every hour on raw scraped HTML.' contradicts Module 18 Lesson A-03 engineering principles.",
+        "C": "Incorrect: 'Removing L2 regularization from linear layers.' contradicts Module 18 Lesson A-03 engineering principles.",
+        "D": "Incorrect: 'Setting decoding temperature to 1.5.' contradicts Module 18 Lesson A-03 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q014",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "Why can a deep neural network output `0.99` softmax confidence on completely out-of-distribution text?",
+      "choices": {
+        "A": "High softmax always proves Admiralty A1 reliability.",
+        "B": "Unbounded logit margins away from training support push softmax exponentially toward 1.0 without uncertainty calibration.",
+        "C": "Cross-entropy guarantees Bayesian posterior calibration on unseen domains.",
+        "D": "LayerNorm constrains logits inside `[0, 1]`."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Unbounded logit margins away from training support push softmax exponentially toward 1.0 without uncertainty calibration. [Ref: A-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'High softmax always proves Admiralty A1 reliability.' contradicts Module 18 Lesson A-03 engineering principles.",
+        "C": "Incorrect: 'Cross-entropy guarantees Bayesian posterior calibration on unseen domains.' contradicts Module 18 Lesson A-03 engineering principles.",
+        "D": "Incorrect: 'LayerNorm constrains logits inside `[0, 1]`.' contradicts Module 18 Lesson A-03 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q015",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Which activation or feed-forward variant gates elementwise products in many modern open-weight decoder LLMs?",
+      "choices": {
+        "A": "K-means",
+        "B": "Levenshtein",
+        "C": "SwiGLU",
+        "D": "TF-IDF"
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): SwiGLU [Ref: A-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'K-means' contradicts Module 18 Lesson A-03 engineering principles.",
+        "B": "Incorrect: 'Levenshtein' contradicts Module 18 Lesson A-03 engineering principles.",
+        "D": "Incorrect: 'TF-IDF' contradicts Module 18 Lesson A-03 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q016",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why can aggressive word stemming harm exact OSINT indicator searches?",
+      "choices": {
+        "A": "Stemming doubles UTF-8 byte length on ASCII strings.",
+        "B": "Stemming introduces random noise into SHA-256 checksums.",
+        "C": "Stemming converts JSON files into XML.",
+        "D": "Truncating morphological endings collapses distinct technical identifiers or corporate designators."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Truncating morphological endings collapses distinct technical identifiers or corporate designators. [Ref: A-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Stemming doubles UTF-8 byte length on ASCII strings.' contradicts Module 18 Lesson A-04 engineering principles.",
+        "B": "Incorrect: 'Stemming introduces random noise into SHA-256 checksums.' contradicts Module 18 Lesson A-04 engineering principles.",
+        "C": "Incorrect: 'Stemming converts JSON files into XML.' contradicts Module 18 Lesson A-04 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q017",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What security hazard arises when scraped filenames or domain claims contain raw Unicode `U+202E` bidirectional override characters?",
+      "choices": {
+        "A": "Visual spoofing that reverses rendered character order for analysts inspecting raw displays.",
+        "B": "Automatic execution of `.gguf` weights inside Python.",
+        "C": "Leakage of private GnuPG passphrases over DNS.",
+        "D": "Forced causal mask inversion inside Transformer heads."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Visual spoofing that reverses rendered character order for analysts inspecting raw displays. [Ref: A-04].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Automatic execution of `.gguf` weights inside Python.' contradicts Module 18 Lesson A-04 engineering principles.",
+        "C": "Incorrect: 'Leakage of private GnuPG passphrases over DNS.' contradicts Module 18 Lesson A-04 engineering principles.",
+        "D": "Incorrect: 'Forced causal mask inversion inside Transformer heads.' contradicts Module 18 Lesson A-04 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q018",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "When applying machine translation to foreign corporate filings, what archival preservation rule is mandatory?",
+      "choices": {
+        "A": "Discard original foreign text immediately to save SQLite disk pages.",
+        "B": "Retain the verbatim original-script snippet alongside the translated gloss so legal terms can be audited.",
+        "C": "Treat translated summaries as Admiralty Grade A primary evidence.",
+        "D": "Translate twice back-and-forth to verify numerical precision."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Retain the verbatim original-script snippet alongside the translated gloss so legal terms can be audited. [Ref: A-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Discard original foreign text immediately to save SQLite disk pages.' contradicts Module 18 Lesson A-04 engineering principles.",
+        "C": "Incorrect: 'Treat translated summaries as Admiralty Grade A primary evidence.' contradicts Module 18 Lesson A-04 engineering principles.",
+        "D": "Incorrect: 'Translate twice back-and-forth to verify numerical precision.' contradicts Module 18 Lesson A-04 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q019",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why is dependency parsing valuable before asserting entity relationships in passive-voice reporting?",
+      "choices": {
+        "A": "It quantizes FP16 weights to INT4 automatically.",
+        "B": "It deduplicates WARC archives using perceptual hashing.",
+        "C": "It clarifies grammatical subject versus object roles so investigator tools do not invert who sanctioned or acquired whom.",
+        "D": "It enforces localhost-only API bindings."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): It clarifies grammatical subject versus object roles so investigator tools do not invert who sanctioned or acquired whom. [Ref: A-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'It quantizes FP16 weights to INT4 automatically.' contradicts Module 18 Lesson A-04 engineering principles.",
+        "B": "Incorrect: 'It deduplicates WARC archives using perceptual hashing.' contradicts Module 18 Lesson A-04 engineering principles.",
+        "D": "Incorrect: 'It enforces localhost-only API bindings.' contradicts Module 18 Lesson A-04 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q020",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "tool_selection",
+      "question": "Which deterministic utility normalizes mixed ISO-8601 timezones before AI narrative summarization?",
+      "choices": {
+        "A": "BPE tokenizer subword merge loop",
+        "B": "Temperature scaling softmax layer",
+        "C": "Generative creative completion",
+        "D": "`osint-time` (`timestamp_utils.py`)"
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): `osint-time` (`timestamp_utils.py`) [Ref: A-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'BPE tokenizer subword merge loop' contradicts Module 18 Lesson A-04 engineering principles.",
+        "B": "Incorrect: 'Temperature scaling softmax layer' contradicts Module 18 Lesson A-04 engineering principles.",
+        "C": "Incorrect: 'Generative creative completion' contradicts Module 18 Lesson A-04 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q021",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "math",
+      "question": "In `Attention(Q,K,V) = softmax(QK^T / sqrt(d_k))V`, why divide dot products by `sqrt(d_k)`?",
+      "choices": {
+        "A": "To keep dot-product variance near 1 as head dimension `d_k` grows, avoiding softmax saturation.",
+        "B": "To make all attention weights strictly negative.",
+        "C": "To convert decoder models into bidirectional encoders.",
+        "D": "To double KV-cache RAM usage for precision."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): To keep dot-product variance near 1 as head dimension `d_k` grows, avoiding softmax saturation. [Ref: A-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'To make all attention weights strictly negative.' contradicts Module 18 Lesson A-05 engineering principles.",
+        "C": "Incorrect: 'To convert decoder models into bidirectional encoders.' contradicts Module 18 Lesson A-05 engineering principles.",
+        "D": "Incorrect: 'To double KV-cache RAM usage for precision.' contradicts Module 18 Lesson A-05 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q022",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "architecture",
+      "question": "What does causal masking do to entry `(i, j)` of the attention score matrix when `j > i`?",
+      "choices": {
+        "A": "Scales it by `+2.0` to boost forward lookahead.",
+        "B": "Sets it to `-infinity` before softmax so token `i` assigns zero weight to future token `j`.",
+        "C": "Averages Query and Value matrices across batch elements.",
+        "D": "Removes positional embeddings from token 0."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Sets it to `-infinity` before softmax so token `i` assigns zero weight to future token `j`. [Ref: A-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Scales it by `+2.0` to boost forward lookahead.' contradicts Module 18 Lesson A-05 engineering principles.",
+        "C": "Incorrect: 'Averages Query and Value matrices across batch elements.' contradicts Module 18 Lesson A-05 engineering principles.",
+        "D": "Incorrect: 'Removes positional embeddings from token 0.' contradicts Module 18 Lesson A-05 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q023",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "architecture",
+      "question": "Why does Grouped-Query Attention (GQA) reduce memory footprint on long OSINT RAG prompts?",
+      "choices": {
+        "A": "It eliminates the vocabulary projection matrix completely.",
+        "B": "It stores weights on disk without reading RAM.",
+        "C": "Multiple query heads share fewer Key/Value projection heads, shrinking the stored KV cache.",
+        "D": "It compresses Unicode strings before BPE splitting."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Multiple query heads share fewer Key/Value projection heads, shrinking the stored KV cache. [Ref: A-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'It eliminates the vocabulary projection matrix completely.' contradicts Module 18 Lesson A-05 engineering principles.",
+        "B": "Incorrect: 'It stores weights on disk without reading RAM.' contradicts Module 18 Lesson A-05 engineering principles.",
+        "D": "Incorrect: 'It compresses Unicode strings before BPE splitting.' contradicts Module 18 Lesson A-05 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q024",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "advanced",
+      "question_type": "architecture",
+      "question": "Which Transformer family typically uses bidirectional unmasked self-attention for classification and embedding?",
+      "choices": {
+        "A": "Autoregressive causal decoder-only LLMs",
+        "B": "Greedy argmax KV-cache decoders",
+        "C": "Unigram byte-streaming generators",
+        "D": "Encoder-only architectures (e.g., BERT / BGE)"
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Encoder-only architectures (e.g., BERT / BGE) [Ref: A-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Autoregressive causal decoder-only LLMs' contradicts Module 18 Lesson A-05 engineering principles.",
+        "B": "Incorrect: 'Greedy argmax KV-cache decoders' contradicts Module 18 Lesson A-05 engineering principles.",
+        "C": "Incorrect: 'Unigram byte-streaming generators' contradicts Module 18 Lesson A-05 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q025",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "advanced",
+      "question_type": "architecture",
+      "question": "Why does Mixture-of-Experts (MoE) still demand substantial RAM even though only a fraction of parameters activate per token?",
+      "choices": {
+        "A": "All inactive and active expert weights generally remain loaded in memory to serve arbitrary dynamic token routing.",
+        "B": "MoE duplicates the KV cache once per expert layer.",
+        "C": "MoE forces FP32 representation on every layer.",
+        "D": "MoE disables weight quantization across GGUF files."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): All inactive and active expert weights generally remain loaded in memory to serve arbitrary dynamic token routing. [Ref: A-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'MoE duplicates the KV cache once per expert layer.' contradicts Module 18 Lesson A-05 engineering principles.",
+        "C": "Incorrect: 'MoE forces FP32 representation on every layer.' contradicts Module 18 Lesson A-05 engineering principles.",
+        "D": "Incorrect: 'MoE disables weight quantization across GGUF files.' contradicts Module 18 Lesson A-05 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q026",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "If an OSINT extraction pipeline sets `temperature = 0.0`, what does that guarantee?",
+      "choices": {
+        "A": "Zero hallucinations on out-of-distribution evidence.",
+        "B": "Repeatable greedy next-token choices for an identical prompt/model, NOT factual truth.",
+        "C": "Verified alignment with Admiralty reliability grading.",
+        "D": "Automatic invocation of external search APIs."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Repeatable greedy next-token choices for an identical prompt/model, NOT factual truth. [Ref: A-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Zero hallucinations on out-of-distribution evidence.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "C": "Incorrect: 'Verified alignment with Admiralty reliability grading.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "D": "Incorrect: 'Automatic invocation of external search APIs.' contradicts Module 18 Lesson A-06 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q027",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "How do Supervised Fine-Tuning (SFT) and Preference Optimization (RLHF/DPO) primarily change a pretrained LLM?",
+      "choices": {
+        "A": "They continuously index live internet DNS records into weights.",
+        "B": "They guarantee valid SHA-256 checksums in generated citations.",
+        "C": "They shape instruction following, refusal habits, and response style rather than adding verified real-time factual provenance.",
+        "D": "They prevent prompt injection inside untrusted documents."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): They shape instruction following, refusal habits, and response style rather than adding verified real-time factual provenance. [Ref: A-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'They continuously index live internet DNS records into weights.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "B": "Incorrect: 'They guarantee valid SHA-256 checksums in generated citations.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "D": "Incorrect: 'They prevent prompt injection inside untrusted documents.' contradicts Module 18 Lesson A-06 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q028",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "epistemic",
+      "question": "What differentiates 'retrieved evidence' from 'generated interpretation' in OSINT-ATLAS?",
+      "choices": {
+        "A": "Generated interpretation overrides raw PDFs when timestamps conflict.",
+        "B": "Retrieved evidence only applies to images, never text.",
+        "C": "They are identical once an LLM formats them as JSON.",
+        "D": "Retrieved evidence holds immutable captured artifacts with hashes and URLs; generated interpretation is an unverified model synthesis."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Retrieved evidence holds immutable captured artifacts with hashes and URLs; generated interpretation is an unverified model synthesis. [Ref: A-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Generated interpretation overrides raw PDFs when timestamps conflict.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "B": "Incorrect: 'Retrieved evidence only applies to images, never text.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "C": "Incorrect: 'They are identical once an LLM formats them as JSON.' contradicts Module 18 Lesson A-06 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q029",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What does top-p (nucleus) sampling at `p = 0.90` select?",
+      "choices": {
+        "A": "The smallest set of highest-probability candidate tokens whose cumulative probability reaches at least 0.90.",
+        "B": "Always the top 90 tokens regardless of confidence concentration.",
+        "C": "The bottom 10% rarest tokens to encourage creativity.",
+        "D": "Only tokens present verbatim in the system prompt."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): The smallest set of highest-probability candidate tokens whose cumulative probability reaches at least 0.90. [Ref: A-06].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Always the top 90 tokens regardless of confidence concentration.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "C": "Incorrect: 'The bottom 10% rarest tokens to encourage creativity.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "D": "Incorrect: 'Only tokens present verbatim in the system prompt.' contradicts Module 18 Lesson A-06 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q030",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why must prompts explicitly permit `'status': 'insufficient_evidence'` when building an analytical LLM extractor?",
+      "choices": {
+        "A": "To force larger token budgets during decoding.",
+        "B": "To counter SFT helpfulness pressure that otherwise coerces models into guessing missing facts.",
+        "C": "To bypass JSON Schema type validation.",
+        "D": "To convert top-k sampling into top-p sampling."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): To counter SFT helpfulness pressure that otherwise coerces models into guessing missing facts. [Ref: A-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'To force larger token budgets during decoding.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "C": "Incorrect: 'To bypass JSON Schema type validation.' contradicts Module 18 Lesson A-06 engineering principles.",
+        "D": "Incorrect: 'To convert top-k sampling into top-p sampling.' contradicts Module 18 Lesson A-06 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q031",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why do IPv6 addresses, SHA-256 digests, and unfamiliar scripts inflate token usage compared to plain English words?",
+      "choices": {
+        "A": "Tokenizers automatically multiply hex tokens by `sqrt(d_k)`.",
+        "B": "KV caches duplicate numeric strings across heads.",
+        "C": "Rare subword sequences fall back to shorter character/byte merges inside fixed BPE vocabularies.",
+        "D": "JSON Schemas double token counts for uppercase ASCII."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Rare subword sequences fall back to shorter character/byte merges inside fixed BPE vocabularies. [Ref: A-07].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Tokenizers automatically multiply hex tokens by `sqrt(d_k)`.' contradicts Module 18 Lesson A-07 engineering principles.",
+        "B": "Incorrect: 'KV caches duplicate numeric strings across heads.' contradicts Module 18 Lesson A-07 engineering principles.",
+        "D": "Incorrect: 'JSON Schemas double token counts for uppercase ASCII.' contradicts Module 18 Lesson A-07 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q032",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "What can go wrong if unbudgeted retrieved chunks exceed a model's context window?",
+      "choices": {
+        "A": "The tokenizer automatically switches to infinite-context streaming.",
+        "B": "BPE merges re-train on the fly during HTTP inference.",
+        "C": "GGUF weights shrink automatically from Q8 to Q4.",
+        "D": "System rules or conflicting evidence chunks get silently truncated, or JSON output terminates malformed."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): System rules or conflicting evidence chunks get silently truncated, or JSON output terminates malformed. [Ref: A-07].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'The tokenizer automatically switches to infinite-context streaming.' contradicts Module 18 Lesson A-07 engineering principles.",
+        "B": "Incorrect: 'BPE merges re-train on the fly during HTTP inference.' contradicts Module 18 Lesson A-07 engineering principles.",
+        "C": "Incorrect: 'GGUF weights shrink automatically from Q8 to Q4.' contradicts Module 18 Lesson A-07 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q033",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Document 1 states 'Company A acquired Company B in 2025.' Document 2 states 'Company A did NOT acquire Company B in 2025.' Both embed at cosine `0.92` to the query. What does this prove?",
+      "choices": {
+        "A": "High cosine similarity reflects shared vocabulary/topic, NOT factual corroboration or agreement.",
+        "B": "Document 2 must have corrupted UTF-8 encoding.",
+        "C": "Cosine similarity guarantees at least one claim is legally verified.",
+        "D": "Both documents should be deduplicated and collapsed into one vector."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): High cosine similarity reflects shared vocabulary/topic, NOT factual corroboration or agreement. [Ref: A-07].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Document 2 must have corrupted UTF-8 encoding.' contradicts Module 18 Lesson A-07 engineering principles.",
+        "C": "Incorrect: 'Cosine similarity guarantees at least one claim is legally verified.' contradicts Module 18 Lesson A-07 engineering principles.",
+        "D": "Incorrect: 'Both documents should be deduplicated and collapsed into one vector.' contradicts Module 18 Lesson A-07 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q034",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "math",
+      "question": "Which similarity metric directly rewards exact lexical tokens like rare ASN IDs or error codes better than compressed dense vectors alone?",
+      "choices": {
+        "A": "Random hash projection without normalization",
+        "B": "Sparse keyword/BM25 lexical scoring",
+        "C": "Zero-shot autoregressive temperature scaling",
+        "D": "Euclidean vector norm inflation"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Sparse keyword/BM25 lexical scoring [Ref: A-07].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Random hash projection without normalization' contradicts Module 18 Lesson A-07 engineering principles.",
+        "C": "Incorrect: 'Zero-shot autoregressive temperature scaling' contradicts Module 18 Lesson A-07 engineering principles.",
+        "D": "Incorrect: 'Euclidean vector norm inflation' contradicts Module 18 Lesson A-07 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q035",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "How does Byte-Pair Encoding (BPE) construct its merge table during training?",
+      "choices": {
+        "A": "By hashing tokens directly into 128 floats without merges.",
+        "B": "By running backward gradients from cross-entropy loss.",
+        "C": "By iteratively merging the most frequent adjacent symbol pairs across the corpus.",
+        "D": "By sorting dictionary words alphabetically."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): By iteratively merging the most frequent adjacent symbol pairs across the corpus. [Ref: A-07].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'By hashing tokens directly into 128 floats without merges.' contradicts Module 18 Lesson A-07 engineering principles.",
+        "B": "Incorrect: 'By running backward gradients from cross-entropy loss.' contradicts Module 18 Lesson A-07 engineering principles.",
+        "D": "Incorrect: 'By sorting dictionary words alphabetically.' contradicts Module 18 Lesson A-07 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q036",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "Why does OSINT-ATLAS warn against loading unknown `.pt` or `.bin` PyTorch weights without `weights_only=True`?",
+      "choices": {
+        "A": "PyTorch `.pt` files lack BPE tokenizer metadata.",
+        "B": "Pickle files cannot store FP16 values.",
+        "C": "`.pt` format silently sends telemetry to remote hubs.",
+        "D": "Legacy Python `pickle` deserialization can execute arbitrary malicious code on load."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Legacy Python `pickle` deserialization can execute arbitrary malicious code on load. [Ref: A-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'PyTorch `.pt` files lack BPE tokenizer metadata.' contradicts Module 18 Lesson A-08 engineering principles.",
+        "B": "Incorrect: 'Pickle files cannot store FP16 values.' contradicts Module 18 Lesson A-08 engineering principles.",
+        "C": "Incorrect: '`.pt` format silently sends telemetry to remote hubs.' contradicts Module 18 Lesson A-08 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q037",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which two open weight formats avoid arbitrary Python pickle execution during deserialization?",
+      "choices": {
+        "A": "`.safetensors` and `.gguf`",
+        "B": "`.pkl` and `.marshal`",
+        "C": "`.pyc` and `.bin` pickle dumps",
+        "D": "`.tar` with unverified `__reduce__` scripts"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): `.safetensors` and `.gguf` [Ref: A-08].",
+      "explanation_incorrect": {
+        "B": "Incorrect: '`.pkl` and `.marshal`' contradicts Module 18 Lesson A-08 engineering principles.",
+        "C": "Incorrect: '`.pyc` and `.bin` pickle dumps' contradicts Module 18 Lesson A-08 engineering principles.",
+        "D": "Incorrect: '`.tar` with unverified `__reduce__` scripts' contradicts Module 18 Lesson A-08 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q038",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "math",
+      "question": "Approximately how much weight RAM/VRAM does a 7B-parameter model occupy in `Q4_K_M` (~0.55 bytes/param) before KV cache?",
+      "choices": {
+        "A": "~28 GB",
+        "B": "~4.0 to 4.8 GB",
+        "C": "~14 GB",
+        "D": "~128 MB"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): ~4.0 to 4.8 GB [Ref: A-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '~28 GB' contradicts Module 18 Lesson A-08 engineering principles.",
+        "C": "Incorrect: '~14 GB' contradicts Module 18 Lesson A-08 engineering principles.",
+        "D": "Incorrect: '~128 MB' contradicts Module 18 Lesson A-08 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q039",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "architecture",
+      "question": "Which hardware resource primarily bottlenecks token-by-token autoregressive decode throughput on local CPUs/GPUs?",
+      "choices": {
+        "A": "Disk sequential write speed during inference",
+        "B": "Network DNS lookup time on localhost",
+        "C": "Memory bandwidth reading active model weights per generated token",
+        "D": "JSON indentation spacing"
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Memory bandwidth reading active model weights per generated token [Ref: A-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Disk sequential write speed during inference' contradicts Module 18 Lesson A-08 engineering principles.",
+        "B": "Incorrect: 'Network DNS lookup time on localhost' contradicts Module 18 Lesson A-08 engineering principles.",
+        "D": "Incorrect: 'JSON indentation spacing' contradicts Module 18 Lesson A-08 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q040",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "security",
+      "question": "Why must local `Ollama` or `llama-server` daemons remain bound to `127.0.0.1` on investigative laptops?",
+      "choices": {
+        "A": "Because localhost increases GPU clock boost speeds.",
+        "B": "To enable remote internet search automatically.",
+        "C": "Because `0.0.0.0` disables `Q4_K_M` quantization.",
+        "D": "To prevent untrusted LAN peers from accessing unauthenticated inference endpoints or inspecting sensitive prompts."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): To prevent untrusted LAN peers from accessing unauthenticated inference endpoints or inspecting sensitive prompts. [Ref: A-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Because localhost increases GPU clock boost speeds.' contradicts Module 18 Lesson A-08 engineering principles.",
+        "B": "Incorrect: 'To enable remote internet search automatically.' contradicts Module 18 Lesson A-08 engineering principles.",
+        "C": "Incorrect: 'Because `0.0.0.0` disables `Q4_K_M` quantization.' contradicts Module 18 Lesson A-08 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q041",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "In evidence-grounded prompting, why must retrieved web pages be wrapped inside explicit untrusted delimiters in the `user` role rather than `system` instructions?",
+      "choices": {
+        "A": "To enforce a clear instruction-vs-data boundary mitigating indirect prompt injection.",
+        "B": "Because `system` prompts forbid ASCII punctuation.",
+        "C": "To allow scraped HTML tags to modify tool permissions.",
+        "D": "Because `user` messages bypass JSON Schema validation."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): To enforce a clear instruction-vs-data boundary mitigating indirect prompt injection. [Ref: A-09].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Because `system` prompts forbid ASCII punctuation.' contradicts Module 18 Lesson A-09 engineering principles.",
+        "C": "Incorrect: 'To allow scraped HTML tags to modify tool permissions.' contradicts Module 18 Lesson A-09 engineering principles.",
+        "D": "Incorrect: 'Because `user` messages bypass JSON Schema validation.' contradicts Module 18 Lesson A-09 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q042",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "After an LLM returns JSON matching your schema, what must still run before treating an extracted claim as grounded?",
+      "choices": {
+        "A": "Running a second prompt asking 'Did you tell the truth?'",
+        "B": "Programmatic verification that cited `EV-*` IDs exist in the active case database and contain supporting spans.",
+        "C": "Checking whether temperature equaled 0.0.",
+        "D": "Converting output text into BPE token IDs."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Programmatic verification that cited `EV-*` IDs exist in the active case database and contain supporting spans. [Ref: A-09].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Running a second prompt asking 'Did you tell the truth?'' contradicts Module 18 Lesson A-09 engineering principles.",
+        "C": "Incorrect: 'Checking whether temperature equaled 0.0.' contradicts Module 18 Lesson A-09 engineering principles.",
+        "D": "Incorrect: 'Converting output text into BPE token IDs.' contradicts Module 18 Lesson A-09 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q043",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should OSINT pipelines avoid depending on hidden chain-of-thought reasoning for intelligence validation?",
+      "choices": {
+        "A": "Hidden reasoning disables JSON Schema support in SQLite.",
+        "B": "Transformers cannot compute attention weights when explanations are visible.",
+        "C": "Unexposed internal monologues cannot be independently audited and do not guarantee factual grounding; structured evidence-cited rationales are verifiable.",
+        "D": "Structured justifications violate `SUPP-AI-A` licensing."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Unexposed internal monologues cannot be independently audited and do not guarantee factual grounding; structured evidence-cited rationales are verifiable. [Ref: A-09].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Hidden reasoning disables JSON Schema support in SQLite.' contradicts Module 18 Lesson A-09 engineering principles.",
+        "B": "Incorrect: 'Transformers cannot compute attention weights when explanations are visible.' contradicts Module 18 Lesson A-09 engineering principles.",
+        "D": "Incorrect: 'Structured justifications violate `SUPP-AI-A` licensing.' contradicts Module 18 Lesson A-09 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q044",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What is indirect prompt injection (OWASP LLM01) in an OSINT scraper pipeline?",
+      "choices": {
+        "A": "Syntax typos inside `pyproject.toml`.",
+        "B": "Setting `max_tokens` too low in `ProviderConfig`.",
+        "C": "Normalizing timestamps to UTC ISO-8601.",
+        "D": "Hostile instructions embedded inside collected webpages or documents attempting to hijack model behavior."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Hostile instructions embedded inside collected webpages or documents attempting to hijack model behavior. [Ref: A-09].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Syntax typos inside `pyproject.toml`.' contradicts Module 18 Lesson A-09 engineering principles.",
+        "B": "Incorrect: 'Setting `max_tokens` too low in `ProviderConfig`.' contradicts Module 18 Lesson A-09 engineering principles.",
+        "C": "Incorrect: 'Normalizing timestamps to UTC ISO-8601.' contradicts Module 18 Lesson A-09 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q045",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "Why do OSINT-ATLAS prompt templates carry version identifiers and regression benchmarks?",
+      "choices": {
+        "A": "So prompt edits can be tested against held-out extraction, abstention, and injection checks before deployment.",
+        "B": "So Ollama pulls larger weights automatically.",
+        "C": "To encrypt prompts in SQLite FTS5 tables.",
+        "D": "To replace SHA-256 evidence manifests."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): So prompt edits can be tested against held-out extraction, abstention, and injection checks before deployment. [Ref: A-09].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'So Ollama pulls larger weights automatically.' contradicts Module 18 Lesson A-09 engineering principles.",
+        "C": "Incorrect: 'To encrypt prompts in SQLite FTS5 tables.' contradicts Module 18 Lesson A-09 engineering principles.",
+        "D": "Incorrect: 'To replace SHA-256 evidence manifests.' contradicts Module 18 Lesson A-09 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q046",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "Why is setting `trust_remote_code=False` important when inspecting third-party Hugging Face model checkpoints?",
+      "choices": {
+        "A": "Reduces tensor size from FP16 to INT4 automatically.",
+        "B": "Prevents automatic execution of unreviewed Python scripts inside downloaded model repositories.",
+        "C": "Blocks localhost HTTP calls to port 11434.",
+        "D": "Forces deterministic cosine similarity across embeddings."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Prevents automatic execution of unreviewed Python scripts inside downloaded model repositories. [Ref: A-10].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Reduces tensor size from FP16 to INT4 automatically.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "C": "Incorrect: 'Blocks localhost HTTP calls to port 11434.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "D": "Incorrect: 'Forces deterministic cosine similarity across embeddings.' contradicts Module 18 Lesson A-10 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-10*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q047",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "scenario",
+      "question": "A student works on a Profile 1 workstation (8 GB RAM, CPU-only) investigating sensitive unredacted interview notes. Which deployment choice is appropriate?",
+      "choices": {
+        "A": "Stream all unredacted case files to an unvetted public web chatbot.",
+        "B": "Attempt full FP16 AdamW fine-tuning on a 14B model.",
+        "C": "Strictly local CPU execution (`Mock`, `HashEmbedder`, or local 1B\u20133B `Q4_K_M` GGUF) \u2014 never upload unredacted notes to remote third-party endpoints.",
+        "D": "Disable evidence provenance logging to save RAM."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Strictly local CPU execution (`Mock`, `HashEmbedder`, or local 1B\u20133B `Q4_K_M` GGUF) \u2014 never upload unredacted notes to remote third-party endpoints. [Ref: A-10].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Stream all unredacted case files to an unvetted public web chatbot.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "B": "Incorrect: 'Attempt full FP16 AdamW fine-tuning on a 14B model.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "D": "Incorrect: 'Disable evidence provenance logging to save RAM.' contradicts Module 18 Lesson A-10 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-10*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q048",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why should analysts verify a model's actual license alongside its technical benchmarks?",
+      "choices": {
+        "A": "Apache 2.0 weights run twice as fast on Apple Silicon.",
+        "B": "Licenses determine the BPE context window length.",
+        "C": "MIT licenses bypass prompt injection defenses.",
+        "D": "Some open-weight releases restrict commercial use, redistribution, or specific domain applications regardless of GitHub popularity."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Some open-weight releases restrict commercial use, redistribution, or specific domain applications regardless of GitHub popularity. [Ref: A-10].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Apache 2.0 weights run twice as fast on Apple Silicon.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "B": "Incorrect: 'Licenses determine the BPE context window length.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "C": "Incorrect: 'MIT licenses bypass prompt injection defenses.' contradicts Module 18 Lesson A-10 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-10*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q049",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What does the 'lost in the middle' phenomenon imply when building OSINT evidence prompts?",
+      "choices": {
+        "A": "Models often attend poorly to facts buried midway inside massive uncurated prompts, favoring precise top-k chunk retrieval.",
+        "B": "Cosine similarity breaks for dimensions above 64.",
+        "C": "Middle layers of a Transformer ignore causal masks.",
+        "D": "Subword merges drop tokens in the middle of URLs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Models often attend poorly to facts buried midway inside massive uncurated prompts, favoring precise top-k chunk retrieval. [Ref: A-10].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Cosine similarity breaks for dimensions above 64.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "C": "Incorrect: 'Middle layers of a Transformer ignore causal masks.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "D": "Incorrect: 'Subword merges drop tokens in the middle of URLs.' contradicts Module 18 Lesson A-10 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-10*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-A-Q050",
+      "module": "18",
+      "objective_id": "SUPP-AI-A",
+      "difficulty": "beginner",
+      "question_type": "epistemic",
+      "question": "What role does Module 18 AI foundations play relative to GIAC GOSI certification requirements?",
+      "choices": {
+        "A": "It replaces GIAC GOSI Objective 01.",
+        "B": "It is an advanced supplementary specialization extending OSINT engineering skills, NOT an official GOSI examination requirement.",
+        "C": "It guarantees a 95%+ passing certification exam score.",
+        "D": "It reproduces official SANS SEC497 classroom labs."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): It is an advanced supplementary specialization extending OSINT engineering skills, NOT an official GOSI examination requirement. [Ref: A-10].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'It replaces GIAC GOSI Objective 01.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "C": "Incorrect: 'It guarantees a 95%+ passing certification exam score.' contradicts Module 18 Lesson A-10 engineering principles.",
+        "D": "Incorrect: 'It reproduces official SANS SEC497 classroom labs.' contradicts Module 18 Lesson A-10 engineering principles."
+      },
+      "lesson_references": [
+        "18-ai-and-llm-foundations/lessons/A-10*.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

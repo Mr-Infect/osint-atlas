@@ -1,0 +1,14 @@
+Return-Path: <list-bounces@partner-list.example.net>
+Delivered-To: analyst@org.example
+Received: from fwd.partner-list.example.net ([203.0.113.25]) by mx-in.org.example with ESMTPS id id772; Fri, 11 Dec 2026 09:20:05 +0000
+Received: from outbound.civic-partner.example ([198.51.100.40]) by fwd.partner-list.example.net with ESMTPS id id771; Fri, 11 Dec 2026 09:20:01 +0000
+Authentication-Results: mx-in.org.example; spf=softfail smtp.mailfrom=partner-list.example.net; dkim=pass header.d=civic-partner.example; dmarc=pass header.from=civic-partner.example; arc=pass
+DKIM-Signature: v=1; a=rsa-sha256; d=civic-partner.example; s=key2026; h=from:to:subject:date; b=SYNTHETICOK==
+From: "Updates" <updates@civic-partner.example>
+To: analyst@org.example
+Subject: Weekly Public Environmental Report
+Message-ID: <20261211092000.1@civic-partner.example>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Harmless synthetic email demonstrating valid aligned DKIM surviving legitimate mailing-list forwarding.

@@ -1,0 +1,5 @@
+# Case Study CS-11-01: False Crowd Size & Phantom Location from MAC Randomization & Mobile Routers
+
+- **Background (Synthetic Scenario)**: A municipal transit researcher inspected an uncalibrated venue Wi-Fi probe capture (`412` distinct MAC strings) alongside a public wardriving lookup (`WiGLE-style`), initially claiming 412 unique visitors and tracing one corporate vendor router across 14 neighborhoods on Tuesday afternoon.
+- **Investigation Analysis**: Checking `byte0 & 0x02` (`osint-wifi`) revealed `391` of the `412` MAC addresses carried `locally_administered_mac: true` (`U/L=1` randomized probes rotated every few minutes by ~35 phones). Meanwhile, timestamp inspection showed the "moving corporate router" was actually a mobile cellular Wi-Fi hotspot installed inside a city shuttle bus (`fleet transit BSSID`), invalidating stationary building geolocation assumptions.
+- **Findings & Confidence**: High confidence that raw probe counts inflated crowd estimates by >10x and stationary BSSID extrapolation failed due to mobile AP movement.

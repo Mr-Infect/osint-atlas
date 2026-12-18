@@ -1,0 +1,20 @@
+{
+  "advisories": [
+    {
+      "id": "ADV-CISA-SYNTH-01",
+      "source": "CISA Public Summary (Synthetic Mirror)",
+      "published_utc": "2026-12-06T12:00:00Z",
+      "admiralty": "A1",
+      "title": "Synthetic RaaS VortexVault Advisory & Ransomware Fragmentation",
+      "summary": "Exploits CVE-2024-99999 via T1190 and T1486. Observed staging on https://stage.riverwatch-emergency.test and 198.51.100.99. Exclude 8.8.8.8. SHA256=e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855."
+    },
+    {
+      "id": "ADV-DUPE-02",
+      "source": "Secondary Aggregator Feed (Echo)",
+      "published_utc": "2026-12-06T16:00:00Z",
+      "admiralty": "C3",
+      "title": "Mirror Digest: CVE-2024-99999 on stage.riverwatch-emergency.test",
+      "summary": "Re-syndicated report citing 198.51.100.99 and T1486 for riverwatch.example review."
+    }
+  ]
+}

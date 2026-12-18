@@ -1,0 +1,22 @@
+# Module 08 — Technical Glossary
+
+- **Anycast Routing**: Network addressing methodology where multiple geographically distributed servers announce the same IP prefix via BGP, letting routers direct packets to the topologically nearest edge node.
+- **ARC (`Authenticated Received Chain`)**: Email authentication extension (`RFC 8617`) preserving upstream SPF/DKIM/DMARC results across intermediate mailing lists or forwarders.
+- **Autonomous System (AS / ASN)**: Collection of IP prefixes under a single clearly defined routing policy assigned a unique 16-bit or 32-bit Autonomous System Number.
+- **BGP (`Border Gateway Protocol`)**: Path-vector inter-domain routing protocol (`RFC 4271`) exchanging prefix reachability and `AS_PATH` attributes between Autonomous Systems.
+- **CAA (`Certification Authority Authorization`)**: DNS resource record (`RFC 8659`) specifying which Certificate Authorities are permitted to issue TLS certificates for a domain.
+- **Certificate Transparency (CT)**: Append-only, cryptographically verifiable Merkle tree log system (`RFC 6962` / `RFC 9162`) recording public TLS certificate issuance to detect mis-issuance.
+- **CIDR (`Classless Inter-Domain Routing`)**: Variable-length prefix notation (`A.B.C.D/N` or `prefix::/N`) replacing legacy classful A/B/C IP boundaries.
+- **DKIM (`DomainKeys Identified Mail`)**: Cryptographic email authentication mechanism (`RFC 6376`) signing selected headers and body hashes with a domain's private key verified via DNS `TXT`.
+- **DMARC (`Domain-based Message Authentication, Reporting, and Conformance`)**: Policy framework (`RFC 7489`) requiring SPF and/or DKIM identifier alignment with the visible `RFC 5322.From` domain.
+- **DNSSEC**: Cryptographic extension (`RFC 4033–4035`) signing DNS RRsets (`RRSIG`, `DNSKEY`, `DS`) to prevent cache poisoning and spoofing (provides authenticity/integrity, *not* confidentiality).
+- **EPP (`Extensible Provisioning Protocol`) Status Codes**: Standardized domain state flags (`clientTransferProhibited`, `serverHold`, `redemptionPeriod`) visible in WHOIS/RDAP responses.
+- **Merkle Tree Hash**: Binary hash tree verifying log consistency and certificate inclusion in O(log n) proofs inside Certificate Transparency.
+- **Passive DNS (pDNS)**: Historical database aggregating observed DNS responses from participating recursive resolvers over time without querying target nameservers directly.
+- **RDAP (`Registration Data Access Protocol`)**: Modern JSON-over-HTTPS replacement (`RFC 7480–7484`) for legacy plain-text WHOIS (`RFC 3912`), supporting structured entities and tiered access.
+- **RIR (`Regional Internet Registry`)**: Five global bodies (`ARIN`, `RIPE NCC`, `APNIC`, `LACNIC`, `AFRINIC`) managing IP number and ASN allocations within geographic regions.
+- **RPKI (`Resource Public Key Infrastructure`) & ROA**: Cryptographic framework (`RFC 6480` / `6811`) binding IP prefixes to authorized Origin ASNs (`Route Origin Authorizations`) to block BGP hijacks.
+- **SAN (`Subject Alternative Name`)**: X.509 certificate extension listing all hostnames, wildcards, or IPs covered by a TLS certificate (`RFC 5280`).
+- **SCT (`Signed Certificate Timestamp`)**: Cryptographic promise from a CT log committing to incorporate a certificate within its Maximum Merge Delay (`MMD`).
+- **SPF (`Sender Policy Framework`)**: DNS `TXT` policy (`RFC 7208`) enumerating IP blocks authorized to transmit SMTP `MAIL FROM` mail for a domain.
+- **Valley-Free Routing**: Standard ISP economic routing rule dictating that transit customers advertise their own + customer routes, while peers exchange only customer routes (never re-exporting provider-to-provider traffic).

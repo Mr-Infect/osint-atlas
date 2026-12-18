@@ -1,0 +1,6 @@
+GET /tracker HTTP/1.1
+Host: tracker-demo.example
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:128.0) Gecko/20100101 Firefox/128.0
+Cookie: tracker_uid=syn-11223344
+If-None-Match: "etag-9a8b7c6d"
+Set-Cookie: tracker_uid=syn-11223344; Path=/

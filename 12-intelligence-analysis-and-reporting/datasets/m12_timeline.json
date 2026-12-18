@@ -1,0 +1,32 @@
+{
+  "events": [
+    {
+      "event_id": "EVT-01",
+      "timestamp": "2026-12-01 14:30:00",
+      "timestamp_kind": "publication",
+      "uncertainty_seconds": 60,
+      "title": "Initial forum bluff post",
+      "source_id": "forum_cache",
+      "evidence_ref": "EV-1",
+      "precedes_event_id": "EVT-02"
+    },
+    {
+      "event_id": "EVT-02",
+      "timestamp": "Thu, 01 Dec 2026 09:00:00 -0500",
+      "timestamp_kind": "observation",
+      "uncertainty_seconds": 300,
+      "title": "SOC log check reported clean (actually 14:00Z, contradicting EVT-01 preceding claim!)",
+      "source_id": "soc_siem",
+      "evidence_ref": "EV-2"
+    },
+    {
+      "event_id": "EVT-03",
+      "timestamp": "2026-12-01T16:15:00Z",
+      "timestamp_kind": "acquisition",
+      "uncertainty_seconds": 5,
+      "title": "Hash verification confirmed 2022 legacy provenance",
+      "source_id": "analyst",
+      "evidence_ref": "EV-3"
+    }
+  ]
+}

@@ -1,0 +1,966 @@
+{
+  "module": "09",
+  "title": "Module 09: Business and Corporate Intelligence Assessment",
+  "questions": [
+    {
+      "id": "M09-Q001",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why must an analyst avoid concluding common corporate control solely because two companies share a street address such as `'100 Corporate Way Suite 400'` on incorporation filings?",
+      "choices": {
+        "A": "Statutory registered-agent offices and virtual mail-drop providers routinely host hundreds or thousands of unrelated client companies at a single suite.",
+        "B": "Government registries delete street numbers above 100 automatically.",
+        "C": "Limited liability corporations are banned from leasing separate warehouses.",
+        "D": "Shared street suites imply active criminal collusion per FATF rules."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Commercial registered agents act as legal service-of-process intermediaries for massive unrelated client portfolios; independent corroboration via UBOs, officers, or domains is required.",
+      "explanation_incorrect": {
+        "B": "Registries preserve exact submitted street suite addresses verbatim.",
+        "C": "Operating LLCs regularly rent facilities elsewhere while listing an agent for statutory service.",
+        "D": "Shared registered-agent suites represent high-base-rate legal administration rather than wrongdoing."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-01-corporate-intelligence-fundamentals.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q002",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which legal entity type lacks separate corporate legal personhood, leaving the owner personally liable for business obligations?",
+      "choices": {
+        "A": "Sole proprietorship",
+        "B": "Publicly traded corporation (`PLC` / `Inc.`)",
+        "C": "Private limited company (`Ltd.`)",
+        "D": "Limited liability company (`LLC`)"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "A sole proprietorship is legally indistinguishable from its human proprietor, carrying unlimited personal liability.",
+      "explanation_incorrect": {
+        "B": "Public corporations hold distinct corporate personhood shielding shareholders.",
+        "C": "Private `Ltd.` entities limit owner risk generally to contributed capital.",
+        "D": "LLCs isolate member personal assets from standard corporate obligations."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-02-corporate-structures-and-legal-entities.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q003",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "How is a 20-character ISO 17442 Legal Entity Identifier (`LEI`, e.g. `5493001KJTIIGC8Y1R12`) checked mathematically for transcription errors before trusting a financial lookup?",
+      "choices": {
+        "A": "Convert letters (`A=10..Z=35`) into a decimal integer and verify `int(expanded) % 97 == 1` (`ISO 7064 Mod 97-10`).",
+        "B": "Verify its length equals 10 digits with leading zeros (`CIK`).",
+        "C": "Hash characters 1–18 with MD5.",
+        "D": "Confirm characters 5–6 equal `'ZZ'`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "ISO 17442 encodes a 2-digit ISO 7064 Mod 97-10 check suffix (`mod 97 == 1`), catching single-digit typos and swaps cleanly offline.",
+      "explanation_incorrect": {
+        "B": "10-digit zero-padded IDs describe SEC EDGAR `CIK` identifiers, not 20-char LEIs.",
+        "C": "LEIs use standard ISO 7064 Mod 97 arithmetic, not MD5 digests.",
+        "D": "Characters 5–6 are historically reserved `'00'` in standard LOU-issued LEIs."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-02-corporate-structures-and-legal-entities.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q004",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why must corporate entity matching anchor on `(jurisdiction_code, registration_number)` rather than the trading name string alone?",
+      "choices": {
+        "A": "Distinct unrelated businesses in different countries or states routinely register identical trading names (`Meridian Freight`), whereas registry ID + jurisdiction stays unique.",
+        "B": "Company names never contain English words.",
+        "C": "Registries reject unique registration numbers after five years.",
+        "D": "LLC names automatically grant global trademark monopolies."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Corporate names frequently collide across state and national borders (`09-02`, `LAB-09-01`); immutable jurisdiction + company number avoids false merges.",
+      "explanation_incorrect": {
+        "B": "Common nouns appear constantly across unrelated enterprises.",
+        "C": "Historical registration IDs persist permanently inside official ledgers even after dissolution.",
+        "D": "Business name registration does not confer multi-country trademark exclusivity."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-02-corporate-structures-and-legal-entities.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q005",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-03",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "When retrieving public company filings programmatically from US SEC EDGAR (`data.sec.gov`), what mandatory HTTP etiquette prevents immediate `403` rate-blocking?",
+      "choices": {
+        "A": "Supply a descriptive custom `User-Agent` header naming organization and contact email, and keep request rate at or below `10 requests/second`.",
+        "B": "Embed a paid OpenCorporates API key inside a cookie.",
+        "C": "Route requests through default `python-requests/2.x` User-Agent at 100 req/s.",
+        "D": "Disable TLS certificate verification."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Verified SEC Developer FAQ mandates fair-access identification via `User-Agent: SampleCompany AdminContact@samplecompany.com` and <= 10 req/s.",
+      "explanation_incorrect": {
+        "B": "EDGAR is US public domain requiring zero commercial API key for public endpoints.",
+        "C": "Default Python/curl generic User-Agents trigger SEC fair-access blocking.",
+        "D": "Standard HTTPS TLS verification remains active on `data.sec.gov`."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-03-business-registries-and-public-records.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q006",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What licensing distinction separates **UK Companies House** public API records from **OpenCorporates** bulk database records?",
+      "choices": {
+        "A": "UK Companies House publishes data under the **Open Government Licence v3.0 (`OGL`)**, whereas OpenCorporates open data uses the share-alike **Open Database License (`ODbL`)** (with commercial plans for proprietary use).",
+        "B": "UK Companies House requires paid subscriptions for basic status checks.",
+        "C": "OpenCorporates prohibits any open-source attribution.",
+        "D": "Both require SEC CIK numbers."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Understanding `OGL v3.0` vs `ODbL` share-alike terms prevents accidental license non-compliance during organizational dataset publishing (`09-03`).",
+      "explanation_incorrect": {
+        "B": "Companies House REST access uses free API keys under OGL v3.0.",
+        "C": "ODbL specifically mandates attribution and share-alike openness on derivative databases.",
+        "D": "Neither uses US SEC CIK as primary corporate key globally."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-03-business-registries-and-public-records.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q007",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Natural Person `A` owns `60%` of `HoldCo B`, and `HoldCo B` owns `50%` of `Vendor C`. Simultaneously, `A` directly holds `10%` of `Vendor C`. What is `A`'s total effective economic ownership in `Vendor C`?",
+      "choices": {
+        "A": "`40.0%` (`(0.60 * 0.50) + 0.10 = 0.40` -> exceeds `25%` UBO threshold)",
+        "B": "`30.0%` (direct shares are excluded)",
+        "C": "`120.0%` (`60 + 50 + 10`)",
+        "D": "`10.0%` (indirect holdings never count)"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Effective UBO ownership sums products along every acyclic ownership path (`30%` indirect + `10%` direct = `40%`, qualifying above `25%`).",
+      "explanation_incorrect": {
+        "B": "Ignoring the direct `10%` stake understates beneficial equity.",
+        "C": "Adding parent percentages without multiplying intermediate stakes yields impossible >100% sums.",
+        "D": "Multi-tier holding shells are specifically traversed under FATF Rec. 24."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-04-beneficial-ownership-and-ownership-structures.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q008",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "supplementary_specialization",
+      "difficulty": "advanced",
+      "question_type": "scenario",
+      "question": "According to the U.S. OFAC `50 Percent Rule`, how is an unlisted company `Target Z` treated when Sanctioned Entity `X` owns `30%` and Sanctioned Entity `Y` owns `25%` directly?",
+      "choices": {
+        "A": "`Target Z` is treated as blocked (`55% >= 50%` aggregate sanctioned ownership) despite neither individual owner crossing 50% alone and `Target Z` not appearing by name on the SDN list.",
+        "B": "`Target Z` is completely exempt unless one owner hits `100%`.",
+        "C": "Only `30%` of `Target Z`'s invoices are frozen.",
+        "D": "Only entities registered in US Delaware are affected."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "OFAC aggregates interests across one or more blocked persons totaling 50% or more (`09-04`, `09-08`).",
+      "explanation_incorrect": {
+        "B": "OFAC's rule evaluates *aggregate* direct/indirect ownership `>= 50%`.",
+        "C": "Blocked status applies to the entire entity by operation of law.",
+        "D": "OFAC asset-blocking principles apply wherever US nexus/jurisdiction governs covered transactions."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-04-beneficial-ownership-and-ownership-structures.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q009",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why can an individual holding only `5%` of a company's economic shares still legally qualify as an Ultimate Beneficial Owner (`UBO`)?",
+      "choices": {
+        "A": "Governance articles may assign super-voting rights, golden shares, or sole board appointment control regardless of economic dividend percentage.",
+        "B": "5% always rounds up to 25% mathematically.",
+        "C": "Every employee is automatically a UBO.",
+        "D": "Balance sheets multiply minority shares by 5x."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Beneficial ownership definitions encompass both equity thresholds AND effective control through voting/veto mechanisms (`09-04`).",
+      "explanation_incorrect": {
+        "B": "5% remains 5% economically while voting control differs structurally.",
+        "C": "Non-controlling staff hold no ownership or board governance power.",
+        "D": "Financial reporting applies exact par/share counts without arbitrary multipliers."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-04-beneficial-ownership-and-ownership-structures.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q010",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "supplementary_specialization",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "In `LAB-09-03`, `Harbor Freight Test Corp` reports `Current Assets = $1,800k`, `Inventory = $600k`, and `Current Liabilities = $2,000k`. Compute `Current Ratio` and `Quick Ratio` accurately.",
+      "choices": {
+        "A": "`Current Ratio = 0.90`, `Quick Ratio = 0.60`",
+        "B": "`Current Ratio = 1.11`, `Quick Ratio = 0.30`",
+        "C": "`Current Ratio = 0.60`, `Quick Ratio = 0.90`",
+        "D": "`Current Ratio = 1.50`, `Quick Ratio = 1.20`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`1800 / 2000 = 0.90` (`Current Ratio`); `(1800 - 600) / 2000 = 1200 / 2000 = 0.60` (`Quick Ratio`).",
+      "explanation_incorrect": {
+        "B": "Inverts the denominator/numerator ratio (`2000/1800`).",
+        "C": "Swaps Current Ratio and Quick Ratio values.",
+        "D": "Does not match `$1,800k` assets vs `$2,000k` liabilities."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q011",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "supplementary_specialization",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A vendor displays `Net Income = +$400k` in FY2026 alongside `Operating Cash Flow = -$120k` (`OCF / Net Income = -0.30`). What financial due-diligence risk deserves scrutiny?",
+      "choices": {
+        "A": "Accrual earnings vs. actual cash collection divergence (for example swelling unpaid receivables or aggressive revenue recognition) creating working-capital strain even while paper profits look positive.",
+        "B": "Conclusive proof of criminal money laundering.",
+        "C": "Exact certainty that the balance sheet omitted all assets.",
+        "D": "Zero risk because positive Net Income guarantees infinite cash."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Comparing cash flow from operations against accrual Net Income highlights liquidity and earnings-quality pressure early without leaping to unverified criminal claims.",
+      "explanation_incorrect": {
+        "B": "Working-capital cash lags arise commonly from fast contract expansion or slow-paying buyers, not proof of crime.",
+        "C": "Assets appear normally across receivables/inventory even when cash conversion slows.",
+        "D": "Companies routinely fail from cash starvation despite reporting positive accounting margins."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q012",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Where in public US `SEC Form 10-K` filings should an investigator look first to verify an issuer's complete list of significant consolidated subsidiaries and incorporation jurisdictions?",
+      "choices": {
+        "A": "`Exhibit 21` (Subsidiaries of the Registrant)",
+        "B": "HTTP `Server` response banner on `data.sec.gov`",
+        "C": "`robots.txt` on the investor relations portal",
+        "D": "Domain `CAA` DNS policy"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Regulation S-K Item 601 mandates filing `Exhibit 21` listing significant subsidiaries and states/countries of organization (`09-03`, `09-06`).",
+      "explanation_incorrect": {
+        "B": "HTTP server headers on SEC servers give zero insight into filer corporate trees.",
+        "C": "`robots.txt` instructs search crawlers only.",
+        "D": "DNS `CAA` authorizes TLS certificate issuers only."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-06-subsidiaries-and-corporate-relationship-graphs.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q013",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Why does parsing SEC `CIK` (`0000320193`) or UK `Company Number` (`01234567`) as numeric integers in Excel or Python without `dtype=str` corrupt downstream joins?",
+      "choices": {
+        "A": "Automatic integer conversion strips leading zeros (`01234567` -> `1234567`), breaking exact-key lookups against string-formatted official registries.",
+        "B": "CSV files forbid numbers starting with zero.",
+        "C": "SQLite rejects 8-character strings.",
+        "D": "Pandas converts 8-digit numbers into LEI check digits."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Preserving corporate IDs as zero-padded strings (`str`) is essential across Pandas, SQLite, and DuckDB (`09-tools/pandas.md`).",
+      "explanation_incorrect": {
+        "B": "RFC 4180 CSV stores leading zeros intact cleanly when read as strings.",
+        "C": "SQLite `TEXT` stores zero-padded identifiers cleanly.",
+        "D": "Automatic float/int parsing drops leading zeros silently without computing checksums."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/tools/pandas.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q014",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "In Third-Party Risk Management (`TPRM`), why is verifying only Tier-1 direct supplier corporate health insufficient against operational disruption?",
+      "choices": {
+        "A": "Multiple apparently independent Tier-1 suppliers may source critical sub-components, raw materials, or cloud SaaS hosting from the same single-point-of-failure Tier-2 entity.",
+        "B": "Tier-1 contracts never include pricing.",
+        "C": "Only Tier-2 suppliers pay corporate taxes.",
+        "D": "Public registries never list Tier-1 directors."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Upstream Tier-2 supply concentration exposes buyers simultaneously when a single hidden upstream node fails (`09-07`).",
+      "explanation_incorrect": {
+        "B": "Commercial Tier-1 contracts specify direct pricing normally.",
+        "C": "Statutory tax obligations apply across all corporate tiers.",
+        "D": "Most national corporate registries record Tier-1 director lists cleanly."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-07-supply-chain-and-third-party-risk.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q015",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "During automated sanctions screening (`LAB-09-04`), UK entity `Meridian Freight Solutions Ltd. (gb:10948211)` triggers a fuzzy hit against watchlist entry `Meridian Freight LLC (zz_test:SIM-99881)`. What proves this is a `CLEARED_NAME_COLLISION`?",
+      "choices": {
+        "A": "Both immutable jurisdiction (`gb` vs `zz_test`) and statutory registration ID (`10948211` vs `SIM-99881`) conflict, plus independent LEI verification anchors the UK company cleanly.",
+        "B": "Legal suffixes `'Ltd.'` vs `'LLC'` alone guarantee distinct entities automatically.",
+        "C": "Public UK firms are exempt from global sanctions.",
+        "D": "Fuzzy scores under 1.0 are always harmless."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Adjudication resolves name collisions reliably by requiring secondary immutable discriminators (`jurisdiction`, `registration ID`, `LEI`, `directors`) rather than suffix spelling alone (`09-08`).",
+      "explanation_incorrect": {
+        "B": "Sanctioned actors sometimes register slight suffix variants intentionally—suffix differences alone never clear hits without ID/jurisdiction checks.",
+        "C": "Any entity regardless of jurisdiction can be designated or controlled 50%+ by blocked persons.",
+        "D": "True sanctions hits frequently carry minor transliteration variations giving fuzzy scores < 1.0."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-08-sanctions-and-regulatory-risk-intelligence.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q016",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why are public procurement open datasets (`USASpending`, `EU TED`, `World Bank Debarred Firms`) particularly valuable when assessing **privately held** contractors?",
+      "choices": {
+        "A": "Unlike private revenue accounts hidden from public registers, government contract awards disclose verified buyer relationships, award dates, amounts, and compliance debarments.",
+        "B": "Procurement datasets include private employee bank PINs.",
+        "C": "EU TED lists all consumer retail purchases.",
+        "D": "Procurement portals automatically publish internal HR performance reviews."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Government procurement portals reveal real contract delivery, sole-source awards, and multilateral debarments for private entities (`09-09`).",
+      "explanation_incorrect": {
+        "B": "Public contracting disclosures exclude sensitive personal banking credentials.",
+        "C": "TED covers public-sector government tenders exceeding statutory thresholds.",
+        "D": "Public portals track institutional buyer-supplier contracts, not private internal HR evaluations."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-09-public-procurement-and-contract-intelligence.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q017",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An incoming email (`billing@meridian.example`) requests changing a municipal vendor's bank remittance account, yet `osint-eml` (`LAB-09-05`) reveals `Return-Path` & `Reply-To` belong to newly minted `invoice-corp.test` alongside a `DMARC=fail` header. What corporate risk is occurring?",
+      "choices": {
+        "A": "Business Email Compromise / Corporate Impersonation attempting payment redirection—verify banking updates exclusively through pre-established out-of-band official contacts.",
+        "B": "Normal UK Companies House annual fee adjustment.",
+        "C": "Legitimate GLEIF LEI Mod 97 renewal.",
+        "D": "A valid circular shareholding loop."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Mismatched `Return-Path`/`Reply-To` + unaligned DMARC + fresh CT/RDAP clone domain signals classic invoice redirection impersonation (`09-10`).",
+      "explanation_incorrect": {
+        "B": "Statutory filing fees never arrive via spoofed third-party bank-change emails.",
+        "C": "GLEIF renewals do not alter corporate bank routing accounts via unaligned emails.",
+        "D": "Email domain spoofing belongs to messaging/brand impersonation, not corporate share ownership."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-10-corporate-fraud-and-impersonation-indicators.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q018",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why do corporate brand protection teams monitor `Certificate Transparency` logs (`08-11`, `09-11`) for Punycode strings (`xn--...`) and newly registered lookalike hostnames?",
+      "choices": {
+        "A": "CT feeds expose impersonation domains the moment an operator requests a free public TLS certificate, allowing early defensive employee/mail blocking without probing attacker hosts.",
+        "B": "CT logs block trademark filings in WIPO automatically.",
+        "C": "Punycode guarantees an authentic subsidiary domain.",
+        "D": "Monitoring CT deletes fraudulent WHOIS records."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Passive CT streams provide near real-time alerting when lookalike or homoglyph (`xn--`) brand certificates enter public trust logs (`09-11`).",
+      "explanation_incorrect": {
+        "B": "CT logs document TLS certificates passively without interacting with trademark registries.",
+        "C": "Punycode (`xn--`) encodes internationalized domain names, frequently abused for visual homoglyph spoofing.",
+        "D": "CT visibility enables defensive alerts rather than automatic registry deletion."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-11-brand-protection-and-digital-exposure.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q019",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-01",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "In a professional due-diligence report (`09-12`), how must an analyst handle an offshore intermediate holding jurisdiction where corporate registries withhold shareholder names publicly?",
+      "choices": {
+        "A": "Document the statutory visibility gap explicitly (`Moderate/Low attribution confidence pending vendor UBO attestation`) rather than guessing owners or claiming clean verification.",
+        "B": "Assume no UBO exists above 25%.",
+        "C": "Bypass portal paywalls or purchase private stolen tax data.",
+        "D": "Substitute the registered-agent secretary's name as the beneficial owner."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Intellectual honesty requires stating registry opacity transparently and escalating private corporate KYC documentation requests safely inside policy (`09-04`, `09-12`).",
+      "explanation_incorrect": {
+        "B": "Opaque jurisdiction laws hide ownership—never implying zero major shareholders exist.",
+        "C": "Bypassing access controls or consuming stolen private records violates law and `ETHICS.md`.",
+        "D": "Corporate agents/secretaries are administrative contacts, not economic UBOs."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-12-professional-corporate-due-diligence.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q020",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Suppose an ownership traversal graph (`09-04`, `osint-corp-graph`) encounters `Co A -> 70% -> Co B -> 30% -> Co A` (`circular holding`). Why is active-path cycle tracking essential?",
+      "choices": {
+        "A": "Naive recursive traversal without cycle detection loops infinitely until crashing stack memory or inflating ownership weights past 100%.",
+        "B": "Cycles automatically convert shares into debt liabilities.",
+        "C": "GLEIF deletes cyclic GraphML edges automatically.",
+        "D": "Circular holdings are impossible under all global corporate laws."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Cycle-aware graph traversal terminates cleanly while logging `cycle_warning: true` for analyst review (`09-04`).",
+      "explanation_incorrect": {
+        "B": "Cross-holdings remain equity instruments requiring careful consolidated accounting.",
+        "C": "GraphML files accept cycles cleanly; traversal software must prevent infinite recursion.",
+        "D": "Cross-shareholding structures occur legally in several corporate groups and conglomerates."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-04-beneficial-ownership-and-ownership-structures.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q021",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should corporate intelligence research treat a company's public filings in **UK Companies House** (`micro-entity accounts`) carefully before scoring profitability?",
+      "choices": {
+        "A": "Small/micro UK entities lawfully submit abridged balance sheets omitting full P&L income statements, revenue, and customer concentration footnotes.",
+        "B": "Companies House forbids filing balance sheets.",
+        "C": "OGL v3 deletes net assets lines from JSON.",
+        "D": "All UK firms use SEC EDGAR instead."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Micro-entity reporting exemptions yield sparse public accounting disclosures—analysts adjust expectations instead of flagging abridged filings as concealment (`09-05`).",
+      "explanation_incorrect": {
+        "B": "UK companies must file statutory annual accounts matching size exemptions.",
+        "C": "OGL governs open reuse licensing without altering balance-sheet fields.",
+        "D": "US SEC EDGAR applies to US securities issuers/reporting firms."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q022",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "supplementary_specialization",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "A prospective single-source supplier derives `62%` of annual revenue from one anchor buyer (`Harbor Freight Test Corp`, FY26) and exhibits `Debt-to-Equity = 3.0x`. Why does this raise third-party continuity concern?",
+      "choices": {
+        "A": "Losing that single anchor client could cut revenue below fixed debt-service capacity rapidly, jeopardizing delivery continuity on downstream contracts.",
+        "B": "High customer focus guarantees immediate tax exemption.",
+        "C": "Debt-to-Equity of `3.0x` means debt equals zero.",
+        "D": "Customer concentration forces domain suspension (`serverHold`)."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "High customer concentration paired with high financial leverage heightens operational fragility during demand shocks (`09-05`, `09-07`).",
+      "explanation_incorrect": {
+        "B": "Tax obligations depend on taxable profits/rules, unaffected favorably by buyer concentration.",
+        "C": "`3.0x` indicates total liabilities equal three times shareholders' equity.",
+        "D": "DNS EPP `serverHold` reflects domain registration issues, not debt ratios."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q023",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Under corporate financial auditing standards (`ASC 850` / `IAS 24`), what defines a **related-party transaction** warranting careful scrutiny in due diligence?",
+      "choices": {
+        "A": "An exchange of services, loans, or property leases conducted between the company and its own executives, directors, family members, or commonly controlled affiliates outside normal arm's-length market competition.",
+        "B": "Selling inventory to two unrelated supermarkets.",
+        "C": "Paying public corporate utility electricity bills.",
+        "D": "Filing Form 10-K on SEC EDGAR."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Related-party leases/loans can transfer cash selectively to insiders or distort apparent operational costs, making footnote inspection vital (`09-05`).",
+      "explanation_incorrect": {
+        "B": "Independent third-party commercial buyers represent standard arm's-length revenue.",
+        "C": "Regulated utility bills are standard operating expenses.",
+        "D": "Filing statutory forms is routine compliance."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q024",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which statement describes why **World Bank Listing of Ineligible Firms** matters for corporate procurement due diligence?",
+      "choices": {
+        "A": "Major multilateral development banks (`ADB`, `EBRD`, `IDB`, `AfDB`) cross-debar entities sanctioned for fraud, corruption, or collusion across internationally funded contracts.",
+        "B": "It lists stock ticker prices exclusively.",
+        "C": "It registers domain `.bank` nameservers.",
+        "D": "It tracks personal social media accounts."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Cross-debarment flags integrity violations vetted through formal international procurement investigations (`09-08`, `SOURCES.md`).",
+      "explanation_incorrect": {
+        "B": "Equity market ticker listings lie on exchanges, not debarment rosters.",
+        "C": "ICANN/TLD operators manage `.bank` DNS.",
+        "D": "Debarment databases record corporate/contractor procurement sanctions only."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-08-sanctions-and-regulatory-risk-intelligence.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q025",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In public tender analysis (`09-09`), two competing contractors submit bid PDFs within 4 minutes of each other. Inspecting file metadata (`07-03`) shows both PDFs share the same `Author` username and corporate software license (`CreatorTool`), and their registry filings share the same executive secretary. How should this be escalated?",
+      "choices": {
+        "A": "Document the correlated metadata + governance overlap as a formal **potential conflict / coordinated-bidding indicator** for procurement compliance review rather than publishing criminal allegations independently.",
+        "B": "Delete one vendor's bid from public portals silently.",
+        "C": "Assume Microsoft Word assigns identical local usernames worldwide randomly.",
+        "D": "Declare ExifTool invalid for PDF inspection."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Technical document provenance paired with corporate registry ties strengthens conflict-of-interest triage when tested cautiously against benign shared-consultant hypotheses (`09-09`).",
+      "explanation_incorrect": {
+        "B": "Analysts never modify third-party tender records.",
+        "C": "Matching custom internal workstation tags + overlapping corporate secretaries warrant legitimate explanation (e.g., outsourced bid-writer consultant vs collusion).",
+        "D": "PDF/XMP inspection is valid metadata OSINT cleanly verified via `osint-meta`."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-09-public-procurement-and-contract-intelligence.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q026",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What operational tactic defines **dissolved corporate identity hijacking** (`09-10`)?",
+      "choices": {
+        "A": "Adversaries impersonate a recently struck-off or dissolved legitimate company—re-registering its lapsed domain or reusing old archived company registration numbers while lacking tie to past founders.",
+        "B": "An LLC converting legally into an S-Corporation.",
+        "C": "Filing timely annual financial accounts.",
+        "D": "Securing `DMARC p=reject` across corporate domains."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Cross-checking `status: dissolved` + RDAP expiration-drop dates exposes dormant corporate impersonators hiding behind real archived entity numbers (`09-10`).",
+      "explanation_incorrect": {
+        "B": "Lawful entity conversion preserves continuity cleanly in registry transition histories.",
+        "C": "Regular compliance maintains `Active` standing.",
+        "D": "Strict DMARC protects brands against email impersonation."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-10-corporate-fraud-and-impersonation-indicators.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q027",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-03",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why does automated scraping of CAPTCHA-gated portals (such as India MCA21 session forms) violate OSINT-ATLAS policies?",
+      "choices": {
+        "A": "Bypassing anti-bot CAPTCHAs circumvents explicit platform access controls; analysts must retrieve public records interactively within permitted terms or rely on open API alternatives.",
+        "B": "Indian corporate numbers use Cyrillic characters.",
+        "C": "CURL refuses HTTPS POST requests.",
+        "D": "SQLite crashes on Indian currency symbols."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "OSINT-ATLAS explicitly prohibits automated CAPTCHA bypasses (`ETHICS.md`, `09-03`).",
+      "explanation_incorrect": {
+        "B": "MCA uses standard ASCII alphanumeric `CIN`/`DIN` identifiers.",
+        "C": "Compliance limits derive from ethics and site controls, not `curl` HTTP limitations.",
+        "D": "UTF-8 SQLite handles global Unicode cleanly."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-03-business-registries-and-public-records.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q028",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why do **Intellectual Property databases** (`WIPO Global Brand Database`, `USPTO`) complement corporate registration checks during brand protection and competitive due diligence?",
+      "choices": {
+        "A": "Trademark/patent assignments confirm active IP ownership chains, Nice classification scope, R&D engineering focus, and license transfers across subsidiaries globally.",
+        "B": "IP databases publish corporate bank balances daily.",
+        "C": "Patents replace corporate incorporation certificates.",
+        "D": "Trademark records contain SMTP DMARC policies."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "IP registries prove who actually owns core intangible assets—vital in M&A when an operating subsidiary licenses trademarks from a separate offshore HoldCo (`09-11`).",
+      "explanation_incorrect": {
+        "B": "Bank balances appear on balance sheets/audited filings, not IP portals.",
+        "C": "IP filings track inventions/marks separately from corporate charter registration.",
+        "D": "Mail policies reside in DNS TXT records."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-11-brand-protection-and-digital-exposure.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q029",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In corporate M&A or holding architectures (`09-02`), what differentiates a **subsidiary** from a **Joint Venture (`JV`)**?",
+      "choices": {
+        "A": "A subsidiary is controlled (>50% voting stake or controlling board governance) by a single parent company, whereas a JV is a shared enterprise formed jointly by two or more distinct parent organizations.",
+        "B": "Subsidiaries cannot register domain names.",
+        "C": "Joint ventures are illegal outside Delaware.",
+        "D": "JVs never sign vendor contracts."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Understanding consolidated parent control vs co-owned JV governance shapes sanctions aggregation, financial consolidation, and technical infrastructure inheritance (`09-02`, `09-06`).",
+      "explanation_incorrect": {
+        "B": "Subsidiaries operate normal independent/shared domain portfolios.",
+        "C": "Joint ventures exist worldwide under corporate and partnership law.",
+        "D": "Incorporated JVs enter commercial contracts directly."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-02-corporate-structures-and-legal-entities.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q030",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "supplementary_specialization",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Which Balance Sheet identity MUST always hold true across consistent GAAP or IFRS accounting statements?",
+      "choices": {
+        "A": "`Total Assets = Total Liabilities + Shareholders Equity`",
+        "B": "`Operating Cash Flow = Revenue + Inventory`",
+        "C": "`Net Income = Total Assets / Current Ratio`",
+        "D": "`Gross Profit = Liabilities - Equity`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Double-entry accounting balances asset resources strictly against creditor liabilities plus owner equity (`09-05`).",
+      "explanation_incorrect": {
+        "B": "Operating cash flow reconciles Net Income + non-cash charges and working capital shifts.",
+        "C": "Income flow metrics cannot be equated arbitrarily to balance sheet ratios.",
+        "D": "Gross profit equals `Revenue - Cost of Goods Sold`."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q031",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Running `osint-corp-norm` clusters `'Meridian Freight Solutions Ltd.'` and `'Meridian Freight Solutions Limited'` to `'meridian freight solutions'`. Does clustering legal-name variants confirm both records are one single corporation?",
+      "choices": {
+        "A": "No—`entity_uid` shows distinct jurisdictions (`gb:10948211` vs `us_de:8891204`). Name normalization flags candidate duplicates requiring subsidiary filing or officer corroboration.",
+        "B": "Yes—US Delaware LLCs automatically duplicate UK registrations.",
+        "C": "Yes—`Limited` and `Ltd.` always mean identical entities.",
+        "D": "No—because LEIs only check lowercase strings."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Matching normalized names across distinct jurisdictions could reflect either an international sister subsidiary OR complete coincidence—verify officers/filings before merging (`LAB-09-01`).",
+      "explanation_incorrect": {
+        "B": "Each state/country incorporates independent legal entities.",
+        "C": "Unrelated domestic companies routinely pick identical English names in separate jurisdictions.",
+        "D": "ISO 17442 LEIs are upper-case 20-character alphanumeric codes."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-06-subsidiaries-and-corporate-relationship-graphs.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q032",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Verify ISO 7064 Mod 97-10 validation: why does `osint-corp-norm --lei 5493001KJTIIGC8Y1R99` return `valid: false` while `...1R12` passes?",
+      "choices": {
+        "A": "Altering the trailing 2 check digits from `12` to `99` changes the integer modulo 97 remainder away from `1` (`mod 97 != 1`).",
+        "B": "99 exceeds the year 1999.",
+        "C": "LEIs cannot end with odd numbers.",
+        "D": "GLEIF restricts check digits to `12` exclusively."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "The trailing two digits solve `remainder == 1 (mod 97)` uniquely for each 18-character prefix (`09-02`).",
+      "explanation_incorrect": {
+        "B": "Check digits are modulo arithmetic residues, not calendar years.",
+        "C": "Valid LEIs regularly end in odd or even check pairs spanning `02`–`98`.",
+        "D": "Each entity code produces its own unique 2-digit check pair."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-02-corporate-structures-and-legal-entities.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q033",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does an **unqualified ('clean') vs 'going-concern'** paragraph inside a corporate financial audit report signify for vendor selection?",
+      "choices": {
+        "A": "A going-concern warning reveals auditors harbor substantial doubt that the vendor can fund normal operations over the next 12 months—a major supplier delivery warning.",
+        "B": "Going-concern means the auditor endorses fast rapid expansion.",
+        "C": "Unqualified means the auditor failed to review the company.",
+        "D": "Audit reports review only domain DNS TTL settings."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Auditor going-concern paragraphs provide authoritative independent solvency alerts (`09-05`).",
+      "explanation_incorrect": {
+        "B": "'Going concern' doubts question near-term business survival.",
+        "C": "'Unqualified' is positive terminology indicating clean fair presentation without scope restrictions.",
+        "D": "Auditors inspect financial statements and internal accounting controls."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q034",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why should corporate intelligence workflows fuse public **RDAP/CT logs** (`08`) with **corporate registries** (`09`) rather than treating company filings cleanly in isolation?",
+      "choices": {
+        "A": "Technical domains, `MX`/`TXT` vendor verifications, and newly minted lookalike certificates expose undisclosed brands, acquisition domains, shadow IT, and live impersonation months faster than annual corporate filings.",
+        "B": "RDAP registries store complete audited cash flow tables.",
+        "C": "Certificate logs enforce corporate dividend payouts.",
+        "D": "Combining technical and legal evidence bypasses copyright law."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Cross-domain correlation connects static legal charters with real-time operational infrastructure and active brand threats (`09-06`, `09-11`).",
+      "explanation_incorrect": {
+        "B": "RDAP stores domain/IP registration metadata exclusively.",
+        "C": "TLS issuance operates independently of corporate governance finances.",
+        "D": "Lawful OSINT honors copyright and license rules regardless of data fusion."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-06-subsidiaries-and-corporate-relationship-graphs.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q035",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why must analysts evaluate **resignation/turnover cadence of directors and statutory auditors** carefully without asserting wrongdoing immediately?",
+      "choices": {
+        "A": "Frequent abrupt auditor changes warrant deeper governance inquiry, yet routine executive turnover also follows mergers, retirements, or private equity exits cleanly.",
+        "B": "Any CEO departure confirms SEC accounting fraud.",
+        "C": "Auditors remain employed forever unless fired for crime.",
+        "D": "Corporate filings forbid appointing new officers."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Governance churn is a triage signal tested via `Form 8-K` Item 4.01/5.02 explanations and alternative benign hypotheses (`09-01`, `09-12`).",
+      "explanation_incorrect": {
+        "B": "Executives transition routinely for career, acquisition, or retirement reasons.",
+        "C": "Boards periodically rotate external audit firms under governance best practices.",
+        "D": "Updated officer filings reflect normal corporate lifecycle changes."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-01-corporate-intelligence-fundamentals.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q036",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-03",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why is **OpenRefine** (`BSD-3-Clause`) widely paired with raw corporate procurement CSV exports?",
+      "choices": {
+        "A": "It enables interactive key-collision clustering and reversible facets locally (`127.0.0.1`) to standardize messy vendor strings (`'Corp.'`, `'Corporation'`) without sending proprietary supplier lists to external SaaS services.",
+        "B": "It submits automated FOIA requests to SEC EDGAR.",
+        "C": "It executes raw SQLite kernel injections.",
+        "D": "It scrapes CAPTCHA-locked corporate portals automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Local offline clustering standardizes procurement entities cleanly while protecting sensitive vendor evaluation lists (`09-tools/openrefine.md`).",
+      "explanation_incorrect": {
+        "B": "OpenRefine is an offline data-cleaning workbench, not a FOIA portal.",
+        "C": "OpenRefine runs locally inside sandboxed memory without kernel SQL injection features.",
+        "D": "Bypassing CAPTCHAs violates OSINT rules and OpenRefine doesn't automate CAPTCHA breaking."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/tools/openrefine.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q037",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "supplementary_specialization",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Company `X` (`Debt-to-Equity = 0.4x`, `Quick Ratio = 2.1`) vs Company `Y` (`Debt-to-Equity = 4.2x`, `Quick Ratio = 0.45`). Which company has higher near-term solvency resilience during an interest-rate or credit shock?",
+      "choices": {
+        "A": "Company `X` (low debt leverage and ample liquid quick assets > 2x current obligations)",
+        "B": "Company `Y` (higher debt ratio multiplies liquid reserves automatically)",
+        "C": "Both exhibit identical solvency resilience",
+        "D": "Neither can be compared without knowing domain registrar TTL"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Low leverage + strong liquid asset coverage insulates Company `X` during credit tightening compared to heavily leveraged, cash-tight Company `Y` (`09-05`).",
+      "explanation_incorrect": {
+        "B": "4.2x Debt/Equity signals heavy debt obligations relative to equity cushion.",
+        "C": "Financial metrics show starkly contrasting balance-sheet stability.",
+        "D": "Balance-sheet ratios operate independently of DNS TTLs."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q038",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "When reviewing `SEC Form 8-K` filings (`09-03`), why are 8-K reports monitored between quarterly `10-Q` deadlines?",
+      "choices": {
+        "A": "`Form 8-K` mandates rapid ~4-business-day disclosure of unscheduled material events including CEO/auditor changes, cyber incidents (`Item 1.05`), bankruptcies, and major acquisitions.",
+        "B": "Form 8-K contains annual employee cafeterias schedules.",
+        "C": "Form 8-K replaces XBRL GAAP rules completely.",
+        "D": "Form 8-K applies exclusively to UK LLP firms."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`8-K` provides timely event-driven risk awareness between slow quarterly/annual accounting reports (`09-03`).",
+      "explanation_incorrect": {
+        "B": "`8-K` tracks material corporate investor events cleanly.",
+        "C": "`8-K` supplements `10-Q`/`10-K` periodic GAAP reporting.",
+        "D": "`Form 8-K` is a US SEC EDGAR statutory filing."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-03-business-registries-and-public-records.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q039",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-06",
+      "classification": "certification_core",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should an organization defending against corporate brand impersonation implement **`DMARC p=reject`** alongside **`CAA`** DNS policies?",
+      "choices": {
+        "A": "`DMARC p=reject` blocks unauthorized lookalike mail spoofing the primary corporate domain, while `CAA` restricts unauthorized CAs from issuing certificates (`08-05`, `09-11`).",
+        "B": "`DMARC` locks UK Companies House director filings automatically.",
+        "C": "`CAA` hides all SEC 10-K filings.",
+        "D": "Both stop all phonetic corporate name collisions inside OFAC lists."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Infrastructure hardening (`DMARC` + `CAA` + passive CT monitoring) sharply reduces corporate impersonation surfaces (`09-11`).",
+      "explanation_incorrect": {
+        "B": "Corporate registries require registrar/filing authentication PINs, unrelated to email DMARC.",
+        "C": "Public securities filings remain accessible on SEC EDGAR.",
+        "D": "Email/PKI policies never change statutory business names in watchlists."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-11-brand-protection-and-digital-exposure.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M09-Q040",
+      "module": "09",
+      "objective_id": "GOSI-OBJ-01",
+      "classification": "certification_core",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `LAB-09-04`, `osint-corp-dd` returns `overall_triage: ELEVATED_REVIEW` even though `corroborated_hits` is empty (`Meridian Freight LLC` cleared as collision). Why was `ELEVATED_REVIEW` triggered cleanly?",
+      "choices": {
+        "A": "`Harbor Freight Test Corp`'s FY2026 financial indicators (`Current Ratio 0.9`, `Debt/Equity 3.0x`, `OCF < 0`, `62%` single customer, related-party notes) justify targeted commercial/credit risk follow-up independently of sanctions.",
+        "B": "`osint-corp-dd` marks every UK company as elevated automatically.",
+        "C": "Cleared name collisions automatically fail due diligence.",
+        "D": "LEI `5493001KJTIIGC8Y1R12` failed Mod 97."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Holistic due diligence tracks financial, ownership, and regulatory risk axes separately—financial delivery risk requires contractual mitigation even cleanly cleared of sanctions (`09-12`).",
+      "explanation_incorrect": {
+        "B": "UK registration (`gb`) operates neutrally without risk penalties.",
+        "C": "Adjudicated false-positive collisions are cleanly separated from `corroborated_hits`.",
+        "D": "LEI `5493001KJTIIGC8Y1R12` verified `valid: true`."
+      },
+      "lesson_references": ["09-business-and-corporate-intelligence/lessons/09-12-professional-corporate-due-diligence.md"],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

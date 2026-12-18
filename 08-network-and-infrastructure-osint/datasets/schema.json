@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSINT-ATLAS Module 08 Synthetic Infrastructure Asset Schema",
+  "type": "object",
+  "properties": {
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["hostname", "hosting_model"],
+        "properties": {
+          "hostname": {"type": "string"},
+          "ips": {"type": "array", "items": {"type": "string"}},
+          "asn": {"type": "string"},
+          "hosting_model": {
+            "type": "string",
+            "enum": ["dedicated_owned", "cloud_dedicated_tenant", "shared_cdn_edge", "third_party_saas_cname"]
+          },
+          "cert_serial": {"type": "string"},
+          "nameserver": {"type": "string"},
+          "dangling_cname": {"type": "boolean"},
+          "multi_tenant_cert": {"type": "boolean"},
+          "dmarc_policy": {"type": "string"},
+          "cert_days_remaining": {"type": "number"},
+          "open_ports": {"type": "array", "items": {"type": "integer"}}
+        }
+      }
+    }
+  },
+  "required": ["assets"]
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "case_id": "SOC-GEN-SMALL-20260601",
+  "collector": "osint-soc-gen",
+  "generated_at_utc": "2026-12-17T04:56:15.370862+00:00",
+  "evidence_root": "synthetic-social-small",
+  "file_count": 9,
+  "files": [
+    {
+      "path": "accounts.json",
+      "algorithm": "sha256",
+      "digest": "7299133fe26844a5fabc89dfa7ab480233685b5c0f7a84843912138a3fd0d513",
+      "size_bytes": 18868,
+      "hashed_at_utc": "2026-12-17T04:56:15.370230+00:00"
+    },
+    {
+      "path": "data-dictionary.md",
+      "algorithm": "sha256",
+      "digest": "b13380ce1a9fcf7f4f3b6f7a60de47b57e42970381b09e4401eb2bd8aceb64a0",
+      "size_bytes": 512,
+      "hashed_at_utc": "2026-12-17T04:56:15.370283+00:00"
+    },
+    {
+      "path": "edges.csv",
+      "algorithm": "sha256",
+      "digest": "6491e20f91e126250c939147e5b4e7ae9bff7f4047eb1c8a02fd85d6ed37d43e",
+      "size_bytes": 31674,
+      "hashed_at_utc": "2026-12-17T04:56:15.370326+00:00"
+    },
+    {
+      "path": "edges.json",
+      "algorithm": "sha256",
+      "digest": "355c4a6d68b055f61b0e40371284b2fbbd352bcaffc7639bf2b97085c3eb4c5f",
+      "size_bytes": 72419,
+      "hashed_at_utc": "2026-12-17T04:56:15.370387+00:00"
+    },
+    {
+      "path": "ground_truth.json",
+      "algorithm": "sha256",
+      "digest": "9055627b1b2c30bd94ba108f7480e79108add945f189041e76e3e60e6e8a2ccb",
+      "size_bytes": 832,
+      "hashed_at_utc": "2026-12-17T04:56:15.370404+00:00"
+    },
+    {
+      "path": "posts.csv",
+      "algorithm": "sha256",
+      "digest": "8d7a586e8f650453caff2fcf25cafa7a5ab4c2a8d99fff4b6388eb8855fc18e6",
+      "size_bytes": 175273,
+      "hashed_at_utc": "2026-12-17T04:56:15.370511+00:00"
+    },
+    {
+      "path": "posts.json",
+      "algorithm": "sha256",
+      "digest": "91ddcf4944c86e7d56ebe0efc34037626e59260d3118490b11752a9014b19e09",
+      "size_bytes": 333599,
+      "hashed_at_utc": "2026-12-17T04:56:15.370676+00:00"
+    },
+    {
+      "path": "schema.json",
+      "algorithm": "sha256",
+      "digest": "09f6d4eae131d0d063bda6027df042425b01801b92d690b2b87eb4ac6d7811db",
+      "size_bytes": 186,
+      "hashed_at_utc": "2026-12-17T04:56:15.370691+00:00"
+    },
+    {
+      "path": "social.sqlite",
+      "algorithm": "sha256",
+      "digest": "97de672f181425c0336e1e1dd54a74b4f0390aedea5375edaf65651d44e60b54",
+      "size_bytes": 331776,
+      "hashed_at_utc": "2026-12-17T04:56:15.370854+00:00"
+    }
+  ]
+}

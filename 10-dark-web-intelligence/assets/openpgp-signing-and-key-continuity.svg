@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 340" role="img" aria-label="OpenPGP Hybrid Encryption and Signature Continuity">
+  <rect width="920" height="340" fill="#0f172a" rx="8"/>
+  <text x="460" y="34" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">OpenPGP Signature Verification &amp; Key Continuity Boundaries</text>
+
+  <rect x="40" y="75" width="390" height="225" fill="#1e293b" stroke="#22c55e" stroke-width="2" rx="6"/>
+  <text x="235" y="103" fill="#4ade80" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">What a Valid Signature PROVES</text>
+  <text x="60" y="138" fill="#cbd5e1" font-family="sans-serif" font-size="12">1. Message bytes matched intact (SHA-256/512 intact).</text>
+  <text x="60" y="166" fill="#cbd5e1" font-family="sans-serif" font-size="12">2. Signed by holder of private key matching 40-hex FPR.</text>
+  <text x="60" y="194" fill="#cbd5e1" font-family="sans-serif" font-size="12">3. Continuity across time if mirror switches URLs.</text>
+  <text x="60" y="230" fill="#fbbf24" font-family="monospace" font-size="11">Always verify FULL 40-hex fingerprint, NOT short ID!</text>
+
+  <rect x="480" y="75" width="400" height="225" fill="#1e293b" stroke="#ef4444" stroke-width="2" rx="6"/>
+  <text x="680" y="103" fill="#f87171" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">What OpenPGP Does NOT Prove</text>
+  <text x="500" y="138" fill="#cbd5e1" font-family="sans-serif" font-size="12">- True human identity (self-signed UID strings are arbitrary).</text>
+  <text x="500" y="166" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Factual truthfulness of claims inside signed text.</text>
+  <text x="500" y="194" fill="#cbd5e1" font-family="sans-serif" font-size="12">- Whether the private key was later stolen or shared</text>
+  <text x="512" y="214" fill="#cbd5e1" font-family="sans-serif" font-size="12">between operators unless checked against revocation certs.</text>
+</svg>

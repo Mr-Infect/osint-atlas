@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DS-M09-CORP",
+  "collector": "osint-atlas-analyst",
+  "generated_at_utc": "2026-12-18T03:24:46.660315+00:00",
+  "evidence_root": "datasets",
+  "file_count": 8,
+  "files": [
+    {
+      "path": "data-dictionary.md",
+      "algorithm": "sha256",
+      "digest": "ccbcfd9156647d130d4e243c4ddd4b9e5d307ad66c60789dd3635ac388d78fb8",
+      "size_bytes": 909,
+      "hashed_at_utc": "2026-12-18T03:24:46.660101+00:00"
+    },
+    {
+      "path": "generate_corp_datasets.py",
+      "algorithm": "sha256",
+      "digest": "ea8fc80caf552dc508931869d9ed896b70331a1e12372c3257a9da94b923c956",
+      "size_bytes": 6119,
+      "hashed_at_utc": "2026-12-18T03:24:46.660161+00:00"
+    },
+    {
+      "path": "schema.json",
+      "algorithm": "sha256",
+      "digest": "bad1428980ba14946e48844b0070e50b0544cf112afe6ecce903ae67b0fff4d1",
+      "size_bytes": 611,
+      "hashed_at_utc": "2026-12-18T03:24:46.660186+00:00"
+    },
+    {
+      "path": "synthetic_corporates.json",
+      "algorithm": "sha256",
+      "digest": "301789cac7ebb68732d92414d6a77c38c2f3d9d06e238c01e09bafa3cac2ec90",
+      "size_bytes": 954,
+      "hashed_at_utc": "2026-12-18T03:24:46.660210+00:00"
+    },
+    {
+      "path": "synthetic_financials.json",
+      "algorithm": "sha256",
+      "digest": "5d9e663614d7273b4a14a656f49f69e3f1300d9775cdb66de2d02dba4196b736",
+      "size_bytes": 883,
+      "hashed_at_utc": "2026-12-18T03:24:46.660227+00:00"
+    },
+    {
+      "path": "synthetic_ownership.json",
+      "algorithm": "sha256",
+      "digest": "81cd100c9ff7eee480f8aec24acb67966c8f5bad669f29dba055694ee18c034b",
+      "size_bytes": 642,
+      "hashed_at_utc": "2026-12-18T03:24:46.660242+00:00"
+    },
+    {
+      "path": "synthetic_procurement.json",
+      "algorithm": "sha256",
+      "digest": "4ef1c3ed825a23ed0cfd15b41a4e5d29ecfd0c81a96c6549c98a485e8273ecdd",
+      "size_bytes": 345,
+      "hashed_at_utc": "2026-12-18T03:24:46.660258+00:00"
+    },
+    {
+      "path": "synthetic_sanctions.json",
+      "algorithm": "sha256",
+      "digest": "5b4d24c9df89405aa29b7d234dd0d9f914213d80986cc7fc0771d768ccbc7ab8",
+      "size_bytes": 198,
+      "hashed_at_utc": "2026-12-18T03:24:46.660304+00:00"
+    }
+  ]
+}

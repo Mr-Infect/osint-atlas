@@ -1,0 +1,45 @@
+{
+  "case_id": "CASE-2026-ACH-01",
+  "hypotheses": {
+    "H1": "External phishing infrastructure impersonating login portal",
+    "H2": "Authorized Cedar Systems contractor SSO test sandbox",
+    "H3": "Abandoned parked domain with no active owner"
+  },
+  "evidence": [
+    {
+      "id": "E-01",
+      "description": "Anonymous paste flags domain without technical proof",
+      "admiralty": "F4",
+      "weight": 0.5,
+      "ratings": {"H1": "C", "H2": "N", "H3": "I"}
+    },
+    {
+      "id": "E-02",
+      "description": "Domain uses Let's Encrypt TLS certificate",
+      "admiralty": "A1",
+      "weight": 1.0,
+      "ratings": {"H1": "C", "H2": "C", "H3": "C"}
+    },
+    {
+      "id": "E-03",
+      "description": "Secondary aggregator copies E-01 verbatim (circular reporting)",
+      "admiralty": "D4",
+      "weight": 0.0,
+      "ratings": {"H1": "C", "H2": "N", "H3": "I"}
+    },
+    {
+      "id": "E-04",
+      "description": "Primary DNS TXT record contains verified Cedar Systems token",
+      "admiralty": "A1",
+      "weight": 2.0,
+      "ratings": {"H1": "II", "H2": "C", "H3": "II"}
+    },
+    {
+      "id": "E-05",
+      "description": "Cedar Systems public status portal announces login-bridge.example sandbox",
+      "admiralty": "B1",
+      "weight": 1.5,
+      "ratings": {"H1": "II", "H2": "C", "H3": "I"}
+    }
+  ]
+}

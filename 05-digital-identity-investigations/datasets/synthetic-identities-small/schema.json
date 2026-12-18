@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSINT-ATLAS Synthetic Identity Observation",
+  "type": "object",
+  "required": [
+    "record_id",
+    "true_entity_id",
+    "full_name",
+    "username",
+    "created_utc"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "true_entity_id": {
+      "type": "string"
+    },
+    "source_platform": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "username": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone_e164": {
+      "type": "string"
+    },
+    "organization": {
+      "type": "string"
+    },
+    "org_domain": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "birth_year": {
+      "type": "integer"
+    },
+    "created_utc": {
+      "type": "string"
+    },
+    "bio": {
+      "type": "string"
+    },
+    "collision_tag": {
+      "type": "string"
+    }
+  }
+}

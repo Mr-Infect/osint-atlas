@@ -1,0 +1,1263 @@
+{
+  "module": "12-intelligence-analysis-and-reporting",
+  "version": "1.0",
+  "description": "50 original questions covering intelligence cycle, Admiralty grading, cognitive biases, ACH, Bayes, graphs, and timelines.",
+  "questions": [
+    {
+      "id": "M12-Q001",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What distinguishes **Raw Data** from **Intelligence** in the intelligence cycle?",
+      "choices": {
+        "A": "Raw data has a PDF border while intelligence is plain JSON.",
+        "B": "Intelligence is verified, contextualized, analyzed information answering an explicit consumer requirement (`PIR`), whereas raw data is unprocessed bytes/captures.",
+        "C": "Intelligence always omits sources.",
+        "D": "Raw data already includes completed executive judgments."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Transformation requires collection, hashing/evidence preservation, normalization, corroboration, and structured interpretation.",
+      "explanation_incorrect": {
+        "A": "Format does not create analytical value.",
+        "C": "Traceable sourcing is essential.",
+        "D": "Raw data precedes normalization."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-01-intelligence-cycle-and-requirements.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q002",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What role do **Essential Elements of Information (`EEIs`)** perform relative to overarching Priority Intelligence Requirements (`PIRs`)?",
+      "choices": {
+        "A": "EEIs break broad strategic PIR decisions into granular, answerable collection questions targeting specific telemetry or registries.",
+        "B": "EEIs replace legal scoping approvals.",
+        "C": "EEIs encrypt hard drives.",
+        "D": "EEIs measure FFT bin spacing."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "PIRs align to executive decisions; EEIs decompose each PIR into concrete empirical tests.",
+      "explanation_incorrect": {
+        "B": "Scoping authorization applies across the lifecycle.",
+        "C": "Cryptographic utility unrelated.",
+        "D": "RF DSP metric."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-02-collection-management-and-intelligence-gaps.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q003",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Under Joint Publication 2-0's **Admiralty System**, why does a high source reliability grade (`A` = Completely Reliable) NOT automatically prevent assigning credibility `5` (`Improbable`) on a specific piece of reporting?",
+      "choices": {
+        "A": "Even dependable sources occasionally suffer upstream error, misinterpretation, or deception, so source reliability and item credibility must remain decoupled.",
+        "B": "`A5` is an illegal Admiralty pair.",
+        "C": "Source reliability changes every second.",
+        "D": "`5` means mathematical 50% certainty."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Separating historical track record (`A\u2013F`) from item plausibility (`1\u20136`) catches errors made by usually trustworthy outlets.",
+      "explanation_incorrect": {
+        "B": "All `A\u2013F` x `1\u20136` pairs are valid.",
+        "C": "Reliability tracks historical accuracy over time.",
+        "D": "Admiralty codes are ordinal ratings, never numerical percentages."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-03-source-reliability-and-information-credibility.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q004",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which statement accurately describes an **intelligence gap**?",
+      "choices": {
+        "A": "Deleting raw logs after saving screenshots.",
+        "B": "Evidence needed to differentiate hypotheses is expired, missing, or beyond lawful collection access\u2014and must be stated explicitly to consumers.",
+        "C": "A bug in SQLite syntax.",
+        "D": "Adding extra colors to charts."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Disclosing what was *not* observable protects decision-makers from false certainty.",
+      "explanation_incorrect": {
+        "A": "Destroys auditability.",
+        "C": "Database syntax issue.",
+        "D": "Formatting choice."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-02-collection-management-and-intelligence-gaps.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q005",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What fundamental principle separates **Analysis of Competing Hypotheses (`ACH`)** from standard confirmatory research?",
+      "choices": {
+        "A": "Collecting strictly evidence that agrees with the primary hypothesis.",
+        "B": "Attempting systematically to **refute/disprove** each plausible hypothesis so the hypothesis with the fewest inconsistencies wins.",
+        "C": "Counting total positive tweets.",
+        "D": "Averaging Admiralty letters alphabetically."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "As Richards Heuer emphasized, consistent evidence fails to discriminate if multiple hypotheses explain it equally; *disconfirming* evidence drives truth.",
+      "explanation_incorrect": {
+        "A": "Describes confirmation bias.",
+        "C": "Raw popularity ignores independence and falsification.",
+        "D": "Letters cannot be arithmetically averaged."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-06-analysis-of-competing-hypotheses.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q006",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which cognitive bias occurs when an analyst latches onto the very first dramatic headline rumor (`'Mega-Breach Today!'`) and fails to adjust sufficiently even after contradictory evidence arrives?",
+      "choices": {
+        "A": "Anchoring bias.",
+        "B": "Survivorship bias.",
+        "C": "Circular reporting.",
+        "D": "Hindsight bias."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Early salient numbers or claims act as psychological anchors distorting downstream adjustment.",
+      "explanation_incorrect": {
+        "B": "Seeing only visible/surviving cases.",
+        "C": "Repeating one root source across mirrors.",
+        "D": "Overestimating predictability retroactively."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-04-cognitive-biases-and-analytical-fallacies.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q007",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What metric measures **mean squared error calibration** between predicted forecast probabilities ($p_i \\in [0,1]$) and actual observed outcomes ($y_i \\in \\{0,1\\}$)?",
+      "choices": {
+        "A": "Brier score ($BS = \\frac{1}{N}\\sum(p_i - y_i)^2$, where `0.0` is perfect calibration).",
+        "B": "Levenshtein edit distance.",
+        "C": "Free-Space Path Loss.",
+        "D": "PageRank damping factor."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Lower Brier scores evaluate honest probability calibration over time, countering hindsight bias.",
+      "explanation_incorrect": {
+        "B": "String similarity distance.",
+        "C": "RF attenuation math.",
+        "D": "Graph random-walk constant."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q008",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why does `osint-intel-graph` require every edge dictionary to carry a non-empty `evidence_ref` string?",
+      "choices": {
+        "A": "To enforce **relationship provenance**, ensuring every visual link on an intelligence graph traces back to auditable collection evidence.",
+        "B": "Because Python dictionaries forbid fewer than 4 keys.",
+        "C": "To auto-generate TLS certificates.",
+        "D": "To convert GraphML into PNG."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Unreferenced edges breed phantom links during briefings.",
+      "explanation_incorrect": {
+        "B": "Technical constraint would not exist without design discipline.",
+        "C": "Unrelated to PKI.",
+        "D": "GraphML is XML markup."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-09-link-analysis-and-intelligence-graphs.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q009",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why must `osint-timeline` preserve BOTH normalized `ISO 8601 UTC ('Z')` timestamps AND verbatim `original_timestamp` strings?",
+      "choices": {
+        "A": "Preserving verbatim strings catches parsing/timezone mistakes and preserves original forensic provenance while UTC enables deterministic chronological ordering.",
+        "B": "Because UTC lacks daylight saving.",
+        "C": "Because browsers crash on UTC.",
+        "D": "To shrink SQLite database size."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Non-destructive transformation guarantees analysts can always audit timezone offsets or local formatting quirks.",
+      "explanation_incorrect": {
+        "B": "UTC is standard *because* it lacks DST shifts.",
+        "C": "Browsers support ISO UTC cleanly.",
+        "D": "Retaining both slightly increases record width for audit fidelity."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-10-temporal-analysis-and-event-reconstruction.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q010",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which Structured Analytic Technique helps a team uncover fatal blind spots by imagining their assessment failed catastrophically six months later and brainstorming how it went wrong?",
+      "choices": {
+        "A": "Premortem Analysis.",
+        "B": "Linear regression.",
+        "C": "Exact string blocking.",
+        "D": "Beacon interval sniffing."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Premortem Analysis reframes team dissent as helpful foresight rather than disloyalty.",
+      "explanation_incorrect": {
+        "B": "Numerical fitting.",
+        "C": "Entity matching optimization.",
+        "D": "Wireless packet step."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-05-structured-analytical-techniques.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q011",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "If three independent-looking news blogs publish identical breach details originating from one unverified anonymous post (`anon_paste_W`), how does `osint-source-eval` prevent over-counting?",
+      "choices": {
+        "A": "It groups all items sharing the same `root_origin_id` inside `circular_reporting_clusters` and reports `independent_root_count = 1` for that claim.",
+        "B": "It converts `D4` x `3` = `A1` automatically.",
+        "C": "It deletes all blogs permanently.",
+        "D": "It sends HTTP PUT updates to bloggers."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Independence tracks distinct root origination chains, not reprint volume.",
+      "explanation_incorrect": {
+        "B": "Circular echoing never upgrades credibility.",
+        "C": "Audit trails keep provenance records intact.",
+        "D": "Strictly local read-only evaluation."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-03-source-reliability-and-information-credibility.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q012",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why is converting Admiralty `B2` silently into `'85% probability'` inside a Python pipeline bad analytical practice?",
+      "choices": {
+        "A": "Ordinal letter-digit codes express provenance reliability and plausibility without empirically calibrated likelihood ratios; inventing false decimal percentages misleads quantitative models and Bayes updates.",
+        "B": "Python floats fail above `0.85`.",
+        "C": "B2 means 20% probability.",
+        "D": "Only PDF readers understand B2."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "ICD 203 distinguishes qualitative source quality cleanly from quantitative empirical frequencies.",
+      "explanation_incorrect": {
+        "B": "Technical non-issue.",
+        "C": "Incorrect ordinal interpretation.",
+        "D": "Any format displays grades cleanly."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-03-source-reliability-and-information-credibility.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q013",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What cognitive bias describes drawing global ransomware victim rate conclusions strictly from organizations whose names appeared publicly on `.onion` extortion leak blogs?",
+      "choices": {
+        "A": "Survivorship / visibility bias (ignoring organizations that recovered quietly or negotiated privately without public listing).",
+        "B": "Anchoring on port 443.",
+        "C": "Automation bias.",
+        "D": "Authority bias."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Missing denominator cases warp trend baselines unless caveats explicitly state leak-portal selection bias.",
+      "explanation_incorrect": {
+        "B": "Unrelated.",
+        "C": "Over-trusting software metrics.",
+        "D": "Deferring to prestigious titles."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-04-cognitive-biases-and-analytical-fallacies.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q014",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In `osint-ach`, why does `E3` (an organization's logo appearing inside an extortion flyer) get flagged `LOW (non-discriminating)` when rated `C` across ALL hypotheses (`H1`, `H2`, `H3`)?",
+      "choices": {
+        "A": "Evidence equally consistent with every hypothesis adds zero diagnostic value to separate competing explanations.",
+        "B": "Logos are illegal under Tor.",
+        "C": "`osint-ach` drops every odd-numbered row.",
+        "D": "`C` means contradiction."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Diagnosticity measures variance across hypothesis columns; uniform support provides zero separation.",
+      "explanation_incorrect": {
+        "B": "Graphic assets carry no legal ban here.",
+        "C": "Row index has no effect.",
+        "D": "`C` stands for Consistent; `I`/`II` mark Inconsistent."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-06-analysis-of-competing-hypotheses.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q015",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What purpose does a **leave-one-out sensitivity check** (`sensitivity_flips` in `osint-ach`) serve during adversarial attribution review?",
+      "choices": {
+        "A": "Reveals whether dropping a single disputed evidence piece reverses which hypothesis ranks first, exposing fragile assessments.",
+        "B": "Randomizes hypothesis names.",
+        "C": "Doubles all inconsistency penalties.",
+        "D": "Deletes SQLite tables."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "If one questionable report flips the conclusion, analysts know exactly which EEI demands urgent re-verification.",
+      "explanation_incorrect": {
+        "B": "Deterministic calculation.",
+        "C": "Sensitivity tests single removal, not scaling.",
+        "D": "Read-only computation."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-06-analysis-of-competing-hypotheses.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q016",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why do high **recall (`98%`)** and low **false positive rate (`2%`)** on a binary classifier STILL produce mostly false-positive alerts (`67% FP`) when screening for a rare event occurring at `1%` prior base rate?",
+      "choices": {
+        "A": "Because the `99%` non-threat background population multiplied by `2% FPR` generates nearly twice as many false hits (`0.0198`) as the `1%` true threats generate true hits (`0.0098`).",
+        "B": "Because recall only counts Linux hosts.",
+        "C": "Because Bayes theorem reverses denominators when prior < 0.5.",
+        "D": "Because F1 score ignores precision."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Ignoring background prevalence (`P(~H) = 0.99`) is the classic **Base-Rate Fallacy** quantified cleanly by `osint-bayes`.",
+      "explanation_incorrect": {
+        "B": "Platform-agnostic math.",
+        "C": "Formula remains `P(E|H)P(H) / [P(E|H)P(H) + P(E|~H)P(~H)]`.",
+        "D": "`F1 = 2PR / (P+R)` directly uses precision."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q017",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-04",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In entity resolution (`osint-resolve`), why must automated similarity scores NEVER execute irreversible silent record merges without human audit logs?",
+      "choices": {
+        "A": "High string similarity (`Acme Corp` vs `Acme Services`) frequently collides across distinct legal entities or father-son namesakes, requiring human approval and clean rollback.",
+        "B": "Levenshtein distance breaks Unicode UTF-8.",
+        "C": "SQLite cannot update two tables.",
+        "D": "Entity splitting violates CC BY-SA."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Maintaining reversible merge history and conflict penalties preserves accuracy under imperfect public data.",
+      "explanation_incorrect": {
+        "B": "Supports Unicode text cleanly after normalization.",
+        "C": "ACID transactions update multiple tables atomically.",
+        "D": "Licensing governs distribution, not audit trails."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-08-entity-resolution-and-relationship-analysis.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q018",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Which graph centrality metric in `osint-intel-graph` calculates the proportion of all shortest paths between other nodes passing through node `v` (computed via Brandes' algorithm)?",
+      "choices": {
+        "A": "Betweenness centrality.",
+        "B": "Out-degree.",
+        "C": "Cluster diameter.",
+        "D": "Hash preimage."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "High betweenness marks topological bridges/brokers\u2014though analysts must check whether the bridge is merely a benign CDN/registrar.",
+      "explanation_incorrect": {
+        "B": "Counts direct outgoing links only.",
+        "C": "Maximum shortest path across entire graph.",
+        "D": "Cryptographic concept."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-09-link-analysis-and-intelligence-graphs.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q019",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why can `PageRank` or `Betweenness Centrality` point to `Cloudflare CDN` or `GoDaddy Registrar` inside an infrastructure OSINT graph without implicating either company in wrongdoing?",
+      "choices": {
+        "A": "Shared commercial infrastructure naturally concentrates high edge counts across unrelated customers ('hub bias'); structure never proves conspiracy or fault without behavioral/ownership evidence.",
+        "B": "Because PageRank counts alphabetical node names.",
+        "C": "Because Brandes excludes HTTPS servers.",
+        "D": "Because bipartite graphs contain zero centrality."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Structural topology requires domain context and non-commodity filtering to avoid false guilt-by-association.",
+      "explanation_incorrect": {
+        "B": "Walk probabilities depend on link graph topology.",
+        "C": "Algorithm treats abstract graph vertices generically.",
+        "D": "Bipartite hubs naturally exhibit strong centrality."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-09-link-analysis-and-intelligence-graphs.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q020",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In Indications & Warning (`I&W`) analysis, what differentiates a **leading indicator / signpost** from a **lagging indicator**?",
+      "choices": {
+        "A": "Leading signposts track pre-incident observable preparations (newly staged lookalike auth portal + TLS cert), whereas lagging indicators measure post-breach damage (published victim dump).",
+        "B": "Lagging indicators always run over Python 2.",
+        "C": "Leading indicators replace incident response completely.",
+        "D": "Only lagging indicators use UTC timestamps."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Monitoring credible leading signposts enables early defensive friction before full exploitation impact.",
+      "explanation_incorrect": {
+        "B": "Irrelevant.",
+        "C": "Support early defensive readiness rather than replacing IR.",
+        "D": "Both require strict UTC normalization."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-11-indications-warning-and-risk-assessment.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q021",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What is **Devil's Advocacy** designed to neutralize inside an experienced OSINT analytical team?",
+      "choices": {
+        "A": "Groupthink and premature consensus\u2014assigning an analyst deliberately to assemble the strongest evidence-backed critique against the team's prevailing judgment.",
+        "B": "Converting CSV files to GraphML.",
+        "C": "Running active vulnerability exploits.",
+        "D": "Deleting opposing evidence rows from ACH."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Formalized critique surfaces unstated assumptions before leadership commits resources.",
+      "explanation_incorrect": {
+        "B": "Data transformation task.",
+        "C": "Strictly non-exploitative analytical method.",
+        "D": "Opposite of ACH falsification."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-05-structured-analytical-techniques.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q022",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What failure happens when an intelligence pipeline relies purely on automated keyword sentiment/risk alerts without human review (`Automation Bias`)?",
+      "choices": {
+        "A": "Satirical blogs, common corporate namesakes, and recycled advisories trigger escalated warnings while nuanced contextual contradictions pass unnoticed.",
+        "B": "Python raises a `SyntaxError`.",
+        "C": "Jaro-Winkler jumps to negative infinity.",
+        "D": "Browser cookies turn read-only."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Automation accelerates triage and normalization; human judgment must adjudicate ambiguity and context.",
+      "explanation_incorrect": {
+        "B": "Syntactically valid code still makes bad contextual leaps.",
+        "C": "Bounded strictly to `[0.0, 1.0]`.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-04-cognitive-biases-and-analytical-fallacies.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q023",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In `Key Assumptions Check`, why should an analyst list operational assumptions like `'Targeted vendor relies primarily on single-region SaaS email'` explicitly on paper?",
+      "choices": {
+        "A": "So if evidence later contradicts the assumption (e.g., vendor migrated on-prem), the team immediately detects that downstream inferences must be recomputed.",
+        "B": "So assumptions can be passed off as verified facts.",
+        "C": "To bypass data retention limits.",
+        "D": "To replace SHA-256 verification."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Tracking assumptions as fragile dependencies turns silent cognitive leaps into auditable reassessment triggers.",
+      "explanation_incorrect": {
+        "B": "ICD 203 sharply distinguishes assumptions from observed facts.",
+        "C": "Unrelated.",
+        "D": "Evidence integrity remains separate."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-05-structured-analytical-techniques.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q024",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why can two events occurring within 4 minutes of each other across different logs appear reversed chronologically unless **clock drift (`uncertainty_seconds`)** and timezones are modeled explicitly?",
+      "choices": {
+        "A": "Un-synchronized host NTP clocks and implicit local timestamps (`.e.g., -0500` vs `Z`) can swap apparent before/after sequence within drift windows.",
+        "B": "Because `datetime.fromisoformat` alters Unix permissions.",
+        "C": "Because UTC runs backwards on leap years.",
+        "D": "Because Tor randomizes local wall clocks."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Recording drift tolerance windows keeps causal reasoning realistic around close timestamps.",
+      "explanation_incorrect": {
+        "B": "Pure read-only parsing.",
+        "C": "UTC advances monotonically.",
+        "D": "Tor does not change host OS clocks."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-10-temporal-analysis-and-event-reconstruction.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q025",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "How does `False Equivalence` degrade all-source intelligence briefings?",
+      "choices": {
+        "A": "Presenting one unverified anonymous rumor screenshot side-by-side with primary DNS/CT forensic logs as if both represent `'two sides of equal credibility'`.",
+        "B": "Using equal column widths in Markdown tables.",
+        "C": "Converting JPEG timestamps to UTC.",
+        "D": "Checking two distinct registrars."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Analysts must weight findings explicitly by source provenance and corroboration quality.",
+      "explanation_incorrect": {
+        "B": "Visual formatting does not affect weight if grades are shown.",
+        "C": "Good hygiene.",
+        "D": "Independent cross-checking improves rigor."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-04-cognitive-biases-and-analytical-fallacies.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q026",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "calculation",
+      "question": "Suppose rare insider exfiltration occurs at prior `P(H) = 0.02` (`2%`). A DLP classifier flags it with Sensitivity `0.90` and False Positive Rate `0.05`. Using Bayes' theorem, what is `P(H|Flag)`?",
+      "choices": {
+        "A": "`~26.9%` (`0.018 / (0.018 + 0.049) = 0.2687`).",
+        "B": "`90.0%`.",
+        "C": "`95.0%`.",
+        "D": "`5.0%`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`0.90*0.02 = 0.018`; `0.05*0.98 = 0.049`; `0.018 / 0.067 = 0.2687` \u2014 showing why alerts require human triage!",
+      "explanation_incorrect": {
+        "B": "Confuses `P(Flag|H)` sensitivity with posterior `P(H|Flag)`.",
+        "C": "Spurious `1 - FPR` specificity confusion.",
+        "D": "Spurious FPR repetition."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q027",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "calculation",
+      "question": "Given `TP = 8`, `FP = 2`, `FN = 2`, `TN = 88` from a synthetic classification run, what are **Precision**, **Recall**, and **F1**?",
+      "choices": {
+        "A": "`Precision = 0.80`, `Recall = 0.80`, `F1 = 0.80`.",
+        "B": "`Precision = 0.90`, `Recall = 0.90`, `F1 = 0.90`.",
+        "C": "`Precision = 0.50`, `Recall = 0.80`, `F1 = 0.62`.",
+        "D": "`Precision = 0.88`, `Recall = 0.98`, `F1 = 0.93`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`Precision = 8/(8+2) = 0.80`; `Recall = 8/(8+2) = 0.80`; `F1 = 2*0.8*0.8/(0.8+0.8) = 0.80`.",
+      "explanation_incorrect": {
+        "B": "Arithmetic overestimates fraction.",
+        "C": "Misuses denominator.",
+        "D": "Confuses accuracy `(TP+TN)/N` with precision/recall."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q028",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `LAB-12-03` (`osint-ach`), `H1` accumulates `0.0` weighted inconsistency while `H2` accumulates `4.5` (disconfirmed by E1 hash mismatch & E2 clean telemetry). What happens if someone duplicates E1 via circular blog post `E4` (`dependency_group: legacy_hash_dup`)?",
+      "choices": {
+        "A": "`osint-ach` sets `dependency_discounted: True` on `E4`, adding zero extra penalty so duplicated copies cannot artificially inflate ACH margins.",
+        "B": "`H2` penalty doubles to `9.0` silently.",
+        "C": "`osint-ach` rejects the file with error.",
+        "D": "`E3` turns into high reliability."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Explicit dependency grouping keeps ACH immune to circular copy counting.",
+      "explanation_incorrect": {
+        "B": "Ignoring dependencies double-counts duplicate evidence.",
+        "C": "Handles `dependency_group` cleanly without crashing.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-06-analysis-of-competing-hypotheses.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q029",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `LAB-12-06`, Event `EVT-01` (`2026-12-01 14:30:00` assumed UTC) claims `precedes_event_id: EVT-02`, whose raw string reads `'Thu, 01 Dec 2026 09:00:00 -0500'`. What does `osint-timeline` reveal?",
+      "choices": {
+        "A": "`EVT-02` normalizes to `2026-12-01T14:00:00Z`, 30 minutes *before* `EVT-01`, triggering `contradictions_detected`!",
+        "B": "`09:00 -0500` converts to `04:00Z`.",
+        "C": "`EVT-01` always stays ahead because it came first in JSON.",
+        "D": "Timezones cannot be compared across RFC 2822 and ISO."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`09:00` Eastern (`UTC-5`) equals `14:00Z`, exposing a timezone-masked ordering contradiction automatically.",
+      "explanation_incorrect": {
+        "B": "Subtracted 5 hours instead of adding 5 hours to convert `-0500` -> `UTC`!",
+        "C": "Chronological reconstruction sorts normalized UTC instants, not input array position.",
+        "D": "Both parse cleanly into UTC."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-10-temporal-analysis-and-event-reconstruction.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q030",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Inspecting `LAB-12-05` (`osint-intel-graph`), `cdn-edge.test` connects `Northbridge_Tech` and `c2-mirror.test`, obtaining positive betweenness centrality (`> 0`). Which inference is **analytically UNJUSTIFIED**?",
+      "choices": {
+        "A": "Noting that `cdn-edge.test` links both entities structurally in collected logs.",
+        "B": "Concluding that `Northbridge_Tech` secretly operates `c2-mirror.test` solely from shared CDN path centrality.",
+        "C": "Exporting the provenance-backed subgraph for domain-specific CDN tenant checks.",
+        "D": "Recording `EV-M12-01` on every edge."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Commercial reverse proxies and CDNs sit on shortest paths across millions of unrelated tenants.",
+      "explanation_incorrect": {
+        "A": "Observed graph topology.",
+        "C": "Constructive next audit step.",
+        "D": "Good provenance hygiene."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-09-link-analysis-and-intelligence-graphs.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q031",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A SOC receives two independent signals on Monday: a reliable enterprise firewall (`A`) alerts on unusual outbound traffic matching an improbable benign update signature (`5`), AND an unreliable gossip channel (`E`) posts valid configuration hashes corroborated by internal Git (`1`). How are these graded in Admiralty notation?",
+      "choices": {
+        "A": "Both equal `C3`.",
+        "B": "Firewall = `A5`; Forum post = `E1` \u2014 keeping historical source quality distinct from specific claim verification!",
+        "C": "Firewall = `E1`; Forum = `A5`.",
+        "D": "Disallow `E1` because E sources cannot ever report accurate info."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "`osint-source-eval` explicitly emits caveats explaining both `A4/5` and `D/E1\u20132` edge cases cleanly.",
+      "explanation_incorrect": {
+        "A": "Conceals decisive provenance differences.",
+        "C": "Grades reversed.",
+        "D": "Even poor historical sources occasionally publish corroborated truth."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-03-source-reliability-and-information-credibility.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q032",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "calculation",
+      "question": "Suppose Analyst A issues forecast probability `0.80` (`y = 1` happened) and `0.70` (`y = 0` did not happen). What is Analyst A's two-item mean **Brier score**?",
+      "choices": {
+        "A": "`0.265` (`((0.8-1)^2 + (0.7-0)^2) / 2 = (0.04 + 0.49)/2`).",
+        "B": "`0.040`.",
+        "C": "`0.750`.",
+        "D": "`0.100`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`(0.2^2 + 0.7^2) / 2 = 0.53 / 2 = 0.265`. Overconfident wrong forecasts incur steep quadratic penalties.",
+      "explanation_incorrect": {
+        "B": "Only counts squared error of item 1.",
+        "C": "Averages predictions without scoring ground truth.",
+        "D": "Incorrect arithmetic."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q033",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A financial M&A researcher examines `Horizon Energy Logistics` vs `Horizon Energy Partners`, noting a strong token Jaccard similarity (`0.67`), yet distinct state incorporation numbers (`DE-901` vs `TX-442`) and non-overlapping directors. In `osint-resolve`, what should happen?",
+      "choices": {
+        "A": "Penalty from distinct registration IDs prevents auto-merging; send to rejected or manual review rather than merging companies blindly.",
+        "B": "Force merge immediately because `0.67 > 0.5`.",
+        "C": "Delete `TX-442` from records.",
+        "D": "Assign 100% UBO ownership."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Asymmetric negative conflict penalties protect against corporate identity collisions.",
+      "explanation_incorrect": {
+        "B": "Token overlap alone fails corporate disambiguation.",
+        "C": "Violates non-destructive integrity.",
+        "D": "Namesake overlap implies zero equity tie."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-08-entity-resolution-and-relationship-analysis.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q034",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Mid-investigation into a phishing cluster, senior leadership remarks `'Everyone already knows APT-Synth did this'` before ACH or telemetry checks finish. Which two biases threaten the team most immediately?",
+      "choices": {
+        "A": "Authority bias and Groupthink causing premature closure.",
+        "B": "Selection bias and clock drift.",
+        "C": "Precision vs recall conflict.",
+        "D": "UTF-8 normalization fallacy."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Senior assertions suppress skeptical counter-evidence unless neutralized by blind ACH reviews or Devil's Advocacy.",
+      "explanation_incorrect": {
+        "B": "Unrelated technical concepts.",
+        "C": "Classification tradeoff.",
+        "D": "Text encoding issue."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-04-cognitive-biases-and-analytical-fallacies.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q035",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An analyst runs `.venv/bin/osint-ach case.json --markdown out.md` and sees `H2` lost on 1 inconsistent indicator (`I`) while `H1` has `0` inconsistencies. How should the analyst write the judgment?",
+      "choices": {
+        "A": "'H1 is 100.0% mathematically proven.'",
+        "B": "'Under current evidence, H1 is the least-disproven explanation; however, because H2 rests on a narrow sensitivity margin (1 indicator), targeted collection on EEI-04 is recommended to stabilize confidence.'",
+        "C": "'Throw away the inconsistent evidence so H2 ties.'",
+        "D": "'ACH score = 0 means zero probability.'"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Report least-disproven logic honestly along with single-evidence fragility and follow-up collection.",
+      "explanation_incorrect": {
+        "A": "False mathematical certainty.",
+        "C": "Manipulates evidence.",
+        "D": "`0` inconsistency score denotes zero *refutation*, NOT zero probability!"
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-06-analysis-of-competing-hypotheses.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q036",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Two analysts investigate an identical raw file (`bad-update.zip` hash + domain `upd-example.test`). One produces a vendor patch recommendation (`IT Ops`) while the other produces an extortion hoax advisory (`Legal`). What drove the divergence?",
+      "choices": {
+        "A": "Different **Priority Intelligence Requirements (`PIRs`)** and consumer decisions tailored from the same factual foundation.",
+        "B": "One computed SHA-1 instead of SHA-256.",
+        "C": "Timezone drift reversed their spreadsheets.",
+        "D": "One bypassed SSL verification."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Requirements dictate analytical framing, metrics, and recommendations even when raw source evidence overlaps.",
+      "explanation_incorrect": {
+        "B": "Same artifact identity.",
+        "C": "Unrelated.",
+        "D": "No bearing on product tailoring."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-01-intelligence-cycle-and-requirements.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q037",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An organization sees a newly registered lookalike domain (`corp-sso-login.test`), a freshly issued Let's Encrypt certificate matching its name, and an identical cloned favicon within 2 hours. In I&W framing, what tier has triggered?",
+      "choices": {
+        "A": "Unrelated raw internet noise.",
+        "B": "High-priority **Warning Indicator (`Signpost cluster`)** demanding proactive brand/takedown notification and defensive auth hardening before broad phishing delivery.",
+        "C": "Confirmed physical office break-in.",
+        "D": "Stale 2017 archive telemetry."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Converging staged infrastructure signals cross defensive escalation thresholds ahead of widespread victim logins.",
+      "explanation_incorrect": {
+        "A": "Convergence across name + cert + favicon exceeds random collision.",
+        "C": "Digital infrastructure preparation, not physical intrusion.",
+        "D": "2-hour registration timeline is active."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-11-indications-warning-and-risk-assessment.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q038",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "Running `.venv/bin/osint-bayes update --prior 0.05 --sensitivity 0.90 --fpr 0.01`, how does the positive **Likelihood Ratio (`LR+ = TPR / FPR`)** characterize the diagnostic strength of the test?",
+      "choices": {
+        "A": "`LR+ = 90.0` (strong positive diagnostic multiplier upgrading `0.05` prior odds sharply).",
+        "B": "`LR+ = 0.05`.",
+        "C": "`LR+ = 1.0` (zero diagnostic value).",
+        "D": "`LR+ = -0.89`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`0.90 / 0.01 = 90.0`; likelihood ratios measure diagnostic evidential multiplier cleanly independent of prior prevalence.",
+      "explanation_incorrect": {
+        "B": "Repeats prior instead of `TPR/FPR`.",
+        "C": "`LR=1` means `TPR == FPR` (useless coin flip).",
+        "D": "Likelihood ratios are strictly non-negative."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q039",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Why should analysts document **alternative explanations** (e.g., `'misconfigured contractor staging server'` vs `'hostile impersonation'`) when reviewing suspicious new subdomain `dev-portal-tmp.example.test`?",
+      "choices": {
+        "A": "Presenting competing benign and adversarial explanations reduces Confirmation & Attribution Bias and avoids alarming executives over routine DevOps tests.",
+        "B": "It disables ACH rankings.",
+        "C": "It deletes subdomain logs.",
+        "D": "It converts `C1` into `F6`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Benign administrative/contractor explanations frequently account for strange anomalies cleanly.",
+      "explanation_incorrect": {
+        "B": "Supports ACH hypothesis diversity cleanly.",
+        "C": "Audit records stay intact.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-05-structured-analytical-techniques.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-12-professional-all-source-intelligence-analysis.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q040",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A social post shows an outdoor protest photo without EXIF metadata, captioned `'Happening Now \u2014 Dec 2026'`, yet shadows fall tightly under noon June greenery and trees bear full green leaves during a snowy December freeze. Which analytical domain catches this mismatch?",
+      "choices": {
+        "A": "Cross-domain temporal & environmental contradiction analysis (Module 07 + Module 12 timeline reconstruction).",
+        "B": "Only Brier calibration.",
+        "C": "CoinJoin UTXO clustering.",
+        "D": "PageRank damping adjustment."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correlating sun/season clues against claimed timestamps enforces cross-discipline verification.",
+      "explanation_incorrect": {
+        "B": "Forecast calibration metric.",
+        "C": "Blockchain heuristic.",
+        "D": "Graph metric."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-10-temporal-analysis-and-event-reconstruction.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-12-professional-all-source-intelligence-analysis.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q041",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "During an enterprise `Team A / Team B` SAT exercise over whether a data leak resulted from an insider or external API bug, why must both teams work from the **same verified frozen evidence bundle** before briefing decision-makers?",
+      "choices": {
+        "A": "Isolating competing interpretations on identical evidence ensures disagreements stem cleanly from differing causal weightings and assumptions rather than cherry-picked private datasets.",
+        "B": "Because SQLite crashes if two analysts query the same database file.",
+        "C": "Because ACH forbids more than 2 hypotheses.",
+        "D": "To force equal Brier scores."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Shared evidence ground-truth keeps debate intellectually honest and transparent.",
+      "explanation_incorrect": {
+        "B": "SQLite WAL handles concurrent readers effortlessly.",
+        "C": "ACH handles arbitrarily many mutually exclusive hypotheses.",
+        "D": "Independent judgment calibration varies."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-05-structured-analytical-techniques.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q042",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "What fallacy arises when an analyst multiplies likelihood ratios `LR_1 * LR_2 * LR_3` sequentially across three evidence alerts that all trace back to the same underlying noisy vendor signature (**naive independence violation**)?",
+      "choices": {
+        "A": "Exponentially overconfident posterior probabilities driven by counting correlated dependent echoes as statistically independent updates.",
+        "B": "Exact conditional Bayesian convergence.",
+        "C": "Jaro-Winkler truncation.",
+        "D": "Proper edge-provenance weighting."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Conditional independence holds ONLY when separate sensors observe distinct causal artifacts; dependent circular alerts violate Naive Bayes updates catastrophically!",
+      "explanation_incorrect": {
+        "B": "Dependent duplication invalidates unadjusted multiplication.",
+        "C": "Unrelated.",
+        "D": "Proper weighting requires collapsing dependencies first."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-03-source-reliability-and-information-credibility.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q043",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "Why do unweighted undirected shortest paths fail to distinguish a high-confidence private certificate pin link (`Confidence: High`) from a tenuous domain-cohosting link (`Confidence: Low`) unless edge weights/types are queried carefully?",
+      "choices": {
+        "A": "Unweighted BFS treats every hop identically (`weight = 1`), masking weak transitive hops unless analysts filter/weight edges by relationship type and evidence confidence.",
+        "B": "BFS ignores directed edges in directed graphs too cleanly.",
+        "C": "Brandes betweenness only runs on trees.",
+        "D": "GraphML forbids confidence attributes."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Long chains passing through low-confidence shared hubs attenuate real-world transitive inference sharply.",
+      "explanation_incorrect": {
+        "B": "Out-adjacency respects direction when queried explicitly.",
+        "C": "Brandes runs cleanly on general connected/disconnected graphs.",
+        "D": "GraphML supports custom typed attributes cleanly."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-09-link-analysis-and-intelligence-graphs.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q044",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "How does `osint-ach` handle an evidence row rated `II` (`Strongly Inconsistent`, high reliability) against Hypothesis `H2` versus two mild `C` matches on `H2`?",
+      "choices": {
+        "A": "High-reliability `II` adds `2.0 * 1.5 = 3.0` penalty against `H2`, prioritizing genuine falsification rather than rewarding speculative circumstantial `C` tallying.",
+        "B": "`C` matches cancel out `II` completely to `0`.",
+        "C": "ACH discards `II` rows automatically.",
+        "D": "Both sum into raw percentage probability."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Because one firm physical/cryptographic contradiction refutes a narrative whereas ten coincidences never confirm it, inconsistency penalty summation prevents confirmatory illusion.",
+      "explanation_incorrect": {
+        "B": "Positive support never erases concrete refutation in ACH.",
+        "C": "Retains discriminating inconsistencies cleanly.",
+        "D": "Outputs ranked falsification penalty scores."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-06-analysis-of-competing-hypotheses.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q045",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-04",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "During corporate entity resolution with `osint-resolve`, which algorithmic advantage does **multi-pass blocking** provide over all-pairs pairwise comparison as repositories grow from `100` to `100,000` records?",
+      "choices": {
+        "A": "Reduces candidate comparisons from intractable `O(N^2)` (`~5 billion pairs`) toward scalable `O(N log N)` / linear-bucketed lookups cleanly on a 4\u20138 GB laptop.",
+        "B": "Eliminates need for lowercase normalization.",
+        "C": "Forces Jaro-Winkler to equal exact equality.",
+        "D": "Auto-approves merges safely without human review."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Blocking keys (`exact email`, `domain`, `soundex/token prefix`) focus fuzzy scoring strictly inside plausible candidate buckets.",
+      "explanation_incorrect": {
+        "B": "Normalization remains essential prior to blocking.",
+        "C": "Fuzzy similarity stays soft inside buckets.",
+        "D": "Three-zone adjudication still preserves human approval."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-08-entity-resolution-and-relationship-analysis.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q046",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "scenario",
+      "question": "In `Narrative Fallacy` failure reviews, investigators weave disconnected coincidences\u2014an employee attending a conference in City X, a vendor using CDN IP Y, and a Tuesday outage\u2014into an elaborate espionage plot. What disciplined SAT immediately tests and dismantles this?",
+      "choices": {
+        "A": "Building an ACH matrix explicitly including Hypothesis `H_Null: Unrelated coincidental technical/operational events explained independently` tested against disconfirming evidence.",
+        "B": "Drawing thicker colored arrows on an unverified diagram.",
+        "C": "Lowering confidence to `'Probably Almost Possibly'`.",
+        "D": "Increasing monitor brightness."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Forcing explicit null/mundane hypotheses alongside sensational plots protects analytical objectivity.",
+      "explanation_incorrect": {
+        "B": "Visual bias reinforces weak stories.",
+        "C": "Uncalibrated jargon adds confusion.",
+        "D": "Irrelevant."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-04-cognitive-biases-and-analytical-fallacies.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-06-analysis-of-competing-hypotheses.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q047",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "A corporate CISO asks an OSINT lead to produce **quantitative financial loss probabilities** strictly from three qualitative `D5` forum screenshots claiming future attacks. What is the accurate response?",
+      "choices": {
+        "A": "Refuse to fabricate unsupported numerical certainty from poor qualitative gossip; report low-credibility uncorroborated claims (`D5`), outline internal defensive checks (`EEIs`), and frame uncertainties transparently.",
+        "B": "Guess `74.3%` loss risk using `osint-bayes` with invented sensitivity `0.99`.",
+        "C": "Treat `D5` = `D * 5 = 20%` probability.",
+        "D": "Recommend halting all company operations globally."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Refusing bogus math preserves leadership trust under ICD 203 standards.",
+      "explanation_incorrect": {
+        "B": "Garbage-in fabricated parameters yield deceptive numbers.",
+        "C": "Invalid ordinal-to-number fabrication.",
+        "D": "Disproportionate panic without validation."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-03-source-reliability-and-information-credibility.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q048",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "How does `Closeness Centrality` differ structurally from `Degree Centrality` when comparing nodes across disconnected components vs inside one connected component?",
+      "choices": {
+        "A": "Degree counts strictly immediate neighbors (`k`), whereas Closeness sums shortest path distances across reachable peers (`normalized by component reachability`), spotting nodes rapidly reaching wide subgraphs cleanly without failing on disconnected islands.",
+        "B": "Closeness only counts isolated zero-edge nodes.",
+        "C": "Degree requires Python NumPy.",
+        "D": "They are mathematically identical on all graphs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Notice our normalized Closeness formula handles disconnected OSINT components cleanly using Wasserman-Faust reachability scaling!",
+      "explanation_incorrect": {
+        "B": "Isolated nodes obtain 0.0 closeness.",
+        "C": "Runs in pure stdlib.",
+        "D": "Distinct local vs global reach metrics."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-09-link-analysis-and-intelligence-graphs.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q049",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "Why should **Analytical Confidence** remain conceptually separate from **Likelihood/Probability** (`I assess with LOW confidence that an attack is EVEN-CHANCE / 50%`)?",
+      "choices": {
+        "A": "Because an analyst can have *High Confidence* in a *Low Probability* judgment (e.g., dense verified logs prove rare compromise unlikely) OR *Low Confidence* in a coin-flip uncertainty when intelligence gaps block visibility.",
+        "B": "Because both words mean identical concepts in dictionaries.",
+        "C": "To double report page counts.",
+        "D": "ICD 203 forbids discussing uncertainty."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Probability describes likelihood of an external world outcome; Confidence reflects weight, quality, and completeness of underlying intelligence.",
+      "explanation_incorrect": {
+        "B": "Distinct epistemological dimensions.",
+        "C": "Promotes conciseness and clarity.",
+        "D": "ICD 203 explicitly mandates transparent uncertainty communication."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M12-Q050",
+      "module": "12-intelligence-analysis-and-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "In a continuous all-source investigation loop (`12-12`), why does updating ACH evidence ratings after new internal telemetry arrives exemplify proper intelligence **Feedback & Reassessment**?",
+      "choices": {
+        "A": "Assessments stay living hypotheses tied dynamically to fresh evidence rather than frozen dogmas\u2014when disconfirming evidence flips the leading hypothesis, intelligence adapts honestly.",
+        "B": "It erases audit history.",
+        "C": "It proves the original team cheated.",
+        "D": "It bypasses chain-of-custody hashing."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Documented reassessment trails demonstrate disciplined scientific integrity across evolving incidents.",
+      "explanation_incorrect": {
+        "B": "Audit logs record revisions chronologically cleanly.",
+        "C": "Revising judgments upon new facts is a mark of excellence, not failure.",
+        "D": "Hashes preserve every snapshot cleanly."
+      },
+      "lesson_references": [
+        "12-intelligence-analysis-and-reporting/lessons/12-12-professional-all-source-intelligence-analysis.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

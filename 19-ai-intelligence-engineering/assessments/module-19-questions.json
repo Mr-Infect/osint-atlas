@@ -1,0 +1,1507 @@
+{
+  "module": "19",
+  "title": "Module 19 Assessment: AI Intelligence Engineering (SUPP-AI-B)",
+  "classification": "advanced_supplementary_specialization",
+  "questions": [
+    {
+      "id": "AI-B-Q001",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "architecture",
+      "question": "What breaks provenance when a RAG pipeline omits `evidence_id` and `content_hash` from retrieved chunks?",
+      "choices": {
+        "A": "Analysts cannot verify which primary artifact supports generated claims or whether text was altered.",
+        "B": "HNSW graphs fail to build on CPU hardware.",
+        "C": "JSON Schema validators refuse ASCII arrays.",
+        "D": "BPE tokenizers emit zero tokens."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Analysts cannot verify which primary artifact supports generated claims or whether text was altered. [Ref: B-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'HNSW graphs fail to build on CPU hardware.' fails Module 19 (B-01) architecture requirements.",
+        "C": "Incorrect: 'JSON Schema validators refuse ASCII arrays.' fails Module 19 (B-01) architecture requirements.",
+        "D": "Incorrect: 'BPE tokenizers emit zero tokens.' fails Module 19 (B-01) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q002",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "When `HybridRetriever.retrieve()` returns zero chunks inside an active case, how should an evidence-grounded RAG pipeline respond?",
+      "choices": {
+        "A": "Retry without `case_id` filters across unrelated cases.",
+        "B": "Abstain explicitly using `status='insufficient_evidence'` rather than answering from model priors.",
+        "C": "Raise temperature to 1.0 until a plausible citation appears.",
+        "D": "Accept an external web search summary without provenance."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Abstain explicitly using `status='insufficient_evidence'` rather than answering from model priors. [Ref: B-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Retry without `case_id` filters across unrelated cases.' fails Module 19 (B-01) architecture requirements.",
+        "C": "Incorrect: 'Raise temperature to 1.0 until a plausible citation appears.' fails Module 19 (B-01) architecture requirements.",
+        "D": "Incorrect: 'Accept an external web search summary without provenance.' fails Module 19 (B-01) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q003",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "architecture",
+      "question": "Why does sentence-aware sliding window chunking (`overlap_chars=80`) beat rigid fixed-character slicing?",
+      "choices": {
+        "A": "It doubles the context window inside GGUF models.",
+        "B": "It removes the need for SQLite FTS5 tables.",
+        "C": "It preserves indicator boundaries like IPs/dates cleanly while keeping cross-sentence co-reference intact across adjacent chunks.",
+        "D": "It converts lossy OCR images into valid JSON."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): It preserves indicator boundaries like IPs/dates cleanly while keeping cross-sentence co-reference intact across adjacent chunks. [Ref: B-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'It doubles the context window inside GGUF models.' fails Module 19 (B-02) architecture requirements.",
+        "B": "Incorrect: 'It removes the need for SQLite FTS5 tables.' fails Module 19 (B-02) architecture requirements.",
+        "D": "Incorrect: 'It converts lossy OCR images into valid JSON.' fails Module 19 (B-02) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q004",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What is the purpose of Parent-Child chunk retrieval in OSINT document analysis?",
+      "choices": {
+        "A": "Merge private personal data across unrelated cases.",
+        "B": "Encrypt SHA-256 digests inside SQLite WAL logs.",
+        "C": "Replace JSON Schema validation with raw regex.",
+        "D": "Embed compact child chunks for sharp cosine matching while returning full parent context around winning hits."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Embed compact child chunks for sharp cosine matching while returning full parent context around winning hits. [Ref: B-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Merge private personal data across unrelated cases.' fails Module 19 (B-02) architecture requirements.",
+        "B": "Incorrect: 'Encrypt SHA-256 digests inside SQLite WAL logs.' fails Module 19 (B-02) architecture requirements.",
+        "C": "Incorrect: 'Replace JSON Schema validation with raw regex.' fails Module 19 (B-02) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q005",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "math",
+      "question": "Why does Reciprocal Rank Fusion (`RRF`) sum `1 / (60 + rank)` across dense and lexical rankings rather than adding raw scores?",
+      "choices": {
+        "A": "BM25 scores and cosine similarity sit on incompatible scales; rank positions neutralize scale distortion cleanly.",
+        "B": "It reduces vector dimensionality from 128 to 60.",
+        "C": "Because SQLite FTS5 only outputs negative numbers.",
+        "D": "To guarantee cosine scores always exceed 1.0."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): BM25 scores and cosine similarity sit on incompatible scales; rank positions neutralize scale distortion cleanly. [Ref: B-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'It reduces vector dimensionality from 128 to 60.' fails Module 19 (B-03) architecture requirements.",
+        "C": "Incorrect: 'Because SQLite FTS5 only outputs negative numbers.' fails Module 19 (B-03) architecture requirements.",
+        "D": "Incorrect: 'To guarantee cosine scores always exceed 1.0.' fails Module 19 (B-03) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q006",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "Why must `LocalVectorStore.search()` require a non-empty `case_id` filter before similarity ranking?",
+      "choices": {
+        "A": "Improves SIMD vector throughput on Apple Silicon.",
+        "B": "Prevents restricted evidence from Case B from leaking into RAG prompts for Case A.",
+        "C": "Automatically deduplicates circular news syndication.",
+        "D": "Enables unauthenticated remote LAN queries."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Prevents restricted evidence from Case B from leaking into RAG prompts for Case A. [Ref: B-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Improves SIMD vector throughput on Apple Silicon.' fails Module 19 (B-03) architecture requirements.",
+        "C": "Incorrect: 'Automatically deduplicates circular news syndication.' fails Module 19 (B-03) architecture requirements.",
+        "D": "Incorrect: 'Enables unauthenticated remote LAN queries.' fails Module 19 (B-03) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q007",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "math",
+      "question": "Which retrieval metric specifically measures the inverse rank `1 / r_1` of the very first relevant result across queries?",
+      "choices": {
+        "A": "Cross-entropy loss",
+        "B": "Brier calibration slope",
+        "C": "Mean Reciprocal Rank (MRR)",
+        "D": "Hamming distance"
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Mean Reciprocal Rank (MRR) [Ref: B-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Cross-entropy loss' fails Module 19 (B-04) architecture requirements.",
+        "B": "Incorrect: 'Brier calibration slope' fails Module 19 (B-04) architecture requirements.",
+        "D": "Incorrect: 'Hamming distance' fails Module 19 (B-04) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q008",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "If retrieval `Recall@5` on a case benchmark is only 0.45, what should an engineer fix first?",
+      "choices": {
+        "A": "Raise LLM decode temperature to 0.8.",
+        "B": "Disable Critic citation auditing.",
+        "C": "Double `max_tokens` on generation.",
+        "D": "Chunking, hybrid lexical+dense retrieval, or query normalization\u2014prompt wording alone cannot rescue missing context."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Chunking, hybrid lexical+dense retrieval, or query normalization\u2014prompt wording alone cannot rescue missing context. [Ref: B-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Raise LLM decode temperature to 0.8.' fails Module 19 (B-04) architecture requirements.",
+        "B": "Incorrect: 'Disable Critic citation auditing.' fails Module 19 (B-04) architecture requirements.",
+        "C": "Incorrect: 'Double `max_tokens` on generation.' fails Module 19 (B-04) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q009",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "architecture",
+      "question": "How does `AtlasGraphRAG` prevent AI extraction errors from corrupting verified entity-relationship graphs?",
+      "choices": {
+        "A": "Stages AI-proposed triples in quarantined `ai_candidate_edges` tagged `ai_inferred_candidate` until human approval promotes them.",
+        "B": "Deletes all observed edges before running BFS.",
+        "C": "Requires every AI edge to bypass `validate_citations`.",
+        "D": "Stores candidate triples only inside temporary SVG strings."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Stages AI-proposed triples in quarantined `ai_candidate_edges` tagged `ai_inferred_candidate` until human approval promotes them. [Ref: B-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Deletes all observed edges before running BFS.' fails Module 19 (B-05) architecture requirements.",
+        "C": "Incorrect: 'Requires every AI edge to bypass `validate_citations`.' fails Module 19 (B-05) architecture requirements.",
+        "D": "Incorrect: 'Stores candidate triples only inside temporary SVG strings.' fails Module 19 (B-05) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q010",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why is GraphRAG superior to flat chunk retrieval for indirect multi-shell ownership questions?",
+      "choices": {
+        "A": "GraphRAG removes the need for primary evidence citations.",
+        "B": "Bounded k-hop graph traversal and connected components trace multi-step entity links missing from single paragraphs.",
+        "C": "It automatically translates foreign corporate laws.",
+        "D": "It compresses model weights to Q2_K."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Bounded k-hop graph traversal and connected components trace multi-step entity links missing from single paragraphs. [Ref: B-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'GraphRAG removes the need for primary evidence citations.' fails Module 19 (B-05) architecture requirements.",
+        "C": "Incorrect: 'It automatically translates foreign corporate laws.' fails Module 19 (B-05) architecture requirements.",
+        "D": "Incorrect: 'It compresses model weights to Q2_K.' fails Module 19 (B-05) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q011",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "What must accompany every extracted technical IOC or organization inside `StructuredExtractor` output?",
+      "choices": {
+        "A": "An Admiralty A1 automatic promotion flag.",
+        "B": "The raw unencrypted private key of the analyst.",
+        "C": "Its `evidence_id`, verbatim `source_span` substring, extractor model/prompt lineage, and `requires_human_approval=True`.",
+        "D": "An external unverified WHOIS scrape."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Its `evidence_id`, verbatim `source_span` substring, extractor model/prompt lineage, and `requires_human_approval=True`. [Ref: B-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'An Admiralty A1 automatic promotion flag.' fails Module 19 (B-06) architecture requirements.",
+        "B": "Incorrect: 'The raw unencrypted private key of the analyst.' fails Module 19 (B-06) architecture requirements.",
+        "D": "Incorrect: 'An external unverified WHOIS scrape.' fails Module 19 (B-06) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q012",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "What category of attributes must OSINT-ATLAS extraction schemas explicitly avoid harvesting under project ethics rules?",
+      "choices": {
+        "A": "Public RFC 5737 documentation IP prefixes.",
+        "B": "Published corporate Legal Entity Identifiers (LEIs).",
+        "C": "SHA-256 content integrity checksums.",
+        "D": "Private residential addresses, personal non-public identifiers, and leaked real credentials."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Private residential addresses, personal non-public identifiers, and leaked real credentials. [Ref: B-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Public RFC 5737 documentation IP prefixes.' fails Module 19 (B-06) architecture requirements.",
+        "B": "Incorrect: 'Published corporate Legal Entity Identifiers (LEIs).' fails Module 19 (B-06) architecture requirements.",
+        "C": "Incorrect: 'SHA-256 content integrity checksums.' fails Module 19 (B-06) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q013",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why do OCR and Whisper transcripts require explicit `requires_visual_check` uncertainty flags?",
+      "choices": {
+        "A": "Both modalities routinely misread visually similar digits in IPs/hashes or fabricate plausible phrases during audio noise.",
+        "B": "OCR engines strip EXIF metadata before writing UTF-8.",
+        "C": "Whisper models force temperature=1.0 on all ASCII strings.",
+        "D": "Tesseract outputs vectors incompatible with cosine distance."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Both modalities routinely misread visually similar digits in IPs/hashes or fabricate plausible phrases during audio noise. [Ref: B-07].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'OCR engines strip EXIF metadata before writing UTF-8.' fails Module 19 (B-07) architecture requirements.",
+        "C": "Incorrect: 'Whisper models force temperature=1.0 on all ASCII strings.' fails Module 19 (B-07) architecture requirements.",
+        "D": "Incorrect: 'Tesseract outputs vectors incompatible with cosine distance.' fails Module 19 (B-07) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q014",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "Why do OSINT-ATLAS agents call 12 typed tools instead of executing arbitrary shell commands?",
+      "choices": {
+        "A": "Shell tools run slower than SQLite queries.",
+        "B": "Typed, case-scoped tools enforce argument validation, read-only defaults, and zero arbitrary shell/SSRF blast radius under injection.",
+        "C": "Typed tools eliminate the need for unit tests.",
+        "D": "Python cannot spawn child subprocesses."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Typed, case-scoped tools enforce argument validation, read-only defaults, and zero arbitrary shell/SSRF blast radius under injection. [Ref: B-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Shell tools run slower than SQLite queries.' fails Module 19 (B-08) architecture requirements.",
+        "C": "Incorrect: 'Typed tools eliminate the need for unit tests.' fails Module 19 (B-08) architecture requirements.",
+        "D": "Incorrect: 'Python cannot spawn child subprocesses.' fails Module 19 (B-08) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q015",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "What happens when `IntelligenceToolRegistry.call_tool('generate_report_draft', ...)` runs with `analyst_approved=False`?",
+      "choices": {
+        "A": "The tool drafts and exports a final PDF to `docs/`.",
+        "B": "The tool silently downgrades the TLP classification.",
+        "C": "Execution blocks cleanly with `status='blocked_pending_approval'`.",
+        "D": "Case isolation resets to empty string."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Execution blocks cleanly with `status='blocked_pending_approval'`. [Ref: B-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'The tool drafts and exports a final PDF to `docs/`.' fails Module 19 (B-08) architecture requirements.",
+        "B": "Incorrect: 'The tool silently downgrades the TLP classification.' fails Module 19 (B-08) architecture requirements.",
+        "D": "Incorrect: 'Case isolation resets to empty string.' fails Module 19 (B-08) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q016",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "architecture",
+      "question": "In `AtlasMCPServer`, which URI format enforces read-only case-isolated evidence inspection?",
+      "choices": {
+        "A": "`file:///etc/passwd` resolved via local shell.",
+        "B": "`http://0.0.0.0:11434/raw` without auth.",
+        "C": "`mcp://global/all-cases/*`.",
+        "D": "`atlas://case/{case_id}/evidence/{evidence_id}` validated against `active_case_id`."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): `atlas://case/{case_id}/evidence/{evidence_id}` validated against `active_case_id`. [Ref: B-09].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`file:///etc/passwd` resolved via local shell.' fails Module 19 (B-09) architecture requirements.",
+        "B": "Incorrect: '`http://0.0.0.0:11434/raw` without auth.' fails Module 19 (B-09) architecture requirements.",
+        "C": "Incorrect: '`mcp://global/all-cases/*`.' fails Module 19 (B-09) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q017",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "security",
+      "question": "Why does `AtlasMCPServer` initialize with `read_only_mode=True` by default?",
+      "choices": {
+        "A": "Ensures connected MCP hosts/agents can inspect evidence and run analyses without modifying case records or staging reports unapproved.",
+        "B": "Prevents JSON-RPC 2.0 `initialize` handshakes.",
+        "C": "Disables JSONL audit logging on disk.",
+        "D": "Restricts `tools/list` to 3 tools."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Ensures connected MCP hosts/agents can inspect evidence and run analyses without modifying case records or staging reports unapproved. [Ref: B-09].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Prevents JSON-RPC 2.0 `initialize` handshakes.' fails Module 19 (B-09) architecture requirements.",
+        "C": "Incorrect: 'Disables JSONL audit logging on disk.' fails Module 19 (B-09) architecture requirements.",
+        "D": "Incorrect: 'Restricts `tools/list` to 3 tools.' fails Module 19 (B-09) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q018",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "architecture",
+      "question": "How does OSINT-ATLAS avoid runaway token costs and infinite loops in multi-agent workflows?",
+      "choices": {
+        "A": "Allows unconstrained ReAct loops until local RAM exhausts.",
+        "B": "Executes an 8-stage finite state machine enforcing `max_steps`, `max_tokens`, and duplicate step-signature detection.",
+        "C": "Replaces `CriticAgent` with a creative poet agent.",
+        "D": "Clears trace history after step 3."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Executes an 8-stage finite state machine enforcing `max_steps`, `max_tokens`, and duplicate step-signature detection. [Ref: B-10].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Allows unconstrained ReAct loops until local RAM exhausts.' fails Module 19 (B-10) architecture requirements.",
+        "C": "Incorrect: 'Replaces `CriticAgent` with a creative poet agent.' fails Module 19 (B-10) architecture requirements.",
+        "D": "Incorrect: 'Clears trace history after step 3.' fails Module 19 (B-10) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-10*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q019",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "What specific flaw triggers `CriticAgent` to block `ReportDraftingAgent` from drafting a grounded claim?",
+      "choices": {
+        "A": "Having more than two independent sources corroborate a fact.",
+        "B": "Setting LLM temperature to 0.0.",
+        "C": "Missing or invalid `EV-*` citation IDs inside the active case database.",
+        "D": "Using `DeterministicHashEmbedder` on CPU."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Missing or invalid `EV-*` citation IDs inside the active case database. [Ref: B-11].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Having more than two independent sources corroborate a fact.' fails Module 19 (B-11) architecture requirements.",
+        "B": "Incorrect: 'Setting LLM temperature to 0.0.' fails Module 19 (B-11) architecture requirements.",
+        "D": "Incorrect: 'Using `DeterministicHashEmbedder` on CPU.' fails Module 19 (B-11) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-11*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q020",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "intermediate",
+      "question_type": "epistemic",
+      "question": "Why can two seemingly separate sources (`SRC-REG` and `SRC-BLOG`) still trigger circular-reporting alerts in `evaluate_source_records`?",
+      "choices": {
+        "A": "Their SHA-256 digests differ by two bits.",
+        "B": "Both exist inside the same SQLite database.",
+        "C": "Both contain RFC 2606 example domains.",
+        "D": "Both share an identical `root_origin_id`, indicating dependent downstream syndication rather than independent corroboration."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Both share an identical `root_origin_id`, indicating dependent downstream syndication rather than independent corroboration. [Ref: B-12].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Their SHA-256 digests differ by two bits.' fails Module 19 (B-12) architecture requirements.",
+        "B": "Incorrect: 'Both exist inside the same SQLite database.' fails Module 19 (B-12) architecture requirements.",
+        "C": "Incorrect: 'Both contain RFC 2606 example domains.' fails Module 19 (B-12) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-12*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q021",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "architecture",
+      "question": "[Module 19 Scenario #21] Suppose a junior analyst configures `osint-ai-*` tools: what breaks provenance when a RAG pipeline omits `evidence_id` and `content_hash` from retrieved chunks?",
+      "choices": {
+        "A": "Analysts cannot verify which primary artifact supports generated claims or whether text was altered.",
+        "B": "HNSW graphs fail to build on CPU hardware.",
+        "C": "JSON Schema validators refuse ASCII arrays.",
+        "D": "BPE tokenizers emit zero tokens."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Analysts cannot verify which primary artifact supports generated claims or whether text was altered. [Ref: B-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'HNSW graphs fail to build on CPU hardware.' fails Module 19 (B-01) architecture requirements.",
+        "C": "Incorrect: 'JSON Schema validators refuse ASCII arrays.' fails Module 19 (B-01) architecture requirements.",
+        "D": "Incorrect: 'BPE tokenizers emit zero tokens.' fails Module 19 (B-01) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q022",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "[Module 19 Scenario #22] Suppose a junior analyst configures `osint-ai-*` tools: when `HybridRetriever.retrieve()` returns zero chunks inside an active case, how should an evidence-grounded RAG pipeline respond?",
+      "choices": {
+        "A": "Retry without `case_id` filters across unrelated cases.",
+        "B": "Abstain explicitly using `status='insufficient_evidence'` rather than answering from model priors.",
+        "C": "Raise temperature to 1.0 until a plausible citation appears.",
+        "D": "Accept an external web search summary without provenance."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Abstain explicitly using `status='insufficient_evidence'` rather than answering from model priors. [Ref: B-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Retry without `case_id` filters across unrelated cases.' fails Module 19 (B-01) architecture requirements.",
+        "C": "Incorrect: 'Raise temperature to 1.0 until a plausible citation appears.' fails Module 19 (B-01) architecture requirements.",
+        "D": "Incorrect: 'Accept an external web search summary without provenance.' fails Module 19 (B-01) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q023",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "architecture",
+      "question": "[Module 19 Scenario #23] Suppose a junior analyst configures `osint-ai-*` tools: why does sentence-aware sliding window chunking (`overlap_chars=80`) beat rigid fixed-character slicing?",
+      "choices": {
+        "A": "It doubles the context window inside GGUF models.",
+        "B": "It removes the need for SQLite FTS5 tables.",
+        "C": "It preserves indicator boundaries like IPs/dates cleanly while keeping cross-sentence co-reference intact across adjacent chunks.",
+        "D": "It converts lossy OCR images into valid JSON."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): It preserves indicator boundaries like IPs/dates cleanly while keeping cross-sentence co-reference intact across adjacent chunks. [Ref: B-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'It doubles the context window inside GGUF models.' fails Module 19 (B-02) architecture requirements.",
+        "B": "Incorrect: 'It removes the need for SQLite FTS5 tables.' fails Module 19 (B-02) architecture requirements.",
+        "D": "Incorrect: 'It converts lossy OCR images into valid JSON.' fails Module 19 (B-02) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q024",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "[Module 19 Scenario #24] Suppose a junior analyst configures `osint-ai-*` tools: what is the purpose of Parent-Child chunk retrieval in OSINT document analysis?",
+      "choices": {
+        "A": "Merge private personal data across unrelated cases.",
+        "B": "Encrypt SHA-256 digests inside SQLite WAL logs.",
+        "C": "Replace JSON Schema validation with raw regex.",
+        "D": "Embed compact child chunks for sharp cosine matching while returning full parent context around winning hits."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Embed compact child chunks for sharp cosine matching while returning full parent context around winning hits. [Ref: B-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Merge private personal data across unrelated cases.' fails Module 19 (B-02) architecture requirements.",
+        "B": "Incorrect: 'Encrypt SHA-256 digests inside SQLite WAL logs.' fails Module 19 (B-02) architecture requirements.",
+        "C": "Incorrect: 'Replace JSON Schema validation with raw regex.' fails Module 19 (B-02) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q025",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "math",
+      "question": "[Module 19 Scenario #25] Suppose a junior analyst configures `osint-ai-*` tools: why does Reciprocal Rank Fusion (`RRF`) sum `1 / (60 + rank)` across dense and lexical rankings rather than adding raw scores?",
+      "choices": {
+        "A": "BM25 scores and cosine similarity sit on incompatible scales; rank positions neutralize scale distortion cleanly.",
+        "B": "It reduces vector dimensionality from 128 to 60.",
+        "C": "Because SQLite FTS5 only outputs negative numbers.",
+        "D": "To guarantee cosine scores always exceed 1.0."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): BM25 scores and cosine similarity sit on incompatible scales; rank positions neutralize scale distortion cleanly. [Ref: B-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'It reduces vector dimensionality from 128 to 60.' fails Module 19 (B-03) architecture requirements.",
+        "C": "Incorrect: 'Because SQLite FTS5 only outputs negative numbers.' fails Module 19 (B-03) architecture requirements.",
+        "D": "Incorrect: 'To guarantee cosine scores always exceed 1.0.' fails Module 19 (B-03) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q026",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "security",
+      "question": "[Module 19 Scenario #26] Suppose a junior analyst configures `osint-ai-*` tools: why must `LocalVectorStore.search()` require a non-empty `case_id` filter before similarity ranking?",
+      "choices": {
+        "A": "Improves SIMD vector throughput on Apple Silicon.",
+        "B": "Prevents restricted evidence from Case B from leaking into RAG prompts for Case A.",
+        "C": "Automatically deduplicates circular news syndication.",
+        "D": "Enables unauthenticated remote LAN queries."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Prevents restricted evidence from Case B from leaking into RAG prompts for Case A. [Ref: B-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Improves SIMD vector throughput on Apple Silicon.' fails Module 19 (B-03) architecture requirements.",
+        "C": "Incorrect: 'Automatically deduplicates circular news syndication.' fails Module 19 (B-03) architecture requirements.",
+        "D": "Incorrect: 'Enables unauthenticated remote LAN queries.' fails Module 19 (B-03) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q027",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "math",
+      "question": "[Module 19 Scenario #27] Suppose a junior analyst configures `osint-ai-*` tools: which retrieval metric specifically measures the inverse rank `1 / r_1` of the very first relevant result across queries?",
+      "choices": {
+        "A": "Cross-entropy loss",
+        "B": "Brier calibration slope",
+        "C": "Mean Reciprocal Rank (MRR)",
+        "D": "Hamming distance"
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Mean Reciprocal Rank (MRR) [Ref: B-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Cross-entropy loss' fails Module 19 (B-04) architecture requirements.",
+        "B": "Incorrect: 'Brier calibration slope' fails Module 19 (B-04) architecture requirements.",
+        "D": "Incorrect: 'Hamming distance' fails Module 19 (B-04) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q028",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "[Module 19 Scenario #28] Suppose a junior analyst configures `osint-ai-*` tools: if retrieval `Recall@5` on a case benchmark is only 0.45, what should an engineer fix first?",
+      "choices": {
+        "A": "Raise LLM decode temperature to 0.8.",
+        "B": "Disable Critic citation auditing.",
+        "C": "Double `max_tokens` on generation.",
+        "D": "Chunking, hybrid lexical+dense retrieval, or query normalization\u2014prompt wording alone cannot rescue missing context."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Chunking, hybrid lexical+dense retrieval, or query normalization\u2014prompt wording alone cannot rescue missing context. [Ref: B-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Raise LLM decode temperature to 0.8.' fails Module 19 (B-04) architecture requirements.",
+        "B": "Incorrect: 'Disable Critic citation auditing.' fails Module 19 (B-04) architecture requirements.",
+        "C": "Incorrect: 'Double `max_tokens` on generation.' fails Module 19 (B-04) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q029",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "architecture",
+      "question": "[Module 19 Scenario #29] Suppose a junior analyst configures `osint-ai-*` tools: how does `AtlasGraphRAG` prevent AI extraction errors from corrupting verified entity-relationship graphs?",
+      "choices": {
+        "A": "Stages AI-proposed triples in quarantined `ai_candidate_edges` tagged `ai_inferred_candidate` until human approval promotes them.",
+        "B": "Deletes all observed edges before running BFS.",
+        "C": "Requires every AI edge to bypass `validate_citations`.",
+        "D": "Stores candidate triples only inside temporary SVG strings."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Stages AI-proposed triples in quarantined `ai_candidate_edges` tagged `ai_inferred_candidate` until human approval promotes them. [Ref: B-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Deletes all observed edges before running BFS.' fails Module 19 (B-05) architecture requirements.",
+        "C": "Incorrect: 'Requires every AI edge to bypass `validate_citations`.' fails Module 19 (B-05) architecture requirements.",
+        "D": "Incorrect: 'Stores candidate triples only inside temporary SVG strings.' fails Module 19 (B-05) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q030",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "[Module 19 Scenario #30] Suppose a junior analyst configures `osint-ai-*` tools: why is GraphRAG superior to flat chunk retrieval for indirect multi-shell ownership questions?",
+      "choices": {
+        "A": "GraphRAG removes the need for primary evidence citations.",
+        "B": "Bounded k-hop graph traversal and connected components trace multi-step entity links missing from single paragraphs.",
+        "C": "It automatically translates foreign corporate laws.",
+        "D": "It compresses model weights to Q2_K."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Bounded k-hop graph traversal and connected components trace multi-step entity links missing from single paragraphs. [Ref: B-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'GraphRAG removes the need for primary evidence citations.' fails Module 19 (B-05) architecture requirements.",
+        "C": "Incorrect: 'It automatically translates foreign corporate laws.' fails Module 19 (B-05) architecture requirements.",
+        "D": "Incorrect: 'It compresses model weights to Q2_K.' fails Module 19 (B-05) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q031",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "[Module 19 Scenario #31] Suppose a junior analyst configures `osint-ai-*` tools: what must accompany every extracted technical IOC or organization inside `StructuredExtractor` output?",
+      "choices": {
+        "A": "An Admiralty A1 automatic promotion flag.",
+        "B": "The raw unencrypted private key of the analyst.",
+        "C": "Its `evidence_id`, verbatim `source_span` substring, extractor model/prompt lineage, and `requires_human_approval=True`.",
+        "D": "An external unverified WHOIS scrape."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Its `evidence_id`, verbatim `source_span` substring, extractor model/prompt lineage, and `requires_human_approval=True`. [Ref: B-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'An Admiralty A1 automatic promotion flag.' fails Module 19 (B-06) architecture requirements.",
+        "B": "Incorrect: 'The raw unencrypted private key of the analyst.' fails Module 19 (B-06) architecture requirements.",
+        "D": "Incorrect: 'An external unverified WHOIS scrape.' fails Module 19 (B-06) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q032",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "security",
+      "question": "[Module 19 Scenario #32] Suppose a junior analyst configures `osint-ai-*` tools: what category of attributes must OSINT-ATLAS extraction schemas explicitly avoid harvesting under project ethics rules?",
+      "choices": {
+        "A": "Public RFC 5737 documentation IP prefixes.",
+        "B": "Published corporate Legal Entity Identifiers (LEIs).",
+        "C": "SHA-256 content integrity checksums.",
+        "D": "Private residential addresses, personal non-public identifiers, and leaked real credentials."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Private residential addresses, personal non-public identifiers, and leaked real credentials. [Ref: B-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Public RFC 5737 documentation IP prefixes.' fails Module 19 (B-06) architecture requirements.",
+        "B": "Incorrect: 'Published corporate Legal Entity Identifiers (LEIs).' fails Module 19 (B-06) architecture requirements.",
+        "C": "Incorrect: 'SHA-256 content integrity checksums.' fails Module 19 (B-06) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q033",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "[Module 19 Scenario #33] Suppose a junior analyst configures `osint-ai-*` tools: why do OCR and Whisper transcripts require explicit `requires_visual_check` uncertainty flags?",
+      "choices": {
+        "A": "Both modalities routinely misread visually similar digits in IPs/hashes or fabricate plausible phrases during audio noise.",
+        "B": "OCR engines strip EXIF metadata before writing UTF-8.",
+        "C": "Whisper models force temperature=1.0 on all ASCII strings.",
+        "D": "Tesseract outputs vectors incompatible with cosine distance."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Both modalities routinely misread visually similar digits in IPs/hashes or fabricate plausible phrases during audio noise. [Ref: B-07].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'OCR engines strip EXIF metadata before writing UTF-8.' fails Module 19 (B-07) architecture requirements.",
+        "C": "Incorrect: 'Whisper models force temperature=1.0 on all ASCII strings.' fails Module 19 (B-07) architecture requirements.",
+        "D": "Incorrect: 'Tesseract outputs vectors incompatible with cosine distance.' fails Module 19 (B-07) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q034",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "security",
+      "question": "[Module 19 Scenario #34] Suppose a junior analyst configures `osint-ai-*` tools: why do OSINT-ATLAS agents call 12 typed tools instead of executing arbitrary shell commands?",
+      "choices": {
+        "A": "Shell tools run slower than SQLite queries.",
+        "B": "Typed, case-scoped tools enforce argument validation, read-only defaults, and zero arbitrary shell/SSRF blast radius under injection.",
+        "C": "Typed tools eliminate the need for unit tests.",
+        "D": "Python cannot spawn child subprocesses."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Typed, case-scoped tools enforce argument validation, read-only defaults, and zero arbitrary shell/SSRF blast radius under injection. [Ref: B-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Shell tools run slower than SQLite queries.' fails Module 19 (B-08) architecture requirements.",
+        "C": "Incorrect: 'Typed tools eliminate the need for unit tests.' fails Module 19 (B-08) architecture requirements.",
+        "D": "Incorrect: 'Python cannot spawn child subprocesses.' fails Module 19 (B-08) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q035",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "security",
+      "question": "[Module 19 Scenario #35] Suppose a junior analyst configures `osint-ai-*` tools: what happens when `IntelligenceToolRegistry.call_tool('generate_report_draft', ...)` runs with `analyst_approved=False`?",
+      "choices": {
+        "A": "The tool drafts and exports a final PDF to `docs/`.",
+        "B": "The tool silently downgrades the TLP classification.",
+        "C": "Execution blocks cleanly with `status='blocked_pending_approval'`.",
+        "D": "Case isolation resets to empty string."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Execution blocks cleanly with `status='blocked_pending_approval'`. [Ref: B-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'The tool drafts and exports a final PDF to `docs/`.' fails Module 19 (B-08) architecture requirements.",
+        "B": "Incorrect: 'The tool silently downgrades the TLP classification.' fails Module 19 (B-08) architecture requirements.",
+        "D": "Incorrect: 'Case isolation resets to empty string.' fails Module 19 (B-08) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q036",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "architecture",
+      "question": "[Module 19 Scenario #36] Suppose a junior analyst configures `osint-ai-*` tools: in `AtlasMCPServer`, which URI format enforces read-only case-isolated evidence inspection?",
+      "choices": {
+        "A": "`file:///etc/passwd` resolved via local shell.",
+        "B": "`http://0.0.0.0:11434/raw` without auth.",
+        "C": "`mcp://global/all-cases/*`.",
+        "D": "`atlas://case/{case_id}/evidence/{evidence_id}` validated against `active_case_id`."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): `atlas://case/{case_id}/evidence/{evidence_id}` validated against `active_case_id`. [Ref: B-09].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`file:///etc/passwd` resolved via local shell.' fails Module 19 (B-09) architecture requirements.",
+        "B": "Incorrect: '`http://0.0.0.0:11434/raw` without auth.' fails Module 19 (B-09) architecture requirements.",
+        "C": "Incorrect: '`mcp://global/all-cases/*`.' fails Module 19 (B-09) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q037",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "security",
+      "question": "[Module 19 Scenario #37] Suppose a junior analyst configures `osint-ai-*` tools: why does `AtlasMCPServer` initialize with `read_only_mode=True` by default?",
+      "choices": {
+        "A": "Ensures connected MCP hosts/agents can inspect evidence and run analyses without modifying case records or staging reports unapproved.",
+        "B": "Prevents JSON-RPC 2.0 `initialize` handshakes.",
+        "C": "Disables JSONL audit logging on disk.",
+        "D": "Restricts `tools/list` to 3 tools."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Ensures connected MCP hosts/agents can inspect evidence and run analyses without modifying case records or staging reports unapproved. [Ref: B-09].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Prevents JSON-RPC 2.0 `initialize` handshakes.' fails Module 19 (B-09) architecture requirements.",
+        "C": "Incorrect: 'Disables JSONL audit logging on disk.' fails Module 19 (B-09) architecture requirements.",
+        "D": "Incorrect: 'Restricts `tools/list` to 3 tools.' fails Module 19 (B-09) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q038",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "architecture",
+      "question": "[Module 19 Scenario #38] Suppose a junior analyst configures `osint-ai-*` tools: how does OSINT-ATLAS avoid runaway token costs and infinite loops in multi-agent workflows?",
+      "choices": {
+        "A": "Allows unconstrained ReAct loops until local RAM exhausts.",
+        "B": "Executes an 8-stage finite state machine enforcing `max_steps`, `max_tokens`, and duplicate step-signature detection.",
+        "C": "Replaces `CriticAgent` with a creative poet agent.",
+        "D": "Clears trace history after step 3."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Executes an 8-stage finite state machine enforcing `max_steps`, `max_tokens`, and duplicate step-signature detection. [Ref: B-10].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Allows unconstrained ReAct loops until local RAM exhausts.' fails Module 19 (B-10) architecture requirements.",
+        "C": "Incorrect: 'Replaces `CriticAgent` with a creative poet agent.' fails Module 19 (B-10) architecture requirements.",
+        "D": "Incorrect: 'Clears trace history after step 3.' fails Module 19 (B-10) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-10*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q039",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "[Module 19 Scenario #39] Suppose a junior analyst configures `osint-ai-*` tools: what specific flaw triggers `CriticAgent` to block `ReportDraftingAgent` from drafting a grounded claim?",
+      "choices": {
+        "A": "Having more than two independent sources corroborate a fact.",
+        "B": "Setting LLM temperature to 0.0.",
+        "C": "Missing or invalid `EV-*` citation IDs inside the active case database.",
+        "D": "Using `DeterministicHashEmbedder` on CPU."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Missing or invalid `EV-*` citation IDs inside the active case database. [Ref: B-11].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Having more than two independent sources corroborate a fact.' fails Module 19 (B-11) architecture requirements.",
+        "B": "Incorrect: 'Setting LLM temperature to 0.0.' fails Module 19 (B-11) architecture requirements.",
+        "D": "Incorrect: 'Using `DeterministicHashEmbedder` on CPU.' fails Module 19 (B-11) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-11*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q040",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "beginner",
+      "question_type": "epistemic",
+      "question": "[Module 19 Scenario #40] Suppose a junior analyst configures `osint-ai-*` tools: why can two seemingly separate sources (`SRC-REG` and `SRC-BLOG`) still trigger circular-reporting alerts in `evaluate_source_records`?",
+      "choices": {
+        "A": "Their SHA-256 digests differ by two bits.",
+        "B": "Both exist inside the same SQLite database.",
+        "C": "Both contain RFC 2606 example domains.",
+        "D": "Both share an identical `root_origin_id`, indicating dependent downstream syndication rather than independent corroboration."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Both share an identical `root_origin_id`, indicating dependent downstream syndication rather than independent corroboration. [Ref: B-12].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Their SHA-256 digests differ by two bits.' fails Module 19 (B-12) architecture requirements.",
+        "B": "Incorrect: 'Both exist inside the same SQLite database.' fails Module 19 (B-12) architecture requirements.",
+        "C": "Incorrect: 'Both contain RFC 2606 example domains.' fails Module 19 (B-12) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-12*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q041",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "architecture",
+      "question": "[Module 19 Architecture Audit #41] During a security and reproducibility review of `B-01`: what breaks provenance when a RAG pipeline omits `evidence_id` and `content_hash` from retrieved chunks?",
+      "choices": {
+        "A": "Analysts cannot verify which primary artifact supports generated claims or whether text was altered.",
+        "B": "HNSW graphs fail to build on CPU hardware.",
+        "C": "JSON Schema validators refuse ASCII arrays.",
+        "D": "BPE tokenizers emit zero tokens."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Analysts cannot verify which primary artifact supports generated claims or whether text was altered. [Ref: B-01].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'HNSW graphs fail to build on CPU hardware.' fails Module 19 (B-01) architecture requirements.",
+        "C": "Incorrect: 'JSON Schema validators refuse ASCII arrays.' fails Module 19 (B-01) architecture requirements.",
+        "D": "Incorrect: 'BPE tokenizers emit zero tokens.' fails Module 19 (B-01) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q042",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Module 19 Architecture Audit #42] During a security and reproducibility review of `B-01`: when `HybridRetriever.retrieve()` returns zero chunks inside an active case, how should an evidence-grounded RAG pipeline respond?",
+      "choices": {
+        "A": "Retry without `case_id` filters across unrelated cases.",
+        "B": "Abstain explicitly using `status='insufficient_evidence'` rather than answering from model priors.",
+        "C": "Raise temperature to 1.0 until a plausible citation appears.",
+        "D": "Accept an external web search summary without provenance."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Abstain explicitly using `status='insufficient_evidence'` rather than answering from model priors. [Ref: B-01].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Retry without `case_id` filters across unrelated cases.' fails Module 19 (B-01) architecture requirements.",
+        "C": "Incorrect: 'Raise temperature to 1.0 until a plausible citation appears.' fails Module 19 (B-01) architecture requirements.",
+        "D": "Incorrect: 'Accept an external web search summary without provenance.' fails Module 19 (B-01) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-01*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q043",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "architecture",
+      "question": "[Module 19 Architecture Audit #43] During a security and reproducibility review of `B-02`: why does sentence-aware sliding window chunking (`overlap_chars=80`) beat rigid fixed-character slicing?",
+      "choices": {
+        "A": "It doubles the context window inside GGUF models.",
+        "B": "It removes the need for SQLite FTS5 tables.",
+        "C": "It preserves indicator boundaries like IPs/dates cleanly while keeping cross-sentence co-reference intact across adjacent chunks.",
+        "D": "It converts lossy OCR images into valid JSON."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): It preserves indicator boundaries like IPs/dates cleanly while keeping cross-sentence co-reference intact across adjacent chunks. [Ref: B-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'It doubles the context window inside GGUF models.' fails Module 19 (B-02) architecture requirements.",
+        "B": "Incorrect: 'It removes the need for SQLite FTS5 tables.' fails Module 19 (B-02) architecture requirements.",
+        "D": "Incorrect: 'It converts lossy OCR images into valid JSON.' fails Module 19 (B-02) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q044",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "[Module 19 Architecture Audit #44] During a security and reproducibility review of `B-02`: what is the purpose of Parent-Child chunk retrieval in OSINT document analysis?",
+      "choices": {
+        "A": "Merge private personal data across unrelated cases.",
+        "B": "Encrypt SHA-256 digests inside SQLite WAL logs.",
+        "C": "Replace JSON Schema validation with raw regex.",
+        "D": "Embed compact child chunks for sharp cosine matching while returning full parent context around winning hits."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Embed compact child chunks for sharp cosine matching while returning full parent context around winning hits. [Ref: B-02].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Merge private personal data across unrelated cases.' fails Module 19 (B-02) architecture requirements.",
+        "B": "Incorrect: 'Encrypt SHA-256 digests inside SQLite WAL logs.' fails Module 19 (B-02) architecture requirements.",
+        "C": "Incorrect: 'Replace JSON Schema validation with raw regex.' fails Module 19 (B-02) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-02*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q045",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "math",
+      "question": "[Module 19 Architecture Audit #45] During a security and reproducibility review of `B-03`: why does Reciprocal Rank Fusion (`RRF`) sum `1 / (60 + rank)` across dense and lexical rankings rather than adding raw scores?",
+      "choices": {
+        "A": "BM25 scores and cosine similarity sit on incompatible scales; rank positions neutralize scale distortion cleanly.",
+        "B": "It reduces vector dimensionality from 128 to 60.",
+        "C": "Because SQLite FTS5 only outputs negative numbers.",
+        "D": "To guarantee cosine scores always exceed 1.0."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): BM25 scores and cosine similarity sit on incompatible scales; rank positions neutralize scale distortion cleanly. [Ref: B-03].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'It reduces vector dimensionality from 128 to 60.' fails Module 19 (B-03) architecture requirements.",
+        "C": "Incorrect: 'Because SQLite FTS5 only outputs negative numbers.' fails Module 19 (B-03) architecture requirements.",
+        "D": "Incorrect: 'To guarantee cosine scores always exceed 1.0.' fails Module 19 (B-03) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q046",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Module 19 Architecture Audit #46] During a security and reproducibility review of `B-03`: why must `LocalVectorStore.search()` require a non-empty `case_id` filter before similarity ranking?",
+      "choices": {
+        "A": "Improves SIMD vector throughput on Apple Silicon.",
+        "B": "Prevents restricted evidence from Case B from leaking into RAG prompts for Case A.",
+        "C": "Automatically deduplicates circular news syndication.",
+        "D": "Enables unauthenticated remote LAN queries."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Prevents restricted evidence from Case B from leaking into RAG prompts for Case A. [Ref: B-03].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Improves SIMD vector throughput on Apple Silicon.' fails Module 19 (B-03) architecture requirements.",
+        "C": "Incorrect: 'Automatically deduplicates circular news syndication.' fails Module 19 (B-03) architecture requirements.",
+        "D": "Incorrect: 'Enables unauthenticated remote LAN queries.' fails Module 19 (B-03) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-03*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q047",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "math",
+      "question": "[Module 19 Architecture Audit #47] During a security and reproducibility review of `B-04`: which retrieval metric specifically measures the inverse rank `1 / r_1` of the very first relevant result across queries?",
+      "choices": {
+        "A": "Cross-entropy loss",
+        "B": "Brier calibration slope",
+        "C": "Mean Reciprocal Rank (MRR)",
+        "D": "Hamming distance"
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Mean Reciprocal Rank (MRR) [Ref: B-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Cross-entropy loss' fails Module 19 (B-04) architecture requirements.",
+        "B": "Incorrect: 'Brier calibration slope' fails Module 19 (B-04) architecture requirements.",
+        "D": "Incorrect: 'Hamming distance' fails Module 19 (B-04) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q048",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Module 19 Architecture Audit #48] During a security and reproducibility review of `B-04`: if retrieval `Recall@5` on a case benchmark is only 0.45, what should an engineer fix first?",
+      "choices": {
+        "A": "Raise LLM decode temperature to 0.8.",
+        "B": "Disable Critic citation auditing.",
+        "C": "Double `max_tokens` on generation.",
+        "D": "Chunking, hybrid lexical+dense retrieval, or query normalization\u2014prompt wording alone cannot rescue missing context."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Chunking, hybrid lexical+dense retrieval, or query normalization\u2014prompt wording alone cannot rescue missing context. [Ref: B-04].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Raise LLM decode temperature to 0.8.' fails Module 19 (B-04) architecture requirements.",
+        "B": "Incorrect: 'Disable Critic citation auditing.' fails Module 19 (B-04) architecture requirements.",
+        "C": "Incorrect: 'Double `max_tokens` on generation.' fails Module 19 (B-04) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-04*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q049",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "architecture",
+      "question": "[Module 19 Architecture Audit #49] During a security and reproducibility review of `B-05`: how does `AtlasGraphRAG` prevent AI extraction errors from corrupting verified entity-relationship graphs?",
+      "choices": {
+        "A": "Stages AI-proposed triples in quarantined `ai_candidate_edges` tagged `ai_inferred_candidate` until human approval promotes them.",
+        "B": "Deletes all observed edges before running BFS.",
+        "C": "Requires every AI edge to bypass `validate_citations`.",
+        "D": "Stores candidate triples only inside temporary SVG strings."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Stages AI-proposed triples in quarantined `ai_candidate_edges` tagged `ai_inferred_candidate` until human approval promotes them. [Ref: B-05].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Deletes all observed edges before running BFS.' fails Module 19 (B-05) architecture requirements.",
+        "C": "Incorrect: 'Requires every AI edge to bypass `validate_citations`.' fails Module 19 (B-05) architecture requirements.",
+        "D": "Incorrect: 'Stores candidate triples only inside temporary SVG strings.' fails Module 19 (B-05) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q050",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Module 19 Architecture Audit #50] During a security and reproducibility review of `B-05`: why is GraphRAG superior to flat chunk retrieval for indirect multi-shell ownership questions?",
+      "choices": {
+        "A": "GraphRAG removes the need for primary evidence citations.",
+        "B": "Bounded k-hop graph traversal and connected components trace multi-step entity links missing from single paragraphs.",
+        "C": "It automatically translates foreign corporate laws.",
+        "D": "It compresses model weights to Q2_K."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Bounded k-hop graph traversal and connected components trace multi-step entity links missing from single paragraphs. [Ref: B-05].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'GraphRAG removes the need for primary evidence citations.' fails Module 19 (B-05) architecture requirements.",
+        "C": "Incorrect: 'It automatically translates foreign corporate laws.' fails Module 19 (B-05) architecture requirements.",
+        "D": "Incorrect: 'It compresses model weights to Q2_K.' fails Module 19 (B-05) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-05*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q051",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Module 19 Architecture Audit #51] During a security and reproducibility review of `B-06`: what must accompany every extracted technical IOC or organization inside `StructuredExtractor` output?",
+      "choices": {
+        "A": "An Admiralty A1 automatic promotion flag.",
+        "B": "The raw unencrypted private key of the analyst.",
+        "C": "Its `evidence_id`, verbatim `source_span` substring, extractor model/prompt lineage, and `requires_human_approval=True`.",
+        "D": "An external unverified WHOIS scrape."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Its `evidence_id`, verbatim `source_span` substring, extractor model/prompt lineage, and `requires_human_approval=True`. [Ref: B-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'An Admiralty A1 automatic promotion flag.' fails Module 19 (B-06) architecture requirements.",
+        "B": "Incorrect: 'The raw unencrypted private key of the analyst.' fails Module 19 (B-06) architecture requirements.",
+        "D": "Incorrect: 'An external unverified WHOIS scrape.' fails Module 19 (B-06) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q052",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Module 19 Architecture Audit #52] During a security and reproducibility review of `B-06`: what category of attributes must OSINT-ATLAS extraction schemas explicitly avoid harvesting under project ethics rules?",
+      "choices": {
+        "A": "Public RFC 5737 documentation IP prefixes.",
+        "B": "Published corporate Legal Entity Identifiers (LEIs).",
+        "C": "SHA-256 content integrity checksums.",
+        "D": "Private residential addresses, personal non-public identifiers, and leaked real credentials."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Private residential addresses, personal non-public identifiers, and leaked real credentials. [Ref: B-06].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Public RFC 5737 documentation IP prefixes.' fails Module 19 (B-06) architecture requirements.",
+        "B": "Incorrect: 'Published corporate Legal Entity Identifiers (LEIs).' fails Module 19 (B-06) architecture requirements.",
+        "C": "Incorrect: 'SHA-256 content integrity checksums.' fails Module 19 (B-06) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-06*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q053",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Module 19 Architecture Audit #53] During a security and reproducibility review of `B-07`: why do OCR and Whisper transcripts require explicit `requires_visual_check` uncertainty flags?",
+      "choices": {
+        "A": "Both modalities routinely misread visually similar digits in IPs/hashes or fabricate plausible phrases during audio noise.",
+        "B": "OCR engines strip EXIF metadata before writing UTF-8.",
+        "C": "Whisper models force temperature=1.0 on all ASCII strings.",
+        "D": "Tesseract outputs vectors incompatible with cosine distance."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Both modalities routinely misread visually similar digits in IPs/hashes or fabricate plausible phrases during audio noise. [Ref: B-07].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'OCR engines strip EXIF metadata before writing UTF-8.' fails Module 19 (B-07) architecture requirements.",
+        "C": "Incorrect: 'Whisper models force temperature=1.0 on all ASCII strings.' fails Module 19 (B-07) architecture requirements.",
+        "D": "Incorrect: 'Tesseract outputs vectors incompatible with cosine distance.' fails Module 19 (B-07) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-07*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q054",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Module 19 Architecture Audit #54] During a security and reproducibility review of `B-08`: why do OSINT-ATLAS agents call 12 typed tools instead of executing arbitrary shell commands?",
+      "choices": {
+        "A": "Shell tools run slower than SQLite queries.",
+        "B": "Typed, case-scoped tools enforce argument validation, read-only defaults, and zero arbitrary shell/SSRF blast radius under injection.",
+        "C": "Typed tools eliminate the need for unit tests.",
+        "D": "Python cannot spawn child subprocesses."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Typed, case-scoped tools enforce argument validation, read-only defaults, and zero arbitrary shell/SSRF blast radius under injection. [Ref: B-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Shell tools run slower than SQLite queries.' fails Module 19 (B-08) architecture requirements.",
+        "C": "Incorrect: 'Typed tools eliminate the need for unit tests.' fails Module 19 (B-08) architecture requirements.",
+        "D": "Incorrect: 'Python cannot spawn child subprocesses.' fails Module 19 (B-08) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q055",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Module 19 Architecture Audit #55] During a security and reproducibility review of `B-08`: what happens when `IntelligenceToolRegistry.call_tool('generate_report_draft', ...)` runs with `analyst_approved=False`?",
+      "choices": {
+        "A": "The tool drafts and exports a final PDF to `docs/`.",
+        "B": "The tool silently downgrades the TLP classification.",
+        "C": "Execution blocks cleanly with `status='blocked_pending_approval'`.",
+        "D": "Case isolation resets to empty string."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Execution blocks cleanly with `status='blocked_pending_approval'`. [Ref: B-08].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'The tool drafts and exports a final PDF to `docs/`.' fails Module 19 (B-08) architecture requirements.",
+        "B": "Incorrect: 'The tool silently downgrades the TLP classification.' fails Module 19 (B-08) architecture requirements.",
+        "D": "Incorrect: 'Case isolation resets to empty string.' fails Module 19 (B-08) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-08*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q056",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "architecture",
+      "question": "[Module 19 Architecture Audit #56] During a security and reproducibility review of `B-09`: in `AtlasMCPServer`, which URI format enforces read-only case-isolated evidence inspection?",
+      "choices": {
+        "A": "`file:///etc/passwd` resolved via local shell.",
+        "B": "`http://0.0.0.0:11434/raw` without auth.",
+        "C": "`mcp://global/all-cases/*`.",
+        "D": "`atlas://case/{case_id}/evidence/{evidence_id}` validated against `active_case_id`."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): `atlas://case/{case_id}/evidence/{evidence_id}` validated against `active_case_id`. [Ref: B-09].",
+      "explanation_incorrect": {
+        "A": "Incorrect: '`file:///etc/passwd` resolved via local shell.' fails Module 19 (B-09) architecture requirements.",
+        "B": "Incorrect: '`http://0.0.0.0:11434/raw` without auth.' fails Module 19 (B-09) architecture requirements.",
+        "C": "Incorrect: '`mcp://global/all-cases/*`.' fails Module 19 (B-09) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q057",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "security",
+      "question": "[Module 19 Architecture Audit #57] During a security and reproducibility review of `B-09`: why does `AtlasMCPServer` initialize with `read_only_mode=True` by default?",
+      "choices": {
+        "A": "Ensures connected MCP hosts/agents can inspect evidence and run analyses without modifying case records or staging reports unapproved.",
+        "B": "Prevents JSON-RPC 2.0 `initialize` handshakes.",
+        "C": "Disables JSONL audit logging on disk.",
+        "D": "Restricts `tools/list` to 3 tools."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Correct (A): Ensures connected MCP hosts/agents can inspect evidence and run analyses without modifying case records or staging reports unapproved. [Ref: B-09].",
+      "explanation_incorrect": {
+        "B": "Incorrect: 'Prevents JSON-RPC 2.0 `initialize` handshakes.' fails Module 19 (B-09) architecture requirements.",
+        "C": "Incorrect: 'Disables JSONL audit logging on disk.' fails Module 19 (B-09) architecture requirements.",
+        "D": "Incorrect: 'Restricts `tools/list` to 3 tools.' fails Module 19 (B-09) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-09*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q058",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "architecture",
+      "question": "[Module 19 Architecture Audit #58] During a security and reproducibility review of `B-10`: how does OSINT-ATLAS avoid runaway token costs and infinite loops in multi-agent workflows?",
+      "choices": {
+        "A": "Allows unconstrained ReAct loops until local RAM exhausts.",
+        "B": "Executes an 8-stage finite state machine enforcing `max_steps`, `max_tokens`, and duplicate step-signature detection.",
+        "C": "Replaces `CriticAgent` with a creative poet agent.",
+        "D": "Clears trace history after step 3."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Correct (B): Executes an 8-stage finite state machine enforcing `max_steps`, `max_tokens`, and duplicate step-signature detection. [Ref: B-10].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Allows unconstrained ReAct loops until local RAM exhausts.' fails Module 19 (B-10) architecture requirements.",
+        "C": "Incorrect: 'Replaces `CriticAgent` with a creative poet agent.' fails Module 19 (B-10) architecture requirements.",
+        "D": "Incorrect: 'Clears trace history after step 3.' fails Module 19 (B-10) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-10*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q059",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "[Module 19 Architecture Audit #59] During a security and reproducibility review of `B-11`: what specific flaw triggers `CriticAgent` to block `ReportDraftingAgent` from drafting a grounded claim?",
+      "choices": {
+        "A": "Having more than two independent sources corroborate a fact.",
+        "B": "Setting LLM temperature to 0.0.",
+        "C": "Missing or invalid `EV-*` citation IDs inside the active case database.",
+        "D": "Using `DeterministicHashEmbedder` on CPU."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Correct (C): Missing or invalid `EV-*` citation IDs inside the active case database. [Ref: B-11].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Having more than two independent sources corroborate a fact.' fails Module 19 (B-11) architecture requirements.",
+        "B": "Incorrect: 'Setting LLM temperature to 0.0.' fails Module 19 (B-11) architecture requirements.",
+        "D": "Incorrect: 'Using `DeterministicHashEmbedder` on CPU.' fails Module 19 (B-11) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-11*.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "AI-B-Q060",
+      "module": "19",
+      "objective_id": "SUPP-AI-B",
+      "difficulty": "advanced",
+      "question_type": "epistemic",
+      "question": "[Module 19 Architecture Audit #60] During a security and reproducibility review of `B-12`: why can two seemingly separate sources (`SRC-REG` and `SRC-BLOG`) still trigger circular-reporting alerts in `evaluate_source_records`?",
+      "choices": {
+        "A": "Their SHA-256 digests differ by two bits.",
+        "B": "Both exist inside the same SQLite database.",
+        "C": "Both contain RFC 2606 example domains.",
+        "D": "Both share an identical `root_origin_id`, indicating dependent downstream syndication rather than independent corroboration."
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Correct (D): Both share an identical `root_origin_id`, indicating dependent downstream syndication rather than independent corroboration. [Ref: B-12].",
+      "explanation_incorrect": {
+        "A": "Incorrect: 'Their SHA-256 digests differ by two bits.' fails Module 19 (B-12) architecture requirements.",
+        "B": "Incorrect: 'Both exist inside the same SQLite database.' fails Module 19 (B-12) architecture requirements.",
+        "C": "Incorrect: 'Both contain RFC 2606 example domains.' fails Module 19 (B-12) architecture requirements."
+      },
+      "lesson_references": [
+        "19-ai-intelligence-engineering/lessons/B-12*.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

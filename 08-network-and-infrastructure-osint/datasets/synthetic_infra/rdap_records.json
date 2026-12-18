@@ -1,0 +1,100 @@
+{
+  "records": [
+    {
+      "objectClassName": "domain",
+      "ldhName": "ORG.EXAMPLE",
+      "status": [
+        "client transfer prohibited",
+        "client delete prohibited"
+      ],
+      "events": [
+        {
+          "eventAction": "registration",
+          "eventDate": "2019-05-01T10:00:00Z"
+        },
+        {
+          "eventAction": "last changed",
+          "eventDate": "2025-12-01T00:15:00Z"
+        },
+        {
+          "eventAction": "expiration",
+          "eventDate": "2028-05-01T10:00:00Z"
+        }
+      ],
+      "entities": [
+        {
+          "roles": [
+            "registrar"
+          ],
+          "vcardArray": [
+            "vcard",
+            [
+              [
+                "fn",
+                {},
+                "text",
+                "Example Corporate Registrar Ltd."
+              ]
+            ]
+          ]
+        },
+        {
+          "roles": [
+            "registrant"
+          ],
+          "vcardArray": [
+            "vcard",
+            [
+              [
+                "fn",
+                {},
+                "text",
+                "REDACTED FOR PRIVACY"
+              ]
+            ]
+          ]
+        }
+      ],
+      "notices": [
+        {
+          "title": "Data Redacted for Privacy (GDPR Policy)"
+        }
+      ]
+    },
+    {
+      "objectClassName": "domain",
+      "ldhName": "ORG-ALERTS-PORTAL.TEST",
+      "status": [
+        "server hold"
+      ],
+      "events": [
+        {
+          "eventAction": "registration",
+          "eventDate": "2026-12-10T03:45:00Z"
+        },
+        {
+          "eventAction": "expiration",
+          "eventDate": "2027-12-10T03:45:00Z"
+        }
+      ],
+      "entities": [
+        {
+          "roles": [
+            "registrar"
+          ],
+          "vcardArray": [
+            "vcard",
+            [
+              [
+                "fn",
+                {},
+                "text",
+                "Budget Bulk Domains Test"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

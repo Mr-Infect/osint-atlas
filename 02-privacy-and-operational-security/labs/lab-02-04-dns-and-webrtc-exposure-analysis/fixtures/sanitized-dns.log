@@ -1,0 +1,5 @@
+# Sanitized DNS query fixture (RFC 5737 / RFC 2606 safe ranges)
+2026-12-16T08:00:01Z src=192.168.1.44 resolver=127.0.0.53 proto=DOH qname=example.org qtype=A
+2026-12-16T08:00:05Z src=192.168.1.44 resolver=192.0.2.53 proto=UDP/53 qname=research-target.example qtype=A
+2026-12-16T08:00:08Z src=192.168.1.44 resolver=127.0.0.53 proto=UDP/53 qname=a9f3c7e1b4d8290f6c5a.canary.example qtype=A
+2026-12-16T08:00:12Z src=192.168.1.44 resolver=192.0.2.53 proto=DOT qname=gitlab.internal-team.corp qtype=A

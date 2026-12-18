@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" role="img" aria-labelledby="t d">
+  <title id="t">OSINT-ATLAS Social Graph Centrality vs Information Amplification Roles</title>
+  <desc>Diagram contrasting high-degree broadcast hub, high-betweenness bridge node, tight echo-chamber community, and peripheral organic participants.</desc>
+  <rect width="920" height="420" fill="#0f172a"/>
+  <text x="460" y="34" fill="#f8fafc" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Social Graph Roles: Hubs, Bridges, Communities &amp; Interpretation Limits</text>
+
+  <!-- Left Community Cluster -->
+  <g stroke="#475569" stroke-width="2">
+    <line x1="120" y1="130" x2="210" y2="210"/>
+    <line x1="100" y1="250" x2="210" y2="210"/>
+    <line x1="190" y1="320" x2="210" y2="210"/>
+    <line x1="120" y1="130" x2="100" y2="250"/>
+    <line x1="210" y1="210" x2="310" y2="140"/>
+    <!-- Bridge crossing gap -->
+    <line x1="210" y1="210" x2="460" y2="210" stroke="#fbbf24" stroke-width="3.5"/>
+    <line x1="460" y1="210" x2="700" y2="210" stroke="#fbbf24" stroke-width="3.5"/>
+    <!-- Right Cluster -->
+    <line x1="700" y1="210" x2="800" y2="130"/>
+    <line x1="700" y1="210" x2="820" y2="240"/>
+    <line x1="700" y1="210" x2="730" y2="320"/>
+    <line x1="800" y1="130" x2="820" y2="240"/>
+  </g>
+
+  <!-- Nodes -->
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-size="12" text-anchor="middle">
+    <circle cx="210" cy="210" r="28" fill="#1d4ed8" stroke="#60a5fa" stroke-width="2.5"/>
+    <text x="210" y="214" fill="#fff" font-weight="bold">Hub A</text>
+    <text x="210" y="256" fill="#93c5fd">High Degree / PageRank</text>
+
+    <circle cx="120" cy="130" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="120" y="134" fill="#e2e8f0">u1</text>
+    <circle cx="100" cy="250" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="100" y="254" fill="#e2e8f0">u2</text>
+    <circle cx="190" cy="320" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="190" y="324" fill="#e2e8f0">u3</text>
+    <circle cx="310" cy="140" r="16" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="310" y="144" fill="#e2e8f0">u4</text>
+
+    <circle cx="460" cy="210" r="26" fill="#b45309" stroke="#fbbf24" stroke-width="2.5"/>
+    <text x="460" y="214" fill="#fff" font-weight="bold">Bridge B</text>
+    <text x="460" y="172" fill="#fde68a" font-weight="bold">Max Betweenness</text>
+    <text x="460" y="256" fill="#fde68a">Connects Clusters (Deg=2!)</text>
+
+    <circle cx="700" cy="210" r="28" fill="#047857" stroke="#34d399" stroke-width="2.5"/>
+    <text x="700" y="214" fill="#fff" font-weight="bold">Hub C</text>
+    <text x="700" y="256" fill="#6ee7b7">Community 2 Core</text>
+
+    <circle cx="800" cy="130" r="16" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <text x="800" y="134" fill="#e2e8f0">v1</text>
+    <circle cx="820" cy="240" r="16" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <text x="820" y="244" fill="#e2e8f0">v2</text>
+    <circle cx="730" cy="320" r="16" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+    <text x="730" y="324" fill="#e2e8f0">v3</text>
+
+    <rect x="70" y="355" width="780" height="44" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="1.5"/>
+    <text x="460" y="381" fill="#fecdd3" font-weight="bold">Key Analytical Rule: High Degree or Betweenness describes Graph Topology ONLY — NOT Command Authority or Malice.</text>
+  </g>
+</svg>

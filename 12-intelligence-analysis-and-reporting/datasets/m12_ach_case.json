@@ -1,0 +1,62 @@
+{
+  "question": "What caused the December 2026 extortion listing claiming compromise of Northbridge Tech?",
+  "analyst_notes": "Prepared for LAB-12-03 offline deterministic verification.",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "title": "Recycled 2022 contractor backup paired with extortion bluff"
+    },
+    {
+      "id": "H2",
+      "title": "Active net-new ransomware intrusion by Group Vortex"
+    },
+    {
+      "id": "H3",
+      "title": "Insider sabotage using current 2026 cloud buckets"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "description": "Sample file SHA-256 matches documented 2022 legacy contractor report",
+      "reliability": "high",
+      "dependency_group": "legacy_hash_dup",
+      "ratings": {
+        "H1": "CC",
+        "H2": "II",
+        "H3": "II"
+      }
+    },
+    {
+      "id": "E2",
+      "description": "Internal IAM & EDR show zero net-new exfiltration telemetry across 2026",
+      "reliability": "high",
+      "ratings": {
+        "H1": "C",
+        "H2": "I",
+        "H3": "I"
+      }
+    },
+    {
+      "id": "E3",
+      "description": "Extortion claim text includes 2026 company logo (copied from public website)",
+      "reliability": "medium",
+      "ratings": {
+        "H1": "C",
+        "H2": "C",
+        "H3": "C"
+      }
+    },
+    {
+      "id": "E4",
+      "description": "Duplicate mirror echo of E1 signature without new records",
+      "reliability": "medium",
+      "dependency_group": "legacy_hash_dup",
+      "ratings": {
+        "H1": "CC",
+        "H2": "II",
+        "H3": "II"
+      }
+    }
+  ]
+}

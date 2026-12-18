@@ -1,0 +1,43 @@
+{
+  "seed": 2026,
+  "posts": [
+    {
+      "thread_id": "THR-101",
+      "post_id": "P-01",
+      "author": "BrokerZero_99",
+      "account_created_utc": "2026-12-01T09:00:00Z",
+      "timestamp_utc": "2026-12-04T11:15:00Z",
+      "reputation": 12,
+      "pgp_fpr": "NONE",
+      "body": "FRESH Dec 2026 riverwatch.example dump! Sample column: legacy_fax_pager, domain: old-contractor-2020.test, advisory: CVE-2024-99999.",
+      "vouched_by": [
+        "SockVouch_1",
+        "SockVouch_2",
+        "SockVouch_3",
+        "SockVouch_4"
+      ]
+    },
+    {
+      "thread_id": "THR-101",
+      "post_id": "P-02",
+      "author": "SockVouch_1",
+      "account_created_utc": "2026-12-02T01:00:00Z",
+      "timestamp_utc": "2026-12-04T11:22:00Z",
+      "reputation": 2,
+      "pgp_fpr": "NONE",
+      "body": "Verified seller legit vouch!",
+      "vouched_by": []
+    },
+    {
+      "thread_id": "THR-204",
+      "post_id": "P-03",
+      "author": "ArchivistDoc",
+      "account_created_utc": "2022-03-14T10:00:00Z",
+      "timestamp_utc": "2026-12-05T08:00:00Z",
+      "reputation": 95,
+      "pgp_fpr": "9A4E11223344556677889900AABBCCDDEEFFC110",
+      "body": "Caution: BrokerZero_99 reposted a 2021 contractor mailing list matching archived hashes from legacy incident DOC-2021-04. Check T1486 / T1566.",
+      "vouched_by": []
+    }
+  ]
+}

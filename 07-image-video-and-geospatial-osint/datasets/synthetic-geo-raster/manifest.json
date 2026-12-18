@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "case_id": "M07-GEO-RASTER-01",
+  "collector": "osint-atlas",
+  "generated_at_utc": "2026-12-17T05:29:13.758225+00:00",
+  "evidence_root": "synthetic-geo-raster",
+  "file_count": 5,
+  "files": [
+    {
+      "path": "civic_landmarks.geojson",
+      "algorithm": "sha256",
+      "digest": "330afc71a0b6d8b984d6fdbc4cf5f4be732ad1a8b6533c7d482a437dc5126a91",
+      "size_bytes": 796,
+      "hashed_at_utc": "2026-12-17T05:29:13.758108+00:00"
+    },
+    {
+      "path": "data-dictionary.md",
+      "algorithm": "sha256",
+      "digest": "8aeb12a3e397ee04099b79d5e45156dfd10cdced09c620aab0a9264c37f7367f",
+      "size_bytes": 663,
+      "hashed_at_utc": "2026-12-17T05:29:13.758162+00:00"
+    },
+    {
+      "path": "schema.json",
+      "algorithm": "sha256",
+      "digest": "2e1bbf88ef3409e81f77b92c3942bbcc66881ef5eba099736853ef2e580a8ed2",
+      "size_bytes": 394,
+      "hashed_at_utc": "2026-12-17T05:29:13.758186+00:00"
+    },
+    {
+      "path": "sentinel_t1_20250715.json",
+      "algorithm": "sha256",
+      "digest": "2f288d0b266ad4c87e7600e4dd3812ee15e8fee03774a0f1124c719208315c2d",
+      "size_bytes": 785,
+      "hashed_at_utc": "2026-12-17T05:29:13.758204+00:00"
+    },
+    {
+      "path": "sentinel_t2_20260715.json",
+      "algorithm": "sha256",
+      "digest": "e69213969f65efef73196e7fddedb3f956b605bdce60087f42d09d438344d2f5",
+      "size_bytes": 785,
+      "hashed_at_utc": "2026-12-17T05:29:13.758218+00:00"
+    }
+  ]
+}

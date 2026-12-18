@@ -1,0 +1,873 @@
+{
+  "metadata": {
+    "project": "OSINT-ATLAS",
+    "version": "0.6.0",
+    "verified_date": "2026-12-18",
+    "official_sources": [
+      {
+        "id": "GIAC-GOSI",
+        "title": "GIAC Open Source Intelligence Certification (GOSI)",
+        "url": "https://www.giac.org/certifications/open-source-intelligence-gosi",
+        "verified_date": "2026-12-16",
+        "exam_format": {
+          "questions": 75,
+          "duration_minutes": 120,
+          "passing_score_percent": 69
+        }
+      },
+      {
+        "id": "SANS-SEC497",
+        "title": "SEC497: Practical Open-Source Intelligence (OSINT)",
+        "url": "https://www.sans.org/cyber-security-courses/practical-open-source-intelligence",
+        "verified_date": "2026-12-16"
+      }
+    ],
+    "status_definitions": [
+      "missing",
+      "planned",
+      "partially_implemented",
+      "implemented",
+      "technically_verified",
+      "independently_reviewed"
+    ]
+  },
+  "gosi_objectives": [
+    {
+      "id": "GOSI-OBJ-01",
+      "title": "OSINT Methodology",
+      "official_source": "https://www.giac.org/certifications/open-source-intelligence-gosi",
+      "outcome_statement": "The candidate will demonstrate a familiarity with the common goals and application of Open Source Intelligence and display an understanding of the requirements to execute a fact-based investigation process supported by detailed documentation.",
+      "target_modules": [
+        "00-course-orientation",
+        "01-intelligence-fundamentals",
+        "12-intelligence-analysis-and-reporting",
+        "16-capstone-investigations",
+        "17-certification-preparation"
+      ],
+      "lessons": [
+        "00-course-orientation/lessons/00-01-what-osint-is-and-is-not.md",
+        "00-course-orientation/lessons/00-04-investigation-notebooks-and-exam-indexing.md",
+        "01-intelligence-fundamentals/lessons/01-01-data-information-intelligence-and-lifecycle.md",
+        "01-intelligence-fundamentals/lessons/01-02-requirements-collection-planning-and-disciplines.md",
+        "01-intelligence-fundamentals/lessons/01-03-source-evaluation-admiralty-code-and-confidence.md",
+        "01-intelligence-fundamentals/lessons/01-04-cognitive-biases-ach-and-analytic-tradecraft.md",
+        "03-advanced-search-and-discovery/lessons/03-10-research-pivoting-and-source-discovery.md",
+        "03-advanced-search-and-discovery/lessons/03-12-search-result-validation.md",
+        "03-advanced-search-and-discovery/lessons/03-13-professional-search-investigation-workflow.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-01-intelligence-cycle-and-requirements.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-02-collection-management-and-intelligence-gaps.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-03-source-reliability-and-information-credibility.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-04-cognitive-biases-and-analytical-fallacies.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-05-structured-analytical-techniques.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-06-analysis-of-competing-hypotheses.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-12-professional-all-source-intelligence-analysis.md",
+        "14-professional-intelligence-reporting/lessons/14-01-intelligence-products-and-consumer-requirements.md",
+        "14-professional-intelligence-reporting/lessons/14-02-professional-intelligence-writing.md",
+        "14-professional-intelligence-reporting/lessons/14-03-evidence-citation-and-analytical-traceability.md",
+        "14-professional-intelligence-reporting/lessons/14-04-confidence-language-and-uncertainty-reporting.md",
+        "14-professional-intelligence-reporting/lessons/14-07-investigative-reporting-and-evidence-packages.md",
+        "14-professional-intelligence-reporting/lessons/14-10-peer-review-quality-control-and-dissemination.md"
+      ],
+      "labs": [
+        "00-course-orientation/labs/lab-00-02-investigation-notebook-and-evidence-workflow",
+        "01-intelligence-fundamentals/labs/lab-01-01-admiralty-grading-and-ach-triage",
+        "03-advanced-search-and-discovery/labs/lab-03-06-research-pivoting-and-circular-reporting",
+        "16-capstone-investigations/capstone-phase-04-multimedia-infrastructure",
+        "16-capstone-investigations/capstone-phase-05-dark-web-intelligence",
+        "12-intelligence-analysis-and-reporting/labs/lab-12-01-requirements-and-collection-planning",
+        "12-intelligence-analysis-and-reporting/labs/lab-12-02-source-reliability-circular-reporting",
+        "12-intelligence-analysis-and-reporting/labs/lab-12-03-ach-ransomware-attribution",
+        "14-professional-intelligence-reporting/labs/lab-14-01-evidence-to-professional-report",
+        "14-professional-intelligence-reporting/labs/lab-14-02-confidence-judgment-contradictory",
+        "14-professional-intelligence-reporting/labs/lab-14-05-peer-review-tlp-dissemination",
+        "16-capstone-investigations/capstone-phase-06-all-source-intelligence"
+      ],
+      "tools": [
+        "tools/osint_atlas/evidence_hash.py",
+        "tools/osint_atlas/manifest_gen.py",
+        "tools/osint_atlas/file_metadata.py",
+        "tools/osint_atlas/source_citation.py",
+        "tools/osint_atlas/source_eval.py",
+        "tools/osint_atlas/ach_engine.py",
+        "tools/osint_atlas/report_engine.py"
+      ],
+      "assessments": [
+        "00-course-orientation/assessments/module-00-questions.json",
+        "01-intelligence-fundamentals/assessments/module-01-questions.json",
+        "12-intelligence-analysis-and-reporting/assessments/module-12-questions.json",
+        "14-professional-intelligence-reporting/assessments/module-14-questions.json"
+      ],
+      "case_studies": [
+        "01-intelligence-fundamentals/case-studies/cs-01-01-anchoring-bias-and-false-attribution.md",
+        "03-advanced-search-and-discovery/case-studies/cs-03-02-circular-reporting-false-conclusions.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-02-circular-reporting-confidence.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-06-multi-source-incident-reconstruction.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-08-executive-decision-uncited-error.md"
+      ],
+      "verification_status": "technically_verified",
+      "gaps": [
+        "Module 15 specialization tracks, Module 17 full mock certification review, and independent human SME review remain ahead."
+      ]
+    },
+    {
+      "id": "GOSI-OBJ-02",
+      "title": "Privacy and Operational Security Fundamentals",
+      "official_source": "https://www.giac.org/certifications/open-source-intelligence-gosi",
+      "outcome_statement": "The candidate will demonstrate an ability to identify confidentiality and integrity risks while performing OSINT investigations and implement operational security best practices to minimize exposure and vulnerability.",
+      "target_modules": [
+        "00-course-orientation",
+        "02-privacy-and-operational-security",
+        "10-dark-web-intelligence"
+      ],
+      "lessons": [
+        "00-course-orientation/lessons/00-02-environment-setup-and-virtualization.md",
+        "00-course-orientation/lessons/00-03-linux-networking-python-and-git-foundations.md",
+        "02-privacy-and-operational-security/lessons/02-01-investigator-threat-modeling.md",
+        "02-privacy-and-operational-security/lessons/02-02-operational-security-lifecycle.md",
+        "02-privacy-and-operational-security/lessons/02-03-digital-attribution-and-exposure.md",
+        "02-privacy-and-operational-security/lessons/02-04-browser-architecture-and-fingerprinting.md",
+        "02-privacy-and-operational-security/lessons/02-05-cookies-storage-and-tracking.md",
+        "02-privacy-and-operational-security/lessons/02-06-dns-ip-and-webrtc-exposure.md",
+        "02-privacy-and-operational-security/lessons/02-07-vpn-proxy-and-tor-architecture.md",
+        "02-privacy-and-operational-security/lessons/02-08-research-environment-isolation.md",
+        "02-privacy-and-operational-security/lessons/02-09-safe-document-handling-and-metadata.md",
+        "02-privacy-and-operational-security/lessons/02-10-canary-tokens-and-tracking-mechanisms.md",
+        "02-privacy-and-operational-security/lessons/02-11-encryption-and-secure-evidence-storage.md",
+        "02-privacy-and-operational-security/lessons/02-12-research-account-and-data-management.md",
+        "02-privacy-and-operational-security/lessons/02-13-professional-opsec-workflow.md",
+        "10-dark-web-intelligence/lessons/10-01-surface-deep-and-dark-web.md",
+        "10-dark-web-intelligence/lessons/10-02-history-and-evolution-of-darknet-ecosystems.md",
+        "10-dark-web-intelligence/lessons/10-03-dark-web-intelligence-and-professional-use-cases.md",
+        "10-dark-web-intelligence/lessons/10-04-investigator-threat-modeling-and-research-safety.md",
+        "10-dark-web-intelligence/lessons/10-05-tor-network-architecture.md",
+        "10-dark-web-intelligence/lessons/10-06-onion-routing-and-cryptographic-foundations.md",
+        "10-dark-web-intelligence/lessons/10-07-tor-circuits-relays-and-directory-authorities.md",
+        "10-dark-web-intelligence/lessons/10-08-v3-onion-service-architecture.md",
+        "10-dark-web-intelligence/lessons/10-09-tor-browser-security-and-isolation.md",
+        "10-dark-web-intelligence/lessons/10-10-i2p-freenet-and-alternative-network-concepts.md",
+        "14-professional-intelligence-reporting/lessons/14-09-intelligence-sharing-and-information-governance.md"
+      ],
+      "labs": [
+        "00-course-orientation/labs/lab-00-01-research-workspace-and-hash-verification",
+        "02-privacy-and-operational-security/labs/lab-02-01-investigator-threat-modeling",
+        "02-privacy-and-operational-security/labs/lab-02-02-browser-exposure-and-fingerprint-analysis",
+        "02-privacy-and-operational-security/labs/lab-02-03-cookies-and-tracking-analysis",
+        "02-privacy-and-operational-security/labs/lab-02-04-dns-and-webrtc-exposure-analysis",
+        "02-privacy-and-operational-security/labs/lab-02-05-document-metadata-and-safe-handling",
+        "02-privacy-and-operational-security/labs/lab-02-06-encrypted-evidence-management",
+        "10-dark-web-intelligence/labs/lab-10-01-investigator-threat-model",
+        "10-dark-web-intelligence/labs/lab-10-02-tor-onion-v3-math",
+        "10-dark-web-intelligence/labs/lab-10-03-i2p-hyphanet-comparison"
+      ],
+      "tools": [
+        "tools/osint_atlas/evidence_hash.py",
+        "tools/osint_atlas/http_analyzer.py",
+        "tools/osint_atlas/exposure_server.py",
+        "tools/osint_atlas/metadata_redactor.py",
+        "tools/osint_atlas/opsec_checklist.py",
+        "tools/osint_atlas/dns_log_analyzer.py"
+      ],
+      "assessments": [
+        "00-course-orientation/assessments/module-00-questions.json",
+        "02-privacy-and-operational-security/assessments/module-02-questions.json",
+        "10-dark-web-intelligence/assessments/module-10-questions.json"
+      ],
+      "case_studies": [
+        "02-privacy-and-operational-security/case-studies/cs-02-01-investigator-exposure-through-browser-metadata.md",
+        "02-privacy-and-operational-security/case-studies/cs-02-02-metadata-leakage-in-shared-documents.md"
+      ],
+      "verification_status": "technically_verified",
+      "gaps": [
+        "Tor/onion experiments execute via deterministic simulation + isolated Cyber Range rather than live public overlay harvesting; independent SME review pending."
+      ]
+    },
+    {
+      "id": "GOSI-OBJ-03",
+      "title": "Searching, Collecting, and Processing Data",
+      "official_source": "https://www.giac.org/certifications/open-source-intelligence-gosi",
+      "outcome_statement": "The candidate will demonstrate an understanding of how to use search engines and simple automation to collect, process, and analyze data and metadata of varying sizes and formats.",
+      "target_modules": [
+        "03-advanced-search-and-discovery",
+        "04-data-collection-and-processing",
+        "07-image-video-and-geospatial-osint",
+        "13-python-and-osint-automation"
+      ],
+      "lessons": [
+        "03-advanced-search-and-discovery/lessons/03-01-search-engine-architecture.md",
+        "03-advanced-search-and-discovery/lessons/03-02-crawling-indexing-and-ranking.md",
+        "03-advanced-search-and-discovery/lessons/03-03-advanced-search-operators.md",
+        "03-advanced-search-and-discovery/lessons/03-04-boolean-query-construction.md",
+        "03-advanced-search-and-discovery/lessons/03-05-search-engine-comparison.md",
+        "03-advanced-search-and-discovery/lessons/03-06-document-and-public-record-discovery.md",
+        "03-advanced-search-and-discovery/lessons/03-07-historical-website-investigation.md",
+        "03-advanced-search-and-discovery/lessons/03-08-web-archives-and-common-crawl.md",
+        "03-advanced-search-and-discovery/lessons/03-09-multilingual-search-methodology.md",
+        "03-advanced-search-and-discovery/lessons/03-11-search-monitoring-and-rss.md",
+        "04-data-collection-and-processing/lessons/04-01-information-collection-architecture.md",
+        "04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md",
+        "04-data-collection-and-processing/lessons/04-03-html-dom-and-structured-web-data.md",
+        "04-data-collection-and-processing/lessons/04-04-json-xml-csv-and-data-formats.md",
+        "04-data-collection-and-processing/lessons/04-05-rest-apis-and-authentication.md",
+        "04-data-collection-and-processing/lessons/04-06-pagination-rate-limits-and-retries.md",
+        "04-data-collection-and-processing/lessons/04-07-web-scraping-methodology.md",
+        "04-data-collection-and-processing/lessons/04-08-browser-automation-and-dynamic-content.md",
+        "04-data-collection-and-processing/lessons/04-09-regular-expressions-and-text-processing.md",
+        "04-data-collection-and-processing/lessons/04-10-data-normalization-and-deduplication.md",
+        "04-data-collection-and-processing/lessons/04-11-sqlite-duckdb-and-data-analysis.md",
+        "04-data-collection-and-processing/lessons/04-12-document-metadata-and-evidence-acquisition.md",
+        "04-data-collection-and-processing/lessons/04-13-reproducible-intelligence-data-pipelines.md",
+        "07-image-video-and-geospatial-osint/lessons/07-01-multimedia-intelligence-fundamentals.md",
+        "07-image-video-and-geospatial-osint/lessons/07-02-digital-image-architecture-and-formats.md",
+        "07-image-video-and-geospatial-osint/lessons/07-03-image-metadata-and-exif-analysis.md",
+        "07-image-video-and-geospatial-osint/lessons/07-04-image-hashing-and-perceptual-similarity.md",
+        "07-image-video-and-geospatial-osint/lessons/07-05-reverse-image-search-methodology.md",
+        "07-image-video-and-geospatial-osint/lessons/07-06-image-manipulation-and-forensic-limitations.md",
+        "07-image-video-and-geospatial-osint/lessons/07-07-video-architecture-codecs-and-containers.md",
+        "07-image-video-and-geospatial-osint/lessons/07-08-video-frame-extraction-and-timeline-analysis.md",
+        "07-image-video-and-geospatial-osint/lessons/07-09-ocr-and-document-image-analysis.md",
+        "07-image-video-and-geospatial-osint/lessons/07-10-audio-analysis-and-transcription.md",
+        "07-image-video-and-geospatial-osint/lessons/07-11-synthetic-media-and-content-provenance.md",
+        "07-image-video-and-geospatial-osint/lessons/07-12-geospatial-intelligence-fundamentals.md",
+        "07-image-video-and-geospatial-osint/lessons/07-13-coordinate-systems-and-map-projections.md",
+        "07-image-video-and-geospatial-osint/lessons/07-14-gis-and-spatial-data-analysis.md",
+        "07-image-video-and-geospatial-osint/lessons/07-15-satellite-imagery-and-remote-sensing.md",
+        "07-image-video-and-geospatial-osint/lessons/07-16-landmark-and-environmental-verification.md",
+        "07-image-video-and-geospatial-osint/lessons/07-17-chronolocation-and-temporal-verification.md",
+        "07-image-video-and-geospatial-osint/lessons/07-18-professional-multimedia-investigation-workflow.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md",
+        "13-python-and-osint-automation/lessons/13-01-python-for-intelligence-engineering.md",
+        "13-python-and-osint-automation/lessons/13-02-professional-cli-application-development.md",
+        "13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md",
+        "13-python-and-osint-automation/lessons/13-04-html-parsing-and-structured-data-extraction.md",
+        "13-python-and-osint-automation/lessons/13-05-data-formats-and-schema-validation.md",
+        "13-python-and-osint-automation/lessons/13-06-data-cleaning-and-normalization.md",
+        "13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md",
+        "13-python-and-osint-automation/lessons/13-08-evidence-storage-and-data-provenance.md",
+        "13-python-and-osint-automation/lessons/13-09-text-processing-and-information-extraction.md",
+        "13-python-and-osint-automation/lessons/13-10-search-indexing-and-information-retrieval.md",
+        "13-python-and-osint-automation/lessons/13-11-intelligence-pipelines-and-workflow-automation.md",
+        "13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md",
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md",
+        "13-python-and-osint-automation/lessons/13-14-production-intelligence-platform-architecture.md",
+        "14-professional-intelligence-reporting/lessons/14-08-data-visualization-and-intelligence-dashboards.md"
+      ],
+      "labs": [
+        "03-advanced-search-and-discovery/labs/lab-03-01-advanced-search-query-construction",
+        "03-advanced-search-and-discovery/labs/lab-03-02-search-engine-result-comparison",
+        "03-advanced-search-and-discovery/labs/lab-03-03-historical-website-reconstruction",
+        "03-advanced-search-and-discovery/labs/lab-03-04-public-document-discovery-and-validation",
+        "03-advanced-search-and-discovery/labs/lab-03-05-multilingual-information-verification",
+        "04-data-collection-and-processing/labs/lab-04-01-http-investigation",
+        "04-data-collection-and-processing/labs/lab-04-02-structured-data-extraction",
+        "04-data-collection-and-processing/labs/lab-04-03-api-collection-pipeline",
+        "04-data-collection-and-processing/labs/lab-04-04-dynamic-website-analysis",
+        "04-data-collection-and-processing/labs/lab-04-05-large-dataset-investigation",
+        "04-data-collection-and-processing/labs/lab-04-06-evidence-collection-pipeline",
+        "07-image-video-and-geospatial-osint/labs/lab-07-01-image-metadata-investigation",
+        "07-image-video-and-geospatial-osint/labs/lab-07-02-image-hashing-and-duplicate-detection",
+        "07-image-video-and-geospatial-osint/labs/lab-07-03-image-manipulation-verification",
+        "07-image-video-and-geospatial-osint/labs/lab-07-04-video-evidence-reconstruction",
+        "07-image-video-and-geospatial-osint/labs/lab-07-05-ocr-and-audio-transcription",
+        "07-image-video-and-geospatial-osint/labs/lab-07-06-coordinate-systems-and-gis",
+        "07-image-video-and-geospatial-osint/labs/lab-07-07-satellite-imagery-interpretation",
+        "07-image-video-and-geospatial-osint/labs/lab-07-08-multimedia-verification-investigation",
+        "12-intelligence-analysis-and-reporting/labs/lab-12-04-bayesian-base-rate-and-brier",
+        "13-python-and-osint-automation/labs/lab-13-01-intelligence-cli-contract",
+        "13-python-and-osint-automation/labs/lab-13-02-allowlisted-http-api-client",
+        "13-python-and-osint-automation/labs/lab-13-03-structured-html-xml-schema-validation",
+        "13-python-and-osint-automation/labs/lab-13-04-sqlite-database-and-migrations",
+        "13-python-and-osint-automation/labs/lab-13-05-cas-evidence-custody-security",
+        "13-python-and-osint-automation/labs/lab-13-06-fts5-and-tfidf-corpus-search",
+        "13-python-and-osint-automation/labs/lab-13-07-idempotent-end-to-end-pipeline",
+        "14-professional-intelligence-reporting/labs/lab-14-04-unbiased-charts-and-html-visuals"
+      ],
+      "tools": [
+        "tools/osint_atlas/file_metadata.py",
+        "tools/osint_atlas/search_query_builder.py",
+        "tools/osint_atlas/url_normalizer.py",
+        "tools/osint_atlas/rss_collector.py",
+        "tools/osint_atlas/archive_parser.py",
+        "tools/osint_atlas/search_comparator.py",
+        "tools/osint_atlas/api_collector.py",
+        "tools/osint_atlas/json_normalizer.py",
+        "tools/osint_atlas/csv_cleaner.py",
+        "tools/osint_atlas/timestamp_utils.py",
+        "tools/osint_atlas/structured_extractor.py",
+        "tools/osint_atlas/evidence_pipeline.py",
+        "tools/osint_atlas/image_metadata.py",
+        "tools/osint_atlas/perceptual_hash.py",
+        "tools/osint_atlas/image_dup_detector.py",
+        "tools/osint_atlas/video_inspector.py",
+        "tools/osint_atlas/ocr_pipeline.py",
+        "tools/osint_atlas/geo_coords.py",
+        "tools/osint_atlas/geojson_validator.py",
+        "tools/osint_atlas/raster_analyzer.py",
+        "tools/osint_atlas/bayesian_analyzer.py",
+        "tools/osint_atlas/intel_schema.py",
+        "tools/osint_atlas/evidence_cas.py",
+        "tools/osint_atlas/intel_db.py",
+        "tools/osint_atlas/corpus_search.py",
+        "tools/osint_atlas/intel_pipeline.py",
+        "tools/osint_atlas/workbench_server.py",
+        "tools/osint_atlas/phase7_contracts.py"
+      ],
+      "assessments": [
+        "03-advanced-search-and-discovery/assessments/module-03-questions.json",
+        "04-data-collection-and-processing/assessments/module-04-questions.json",
+        "07-image-video-and-geospatial-osint/assessments/module-07-questions.json",
+        "13-python-and-osint-automation/assessments/module-13-questions.json"
+      ],
+      "case_studies": [
+        "03-advanced-search-and-discovery/case-studies/cs-03-01-historical-website-reconstruction.md",
+        "04-data-collection-and-processing/case-studies/cs-04-01-public-record-collection-and-normalization.md",
+        "04-data-collection-and-processing/case-studies/cs-04-02-evidence-provenance-failure.md",
+        "07-image-video-and-geospatial-osint/case-studies/cs-07-01-image-reuse-and-misleading-context.md",
+        "07-image-video-and-geospatial-osint/case-studies/cs-07-02-video-evidence-timeline-reconstruction.md",
+        "07-image-video-and-geospatial-osint/case-studies/cs-07-03-environmental-change-satellite-imagery.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-04-multimedia-timestamp-contradiction.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-05-exposure-false-positive-bayes.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-07-malformed-duplicate-etl-failure.md"
+      ],
+      "verification_status": "technically_verified",
+      "gaps": [
+        "Optional heavy libraries (DuckDB/Polars/PostgreSQL/OpenSearch) documented as non-blocking scale profiles; independent human SME review pending."
+      ]
+    },
+    {
+      "id": "GOSI-OBJ-04",
+      "title": "Investigating People",
+      "official_source": "https://www.giac.org/certifications/open-source-intelligence-gosi",
+      "outcome_statement": "The candidate will be able to collect, analyze, and report on personally identifiable information of individuals using publicly available data and social media platforms.",
+      "target_modules": [
+        "05-digital-identity-investigations",
+        "06-social-media-intelligence"
+      ],
+      "lessons": [
+        "05-digital-identity-investigations/lessons/05-01-digital-identity-and-digital-footprints.md",
+        "05-digital-identity-investigations/lessons/05-02-identity-selectors-and-evidence-models.md",
+        "05-digital-identity-investigations/lessons/05-03-username-correlation-principles.md",
+        "05-digital-identity-investigations/lessons/05-04-email-addresses-and-domain-context.md",
+        "05-digital-identity-investigations/lessons/05-05-telephone-numbering-and-verification.md",
+        "05-digital-identity-investigations/lessons/05-06-public-identity-verification-methodology.md",
+        "05-digital-identity-investigations/lessons/05-07-entity-resolution-and-record-linkage.md",
+        "05-digital-identity-investigations/lessons/05-08-exact-and-fuzzy-matching-algorithms.md",
+        "05-digital-identity-investigations/lessons/05-09-identity-collisions-and-false-attribution.md",
+        "05-digital-identity-investigations/lessons/05-10-account-authenticity-and-fraud-indicators.md",
+        "05-digital-identity-investigations/lessons/05-11-authorized-breach-exposure-assessment.md",
+        "05-digital-identity-investigations/lessons/05-12-confidence-scoring-and-evidence-correlation.md",
+        "05-digital-identity-investigations/lessons/05-13-privacy-preserving-investigation-workflows.md",
+        "06-social-media-intelligence/lessons/06-01-socmint-fundamentals-and-architecture.md",
+        "06-social-media-intelligence/lessons/06-02-social-platform-data-models.md",
+        "06-social-media-intelligence/lessons/06-03-public-content-collection-methodology.md",
+        "06-social-media-intelligence/lessons/06-04-social-graph-theory.md",
+        "06-social-media-intelligence/lessons/06-05-network-centrality-and-community-analysis.md",
+        "06-social-media-intelligence/lessons/06-06-temporal-analysis-and-activity-patterns.md",
+        "06-social-media-intelligence/lessons/06-07-hashtag-topic-and-narrative-analysis.md",
+        "06-social-media-intelligence/lessons/06-08-sentiment-analysis-and-language-processing.md",
+        "06-social-media-intelligence/lessons/06-09-account-authenticity-and-bot-indicators.md",
+        "06-social-media-intelligence/lessons/06-10-coordinated-inauthentic-behavior.md",
+        "06-social-media-intelligence/lessons/06-11-disinformation-and-source-verification.md",
+        "06-social-media-intelligence/lessons/06-12-ai-generated-content-and-provenance.md",
+        "06-social-media-intelligence/lessons/06-13-professional-socmint-investigation-workflow.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-08-entity-resolution-and-relationship-analysis.md"
+      ],
+      "labs": [
+        "05-digital-identity-investigations/labs/lab-05-01-identity-collision-investigation",
+        "05-digital-identity-investigations/labs/lab-05-02-entity-resolution-engineering",
+        "05-digital-identity-investigations/labs/lab-05-03-account-authenticity-assessment",
+        "05-digital-identity-investigations/labs/lab-05-04-authorized-exposure-assessment",
+        "06-social-media-intelligence/labs/lab-06-01-social-network-graph-analysis",
+        "06-social-media-intelligence/labs/lab-06-02-temporal-activity-analysis",
+        "06-social-media-intelligence/labs/lab-06-03-narrative-and-topic-analysis",
+        "06-social-media-intelligence/labs/lab-06-04-coordinated-activity-assessment",
+        "06-social-media-intelligence/labs/lab-06-05-information-verification",
+        "16-capstone-investigations/capstone-phase-03-intelligence-data-pipeline"
+      ],
+      "tools": [
+        "tools/osint_atlas/identity_dataset_gen.py",
+        "tools/osint_atlas/entity_resolver.py",
+        "tools/osint_atlas/linkage_evaluator.py",
+        "tools/osint_atlas/social_dataset_gen.py",
+        "tools/osint_atlas/social_graph_analyzer.py",
+        "tools/osint_atlas/temporal_analyzer.py",
+        "tools/osint_atlas/narrative_analyzer.py"
+      ],
+      "assessments": [
+        "05-digital-identity-investigations/assessments/module-05-questions.json",
+        "06-social-media-intelligence/assessments/module-06-questions.json"
+      ],
+      "case_studies": [
+        "05-digital-identity-investigations/case-studies/cs-05-01-identity-collision-false-attribution.md",
+        "05-digital-identity-investigations/case-studies/cs-05-02-organizational-impersonation-assessment.md",
+        "06-social-media-intelligence/case-studies/cs-06-01-public-narrative-verification.md",
+        "06-social-media-intelligence/case-studies/cs-06-02-coordinated-vs-organic-synchronization.md"
+      ],
+      "verification_status": "technically_verified",
+      "gaps": [
+        "Independent human SME review pending; live public platform APIs mocked via deterministic offline fixtures."
+      ]
+    },
+    {
+      "id": "GOSI-OBJ-05",
+      "title": "Network Data and Infrastructure Analysis",
+      "official_source": "https://www.giac.org/certifications/open-source-intelligence-gosi",
+      "outcome_statement": "The candidate will be able to discover and analyze publicly available information about domains, IP addresses, certificates, and networks.",
+      "target_modules": [
+        "08-network-and-infrastructure-osint",
+        "11-wireless-and-technical-osint"
+      ],
+      "lessons": [
+        "08-network-and-infrastructure-osint/lessons/08-01-infrastructure-intelligence-fundamentals.md",
+        "08-network-and-infrastructure-osint/lessons/08-02-tcp-ip-and-internet-architecture.md",
+        "08-network-and-infrastructure-osint/lessons/08-03-ip-addressing-cidr-and-subnetting.md",
+        "08-network-and-infrastructure-osint/lessons/08-04-dns-architecture-and-resolution.md",
+        "08-network-and-infrastructure-osint/lessons/08-05-dns-record-types-and-dnssec.md",
+        "08-network-and-infrastructure-osint/lessons/08-06-passive-dns-and-historical-infrastructure.md",
+        "08-network-and-infrastructure-osint/lessons/08-07-whois-rdap-and-domain-registration.md",
+        "08-network-and-infrastructure-osint/lessons/08-08-internet-registries-and-ip-allocation.md",
+        "08-network-and-infrastructure-osint/lessons/08-09-autonomous-systems-and-bgp.md",
+        "08-network-and-infrastructure-osint/lessons/08-10-tls-and-x509-certificate-architecture.md",
+        "08-network-and-infrastructure-osint/lessons/08-11-certificate-transparency-and-correlation.md",
+        "08-network-and-infrastructure-osint/lessons/08-12-domain-and-subdomain-relationship-analysis.md",
+        "08-network-and-infrastructure-osint/lessons/08-13-http-metadata-and-web-technology-analysis.md",
+        "08-network-and-infrastructure-osint/lessons/08-14-email-headers-spf-dkim-and-dmarc.md",
+        "08-network-and-infrastructure-osint/lessons/08-15-cloud-infrastructure-and-cdn-architecture.md",
+        "08-network-and-infrastructure-osint/lessons/08-16-internet-exposure-and-asset-risk-assessment.md",
+        "08-network-and-infrastructure-osint/lessons/08-17-threat-intelligence-enrichment-and-attribution.md",
+        "08-network-and-infrastructure-osint/lessons/08-18-professional-infrastructure-investigation-workflow.md",
+        "11-wireless-and-technical-osint/lessons/11-01-radio-frequency-and-electromagnetic-fundamentals.md",
+        "11-wireless-and-technical-osint/lessons/11-02-modulation-analog-and-digital-signals.md",
+        "11-wireless-and-technical-osint/lessons/11-03-software-defined-radio-architecture.md",
+        "11-wireless-and-technical-osint/lessons/11-04-spectrum-analysis-and-fft-waterfall.md",
+        "11-wireless-and-technical-osint/lessons/11-05-public-broadcast-and-civic-telemetry-signals.md",
+        "11-wireless-and-technical-osint/lessons/11-06-wifi-80211-architecture-and-frame-analysis.md",
+        "11-wireless-and-technical-osint/lessons/11-07-bluetooth-and-ble-advertising-architecture.md",
+        "11-wireless-and-technical-osint/lessons/11-08-mac-randomization-and-wireless-privacy.md",
+        "11-wireless-and-technical-osint/lessons/11-09-public-wireless-datasets-and-wigle-methodology.md",
+        "11-wireless-and-technical-osint/lessons/11-10-wireless-geolocation-principles-and-limits.md",
+        "11-wireless-and-technical-osint/lessons/11-11-sdr-hardware-selection-and-offline-iq-workflows.md",
+        "11-wireless-and-technical-osint/lessons/11-12-defensive-wireless-audit-and-technical-reporting.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-09-link-analysis-and-intelligence-graphs.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-10-temporal-analysis-and-event-reconstruction.md"
+      ],
+      "labs": [
+        "08-network-and-infrastructure-osint/labs/lab-08-01-ip-addressing-and-infrastructure-mapping",
+        "08-network-and-infrastructure-osint/labs/lab-08-02-dns-investigation",
+        "08-network-and-infrastructure-osint/labs/lab-08-03-historical-dns-and-rdap-correlation",
+        "08-network-and-infrastructure-osint/labs/lab-08-04-asn-and-bgp-analysis",
+        "08-network-and-infrastructure-osint/labs/lab-08-05-tls-and-certificate-analysis",
+        "08-network-and-infrastructure-osint/labs/lab-08-06-certificate-transparency-investigation",
+        "08-network-and-infrastructure-osint/labs/lab-08-07-email-header-and-authentication-forensics",
+        "08-network-and-infrastructure-osint/labs/lab-08-08-authorized-organizational-exposure-assessment",
+        "16-capstone-investigations/capstone-phase-04-multimedia-infrastructure",
+        "11-wireless-and-technical-osint/labs/lab-11-01-rf-physics-and-sigmf-validation",
+        "11-wireless-and-technical-osint/labs/lab-11-02-fft-spectrum-peak-detection",
+        "11-wireless-and-technical-osint/labs/lab-11-03-wifi-80211-mac-randomization",
+        "11-wireless-and-technical-osint/labs/lab-11-04-public-wireless-wardriving-audit",
+        "11-wireless-and-technical-osint/labs/lab-11-05-integrated-defensive-wireless-report",
+        "10-dark-web-intelligence/labs/lab-10-10-threat-actor-ach",
+        "10-dark-web-intelligence/labs/lab-10-13-blockchain-coinjoin-vasp",
+        "16-capstone-investigations/capstone-phase-05-wireless-intelligence",
+        "12-intelligence-analysis-and-reporting/labs/lab-12-05-entity-resolution-and-intel-graph",
+        "12-intelligence-analysis-and-reporting/labs/lab-12-06-temporal-reconstruction-and-warning"
+      ],
+      "tools": [
+        "tools/osint_atlas/dns_analyzer.py",
+        "tools/osint_atlas/rdap_processor.py",
+        "tools/osint_atlas/x509_inspector.py",
+        "tools/osint_atlas/ct_analyzer.py",
+        "tools/osint_atlas/email_forensics.py",
+        "tools/osint_atlas/asn_prefix_analyzer.py",
+        "tools/osint_atlas/infra_graph.py",
+        "tools/osint_atlas/infra_timeline.py",
+        "tools/osint_atlas/rf_waveform_gen.py",
+        "tools/osint_atlas/iq_sigmf_analyzer.py",
+        "tools/osint_atlas/fft_spectrum_analyzer.py",
+        "tools/osint_atlas/wireless_pcap_analyzer.py",
+        "tools/osint_atlas/dw_actor_graph.py",
+        "tools/osint_atlas/dw_stix_engine.py",
+        "tools/osint_atlas/dw_blockchain_analyzer.py",
+        "tools/osint_atlas/intel_graph.py",
+        "tools/osint_atlas/timeline_reconstructor.py"
+      ],
+      "assessments": [
+        "08-network-and-infrastructure-osint/assessments/module-08-questions.json",
+        "11-wireless-and-technical-osint/assessments/module-11-questions.json"
+      ],
+      "case_studies": [
+        "08-network-and-infrastructure-osint/case-studies/cs-08-01-shared-hosting-false-attribution.md",
+        "08-network-and-infrastructure-osint/case-studies/cs-08-02-certificate-and-dns-infrastructure-correlation.md",
+        "08-network-and-infrastructure-osint/case-studies/cs-08-03-email-authentication-and-impersonation.md",
+        "11-wireless-and-technical-osint/case-studies/cs-11-01-mac-randomization-and-phantom-geolocation.md",
+        "11-wireless-and-technical-osint/case-studies/cs-11-02-enterprise-rogue-ap-defensive-audit.md",
+        "10-dark-web-intelligence/case-studies/cs-10-07-blockchain-transaction-analysis.md",
+        "10-dark-web-intelligence/case-studies/cs-10-08-false-attribution-shared-indicators.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-01-false-ransomware-shared-infra.md"
+      ],
+      "verification_status": "technically_verified",
+      "gaps": [
+        "RF/SDR and Wi-Fi wireless modules run deterministically via pure-Python SigMF IQ and offline PCAP captures (hardware-free); independent SME review pending."
+      ]
+    },
+    {
+      "id": "GOSI-OBJ-06",
+      "title": "Investigating Businesses",
+      "official_source": "https://www.giac.org/certifications/open-source-intelligence-gosi",
+      "outcome_statement": "The candidate will be able to collect, analyze, and report on information specific to a chosen organization using publicly available data and breach data to identify and mitigate risk to the organization.",
+      "target_modules": [
+        "09-business-and-corporate-intelligence",
+        "10-dark-web-intelligence"
+      ],
+      "lessons": [
+        "09-business-and-corporate-intelligence/lessons/09-01-corporate-intelligence-fundamentals.md",
+        "09-business-and-corporate-intelligence/lessons/09-02-corporate-structures-and-legal-entities.md",
+        "09-business-and-corporate-intelligence/lessons/09-03-business-registries-and-public-records.md",
+        "09-business-and-corporate-intelligence/lessons/09-04-beneficial-ownership-and-ownership-structures.md",
+        "09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md",
+        "09-business-and-corporate-intelligence/lessons/09-06-subsidiaries-and-corporate-relationship-graphs.md",
+        "09-business-and-corporate-intelligence/lessons/09-07-supply-chain-and-third-party-risk.md",
+        "09-business-and-corporate-intelligence/lessons/09-08-sanctions-and-regulatory-risk-intelligence.md",
+        "09-business-and-corporate-intelligence/lessons/09-09-public-procurement-and-contract-intelligence.md",
+        "09-business-and-corporate-intelligence/lessons/09-10-corporate-fraud-and-impersonation-indicators.md",
+        "09-business-and-corporate-intelligence/lessons/09-11-brand-protection-and-digital-exposure.md",
+        "09-business-and-corporate-intelligence/lessons/09-12-professional-corporate-due-diligence.md",
+        "10-dark-web-intelligence/lessons/10-11-dark-web-information-source-classification.md",
+        "10-dark-web-intelligence/lessons/10-12-intelligence-requirements-and-collection-planning.md",
+        "10-dark-web-intelligence/lessons/10-13-dark-web-search-and-source-discovery-methodology.md",
+        "10-dark-web-intelligence/lessons/10-14-forum-and-ecosystem-intelligence-analysis.md",
+        "10-dark-web-intelligence/lessons/10-15-dark-web-evidence-acquisition-and-preservation.md",
+        "10-dark-web-intelligence/lessons/10-16-pgp-digital-signatures-and-source-verification.md",
+        "10-dark-web-intelligence/lessons/10-17-cybercrime-ecosystem-and-economic-models.md",
+        "10-dark-web-intelligence/lessons/10-18-ransomware-intelligence-and-extortion-ecosystems.md",
+        "10-dark-web-intelligence/lessons/10-19-credential-exposure-and-data-breach-intelligence.md",
+        "10-dark-web-intelligence/lessons/10-20-malware-and-initial-access-ecosystem-analysis.md",
+        "10-dark-web-intelligence/lessons/10-21-threat-actor-profiling-and-attribution-limitations.md",
+        "10-dark-web-intelligence/lessons/10-22-threat-intelligence-indicators-and-mitre-attack.md",
+        "10-dark-web-intelligence/lessons/10-23-stix-taxii-misp-and-opencti-integration.md",
+        "10-dark-web-intelligence/lessons/10-24-cryptocurrency-and-blockchain-fundamentals.md",
+        "10-dark-web-intelligence/lessons/10-25-blockchain-transaction-and-graph-analysis.md",
+        "10-dark-web-intelligence/lessons/10-26-financial-intelligence-and-attribution-limitations.md",
+        "10-dark-web-intelligence/lessons/10-27-dark-web-monitoring-and-intelligence-pipelines.md",
+        "10-dark-web-intelligence/lessons/10-28-professional-dark-web-investigation-and-reporting.md",
+        "12-intelligence-analysis-and-reporting/lessons/12-11-indications-warning-and-risk-assessment.md",
+        "14-professional-intelligence-reporting/lessons/14-05-technical-threat-intelligence-reporting.md",
+        "14-professional-intelligence-reporting/lessons/14-06-strategic-and-executive-intelligence-briefings.md"
+      ],
+      "labs": [
+        "09-business-and-corporate-intelligence/labs/lab-09-01-corporate-registration-and-entity-verification",
+        "09-business-and-corporate-intelligence/labs/lab-09-02-corporate-ownership-and-subsidiary-graph-analysis",
+        "09-business-and-corporate-intelligence/labs/lab-09-03-public-financial-statement-interpretation",
+        "09-business-and-corporate-intelligence/labs/lab-09-04-vendor-due-diligence-and-supply-chain-risk",
+        "09-business-and-corporate-intelligence/labs/lab-09-05-corporate-impersonation-and-digital-exposure",
+        "10-dark-web-intelligence/labs/lab-10-04-local-cyber-range-onion",
+        "10-dark-web-intelligence/labs/lab-10-05-dark-web-search-validation",
+        "10-dark-web-intelligence/labs/lab-10-06-forum-sockpuppet-detection",
+        "10-dark-web-intelligence/labs/lab-10-07-pgp-signature-verification",
+        "10-dark-web-intelligence/labs/lab-10-08-ransomware-extortion-validation",
+        "10-dark-web-intelligence/labs/lab-10-09-credential-exposure-triage",
+        "10-dark-web-intelligence/labs/lab-10-11-stix21-extraction-sqlite",
+        "10-dark-web-intelligence/labs/lab-10-12-mitre-attack-advisory",
+        "10-dark-web-intelligence/labs/lab-10-14-continuous-dw-monitoring",
+        "16-capstone-investigations/capstone-phase-05-corporate-due-diligence",
+        "16-capstone-investigations/capstone-phase-05-dark-web-intelligence",
+        "14-professional-intelligence-reporting/labs/lab-14-03-threat-intel-and-executive-stix"
+      ],
+      "tools": [
+        "tools/osint_atlas/corp_record_normalizer.py",
+        "tools/osint_atlas/corp_ownership_graph.py",
+        "tools/osint_atlas/financial_analyzer.py",
+        "tools/osint_atlas/corp_dd_report.py",
+        "tools/osint_atlas/dw_dataset_gen.py",
+        "tools/osint_atlas/dw_collector.py",
+        "tools/osint_atlas/dw_forum_parser.py",
+        "tools/osint_atlas/dw_ioc_extractor.py",
+        "tools/osint_atlas/dw_deduplicator.py",
+        "tools/osint_atlas/dw_advisory_ingest.py",
+        "tools/osint_atlas/dw_monitor.py"
+      ],
+      "assessments": [
+        "09-business-and-corporate-intelligence/assessments/module-09-questions.json",
+        "10-dark-web-intelligence/assessments/module-10-questions.json",
+        "10-dark-web-intelligence/assessments/dark-web-specialization-exam.json"
+      ],
+      "case_studies": [
+        "09-business-and-corporate-intelligence/case-studies/cs-09-01-registered-agent-name-collision.md",
+        "09-business-and-corporate-intelligence/case-studies/cs-09-02-procurement-conflict-and-brand-impersonation.md",
+        "10-dark-web-intelligence/case-studies/cs-10-01-silk-road-historical-ecosystem.md",
+        "10-dark-web-intelligence/case-studies/cs-10-02-alphabay-hansa-disruptions.md",
+        "10-dark-web-intelligence/case-studies/cs-10-03-operation-cronos-lockbit.md",
+        "10-dark-web-intelligence/case-studies/cs-10-04-ransomware-rebranding-attribution.md",
+        "10-dark-web-intelligence/case-studies/cs-10-05-exposure-claim-verification.md",
+        "10-dark-web-intelligence/case-studies/cs-10-06-pgp-key-continuity-authentication.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-03-corporate-name-collision.md"
+      ],
+      "verification_status": "technically_verified",
+      "gaps": [
+        "Corporate registries, sanctions watchlists, and dark web/threat feeds use synthetic offline/loopback fixtures; independent SME review pending."
+      ]
+    }
+  ],
+  "sec497_topics": [
+    {
+      "id": "SEC497-S1-01",
+      "section": "Section 1: OSINT and OPSEC Fundamentals",
+      "topic": "Managing Your Attribution",
+      "mapped_modules": [
+        "00-course-orientation",
+        "02-privacy-and-operational-security"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S1-02",
+      "section": "Section 1: OSINT and OPSEC Fundamentals",
+      "topic": "Dealing with Potential Malware",
+      "mapped_modules": [
+        "02-privacy-and-operational-security"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S1-03",
+      "section": "Section 1: OSINT and OPSEC Fundamentals",
+      "topic": "Canary Tokens",
+      "mapped_modules": [
+        "02-privacy-and-operational-security"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S1-04",
+      "section": "Section 1: OSINT and OPSEC Fundamentals",
+      "topic": "Evidence Capture & Note-Taking (Hunchly / Free Alternatives & Obsidian)",
+      "mapped_modules": [
+        "00-course-orientation",
+        "02-privacy-and-operational-security"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S1-05",
+      "section": "Section 1: OSINT and OPSEC Fundamentals",
+      "topic": "Linux Command Line Practice",
+      "mapped_modules": [
+        "00-course-orientation"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S2-01",
+      "section": "Section 2: Essential OSINT Skills",
+      "topic": "Search",
+      "mapped_modules": [
+        "03-advanced-search-and-discovery"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S2-02",
+      "section": "Section 2: Essential OSINT Skills",
+      "topic": "Web Data Extraction (Instant Data Scraper / Open Alternatives)",
+      "mapped_modules": [
+        "04-data-collection-and-processing"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S2-03",
+      "section": "Section 2: Essential OSINT Skills",
+      "topic": "Metadata",
+      "mapped_modules": [
+        "02-privacy-and-operational-security",
+        "04-data-collection-and-processing",
+        "07-image-video-and-geospatial-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S2-04",
+      "section": "Section 2: Essential OSINT Skills",
+      "topic": "Reverse Image Search",
+      "mapped_modules": [
+        "07-image-video-and-geospatial-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S2-05",
+      "section": "Section 2: Essential OSINT Skills",
+      "topic": "Facial Recognition (Concepts, Reliability & Privacy)",
+      "mapped_modules": [
+        "07-image-video-and-geospatial-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S2-06",
+      "section": "Section 2: Essential OSINT Skills",
+      "topic": "Translation",
+      "mapped_modules": [
+        "03-advanced-search-and-discovery",
+        "07-image-video-and-geospatial-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S3-01",
+      "section": "Section 3: Investigating People",
+      "topic": "Researching Usernames",
+      "mapped_modules": [
+        "05-digital-identity-investigations"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S3-02",
+      "section": "Section 3: Investigating People",
+      "topic": "Cryptographic Identity Proofs (Keybase & OpenPGP)",
+      "mapped_modules": [
+        "05-digital-identity-investigations",
+        "10-dark-web-intelligence"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S3-03",
+      "section": "Section 3: Investigating People",
+      "topic": "Email",
+      "mapped_modules": [
+        "05-digital-identity-investigations",
+        "08-network-and-infrastructure-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S3-04",
+      "section": "Section 3: Investigating People",
+      "topic": "Microblogging & Social Media Platforms",
+      "mapped_modules": [
+        "06-social-media-intelligence"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S3-05",
+      "section": "Section 3: Investigating People",
+      "topic": "Social Bot & Coordinated Behavior Analysis",
+      "mapped_modules": [
+        "06-social-media-intelligence"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S4-01",
+      "section": "Section 4: Investigating Websites and Infrastructure",
+      "topic": "IP Address Research",
+      "mapped_modules": [
+        "08-network-and-infrastructure-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S4-02",
+      "section": "Section 4: Investigating Websites and Infrastructure",
+      "topic": "WHOIS & RDAP",
+      "mapped_modules": [
+        "08-network-and-infrastructure-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S4-03",
+      "section": "Section 4: Investigating Websites and Infrastructure",
+      "topic": "DNS",
+      "mapped_modules": [
+        "08-network-and-infrastructure-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S4-04",
+      "section": "Section 4: Investigating Websites and Infrastructure",
+      "topic": "Subdomain Enumeration & Visual Recon (Amass / Eyewitness Concepts)",
+      "mapped_modules": [
+        "08-network-and-infrastructure-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S4-05",
+      "section": "Section 4: Investigating Websites and Infrastructure",
+      "topic": "Internet Exposure Search (Censys & Shodan)",
+      "mapped_modules": [
+        "08-network-and-infrastructure-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S4-06",
+      "section": "Section 4: Investigating Websites and Infrastructure",
+      "topic": "Cloud Storage Security Assessment",
+      "mapped_modules": [
+        "08-network-and-infrastructure-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S5-01",
+      "section": "Section 5: Automation, the Dark Web, and Large Data Sets",
+      "topic": "Business & Corporate Intelligence",
+      "mapped_modules": [
+        "09-business-and-corporate-intelligence"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S5-02",
+      "section": "Section 5: Automation, the Dark Web, and Large Data Sets",
+      "topic": "Wireless",
+      "mapped_modules": [
+        "11-wireless-and-technical-osint"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S5-03",
+      "section": "Section 5: Automation, the Dark Web, and Large Data Sets",
+      "topic": "Bulk Data Triage & Automation",
+      "mapped_modules": [
+        "04-data-collection-and-processing",
+        "13-python-and-osint-automation"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S5-04",
+      "section": "Section 5: Automation, the Dark Web, and Large Data Sets",
+      "topic": "Tor and PGP",
+      "mapped_modules": [
+        "10-dark-web-intelligence"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S5-05",
+      "section": "Section 5: Automation, the Dark Web, and Large Data Sets",
+      "topic": "Breach Data Exposure Assessment",
+      "mapped_modules": [
+        "05-digital-identity-investigations",
+        "10-dark-web-intelligence"
+      ],
+      "status": "technically_verified"
+    },
+    {
+      "id": "SEC497-S6-01",
+      "section": "Section 6: Capstone",
+      "topic": "Capture the Flag / Threat Assessment Capstone",
+      "mapped_modules": [
+        "16-capstone-investigations"
+      ],
+      "status": "partially_implemented"
+    }
+  ]
+}

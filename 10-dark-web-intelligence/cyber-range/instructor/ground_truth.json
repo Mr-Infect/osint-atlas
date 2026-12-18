@@ -1,0 +1,7 @@
+{
+  "scenario": "scenario_01_riverwatch_leak",
+  "claim_verdict": "RECYCLED_2021_CONTRACTOR_DATA",
+  "false_leads": ["SockVouch_1..4 rapid vouches", "Re-syndicated aggregator echo ADV-DUPE-02"],
+  "verified_cves": ["CVE-2024-99999"],
+  "verified_ttps": ["T1190", "T1486"]
+}

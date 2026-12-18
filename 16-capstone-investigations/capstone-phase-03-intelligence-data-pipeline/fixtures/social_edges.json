@@ -1,0 +1,13 @@
+[
+  {"src_account": "ACCT-AMP-2", "dst_account": "ACCT-AMP-1", "edge_type": "repost", "post_id": "SOC-P02"},
+  {"src_account": "ACCT-AMP-3", "dst_account": "ACCT-AMP-1", "edge_type": "repost", "post_id": "SOC-P03"},
+  {"src_account": "ACCT-AMP-4", "dst_account": "ACCT-AMP-2", "edge_type": "repost", "post_id": "SOC-P04"},
+  {"src_account": "ACCT-AMP-5", "dst_account": "ACCT-AMP-2", "edge_type": "repost", "post_id": "SOC-P05"},
+  {"src_account": "ACCT-AMP-6", "dst_account": "ACCT-AMP-3", "edge_type": "repost", "post_id": "SOC-P06"},
+  {"src_account": "ACCT-AMP-4", "dst_account": "ACCT-AMP-1", "edge_type": "repost", "post_id": "SOC-P04"},
+  {"src_account": "ACCT-AMP-6", "dst_account": "ACCT-AMP-1", "edge_type": "repost", "post_id": "SOC-P06"},
+  {"src_account": "ACCT-DESK", "dst_account": "ACCT-AMP-2", "edge_type": "reply", "post_id": "SOC-P07"},
+  {"src_account": "ACCT-ORG-1", "dst_account": "ACCT-DESK", "edge_type": "repost", "post_id": "SOC-P08"},
+  {"src_account": "ACCT-ORG-2", "dst_account": "ACCT-DESK", "edge_type": "repost", "post_id": "SOC-P09"},
+  {"src_account": "ACCT-ORG-3", "dst_account": "ACCT-DESK", "edge_type": "repost", "post_id": "SOC-P10"}
+]

@@ -1,0 +1,4 @@
+CASE: CASE-2026-ENC-06
+Subject: Vanguard Maritime Ltd. (Fictional)
+Observation (2026-12-16T08:30:00Z): Public registry lists synthetic charter ID VM-90210.
+Note: Synthetic offline evidence fixture.

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 390" role="img" aria-label="Corporate Ownership Architecture and Parent Subsidiary Hierarchy">
+  <rect width="920" height="390" fill="#0f172a" rx="8"/>
+  <text x="460" y="34" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Corporate Legal Entity Hierarchy &amp; Indirect Equity Paths</text>
+
+  <rect x="330" y="65" width="260" height="65" fill="#1e293b" stroke="#fbbf24" stroke-width="2" rx="6"/>
+  <text x="460" y="92" fill="#fbbf24" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Natural Person UBO (Owner A)</text>
+  <text x="460" y="114" fill="#cbd5e1" font-family="monospace" font-size="11" text-anchor="middle">Direct + Indirect Equity = 40.0%</text>
+
+  <rect x="110" y="185" width="240" height="65" fill="#1e293b" stroke="#38bdf8" stroke-width="2" rx="6"/>
+  <text x="230" y="212" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Northcrest Holdings LLC</text>
+  <text x="230" y="232" fill="#cbd5e1" font-family="monospace" font-size="10" text-anchor="middle">Intermediate HoldCo (Jurisdiction B)</text>
+
+  <rect x="570" y="185" width="240" height="65" fill="#1e293b" stroke="#94a3b8" stroke-width="2" rx="6"/>
+  <text x="690" y="212" fill="#e2e8f0" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Joint Venture Partner Corp</text>
+  <text x="690" y="232" fill="#cbd5e1" font-family="monospace" font-size="10" text-anchor="middle">50/50 Operational Agreement</text>
+
+  <rect x="310" y="295" width="300" height="68" fill="#1e293b" stroke="#4ade80" stroke-width="2" rx="6"/>
+  <text x="460" y="322" fill="#4ade80" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Target Operating Vendor Co.</text>
+  <text x="460" y="344" fill="#cbd5e1" font-family="monospace" font-size="10" text-anchor="middle">Effective UBO = (0.60 * 0.50) + 0.10 = 40.0% (&gt;= 25%)</text>
+
+  <line x1="390" y1="130" x2="230" y2="185" stroke="#fbbf24" stroke-width="2"/>
+  <text x="275" y="155" fill="#fbbf24" font-family="monospace" font-size="11">60% Equity</text>
+
+  <line x1="460" y1="130" x2="460" y2="295" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,3"/>
+  <text x="495" y="220" fill="#fbbf24" font-family="monospace" font-size="11">10% Direct</text>
+
+  <line x1="230" y1="250" x2="380" y2="295" stroke="#38bdf8" stroke-width="2"/>
+  <text x="255" y="280" fill="#38bdf8" font-family="monospace" font-size="11">50% Equity</text>
+
+  <line x1="690" y1="250" x2="560" y2="295" stroke="#94a3b8" stroke-width="2"/>
+  <text x="655" y="280" fill="#94a3b8" font-family="monospace" font-size="11">40% Minority</text>
+</svg>

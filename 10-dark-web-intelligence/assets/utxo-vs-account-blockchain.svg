@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" role="img" aria-label="Bitcoin UTXO vs Ethereum Account Models">
+  <rect width="920" height="360" fill="#0f172a" rx="8"/>
+  <text x="460" y="34" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">Blockchain Ledgers: Bitcoin UTXO vs. Account-Based Balance Model</text>
+
+  <rect x="40" y="70" width="400" height="245" fill="#1e293b" stroke="#fbbf24" stroke-width="2" rx="6"/>
+  <text x="240" y="100" fill="#fbbf24" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">UTXO Model (Bitcoin)</text>
+  <text x="60" y="135" fill="#cbd5e1" font-family="monospace" font-size="11">Input UTXO #1 (3.0) + Input #2 (1.5)</text>
+  <text x="60" y="158" fill="#cbd5e1" font-family="monospace" font-size="11">  -&gt; Output A: Payee (4.1) + Output B: Change (0.399)</text>
+  <text x="60" y="182" fill="#94a3b8" font-family="monospace" font-size="11">  -&gt; Implicit Miner Fee: 4.5 - 4.499 = 0.001</text>
+  <text x="60" y="225" fill="#f87171" font-family="sans-serif" font-size="11">Heuristic Risk: Multi-input assumes co-control—BROKEN by</text>
+  <text x="60" y="245" fill="#f87171" font-family="sans-serif" font-size="11">CoinJoin collaborative txns or exchange payout batching!</text>
+
+  <rect x="480" y="70" width="400" height="245" fill="#1e293b" stroke="#38bdf8" stroke-width="2" rx="6"/>
+  <text x="680" y="100" fill="#38bdf8" font-family="sans-serif" font-size="14" font-weight="bold" text-anchor="middle">Account Model (Ethereum / EVM)</text>
+  <text x="500" y="135" fill="#cbd5e1" font-family="monospace" font-size="11">Account 0xAAA Balance: 10.0 (-3.0 -gas)</text>
+  <text x="500" y="158" fill="#cbd5e1" font-family="monospace" font-size="11">  -&gt; Account 0xBBB Balance: 2.0 (+3.0)</text>
+  <text x="500" y="182" fill="#94a3b8" font-family="monospace" font-size="11">Nonces prevent replay; Smart Contracts store Token state.</text>
+  <text x="500" y="225" fill="#4ade80" font-family="sans-serif" font-size="11">No implicit change address—instead trace ERC-20 events,</text>
+  <text x="500" y="245" fill="#4ade80" font-family="sans-serif" font-size="11">smart-contract logs &amp; custodial VASP deposit sweep hops.</text>
+</svg>

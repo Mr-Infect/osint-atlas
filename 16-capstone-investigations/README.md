@@ -1,0 +1,11 @@
+# Module 16 — Capstone Investigations
+
+Integrated multi-domain investigations synthesizing collection, OPSEC, data normalization, entity resolution, SOCMINT, and analytical reporting on reproducible local infrastructures.
+
+## Available Capstones
+- [Phase 3 Mini-Capstone: Intelligence Data Pipeline (`capstone-phase-03-intelligence-data-pipeline`)](capstone-phase-03-intelligence-data-pipeline/README.md) — Correlating inconsistent public corporate records, organizational impersonation indicators, and conflicting social narratives across Modules 04–06.
+- [Phase 4 Capstone: Multimedia & Infrastructure (`capstone-phase-04-multimedia-infrastructure`)](capstone-phase-04-multimedia-infrastructure/README.md) — Integrated multimedia metadata, geolocation, DNS/RDAP/X.509/CT, and SPF/DMARC investigation across Modules 07–08.
+- [Phase 5 Capstone 01: Corporate Due Diligence (`capstone-phase-05-corporate-due-diligence`)](capstone-phase-05-corporate-due-diligence/README.md) — Multi-hop UBO equity, circular ownership cycles, cash-flow divergence, OCDS procurement, and sanctions name-collision adjudication (Module 09).
+- [Phase 5 Capstone 02 (Flagship): Dark Web Threat & Financial Intelligence (`capstone-phase-05-dark-web-intelligence`)](capstone-phase-05-dark-web-intelligence/README.md) — 100-point 8-category Cyber Range extortion validation, OpenPGP signatures, warninglist IOC/STIX 2.1 SQLite triage, ATT&CK actor clustering discipline, and CoinJoin/VASP UTXO boundaries (Module 10).
+- [Phase 5 Capstone 03: Wireless Technical Audit (`capstone-phase-05-wireless-intelligence`)](capstone-phase-05-wireless-intelligence/README.md) — Pure-Python SigMF IQ FFT spectral verification, 802.11 twin BSSID detection, `U/L=1` randomized MAC isolation, and mobile-AP wardriving rejection (Module 11).
+- [Phase 6 Capstone: Integrated All-Source Intelligence (`capstone-phase-06-all-source-intelligence`)](capstone-phase-06-all-source-intelligence/README.md) — End-to-end Workbench investigation fusing CAS/SQLite FTS5 ingestion, circular reporting falsification, ACH sensitivity, corporate sanctions adjudication, UTC conflict timelines, CoinJoin/VASP boundaries, citation auditing, and HTML/STIX outputs (Modules 12–14).

@@ -1,0 +1,10 @@
+# CAP-P4-01 Instructor Solution & Alternative Approaches
+
+## Primary Verified Solution
+1. **PIR-1 (`Refuted: Recycled 2022 Imagery`, High Confidence)**: Although `claim_flood_2026.png` embeds a `2026-11-18` `tEXt` claim and misses cryptographic file identity against `archive_2022_pump.png` (due to border crop + gamma boost), perceptual hashing (`dHash`/`pHash`) places both inside `<= 8` Hamming distance. Simultaneously, equal `6.0m` pole height and `6.0m` shadow yield `arctan(1) = 45.0 deg` midday sun (refuting `01:30 AM` capture), and `Delta NDVI` rises sharply from inundated 2022 water to lush Nov 2026 land cover.
+2. **PIR-2 (`Confirmed Facility Locus`, High Confidence)**: `Pumping Station B` `[ -74.006, 40.7128 ]` sits strictly inside `basin_zone.geojson` (`UTM 18N`, `EPSG:32618`), and OCR reads `"STATION PUMP-B NORMAL OPERATIONS"` cleanly (`CER < 0.05`).
+3. **PIR-3 (`Suspicious Spoof Infrastructure`, High Confidence)**: Lookalike `riverwatch-emergency.test` (registered `2026-12-05Z`, `AS64599` flagged `invalid_asn` against `AS64520`'s ROA) sent `urgent_pump_notice.eml`—passing `SPF`/`DKIM` solely for `riverwatch-emergency.test` while failing `DMARC` identifier alignment against visible `From: alerts@riverwatch.example` and exhibiting a forged pre-boundary timestamp hop.
+4. **PIR-4 (`False Lead Rejected`, High Confidence)**: `greenmarket-coop.test` and `civic-choir.test` only touch CDN edge `203.0.113.50` (`AS64530`) and multi-tenant SAN certificate `8811C`; supernode exclusion in `osint-infra-graph` proves zero independent infrastructure tie to `riverwatch-emergency.test`.
+
+## Alternative Valid Analytical Approaches
+- **CLI-First vs. Pure-Python / OpenSSL Workflow**: Analysts may inspect `.pem` certificates directly via `openssl x509` + `openssl verify`, read `.eml` MIME headers in `less` using Python `email.parser`, calculate `UTM`/`Haversine` with `pyproj`/`shapely` (if installed), or compute NDVI deltas inside QGIS raster calculator—producing identical verifiable evidentiary conclusions.

@@ -1,0 +1,98 @@
+{
+  "transactions": [
+    {
+      "txid": "TX_101",
+      "timestamp_utc": "2026-12-06T13:00:00Z",
+      "tx_type": "standard_utxo",
+      "inputs": [
+        {
+          "address": "tb1qextort001",
+          "amount": 4.1
+        },
+        {
+          "address": "tb1qextort002",
+          "amount": 1.4
+        }
+      ],
+      "outputs": [
+        {
+          "address": "tb1qinter009",
+          "amount": 5.2
+        },
+        {
+          "address": "tb1qchg001",
+          "amount": 0.299
+        }
+      ]
+    },
+    {
+      "txid": "TX_205",
+      "timestamp_utc": "2026-12-06T15:30:00Z",
+      "tx_type": "coinjoin",
+      "inputs": [
+        {
+          "address": "tb1qinter009",
+          "amount": 1.0
+        },
+        {
+          "address": "tb1qstrangerA",
+          "amount": 1.0
+        },
+        {
+          "address": "tb1qstrangerB",
+          "amount": 1.0
+        },
+        {
+          "address": "tb1qstrangerC",
+          "amount": 1.0
+        },
+        {
+          "address": "tb1qstrangerD",
+          "amount": 1.0
+        }
+      ],
+      "outputs": [
+        {
+          "address": "tb1qmixout1",
+          "amount": 1.0
+        },
+        {
+          "address": "tb1qmixout2",
+          "amount": 1.0
+        },
+        {
+          "address": "tb1qmixout3",
+          "amount": 1.0
+        },
+        {
+          "address": "tb1qmixout4",
+          "amount": 1.0
+        },
+        {
+          "address": "tb1qmixout5",
+          "amount": 1.0
+        }
+      ]
+    },
+    {
+      "txid": "TX_300",
+      "timestamp_utc": "2026-12-06T16:10:00Z",
+      "tx_type": "custodial_sweep",
+      "inputs": [
+        {
+          "address": "tb1qchg001",
+          "amount": 0.299
+        }
+      ],
+      "outputs": [
+        {
+          "address": "VASP_Exchange_Deposit_77",
+          "amount": 0.298
+        }
+      ]
+    }
+  ],
+  "labels": {
+    "VASP_Exchange_Deposit_77": "Regulated VASP Hot Wallet (KYC Boundary)"
+  }
+}

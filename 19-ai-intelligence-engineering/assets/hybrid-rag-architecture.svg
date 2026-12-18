@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300">
+  <rect width="860" height="300" fill="#0f172a" rx="10"/>
+  <text x="430" y="34" fill="#f8fafc" font-family="sans-serif" font-size="17" font-weight="bold" text-anchor="middle">Evidence-Grounded Hybrid RAG Architecture (Case Isolated)</text>
+  <rect x="30" y="75" width="120" height="65" rx="6" fill="#1e3a8a" stroke="#60a5fa"/><text x="90" y="105" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">Case Query</text><text x="90" y="123" fill="#93c5fd" font-family="sans-serif" font-size="10" text-anchor="middle">case_id required</text>
+  <rect x="190" y="55" width="145" height="50" rx="6" fill="#065f46" stroke="#34d399"/><text x="262" y="84" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">Dense Cosine Index</text>
+  <rect x="190" y="125" width="145" height="50" rx="6" fill="#1e40af" stroke="#93c5fd"/><text x="262" y="154" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">BM25 / SQLite FTS5</text>
+  <rect x="375" y="85" width="120" height="65" rx="6" fill="#4c1d95" stroke="#c4b5fd"/><text x="435" y="114" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">RRF Fusion</text><text x="435" y="132" fill="#ddd6fe" font-family="sans-serif" font-size="10" text-anchor="middle">+ Reranker</text>
+  <rect x="530" y="85" width="135" height="65" rx="6" fill="#7c2d12" stroke="#fb923c"/><text x="597" y="112" fill="#fff" font-family="sans-serif" font-size="12" text-anchor="middle">Delimited Prompt</text><text x="597" y="130" fill="#fed7aa" font-family="sans-serif" font-size="10" text-anchor="middle">&lt;EVIDENCE_DATA&gt;</text>
+  <rect x="700" y="85" width="130" height="65" rx="6" fill="#064e3b" stroke="#34d399" stroke-width="2"/><text x="765" y="112" fill="#6ee7b7" font-family="sans-serif" font-size="12" font-weight="bold" text-anchor="middle">Citation Audit</text><text x="765" y="130" fill="#d1fae5" font-family="sans-serif" font-size="10" text-anchor="middle">+ Human Gate</text>
+  <path d="M 150 95 L 190 80 M 150 120 L 190 150 M 335 80 L 375 110 M 335 150 L 375 125 M 495 118 L 530 118 M 665 118 L 700 118" stroke="#94a3b8" stroke-width="2"/>
+  <text x="430" y="235" fill="#fbbf24" font-family="sans-serif" font-size="12" text-anchor="middle">Zero retrieved case chunks -&gt; strict abstention (`status: insufficient_evidence`)</text>
+</svg>

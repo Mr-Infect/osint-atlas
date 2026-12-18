@@ -1,0 +1,58 @@
+{
+  "organization_verified_domain": "northwind-civic.example",
+  "official_directory_links": ["PROF-B"],
+  "profiles": [
+    {
+      "profile_id": "PROF-A",
+      "handle": "northwind_vp_finance",
+      "account_created_utc": "2026-12-09T08:00:00Z",
+      "claimed_start_year": 2016,
+      "linked_domain": "careers-northwind-civic.example",
+      "linked_domain_rdap_created_utc": "2026-12-11T04:10:00Z",
+      "bio_exact_copy_of_official": true,
+      "bidirectional_org_link": false,
+      "explicit_parody_label": false,
+      "historical_topic_pivot": false,
+      "requests_off_platform_wire": true
+    },
+    {
+      "profile_id": "PROF-B",
+      "handle": "elena_vasquez_nwc",
+      "account_created_utc": "2026-12-08T14:20:00Z",
+      "claimed_start_year": 2026,
+      "linked_domain": "northwind-civic.example",
+      "linked_domain_rdap_created_utc": "2015-03-01T00:00:00Z",
+      "bio_exact_copy_of_official": false,
+      "bidirectional_org_link": true,
+      "explicit_parody_label": false,
+      "historical_topic_pivot": false,
+      "requests_off_platform_wire": false
+    },
+    {
+      "profile_id": "PROF-C",
+      "handle": "nwc_vendor_audit",
+      "account_created_utc": "2018-04-22T11:00:00Z",
+      "claimed_start_year": 2018,
+      "linked_domain": "tempmail.example",
+      "linked_domain_rdap_created_utc": "2022-01-10T00:00:00Z",
+      "bio_exact_copy_of_official": true,
+      "bidirectional_org_link": false,
+      "explicit_parody_label": false,
+      "historical_topic_pivot": true,
+      "requests_off_platform_wire": true
+    },
+    {
+      "profile_id": "PROF-D",
+      "handle": "northwind_transit_memes",
+      "account_created_utc": "2023-07-04T19:30:00Z",
+      "claimed_start_year": null,
+      "linked_domain": "",
+      "linked_domain_rdap_created_utc": "",
+      "bio_exact_copy_of_official": false,
+      "bidirectional_org_link": false,
+      "explicit_parody_label": true,
+      "historical_topic_pivot": false,
+      "requests_off_platform_wire": false
+    }
+  ]
+}

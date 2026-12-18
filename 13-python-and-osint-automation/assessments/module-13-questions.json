@@ -1,0 +1,1525 @@
+{
+  "module": "13-python-and-osint-automation",
+  "version": "1.0",
+  "description": "60 original questions covering Python engineering, API safety, schemas, SQLite FTS5, CAS custody, ETL pipelines, and AppSec.",
+  "questions": [
+    {
+      "id": "M13-Q001",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why does OSINT-ATLAS mandate running project CLIs inside `.venv/bin/` instead of global system Python?",
+      "choices": {
+        "A": "Pinned isolated dependencies prevent breaking Linux OS utilities or drifting tool behavior across machines.",
+        "B": "System Python cannot execute SHA-256 hashes.",
+        "C": "Global Python disables JSON printing.",
+        "D": "`.venv` compresses SQLite files."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Virtual environments isolate dependencies reproducibly across student laptops cleanly.",
+      "explanation_incorrect": {
+        "B": "Built into hashlib.",
+        "C": "json works everywhere.",
+        "D": "Unrelated to compression."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-01-python-for-intelligence-engineering.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q002",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "In POSIX CLI design (`osint-atlas`), where should structured JSON data vs warning/progress logs be written?",
+      "choices": {
+        "A": "Structured JSON data to `stdout` (so callers can pipe cleanly to `jq`), and warnings/debug logs to `stderr`.",
+        "B": "Mix debug messages right inside the JSON STDOUT stream.",
+        "C": "Write JSON directly into `/tmp/stdout`.",
+        "D": "Drop exit codes completely."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Separating stdout data from stderr logs preserves shell pipeline composability cleanly.",
+      "explanation_incorrect": {
+        "B": "Mixing logs breaks downstream JSON parsers.",
+        "C": "Standard streams compose cleanly without fixed `/tmp` paths.",
+        "D": "Exit codes communicate errors automatically."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-02-professional-cli-application-development.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q003",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What security vulnerability does passing user-supplied strings directly into SQL f-strings (`f\"SELECT * FROM cases WHERE case_id = '{q}'\"`) introduce?",
+      "choices": {
+        "A": "SQL injection (SQLi), fixed cleanly using parameterized `?` placeholders (`conn.execute('SELECT ... WHERE case_id = ?', (q,))`).",
+        "B": "Clock drift.",
+        "C": "Circular reporting.",
+        "D": "FFT spectral leakage."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Parameterized SQL separates query structure cleanly from untrusted user string literals.",
+      "explanation_incorrect": {
+        "B": "Temporal concept.",
+        "C": "Source provenance concept.",
+        "D": "RF signal concept."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md",
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q004",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does Content-Addressed Storage (`CAS`, e.g., `objects/aa/bb/<sha256>`) provide when ingesting identical raw files twice?",
+      "choices": {
+        "A": "Automatic byte-level deduplication (`deduplicated: True`), read-only immutability (`0444`), and tamper verification.",
+        "B": "Automatic factual truth validation.",
+        "C": "Encrypted private RSA key recovery.",
+        "D": "Public website crawling."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Hash-keyed paths prevent duplicating multi-MB evidence while preserving bit integrity.",
+      "explanation_incorrect": {
+        "B": "Hash matches confirm bytes have not mutated; they never prove author honesty.",
+        "C": "Hashes are one-way.",
+        "D": "CAS handles local storage."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-08-evidence-storage-and-data-provenance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q005",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should `osint-schema-check` preserve `original_value` untouched alongside `normalized_value`?",
+      "choices": {
+        "A": "So forensic reviewers can verify exact verbatim evidence even after trimming whitespace, stripping trailing dots, or unifying UTC timestamps.",
+        "B": "Because JSON objects require two copies of every string.",
+        "C": "To trigger `KeyError` faster.",
+        "D": "Because UTF-8 deletes uppercase letters."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Non-destructive ETL protects evidence lineage.",
+      "explanation_incorrect": {
+        "B": "Design choice, not syntax necessity.",
+        "C": "Improves reliability.",
+        "D": "UTF-8 preserves case unless lowercased explicitly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-05-data-formats-and-schema-validation.md",
+        "13-python-and-osint-automation/lessons/13-06-data-cleaning-and-normalization.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q006",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should OSINT pipelines NEVER deserialize imported untrusted `.pkl` files with Python `pickle.loads()`?",
+      "choices": {
+        "A": "`pickle` executes arbitrary Python opcodes during deserialization, enabling instant remote code execution if an adversarial file is parsed!",
+        "B": "Pickle only handles PNG images.",
+        "C": "Pickle strips UTF-8 accents.",
+        "D": "Pickle limits integers to 8 bits."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Always use safe declarative data formats like `JSON`, `JSONL`, `CSV`, or `SQLite` for untrusted artifacts.",
+      "explanation_incorrect": {
+        "B": "Arbitrary object graph format.",
+        "C": "Encodes arbitrary objects.",
+        "D": "Arbitrary int size."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q007",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "In HTTP API engineering, which response code signals rate-limit throttling alongside a recommended cooldown `Retry-After` header?",
+      "choices": {
+        "A": "`429 Too Many Requests`.",
+        "B": "`200 OK`.",
+        "C": "`301 Moved Permanently`.",
+        "D": "`404 Not Found`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Well-behaved API clients honor `429 Retry-After` pauses with capped exponential backoff.",
+      "explanation_incorrect": {
+        "B": "Success code.",
+        "C": "Permanent redirect.",
+        "D": "Resource missing."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q008",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does **idempotency** mean in `osint-db migrate` and `osint-run-pipeline`?",
+      "choices": {
+        "A": "Running the same command twice produces the exact same coherent database state without throwing duplicate constraint errors or double-counting rows.",
+        "B": "Deleting all database tables on every run.",
+        "C": "Running without `venv`.",
+        "D": "Disabling foreign key checks."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Checking `schema_migrations` and hashing CAS objects makes retries safe after crash/network interruptions.",
+      "explanation_incorrect": {
+        "B": "Destructive, not idempotent.",
+        "C": "Unrelated.",
+        "D": "Never sacrifice relational integrity."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md",
+        "13-python-and-osint-automation/lessons/13-11-intelligence-pipelines-and-workflow-automation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q009",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should `osint-workbench` bind strictly to `127.0.0.1` (`localhost`) by default rather than `0.0.0.0`?",
+      "choices": {
+        "A": "Prevents unintended exposure of local investigation evidence, internal cases, and audit tables onto untrusted LAN or public networks.",
+        "B": "Because Python `http.server` cannot speak TCP on LAN cards.",
+        "C": "`127.0.0.1` disables JSON responses.",
+        "D": "To force HTTP redirects to public sites."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Localhost binding enforces safe desktop defaults; non-local deployment requires reverse-proxy TLS + explicit authentication.",
+      "explanation_incorrect": {
+        "B": "Could bind `0.0.0.0`, which poses an exposure hazard unauthenticated.",
+        "C": "Transport address does not limit MIME types.",
+        "D": "No external redirects."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q010",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What SQLite feature allows fast sub-second keyword queries (`bm25()`) across evidence excerpts cleanly with zero external Elasticsearch/OpenSearch setup?",
+      "choices": {
+        "A": "`FTS5` virtual full-text search tables (`evidence_fts`).",
+        "B": "`chmod 777`.",
+        "C": "HTML `<marquee>` tags.",
+        "D": "Base32 `.onion` checksums."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "SQLite `FTS5` ships built right into Python's standard library SQLite runtime cleanly on 4 GB RAM.",
+      "explanation_incorrect": {
+        "B": "Insecure filesystem permission.",
+        "C": "Deprecated markup.",
+        "D": "Tor onion math."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-10-search-indexing-and-information-retrieval.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q011",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does `typing.Protocol` in Python enable for Phase 7 AI/RAG preparation (`phase7_contracts.py`)?",
+      "choices": {
+        "A": "Structural duck-typed contracts so future retrieval/generation adapters satisfy typed interfaces cleanly without tight inheritance lock-in.",
+        "B": "TLS key negotiation.",
+        "C": "Automatic JSON Schema deletion.",
+        "D": "Faster `subprocess(shell=True)` calls."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Clean interfaces let deterministic SQLite backends swap cleanly behind typed boundaries.",
+      "explanation_incorrect": {
+        "B": "Network crypto protocol unrelated.",
+        "C": "Type hints strengthen contracts cleanly.",
+        "D": "`shell=True` should be avoided cleanly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-01-python-for-intelligence-engineering.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q012",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does `bandit` check in a Python security CI gate?",
+      "choices": {
+        "A": "Common insecure Python coding patterns such as `eval()`, `pickle.loads`, `subprocess(..., shell=True)`, and weak crypto hashes (`MD5` without `usedforsecurity=False`).",
+        "B": "CSS box alignment.",
+        "C": "Tor relay consensus votes.",
+        "D": "BLE signal strength."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Pairing `ruff`, `mypy`, `pytest`, `bandit`, and `pip-audit` builds continuous quality and AppSec assurance.",
+      "explanation_incorrect": {
+        "B": "Styling.",
+        "C": "Network consensus.",
+        "D": "RF telemetry."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q013",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What vulnerability does **Server-Side Request Forgery (`SSRF`)** present if an intelligence API exposes `/api/collect` accepting arbitrary unvalidated URLs?",
+      "choices": {
+        "A": "Attackers could supply `http://169.254.169.254/latest/meta-data/` or internal loopback admin ports to exfiltrate cloud IAM credentials or pivot internally.",
+        "B": "CSS colors invert visually.",
+        "C": "Python drops UTF-8 fonts.",
+        "D": "SHA-256 outputs short 8-char hashes."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Enforcing strict scheme + host allowlists (`dw_collector`) and blocking SSRF metadata ranges shuts down API pivoting.",
+      "explanation_incorrect": {
+        "B": "Presentation unaffected.",
+        "C": "Encoding unaffected.",
+        "D": "Digest algorithm invariant."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md",
+        "13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q014",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "How does `safe_extract_tar` defend cleanly against classic 'Zip Slip / Tar Traversal' payloads inside untrusted imported archives?",
+      "choices": {
+        "A": "Rejecting symlinks/hardlinks, absolute paths, and `..` segments, and verifying `Path.resolve()` remains strictly under `dest_dir` BEFORE writing bytes.",
+        "B": "Extracting first into `/root` then checking names later.",
+        "C": "Setting `0777` permissions on every file.",
+        "D": "Running `tar -xf` via `shell=True`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Checking member names and resolved containment prior to writing prevents overwriting arbitrary system SSH keys or cron scripts.",
+      "explanation_incorrect": {
+        "B": "Checking *after* extraction means damage already occurred!",
+        "C": "Dangerously insecure.",
+        "D": "Raw shell `tar` can preserve dangerous symlinks or trigger shell metacharacter bugs."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-08-evidence-storage-and-data-provenance.md",
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q015",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should every HTTP client in an OSINT pipeline enforce explicit timeouts (`timeout=10`) AND bounded read sizes (`max_bytes`)?",
+      "choices": {
+        "A": "Without read timeouts and byte caps, a slowloris tar-pit server or infinite chunked gzip bomb can hang worker threads and exhaust 4\u20138 GB RAM cleanly.",
+        "B": "Timeouts skip TLS handshakes faster.",
+        "C": "Bounded reads convert XML directly into CSV.",
+        "D": "HTTP RFC requires zero timeouts."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Explicit resource caps turn adversarial slow/oversized responses into clean handled errors rather than service DoS.",
+      "explanation_incorrect": {
+        "B": "Timeouts bound stalled sockets without disabling TLS.",
+        "C": "Formats remain distinct.",
+        "D": "Production clients always configure timeouts."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q016",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When building `asyncio` collection loops across an authorized list of 200 public endpoints, why wrap fetches inside `asyncio.Semaphore(5)`?",
+      "choices": {
+        "A": "To cap concurrent open sockets and avoid overwhelming either local file descriptors or partner API rate limits cleanly.",
+        "B": "To make all 200 requests run synchronously one by one at 1/min.",
+        "C": "To disable JSON decoding.",
+        "D": "To bypass API authentication keys."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Semaphores deliver structured bounded concurrency\u2014fast yet polite and resource-predictable.",
+      "explanation_incorrect": {
+        "B": "Sequential `1` loses async benefit; `5` balances throughput cleanly.",
+        "C": "Normal decoding occurs.",
+        "D": "Auth headers remain intact."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q017",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does `osint-schema-check` run `unicodedata.normalize('NFKC', ...)` before storing domain/entity strings in `normalized_value`?",
+      "choices": {
+        "A": "Collapses visually identical fullwidth or compatibility Unicode variants (`\uff45\uff58\uff41\uff4d\uff50\uff4c\uff45.com` -> `example.com`) so homoglyph lookalikes or copy-paste artifacts match reliably.",
+        "B": "Encrypts UTF-8 using AES.",
+        "C": "Replaces dots with `[.]` automatically.",
+        "D": "Deletes ASCII digits."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "NFKC compatibility equivalence catches wide/compatibility glyphs without altering the preserved verbatim `original_value`.",
+      "explanation_incorrect": {
+        "B": "Normalization is non-cryptographic text canonicalization.",
+        "C": "Defanging happens at presentation/IOC layer.",
+        "D": "Digits remain cleanly intact."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-06-data-cleaning-and-normalization.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q018",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In SQLite database architecture (`intel_db.py`), what does setting `PRAGMA foreign_keys = ON;` per connection prevent?",
+      "choices": {
+        "A": "Inserting orphaned observations, relationships, events, or indicators referencing non-existent `case_id`, `source_id`, or `evidence_id` parents!",
+        "B": "Full-text search indexing.",
+        "C": "Parameterized `?` queries.",
+        "D": "UTC timestamp formatting."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Because SQLite defaults `foreign_keys` to `OFF` per session for backward compatibility, enabling it in `connect()` preserves strict relational provenance.",
+      "explanation_incorrect": {
+        "B": "FTS5 runs cleanly alongside FKs.",
+        "C": "Orthogonal safety features.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q019",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does `osint_atlas.intel_db` track both `schema_migrations` AND reversible `entity_merge_audit` tables?",
+      "choices": {
+        "A": "Schema versioning guarantees reproducible clean upgrades across deployments, while merge logs track exact human justification allowing safe instant `UNMERGE` reversals.",
+        "B": "To avoid running SQL `SELECT` statements.",
+        "C": "To drop evidence hashes after 10 rows.",
+        "D": "To disable Git."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Auditability spans both code evolution (migrations) and analytical adjudication changes (merges).",
+      "explanation_incorrect": {
+        "B": "Queries use standard SELECT.",
+        "C": "Retention preserves digests.",
+        "D": "Complements code VCS cleanly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q020",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In Jinja2 report generation and Workbench web templates, why must `autoescape=True` ALWAYS stay enabled when rendering evidence excerpts?",
+      "choices": {
+        "A": "An adversary's collected forum string containing `<script>fetch(...)</script>` would execute Stored XSS inside the analyst's Workbench browser if rendered unescaped!",
+        "B": "Unescaped templates break Markdown tables cleanly.",
+        "C": "`autoescape=True` strips UTF-8 accents.",
+        "D": "It validates TLS certs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Evidence strings are untrusted adversarial payloads; automatic HTML entity escaping (`&lt;script&gt;`) defangs XSS cleanly.",
+      "explanation_incorrect": {
+        "B": "Strict HTML protection matters regardless of table formatting.",
+        "C": "Only escapes `& < > ' \"`.",
+        "D": "Presentation security layer."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md",
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q021",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What architectural distinction separates SQLite `FTS5` BM25 from basic SQL `LIKE '%term%'` queries as evidence repositories reach tens of thousands of documents?",
+      "choices": {
+        "A": "`LIKE '%term%'` forces slow `O(N)` full-table scans with zero relevance ranking, whereas `FTS5` uses inverted token indexes and length-normalized BM25 relevance scoring cleanly.",
+        "B": "`LIKE` only searches integers.",
+        "C": "`FTS5` requires a separate Kubernetes cluster.",
+        "D": "`FTS5` converts text to PDF automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Inverted index lookups scale cleanly on modest laptops while ranking highest-relevance matches first.",
+      "explanation_incorrect": {
+        "B": "`LIKE` matches strings linearly.",
+        "C": "`FTS5` compiles natively inside Python's stdlib SQLite.",
+        "D": "Stores searchable tokens cleanly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-10-search-indexing-and-information-retrieval.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q022",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should `osint-corpus` tokenize search queries cleanly before building `evidence_fts MATCH ?` expressions?",
+      "choices": {
+        "A": "Raw FTS5 query syntax treats punctuation/unbalanced quotes/operators (`NEAR`, `-`, `*`) as syntax tokens that can crash malformed searches if passed uncleaned.",
+        "B": "To turn lowercase domains uppercase.",
+        "C": "To bypass SHA-256 checksums.",
+        "D": "Because FTS5 ignores spaces."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Sanitizing/quoting tokens inside safe parameterized `MATCH ?` avoids FTS5 syntax parse exceptions safely.",
+      "explanation_incorrect": {
+        "B": "FTS5 queries are case-insensitive cleanly.",
+        "C": "Hashes remain preserved cleanly.",
+        "D": "Whitespace splits tokens."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-10-search-indexing-and-information-retrieval.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q023",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why do `ETag` and `If-None-Match` HTTP headers improve approved public API polling pipelines cleanly?",
+      "choices": {
+        "A": "If the endpoint returns `304 Not Modified`, the collector skips re-downloading megabytes of unchanged JSON and avoids saturating rate quotas cleanly.",
+        "B": "They turn private endpoints public automatically.",
+        "C": "They bypass SSL hostname checks.",
+        "D": "They replace Python virtual environments."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Conditional requests save bandwidth, memory, and quota cleanly while confirming remote state continuity.",
+      "explanation_incorrect": {
+        "B": "No access-control bypass.",
+        "C": "TLS stays verified.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q024",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In XML/RSS parsing of external threat advisories, why should developers disable external DTD/entity resolution (`XXE` mitigation)?",
+      "choices": {
+        "A": "Crafted XML `<!ENTITY xxe SYSTEM 'file:///etc/passwd'>` tags force vulnerable XML parsers to leak local workstation files or perform SSRF pings.",
+        "B": "XML cannot represent `<item>` titles without DTDs.",
+        "C": "DTDs speed up JSON conversions.",
+        "D": "External entities encrypt SQLite WAL files."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Python stdlib `xml.etree.ElementTree` rejects external entity loading safely out of the box (and `defusedxml` hardens billion-laughs expansion).",
+      "explanation_incorrect": {
+        "B": "Normal RSS feeds require zero external DTDs.",
+        "C": "No relation.",
+        "D": "No relation."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-04-html-parsing-and-structured-data-extraction.md",
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q025",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does `UNIFIED_RECORD_SCHEMA` enforce `classification` using explicit FIRST TLP 2.0 enums (`TLP:CLEAR`, `TLP:GREEN`, `TLP:AMBER`, `TLP:AMBER+STRICT`, `TLP:RED`)?",
+      "choices": {
+        "A": "Prevents accidentally exporting restricted `TLP:RED` client incident records into shared `TLP:CLEAR` digests downstream.",
+        "B": "Converts Python ints into strings.",
+        "C": "Replaces SHA-256 checksums.",
+        "D": "Enables public DNS publishing."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Automated downstream dissemination gates check TLP classification tags deterministically.",
+      "explanation_incorrect": {
+        "B": "Type safety.",
+        "C": "Hashes stay preserved.",
+        "D": "Prevents unintended sharing."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-05-data-formats-and-schema-validation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q026",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "How does **TF-IDF (`1 + log(tf) * log((N+1)/(df+1))`)** help explain corpus search scores more transparently than black-box neural embeddings during baseline engineering?",
+      "choices": {
+        "A": "Analysts see exact `matched_terms` and rare-term IDF dominance directly (`c2-mirror.test` outweighs stopword `'the'`), making search ranking auditable.",
+        "B": "TF-IDF runs only on GPUs.",
+        "C": "TF-IDF guarantees zero false leads.",
+        "D": "TF-IDF edits spelling automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Exact term overlap + inverse document frequency gives crystal-clear provenance ahead of Phase 7 hybrid retrieval.",
+      "explanation_incorrect": {
+        "B": "Pure CPU arithmetic in Python stdlib.",
+        "C": "Relevance metrics assist retrieval, not truth proof.",
+        "D": "Exact normalized tokens."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-10-search-indexing-and-information-retrieval.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q027",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In REST Intelligence APIs, why enforce request body size limits (`Content-Length <= 1 MB`) and paginated list queries (`?limit=50&offset=0`)?",
+      "choices": {
+        "A": "Bounds memory footprint on `4\u20138 GB RAM` laptops and prevents single large POSTs or unbounded `SELECT *` dumps from crashing the Workbench.",
+        "B": "Prevents users from submitting valid JSON keys.",
+        "C": "Forces PNG outputs cleanly.",
+        "D": "Eliminates foreign key constraints."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Predictable bounded I/O preserves stability and availability.",
+      "explanation_incorrect": {
+        "B": "Standard JSON fits comfortably below 1 MB for structured objects.",
+        "C": "Returns clean JSON responses.",
+        "D": "Complements relational constraints cleanly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q028",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What risk does using Python's bare `except Exception: pass` inside an OSINT data-cleaning pipeline create?",
+      "choices": {
+        "A": "Silently swallows schema corruption, encoding failures, or truncated API pages\u2014making incomplete datasets appear 100% clean!",
+        "B": "Makes the script run slower.",
+        "C": "Generates too many log files.",
+        "D": "Triggers automatic mypy type promotion."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Silent exception swallowing is catastrophic in intelligence engineering; catch narrow exceptions, log explicitly, and surface failed record counts cleanly.",
+      "explanation_incorrect": {
+        "B": "Silent omission corrupts completeness rather than speed.",
+        "C": "Suppresses logs.",
+        "D": "Static checker ignores try/except logic flow benefits when bare."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-01-python-for-intelligence-engineering.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q029",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should `Dead-Letter Queues (DLQ)` or structured rejection logs store unparseable/malformed API records inside an ETL pipeline instead of crashing the whole 10,000-row batch cleanly?",
+      "choices": {
+        "A": "Valid records finish indexing reliably while malformed items stay quarantined cleanly with error tracebacks for engineer inspection\u2014zero silent data loss!",
+        "B": "Because DLQs auto-fix broken upstream APIs.",
+        "C": "To hide validation errors from tests.",
+        "D": "To convert CSV into binary pickles."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Isolation of poison-pill records prevents single corrupted upstream items from stalling an entire ingestion pipeline.",
+      "explanation_incorrect": {
+        "B": "Logs quarantine problems cleanly for investigation.",
+        "C": "DLQ counts surface failure visibility explicitly.",
+        "D": "Store cleanly in JSON/SQLite."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-11-intelligence-pipelines-and-workflow-automation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q030",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What differentiates `Static HTML Parsing` (`BeautifulSoup`/`lxml`) from `Playwright Headless Browser Automation` in authorized scraping labs?",
+      "choices": {
+        "A": "Static parsing reads initial raw HTTP HTML immediately with low RAM, whereas Playwright executes page JavaScript to populate SPA DOM updates after network XHR calls.",
+        "B": "Playwright bypasses HTTPS certificates globally.",
+        "C": "BeautifulSoup runs a Chromium process inside SQLite.",
+        "D": "Playwright disables Tor SOCKS support."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Inspect browser Network tab first\u2014if an authorized clean JSON API feeds the SPA directly, fetching the clean JSON endpoint outperforms heavyweight headless browsers cleanly!",
+      "explanation_incorrect": {
+        "B": "Enforces TLS verification cleanly by default.",
+        "C": "Pure Python parser.",
+        "D": "Supports SOCKS proxy args cleanly when needed."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-04-html-parsing-and-structured-data-extraction.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q031",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `LAB-13-05`, ingesting bytes `b'synthetic evidence payload'` twice yields `r1['deduplicated'] == False` and `r2['deduplicated'] == True`. Why does `chain_of_custody.jsonl` STILL record BOTH events?",
+      "choices": {
+        "A": "Byte storage deduplicates cleanly on disk, while provenance audits MUST preserve that two separate sources/times submitted the identical payload!",
+        "B": "Bug in SHA-256 hashing.",
+        "C": "Append logs overwrite previous lines.",
+        "D": "To double disk usage."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Independent sighting timestamps across multiple deliveries remain critical analytical provenance even when raw bytes collide!",
+      "explanation_incorrect": {
+        "B": "Exact SHA-256 match confirms bit identity.",
+        "C": "JSONL appends chronologically.",
+        "D": "Single JSONL line adds minimal metadata bytes while saving full payload copies."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-08-evidence-storage-and-data-provenance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q032",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Running `LAB-13-03` (`normalize_to_unified_record`), what does `{'original_value': '  C2-MIRROR.TEST. ', 'record_type': 'domain'}` store in `normalized_value` vs `original_value`?",
+      "choices": {
+        "A": "`normalized_value = 'c2-mirror.test'`, while `original_value` stays `'  C2-MIRROR.TEST. '` verbatim.",
+        "B": "Both overwrite into `'c2-mirror.test'`.",
+        "C": "`normalized_value = 'C2-MIRROR.TEST'`.",
+        "D": "Raises validation error cleanly because dots are forbidden."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Lowercasing, NFKC whitespace stripping, and trailing root-dot removal standardize matching without erasing exact collection whitespace/case evidence.",
+      "explanation_incorrect": {
+        "B": "Never mutate `original_value`.",
+        "C": "Domains canonicalize cleanly lowercase.",
+        "D": "Valid domain strings normalize cleanly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-05-data-formats-and-schema-validation.md",
+        "13-python-and-osint-automation/lessons/13-06-data-cleaning-and-normalization.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q033",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "During `LAB-13-02`, calling `collect_allowlisted('https://169.254.169.254/latest/meta-data/')` raises `ValueError: Blocked non-allowlisted host`. Which OWASP API Security vulnerability category does this block protect against?",
+      "choices": {
+        "A": "API7:2023 Server-Side Request Forgery (`SSRF`).",
+        "B": "Memory leak in FFT bins.",
+        "C": "Audio sample clipping.",
+        "D": "Weak WPA2 PSK length."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Preventing calls to cloud instance metadata or arbitrary internal LAN services closes classic collector SSRF exposures.",
+      "explanation_incorrect": {
+        "B": "DSP metric.",
+        "C": "Audio metric.",
+        "D": "Wireless setting."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q034",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `LAB-13-04`, an engineer links `Entity E2` (`Northbridge Ltd`) into `Entity E1` (`Northbridge LLC`) via `merge_entities_reversible`, then discovers distinct Delaware vs Cayman filings and runs `revert_entity_merge`. What remains true in SQLite?",
+      "choices": {
+        "A": "`E2.merged_into_id` returns cleanly to `NULL` AND `entity_merge_audit` retains permanent audit rows for BOTH `'MERGE'` and `'UNMERGE'`!",
+        "B": "`E2` is deleted permanently from database.",
+        "C": "`E1` loses its original foreign keys.",
+        "D": "SQLite resets version migrations back to 0."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Reversible entity resolution allows correcting false-positive merges safely without destroying operational audit trails.",
+      "explanation_incorrect": {
+        "B": "Soft-merge links `merged_into_id` without destructive deletion.",
+        "C": "Primary entity survives untouched.",
+        "D": "Migrations persist cleanly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q035",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Analyzing `LAB-13-07`, `osint-run-pipeline` ingests `m13_pipeline_fixture.json` containing `M13-R2` and circular copy `M13-R3` (`198.51.100.44` + `c2-mirror.test` + `CVE-2026-10042`). Why did `duplicates_suppressed >= 1` trigger automatically?",
+      "choices": {
+        "A": "Deduplication extracts core normalized IOC/CVE signature sets cleanly across prose rewrites, collapsing semantically duplicate reports sharing the identical indicator cluster.",
+        "B": "Because JSON file had 2 lines.",
+        "C": "Because all domains matching `.test` get deleted.",
+        "D": "Because FTS5 deleted `M13-R3`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Canonical indicator-set signatures spot copied alerts even when narrative wrapping text (`Echo copy:`) changes slightly.",
+      "explanation_incorrect": {
+        "B": "Matching inspects parsed IOC clusters, not file line count.",
+        "C": "Unique `.test` indicators remain ingested cleanly.",
+        "D": "Deduplication executes cleanly before database persistence."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-11-intelligence-pipelines-and-workflow-automation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q036",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `LAB-13-06`, querying `db.search_fts('c2-mirror.test', case_id='C-SEARCH')` isolates `EV-S1`. If another case `C-OTHER` also stored `c2-mirror.test`, what enforces strict multi-case data isolation in the query?",
+      "choices": {
+        "A": "The parameterized `AND case_id = ?` predicate restricting FTS5 hits strictly to `C-SEARCH`.",
+        "B": "Putting `[C-SEARCH]` in Python comments.",
+        "C": "Disabling HTTP cookies.",
+        "D": "Sorting results alphabetically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Enforcing explicit tenant/case boundary predicates prevents cross-investigation evidence bleed in multi-case repositories.",
+      "explanation_incorrect": {
+        "B": "Comments never filter SQL rows.",
+        "C": "UI session concept unrelated to SQL rows.",
+        "D": "Ordering never drops rows."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-10-search-indexing-and-information-retrieval.md",
+        "13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q037",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "code",
+      "question": "Examine: `subprocess.run(['gpg', '--verify', sig_path, msg_path], env={'GNUPGHOME': temp_dir, 'PATH': '/usr/bin:/bin'})` without `shell=True`. Why is passing an argument list instead of an f-string shell command strongly preferred in OSINT tools?",
+      "choices": {
+        "A": "Eliminates OS command injection completely if a downloaded filename contains shell metacharacters like `file$(whoami).txt` or `; rm -rf`.",
+        "B": "Doubles CPU clock speed cleanly.",
+        "C": "Required by GnuPG license.",
+        "D": "Makes stdout automatically JSON."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "OSINT filenames frequently come from hostile servers; list-mode `execve` ensures filenames never parse through `/bin/sh`!",
+      "explanation_incorrect": {
+        "B": "Same native execution speed.",
+        "C": "Engineering security safety, not licensing.",
+        "D": "Format unchanged."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q038",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "code",
+      "question": "Inspect `safe_resolve_child(Path('/srv/store'), '../../etc/shadow')`. What happens internally cleanly before opening any file handle?",
+      "choices": {
+        "A": "`candidate = (base_dir / rel_path).resolve()` resolves outside `/srv/store`, `root_res not in candidate.parents`, raising `ValueError` prior to filesystem access!",
+        "B": "Reads `/etc/shadow` safely cleanly.",
+        "C": "Creates an empty symlink.",
+        "D": "Truncates string after `..` silently."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Failing closed on `resolve()` containment guarantees zero path escapes regardless of OS relative dot tricks.",
+      "explanation_incorrect": {
+        "B": "Blocked strictly before open.",
+        "C": "Creates zero symlinks.",
+        "D": "Silent truncation risks unexpected path rewrites; strict rejection is safer."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-08-evidence-storage-and-data-provenance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q039",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "code",
+      "question": "In `intel_db.py`, why wrap write operations inside `with self.connect() as conn: ... conn.commit()` rather than leaving uncommitted transactions dangling?",
+      "choices": {
+        "A": "Ensures atomic ACID durability (`WAL` commit) and guaranteed connection/lock cleanup even if an assertion or constraint triggers rollback mid-function.",
+        "B": "Prevents Python from closing stdin.",
+        "C": "Disables foreign keys.",
+        "D": "Converts floats to ints."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Transactional context blocks guarantee multi-table invariants (like inserting `evidence_objects` + `evidence_fts` + `audit_events` together atomically).",
+      "explanation_incorrect": {
+        "B": "Streams unrelated.",
+        "C": "Foreign keys stay enabled per `connect()`.",
+        "D": "Preserves exact types."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q040",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A developer suggests storing uploaded `.zip` or `.tar` case archives using the raw uploaded filename untouched (`open('/var/data/' + upload_name, 'wb')`). What TWO defects create security/data-loss risk?",
+      "choices": {
+        "A": "Path traversal via malicious `upload_name` (`../../app.py`) AND silent overwrites when two independent cases upload `'report.pdf'`!",
+        "B": "JSON indentation errors.",
+        "C": "Exceeding 64 ASCII characters per filename.",
+        "D": "Breaking Base32 onion checksums."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Storing bytes under SHA-256 content-addressed paths (`osint-cas`) while recording sanitized `Path(name).name` solely inside metadata solves BOTH bugs simultaneously!",
+      "explanation_incorrect": {
+        "B": "Binary archive naming issue.",
+        "C": "Modern filesystems allow 255 bytes.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-08-evidence-storage-and-data-provenance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q041",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Inspecting `validate_intelligence_record`, a record omits `evidence_ref` cleanly (`\"\"`). What happens downstream and why?",
+      "choices": {
+        "A": "Draft 2020-12 JSON Schema validation rejects the record (`minLength: 1`), blocking unreferenced/unverifiable assertions from polluting normalized analytical stores.",
+        "B": "Pipeline auto-invents `'EV-GUESS'` silently.",
+        "C": "Confidence rises to `'high'`.",
+        "D": "File hashes turn into `'0'*64`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Enforcing non-empty provenance contracts cleanly at ingress prevents orphaned claims from accumulating downstream.",
+      "explanation_incorrect": {
+        "B": "Never invent synthetic provenance!",
+        "C": "Unrelated.",
+        "D": "Never overwrite real checksums."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-05-data-formats-and-schema-validation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q042",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An upstream JSON feed delivers dates formatted ambiguously as `'01/02/2026'` (`Jan 2` US vs `Feb 1` UK). How should a defensive `intel_schema` normalizer handle `'01/02/2026'`?",
+      "choices": {
+        "A": "Reject ambiguous `MM/DD` vs `DD/MM` strings loudly (unless explicit locale format specification is pinned in source config) rather than guessing the wrong month silently!",
+        "B": "Always flip month/day randomly.",
+        "C": "Drop timestamps from evidence.",
+        "D": "Rewrite to year 2020."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Ambiguous date corruption ruins incident timeline correlation; require unambiguous ISO 8601 / RFC 2822 or declared per-source `strptime` specs.",
+      "explanation_incorrect": {
+        "B": "Silently introduces 30-day timeline errors.",
+        "C": "Dates remain critical context.",
+        "D": "Data corruption."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-06-data-cleaning-and-normalization.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q043",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Suppose an analyst wants to add `notes_reviewed_by` safely without breaking 500 historical v1.0 JSON evidence records already archived. Which JSON Schema / migration design handles this cleanest?",
+      "choices": {
+        "A": "Additive backward-compatible schema evolution (keeping new fields optional with clean defaults and bumping `schema_version` cleanly from `1.0.0` to `1.1.0`).",
+        "B": "Deleting all 500 old archive records.",
+        "C": "Mutating historical signed archives inline.",
+        "D": "Removing `evidence_ref` cleanly."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Never rewrite immutable evidence containers; support backward-compatible optional fields and versioned schema contracts cleanly.",
+      "explanation_incorrect": {
+        "B": "Destroys historical case provenance.",
+        "C": "Violates SHA-256 chain of custody!",
+        "D": "Breaks provenance contracts."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-05-data-formats-and-schema-validation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q044",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "During high-load ingestion in `osint-run-pipeline`, a third-party optional enrichment call hits TCP timeout after `5s`. How should the collector recover safely?",
+      "choices": {
+        "A": "Log structured warning, mark enrichment status `'pending_retry'`, store the already-captured raw CAS bytes safely cleanly anyway, and retry with bounded jittered backoff later.",
+        "B": "Discard already-downloaded raw evidence completely.",
+        "C": "Tight busy-loop retry 10,000 times with `0ms` delay.",
+        "D": "Disable timeouts permanently."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Preserve raw bytes first (ELT safety) and apply bounded backoff retries cleanly.",
+      "explanation_incorrect": {
+        "B": "Never throw away valid raw acquisitions.",
+        "C": "Hammering APIs violates terms and looks like DoS.",
+        "D": "Infinite hangs crash pipelines cleanly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md",
+        "13-python-and-osint-automation/lessons/13-11-intelligence-pipelines-and-workflow-automation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q045",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "What exact security bug can happen if a REST API exposes `GET /api/evidence/file?path=<user_input>` directly opening files on disk without `safe_resolve_child`?",
+      "choices": {
+        "A": "Arbitrary Local File Disclosure / Path Traversal reading server config or `/etc/hosts`.",
+        "B": "Improved search precision.",
+        "C": "Faster FTS5 tokenization.",
+        "D": "Cleaner GraphML output."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Always serve evidence strictly via validated lookup (`SHA-256` hex regex `^[a-f0-9]{64}$` in `objects/` or `evidence_id` DB lookup)\u2014never raw user paths.",
+      "explanation_incorrect": {
+        "B": "No relation.",
+        "C": "No relation.",
+        "D": "No relation."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md",
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q046",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `pip-audit` CI checks, the scanner flags a known High-severity vulnerability inside an unmaintained optional HTML dependency. What engineering discipline minimizes attack surface cleanly?",
+      "choices": {
+        "A": "Keep mandatory core `.venv` lean (`stdlib` + vetted actively maintained wheels cleanly) and keep risky/heavy optional parsers isolated cleanly or patched promptly.",
+        "B": "Silence `pip-audit` exit codes in CI.",
+        "C": "Run pipelines as `root` UID `0` inside containers.",
+        "D": "Commit `.venv/` binaries into git."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Minimal dependency trees cut CVE patching burden and memory footprint simultaneously.",
+      "explanation_incorrect": {
+        "B": "Hiding alerts breaks security hygiene.",
+        "C": "Runs contrary to least-privilege container hardening.",
+        "D": "Bloats repository size with unportable binaries."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q047",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Why should `DeterministicWorkbenchAdapter.record_finding(...)` verify `validate_citations(case_id, evidence_ids)` BEFORE inserting a row into `assessments`?",
+      "choices": {
+        "A": "Structural contract enforcement guarantees zero hallucinated or uncited findings can ever enter the approved assessment table\u2014vital both today and for Phase 7 AI adapters!",
+        "B": "Because SQLite rejects strings exceeding 5 characters cleanly.",
+        "C": "To bypass human approval cleanly.",
+        "D": "To convert JSON to XML."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Preventing uncited claims programmatically at the storage layer enforces ICD 203 analytical traceability automatically.",
+      "explanation_incorrect": {
+        "B": "No such SQLite limit.",
+        "C": "Human approval gate stays mandatory downstream (`approve_assessment`).",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-14-production-intelligence-platform-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q048",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `phase7_contracts.py`, `generate_structured_report` queries ONLY assessments matching `approved_by != ''`. Why does this architectural gate matter before generating executive reports?",
+      "choices": {
+        "A": "Prevents unreviewed draft machine outputs or automated correlation candidates from leaking directly into executive customer PDF/JSON deliverables.",
+        "B": "Forces every report to omit confidence levels.",
+        "C": "Deletes pending unapproved findings cleanly.",
+        "D": "Replaces Markdown headers."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Explicit human-in-the-loop sign-off enforces institutional accountability cleanly.",
+      "explanation_incorrect": {
+        "B": "Confidence remains mandatory on approved findings.",
+        "C": "Unapproved drafts stay intact in staging for analyst review.",
+        "D": "Headers remain standard."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-14-production-intelligence-platform-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q049",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "Comparing `SQLite FTS5` vs `OpenSearch` vs `DuckDB` inside OSINT-ATLAS architecture, when does moving from single-node SQLite (`WAL`) to PostgreSQL/OpenSearch actually become justified?",
+      "choices": {
+        "A": "When multi-writer analyst teams exceed single-host write throughput (`hundreds of concurrent writers`), terabytes of cross-shard log corpora exceed local NVMe, or centralized RBAC network multi-tenancy is required\u2014whereas single-analyst 4\u20138 GB systems gain far faster zero-ops velocity cleanly on SQLite!",
+        "B": "For every 200-row student lab.",
+        "C": "Whenever JSON keys use lowercase.",
+        "D": "SQLite cannot support transactions cleanly."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Engineering pragmatism avoids premature distributed complexity while preserving clean SQL/Protocol boundaries for optional scale-out.",
+      "explanation_incorrect": {
+        "B": "Massive unnecessary RAM/setup friction on small labs.",
+        "C": "Key casing irrelevant.",
+        "D": "SQLite delivers full ACID transactional safety."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md",
+        "13-python-and-osint-automation/lessons/13-14-production-intelligence-platform-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q050",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "How does `IPv6` canonicalization (`ipaddress.ip_address('2001:0db8:0000:0000:0000:ff00:0042:8329') -> '2001:db8::ff00:42:8329'`) prevent broken indicator matching in `intel_schema`?",
+      "choices": {
+        "A": "RFC 5952 defines one canonical compressed IPv6 text representation; raw logs emit leading zeros/mixed case cleanly that naive exact string comparisons miss cleanly unless parsed via `ipaddress`.",
+        "B": "Converts IPv6 into IPv4 addresses.",
+        "C": "Disables subnetting.",
+        "D": "Strips `/64` masks randomly."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Always normalize IPs via `ipaddress` objects rather than brittle string slicing.",
+      "explanation_incorrect": {
+        "B": "Addresses stay valid IPv6 objects cleanly.",
+        "C": "Subnet containment works cleanly via `ip_network`.",
+        "D": "Preserves network representation cleanly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-06-data-cleaning-and-normalization.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q051",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "In multi-threaded HTTP Workbench servers (`ThreadingHTTPServer` + SQLite), why configure explicit `PRAGMA foreign_keys = ON` inside every fresh `connect()` session AND avoid sharing one raw connection object across arbitrary worker threads without serialization?",
+      "choices": {
+        "A": "`foreign_keys` resets per connection in SQLite, and thread-confined short connections with `WAL` prevent cross-thread cursor races while allowing safe concurrent reads.",
+        "B": "Threads cannot invoke Python `json.loads`.",
+        "C": "Sharing one cursor increases RAM speed 10x safely.",
+        "D": "WAL disables ACID durability."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Thread-per-request connection handling under `WAL` mode keeps concurrent read latency low and integrity spotless.",
+      "explanation_incorrect": {
+        "B": "Standard `json` works everywhere safely.",
+        "C": "Shared un-locked sqlite3 connections raise ProgrammingError / race bugs.",
+        "D": "WAL preserves full ACID durability cleanly."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md",
+        "13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q052",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "Why should CAS retention deletion policies (`right to erasure / expired hold cleanup`) cleanly distinguish purging PII metadata fields & unreferenced blobs while preserving anonymized `audit_events` hash records if legally required?",
+      "choices": {
+        "A": "Removing sensitive stored payload bytes complies with GDPR/retention expiry cleanly while audit logs continue demonstrating when/why authorized cleanup occurred without retaining personal PII.",
+        "B": "Deleting all audit history hides compliance violations.",
+        "C": "Hashes reconstruct plaintext emails cleanly.",
+        "D": "CAS blobs cannot be deleted once created."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Selective PII purge + tamper-evident deletion logging reconciles data minimization with compliance traceability.",
+      "explanation_incorrect": {
+        "B": "Erasing audit logs destroys provable disposal evidence.",
+        "C": "SHA-256 is non-reversible cleanly.",
+        "D": "Controlled admin retention workflows manage `chmod`/unlink deliberately."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-08-evidence-storage-and-data-provenance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q053",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "In a `check_same_origin` / CSRF defense for state-mutating Workbench `POST` routes on `localhost`, why validate `Content-Type: application/json` alongside CSRF/session tokens when exposed to a browser?",
+      "choices": {
+        "A": "Simple HTML cross-origin `<form>` posts cannot inject arbitrary `application/json` custom headers cleanly, complementing token checks to prevent malicious clearnet tabs from mutating local analyst cases silently.",
+        "B": "Because GET requests modify database schemas cleanly.",
+        "C": "Because JSON ignores XSS cleanly.",
+        "D": "Browsers forbid CSS on JSON."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Even `127.0.0.1` apps benefit cleanly from strict `POST` JSON validation, anti-CSRF hygiene, and minimal CORS exposure against malicious third-party browser tabs!",
+      "explanation_incorrect": {
+        "B": "Never mutate state inside GET handlers!",
+        "C": "XSS remains controlled via output escaping.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md",
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q054",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "When building `checkpointed` batch ETL jobs over `500,000` records on a `4 GB RAM` laptop, which Python pattern prevents `MemoryError`?",
+      "choices": {
+        "A": "Streaming line-by-line generators (`for line in fh:`) with bounded batch commits (e.g., `executemany` per `1,000` rows) instead of loading `json.loads()` across the entire giant dump in RAM.",
+        "B": "Concatenating huge Python lists with `+=` inside nested O(N^2) loops.",
+        "C": "Copying files 5 times into memory.",
+        "D": "Using unbounded `ThreadPoolExecutor` of 2,000 threads."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Streaming iterators + JSON Lines (`JSONL`) keep peak RAM flat (`< 50 MB`) regardless of multi-gigabyte archive sizes.",
+      "explanation_incorrect": {
+        "B": "Quadratic list growth exhausts RAM.",
+        "C": "Multiplies memory pressure.",
+        "D": "Thread explosion thrashes virtual memory."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-11-intelligence-pipelines-and-workflow-automation.md",
+        "13-python-and-osint-automation/lessons/13-14-production-intelligence-platform-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q055",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "code",
+      "question": "Why does `bm25(evidence_fts)` return *negative* floating-point numbers natively inside SQLite `FTS5` (requiring `ORDER BY rank ASC`)?",
+      "choices": {
+        "A": "SQLite intentionally multiplies BM25 relevance by `-1` so default ascending `ORDER BY rank` returns highest-relevance hits cleanly first without extra sorting overhead.",
+        "B": "Negative numbers indicate database corruption.",
+        "C": "Only stopword hits stay positive.",
+        "D": "FTS5 uses negative floats solely for IPv6."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Understanding native SQLite `FTS5` `bm25()` sign convention prevents accidentally sorting best intelligence hits *last* with `DESC`!",
+      "explanation_incorrect": {
+        "B": "Standard documented SQLite behavior.",
+        "C": "No.",
+        "D": "Applies across all FTS5 text matches."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-10-search-indexing-and-information-retrieval.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q056",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "How does `Secret Redaction` inside structured logging (`logging_utils.py` / API responses) protect developer environments when an approved connector reads `Authorization: Bearer ...` from `.env`?",
+      "choices": {
+        "A": "Masks bearer tokens/API keys before formatting traceback logs, error payloads, or persisted SQLite `audit_events` so `.git` commits or log dumps never expose secrets.",
+        "B": "Encrypts HTTP URLs into PNG images.",
+        "C": "Strips CLI flags from `--help`.",
+        "D": "Moves secrets into HTML `<title>` tags."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Automated secret scrubbing + `gitleaks` pre-commit checks stop credential leaks cleanly across CI and incident logs.",
+      "explanation_incorrect": {
+        "B": "No relation.",
+        "C": "CLI docs keep static help descriptions.",
+        "D": "Never place secrets in HTML markup!"
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q057",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "Why does separating `ETL Collection` (`dw_collector`) from `Analytical Hypothesis Execution` (`ach_engine`) cleanly improve reproducibility in OSINT research?",
+      "choices": {
+        "A": "Once raw bytes sit safely in immutable CAS, analysts can re-run improved normalizers, extractors, and ACH hypotheses N times deterministically offline even months after source websites go dark!",
+        "B": "Prevents using Python type annotations.",
+        "C": "Makes scripts require paid internet connections permanently.",
+        "D": "Removes need for unit tests."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Replayable raw acquisitions turn volatile live collection into permanent verifiable science.",
+      "explanation_incorrect": {
+        "B": "Encourages cleaner modular types.",
+        "C": "Enables 100% offline analytical re-runs.",
+        "D": "Makes unit/integration testing deterministic."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-11-intelligence-pipelines-and-workflow-automation.md",
+        "13-python-and-osint-automation/lessons/13-14-production-intelligence-platform-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q058",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "scenario",
+      "question": "Suppose an analyst imports 3 third-party `.json` documents into `osint-workbench` containing escaped Unicode `<script>` strings AND a malformed timestamp `'yesterday'`. Which combined Module 13 checks trigger cleanly?",
+      "choices": {
+        "A": "`intel_schema` rejects `'yesterday'` cleanly before corrupting timelines, while valid items render HTML-escaped (`&lt;script&gt;`) inside Jinja2 UI views without executing scripts!",
+        "B": "`intel_schema` guesses `'yesterday'` -> `2026-01-01` silently.",
+        "C": "Jinja2 disables escaping for speed.",
+        "D": "Workbench crashes the whole container cleanly."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Defense-in-depth pairs strict ingress schema rejection with strict output escaping cleanly.",
+      "explanation_incorrect": {
+        "B": "Guessing relative words breaks timestamp provenance.",
+        "C": "Escaping stays forced ON.",
+        "D": "Graceful error responses (HTTP 400 JSON) keep service healthy."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-05-data-formats-and-schema-validation.md",
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q059",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "What concrete defect happens if an API client follows HTTP `302 Found` redirects blindly without re-applying the SSRF `allow_hosts` check onto every resolved `Location:` hop?",
+      "choices": {
+        "A": "An allowlisted external fixture or reverse proxy could bounce a `302 Location: http://127.0.0.1:8080/internal` redirect right past initial URL validation (**Open Redirect SSRF Bypass**).",
+        "B": "Python switches from TLS 1.3 to Telnet.",
+        "C": "SQLite drops FTS5 indices.",
+        "D": "Redirects turn JSON into CSV."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Every redirect target MUST pass identical host/IP allowlist validation before fetching!",
+      "explanation_incorrect": {
+        "B": "TLS stays intact.",
+        "C": "Database unaffected.",
+        "D": "Payload format unchanged."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md",
+        "13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M13-Q060",
+      "module": "13-python-and-osint-automation",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "In Phase 6 curriculum classification honesty, why does `OSINT-ATLAS` document SQLAlchemy, FastAPI, Docker Compose, and FTS5 engines as *Supplementary Intelligence Engineering* above foundational GOSI exam objectives?",
+      "choices": {
+        "A": "Published GIAC GOSI objectives evaluate core collection/analysis/OPSEC competencies\u2014not full backend engineering; keeping core exam alignment clearly separate from practitioner systems engineering protects student clarity and honesty.",
+        "B": "Because GOSI forbids Python scripts completely.",
+        "C": "Because FastAPI costs $5,000/month.",
+        "D": "Because OpenSearch runs inside Word documents."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Transparent separation aligns study effort cleanly whether students prepare for certification exams or full-stack CTI engineering roles.",
+      "explanation_incorrect": {
+        "B": "GOSI welcomes technical automation familiarity within GOSI-OBJ-03 without mandating full platform architecture.",
+        "C": "FastAPI is free MIT open source.",
+        "D": "Incorrect."
+      },
+      "lesson_references": [
+        "13-python-and-osint-automation/EXAM_ALIGNMENT.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

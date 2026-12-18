@@ -1,0 +1,41 @@
+{
+  "seed": 20260601,
+  "cib_account_ids": [
+    "ACCT-000002",
+    "ACCT-000003",
+    "ACCT-000004",
+    "ACCT-000005",
+    "ACCT-000006",
+    "ACCT-000007",
+    "ACCT-000008",
+    "ACCT-000009",
+    "ACCT-000010",
+    "ACCT-000011",
+    "ACCT-000012",
+    "ACCT-000013"
+  ],
+  "organic_event_account_ids": [
+    "ACCT-000014",
+    "ACCT-000015",
+    "ACCT-000016",
+    "ACCT-000017",
+    "ACCT-000018",
+    "ACCT-000019",
+    "ACCT-000020",
+    "ACCT-000021",
+    "ACCT-000022",
+    "ACCT-000023",
+    "ACCT-000024",
+    "ACCT-000025",
+    "ACCT-000026",
+    "ACCT-000027",
+    "ACCT-000028",
+    "ACCT-000029",
+    "ACCT-000030",
+    "ACCT-000031"
+  ],
+  "bridge_journalist_id": "ACCT-000001",
+  "circular_origin_post_id": "POST-0000001",
+  "cib_burst_utc": "2026-12-11T14:00:00Z",
+  "organic_burst_utc": "2026-12-11T22:00:00Z"
+}

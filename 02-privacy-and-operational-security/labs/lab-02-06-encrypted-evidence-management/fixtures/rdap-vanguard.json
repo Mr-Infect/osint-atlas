@@ -1,0 +1,5 @@
+{
+  "ldhName": "vanguard-maritime.example",
+  "status": ["active"],
+  "events": [{"eventAction": "registration", "eventDate": "2023-07-19T14:00:00Z"}]
+}

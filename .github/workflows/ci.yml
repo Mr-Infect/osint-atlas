@@ -1,0 +1,36 @@
+name: OSINT-ATLAS CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -e ".[dev,docs]"
+      - name: Ruff lint & format check
+        run: |
+          .venv/bin/ruff check tools tests
+          .venv/bin/ruff format --check tools tests
+      - name: Type check (mypy)
+        run: .venv/bin/mypy tools
+      - name: Run unit & integration tests
+        run: .venv/bin/pytest
+      - name: Validate curriculum coverage & schemas
+        run: .venv/bin/python -m osint_atlas.curriculum_validator --repo-root .
+      - name: Build MkDocs documentation
+        run: .venv/bin/mkdocs build --strict

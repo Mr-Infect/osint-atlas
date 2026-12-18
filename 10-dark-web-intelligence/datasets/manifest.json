@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DS-M10-DW",
+  "collector": "osint-atlas-analyst",
+  "generated_at_utc": "2026-12-18T03:35:30.533689+00:00",
+  "evidence_root": "datasets",
+  "file_count": 6,
+  "files": [
+    {
+      "path": "data-dictionary.md",
+      "algorithm": "sha256",
+      "digest": "16c107840720a02fc60baf110693ec0ca4563e6284114a70dfe44e760d18132f",
+      "size_bytes": 1950,
+      "hashed_at_utc": "2026-12-18T03:35:30.533545+00:00"
+    },
+    {
+      "path": "schema.json",
+      "algorithm": "sha256",
+      "digest": "7be872bdf46bd0bb52a0582fad0c43220747b1c0701df300d4ba06696c1ce840",
+      "size_bytes": 1220,
+      "hashed_at_utc": "2026-12-18T03:35:30.533606+00:00"
+    },
+    {
+      "path": "synthetic_advisories.json",
+      "algorithm": "sha256",
+      "digest": "9ca28496dd88f02133abec402dc9ec866a014da83a2eab0ae517a4c400193982",
+      "size_bytes": 863,
+      "hashed_at_utc": "2026-12-18T03:35:30.533630+00:00"
+    },
+    {
+      "path": "synthetic_blockchain.json",
+      "algorithm": "sha256",
+      "digest": "23d503aa4622cb1348f47ff7f06ff33baf456b4e2ae437bc02941919ff2571e2",
+      "size_bytes": 1954,
+      "hashed_at_utc": "2026-12-18T03:35:30.533649+00:00"
+    },
+    {
+      "path": "synthetic_forum.json",
+      "algorithm": "sha256",
+      "digest": "cf4554cb73c396ee0155d655e67ea92786b80d137c9c5328f37cabee1aac3546",
+      "size_bytes": 1340,
+      "hashed_at_utc": "2026-12-18T03:35:30.533666+00:00"
+    },
+    {
+      "path": "synthetic_stix_bundle.json",
+      "algorithm": "sha256",
+      "digest": "23cc0932ddf46a565163088345fd0496133c75705d1125453e6d53e2fa305ef3",
+      "size_bytes": 2323,
+      "hashed_at_utc": "2026-12-18T03:35:30.533681+00:00"
+    }
+  ]
+}

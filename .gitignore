@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Documentation build
+site/
+
+# Environment & local secrets
+.env
+.env.local
+
+# Investigation runtime artifacts
+*.sqlite3-journal
+lab-work/
+tmp/
+.DS_Store

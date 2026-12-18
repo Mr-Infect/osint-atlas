@@ -1,0 +1,58 @@
+{
+  "assets": [
+    {
+      "hostname": "org.example",
+      "ips": [
+        "198.51.100.10"
+      ],
+      "asn": "AS64520",
+      "hosting_model": "dedicated_owned",
+      "cert_serial": "1001A",
+      "nameserver": "ns1.org.example",
+      "dmarc_policy": "reject",
+      "cert_days_remaining": 45
+    },
+    {
+      "hostname": "staging-api.org.example",
+      "ips": [
+        "198.51.100.14"
+      ],
+      "asn": "AS64520",
+      "hosting_model": "dedicated_owned",
+      "cert_serial": "1001A",
+      "nameserver": "ns1.org.example",
+      "open_ports": [
+        443,
+        5432
+      ],
+      "cert_days_remaining": 7
+    },
+    {
+      "hostname": "status.org.example",
+      "hosting_model": "third_party_saas_cname",
+      "dangling_cname": true,
+      "nameserver": "ns1.org.example"
+    },
+    {
+      "hostname": "portal.org.example",
+      "ips": [
+        "203.0.113.50"
+      ],
+      "asn": "AS64530",
+      "hosting_model": "shared_cdn_edge",
+      "cert_serial": "9988F",
+      "multi_tenant_cert": true,
+      "shared_registrar_ns": false
+    },
+    {
+      "hostname": "cafe-bakery.test",
+      "ips": [
+        "203.0.113.50"
+      ],
+      "asn": "AS64530",
+      "hosting_model": "shared_cdn_edge",
+      "cert_serial": "9988F",
+      "multi_tenant_cert": true
+    }
+  ]
+}

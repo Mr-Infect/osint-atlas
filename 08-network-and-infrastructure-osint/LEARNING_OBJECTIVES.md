@@ -1,0 +1,12 @@
+# Module 08 — Measurable Learning Objectives
+
+Upon completing Module 08 (`M08`), students can independently demonstrate:
+
+1. **Passive vs. Active Infrastructure Scoping (`08-01`, `08-16`)**: Classify investigative queries strictly into *passive collection*, *direct network interaction*, *authorized asset assessment*, and *local lab execution* while respecting legal authorization boundaries.
+2. **Binary Addressing & CIDR Engineering (`08-02`, `08-03`)**: Perform manual IPv4 and IPv6 binary subnetting, compute network/broadcast/host counts, distinguish RFC 1918/NAT/CGNAT from public routing prefixes, and identify documentation/reserved address spaces.
+3. **DNS Resolution & DNSSEC Trust (`08-04`, `08-05`, `08-06`)**: Trace stub -> recursive -> root -> TLD -> authoritative resolution, interpret `A`, `AAAA`, `CNAME`, `MX`, `NS`, `TXT`, `SOA`, `PTR`, `SRV`, `CAA`, `DS`, `DNSKEY`, and `RRSIG` records, and analyze passive DNS transitions without conflating shared NS/IPs with common ownership.
+4. **Domain Lifecycle & RIR Registry Correlation (`08-07`, `08-08`)**: Differentiate ICANN registrar/registry/registrant roles, transition from legacy WHOIS to structured `RDAP` JSON, interpret EPP status codes, and correlate prefix allocations across `ARIN`, `RIPE NCC`, `APNIC`, `LACNIC`, and `AFRINIC`.
+5. **Autonomous Systems, BGP Routing & RPKI (`08-09`)**: Interpret `AS_PATH` transit/peering topologies across `RouteViews` and `RIPE RIS` fixtures, validate prefix-origin pairs against ROA/RPKI rules, and diagnose accidental route leaks versus hijacks.
+6. **PKI, X.509 & Certificate Transparency (`08-10`, `08-11`, `08-12`)**: Inspect OpenSSL X.509 chains, validity windows, SAN extensions, OCSP revocation concepts, and CT Merkle Signed Certificate Timestamps (`SCT`) while filtering out multi-tenant CDN false co-ownership leads.
+7. **HTTP, Email Forensics & Cloud/CDN Boundaries (`08-13`, `08-14`, `08-15`)**: Profile web stack response headers safely, trace RFC 5322 `Received:` hop boundaries and `SPF`/`DKIM`/`DMARC`/`ARC` alignment from `.eml` files, and account for edge proxies and multi-tenant object storage without attempting origin bypass.
+8. **CTI Synthesis & Infrastructure Attribution (`08-17`, `08-18`)**: Model indicator temporal decay, construct confidence-weighted `Domain -> IP -> Prefix -> ASN -> Cert` graphs, detect circular CTI feeds, and draft balanced defensive exposure reports.

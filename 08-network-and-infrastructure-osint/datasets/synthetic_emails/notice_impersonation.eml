@@ -1,0 +1,16 @@
+Return-Path: <bounce@notice-alerts.test>
+Delivered-To: analyst@org.example
+Received: from mx-in.org.example ([198.51.100.12]) by mailstore.org.example with ESMTPS id id901; Thu, 10 Dec 2026 14:05:10 +0000
+Received: from mailer.notice-alerts.test ([192.0.2.77]) by mx-in.org.example with ESMTP id id900; Thu, 10 Dec 2026 14:05:05 +0000
+Received: from forged.internal.local ([10.99.99.5]) by mailer.notice-alerts.test; Thu, 10 Dec 2026 16:00:00 +0000
+Authentication-Results: mx-in.org.example; spf=pass smtp.mailfrom=notice-alerts.test; dkim=pass header.d=notice-alerts.test; dmarc=fail (p=REJECT)
+DKIM-Signature: v=1; a=rsa-sha256; d=notice-alerts.test; s=s1; h=from:to:subject; b=SYNTHETIC==
+From: "Compliance Office" <compliance@org.example>
+Reply-To: verify-desk@notice-alerts.test
+To: staff@org.example
+Subject: Urgent Synthetic Credential Policy Verification
+Message-ID: <20261210140500.77@notice-alerts.test>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Harmless educational synthetic notice testing unaligned SPF/DKIM against visible From.

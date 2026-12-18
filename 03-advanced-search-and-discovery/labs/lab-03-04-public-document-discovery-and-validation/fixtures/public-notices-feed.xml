@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Port Authority Public Procurement Notices</title>
+    <link>https://port-authority.gov.example/</link>
+    <item>
+      <title>Award Notice: Northstar Group Dredging Contract 2026-44</title>
+      <link>https://port-authority.gov.example/tenders/tender-2026-44.pdf?utm_source=rss</link>
+      <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Official procurement award PDF for Facility B maintenance.</description>
+    </item>
+    <item>
+      <title>Berth B Operational Schedule December 2026</title>
+      <link>https://port-authority.gov.example/berth-schedule.csv</link>
+      <pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+      <description>Active vessel schedule confirming Facility B operations.</description>
+    </item>
+  </channel>
+</rss>

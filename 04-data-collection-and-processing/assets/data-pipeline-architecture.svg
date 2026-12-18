@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-label="OSINT ELT Data Collection and Processing Architecture">
+  <rect width="860" height="300" fill="#0f172a" rx="12"/>
+  <text x="430" y="34" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">OSINT-ATLAS Reproducible ELT Data Pipeline</text>
+  <rect x="25" y="80" width="180" height="90" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="115" y="112" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">1. Collect (Polite)</text>
+  <text x="115" y="134" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">API / HTML / XHR</text>
+  <text x="115" y="150" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">Backoff + Timeouts</text>
+  <rect x="235" y="80" width="180" height="90" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="325" y="112" fill="#22c55e" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">2. Load Raw</text>
+  <text x="325" y="134" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">Immutable Raw Bytes</text>
+  <text x="325" y="150" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">SHA-256 + WARC</text>
+  <rect x="445" y="80" width="180" height="90" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="2"/>
+  <text x="535" y="112" fill="#eab308" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">3. Transform</text>
+  <text x="535" y="134" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">UTF-8 + UTC + Dedupe</text>
+  <text x="535" y="150" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">Conflict Logging</text>
+  <rect x="655" y="80" width="180" height="90" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+  <text x="745" y="112" fill="#a855f7" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">4. Analyze</text>
+  <text x="745" y="134" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">SQLite / DuckDB</text>
+  <text x="745" y="150" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">Lineage Traceable</text>
+  <rect x="25" y="202" width="810" height="65" rx="8" fill="#1e293b" stroke="#f97316" stroke-width="1.5"/>
+  <text x="430" y="228" fill="#fdba74" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">Every Normalized Record Retains: source_url + source_sha256 + collected_utc</text>
+  <text x="430" y="248" fill="#e2e8f0" font-family="sans-serif" font-size="11" text-anchor="middle">Enables full bug-fix re-parsing and evidentiary verification without re-scraping targets.</text>
+</svg>

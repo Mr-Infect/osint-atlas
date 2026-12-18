@@ -1,0 +1,1386 @@
+{
+  "module": "08",
+  "title": "Module 08: Network and Infrastructure OSINT Assessment",
+  "questions": [
+    {
+      "id": "M08-Q001",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which investigation action transmits packets directly to a third-party organization's authoritative DNS nameserver rather than querying an independent third-party archive?",
+      "choices": {
+        "A": "Running `dig @ns1.target.example txt` against the target nameserver",
+        "B": "Querying Certificate Transparency records indexed inside `crt.sh`",
+        "C": "Reading historical BGP collector tables from University of Oregon `RouteViews`",
+        "D": "Inspecting a locally archived `.eml` MIME message offline with `osint-eml`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Sending `dig @ns1.target.example` transmits packets directly to the target's DNS server, logging the investigator's source IP/timing (Direct Network Interaction).",
+      "explanation_incorrect": {
+        "B": "`crt.sh` searches Sectigo's public CT aggregator without sending traffic to the domain's servers.",
+        "C": "`RouteViews` archives BGP collector routing tables completely independently of target endpoints.",
+        "D": "`osint-eml` runs locally offline with zero external network emissions."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-01-infrastructure-intelligence-fundamentals.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q002",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why does sharing an IPv4 address (`203.0.113.50`) fail to establish common ownership between two public domains without corroborating evidence?",
+      "choices": {
+        "A": "Multi-tenant CDNs, cloud reverse proxies, and shared hosting farms place thousands of unrelated customer domains on identical anycast or load-balancer IPs.",
+        "B": "IPv4 addresses change automatically inside every browser packet.",
+        "C": "ICANN assigns a unique dedicated `/24` IPv4 block with every domain registration.",
+        "D": "TCP ports 80 and 443 cannot serve more than one hostname."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Modern SNI TLS and HTTP `Host` headers let shared CDN/reverse-proxy IPs serve thousands of completely independent organizations concurrently.",
+      "explanation_incorrect": {
+        "B": "Server destination IPs reflect network hosting topology, not per-packet client randomization.",
+        "C": "Domain registration confers DNS delegation only; IP blocks come separately from RIRs or hosting ISPs.",
+        "D": "Name-based virtual hosting + TLS SNI host thousands of domains cleanly on port 443."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-01-infrastructure-intelligence-fundamentals.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q003",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which IPv4 blocks are explicitly reserved by `IETF RFC 5737` for safe educational documentation and laboratory fixtures without touching live internet hosts?",
+      "choices": {
+        "A": "`192.0.2.0/24`, `198.51.100.0/24`, and `203.0.113.0/24`",
+        "B": "`1.1.1.0/24` and `8.8.8.0/24`",
+        "C": "`127.0.0.0/8` only",
+        "D": "`172.16.0.0/12` exclusively"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "RFC 5737 allocates `TEST-NET-1`, `TEST-NET-2`, and `TEST-NET-3` exclusively for documentation and non-routable examples.",
+      "explanation_incorrect": {
+        "B": "`1.1.1.0/24` (Cloudflare/APNIC) and `8.8.8.0/24` (Google) are live global public prefixes.",
+        "C": "`127.0.0.0/8` is host loopback (`RFC 1122`), not multi-network documentation allocation.",
+        "D": "`172.16.0.0/12` is RFC 1918 private enterprise LAN space, not RFC 5737 documentation blocks."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-01-infrastructure-intelligence-fundamentals.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q004",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "technical",
+      "question": "When an external public web server logs an incoming HTTPS connection, why is the client's local Wi-Fi hardware `MAC address` absent from the server's packet capture?",
+      "choices": {
+        "A": "Layer-2 Link-Layer headers (Ethernet/802.11 MACs) exist only within each local physical hop and are stripped and rebuilt by every Layer-3 IP router along the path.",
+        "B": "HTTPS removes Layer-2 headers inside the browser.",
+        "C": "MAC addresses apply only to IPv6 packets.",
+        "D": "DNS servers overwrite MAC addresses with `PTR` names."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "IP packets cross router boundaries via Layer-3 addressing while Layer-2 frames change at every local link hop.",
+      "explanation_incorrect": {
+        "B": "Browser TLS operates at the Transport/Application boundary, unaware of physical Layer-2 encapsulation.",
+        "C": "Both IPv4 and IPv6 travel over Ethernet/Wi-Fi MAC frames on local LANs.",
+        "D": "DNS translates names to IP addresses, not hardware MACs."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-02-tcp-ip-and-internet-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q005",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Why is a completed `TCP` session (`SMTP` or `HTTPS`) fundamentally harder to forge blindly from an arbitrary spoofed source IP than a single stateless `UDP` packet?",
+      "choices": {
+        "A": "The TCP 3-way handshake requires the initiator to return the server's unpredictable Initial Sequence Number (`SYN-ACK` -> `ACK`), forcing the client to receive return traffic at the claimed IP.",
+        "B": "TCP always encrypts source IP headers using AES-256.",
+        "C": "UDP permits only broadcast addresses.",
+        "D": "Routers drop UDP packets unless signed with DNSSEC."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Off-path spoofers cannot observe the server's randomized sequence number inside `SYN-ACK`, blocking forged full TCP state progression (though on-path interception or botnets can still proxy traffic).",
+      "explanation_incorrect": {
+        "B": "IP source addresses remain cleartext in IPv4/IPv6 headers regardless of TCP vs UDP.",
+        "C": "UDP carries routine unicast DNS, QUIC, and VoIP traffic.",
+        "D": "DNSSEC protects DNS payloads, not generic router UDP forwarding."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-02-tcp-ip-and-internet-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q006",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "An internal system log displays source address `100.68.12.40` (inside `100.64.0.0/10`). What architecture does this address range indicate?",
+      "choices": {
+        "A": "Carrier-Grade NAT (`RFC 6598` Shared Address Space) used internally by ISPs or mobile carriers—externally, hundreds of unrelated subscribers share pooled public exit IPs.",
+        "B": "An exclusive dedicated government enterprise block.",
+        "C": "Loopback diagnostic address on localhost only.",
+        "D": "Multicast video streaming channel."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`100.64.0.0/10` is `RFC 6598` CGNAT space isolating subscriber translation hops before a shared carrier NAT gateway reaches the public internet.",
+      "explanation_incorrect": {
+        "B": "RFC 6598 serves ISP CGNAT deployments globally rather than exclusive public allocations.",
+        "C": "Loopback occupies `127.0.0.0/8`.",
+        "D": "IPv4 multicast occupies `224.0.0.0/4`."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-02-tcp-ip-and-internet-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q007",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "technical",
+      "question": "For the IPv4 CIDR block `198.51.100.193/26`, what are the exact Network Address, Broadcast Address, and Usable Host Count?",
+      "choices": {
+        "A": "Network `198.51.100.192`, Broadcast `198.51.100.255`, `62` usable hosts",
+        "B": "Network `198.51.100.128`, Broadcast `198.51.100.255`, `126` usable hosts",
+        "C": "Network `198.51.100.192`, Broadcast `198.51.100.223`, `30` usable hosts",
+        "D": "Network `198.51.100.0`, Broadcast `198.51.100.255`, `254` usable hosts"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`32 - 26 = 6` host bits -> `2^6 = 64` block size (`62` usable). Multiples of 64 place `193` inside `[192..255]` -> network `.192`, broadcast `.255`.",
+      "explanation_incorrect": {
+        "B": "126 hosts belongs to a `/25` (`128`-address block), not `/26`.",
+        "C": "30 hosts (`[192..223]`) belongs to a `/27`, not `/26`.",
+        "D": "254 hosts belongs to a full `/24`."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-03-ip-addressing-cidr-and-subnetting.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q008",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Calculate the Broadcast Address and Subnet Mask of `192.0.2.129/28`.",
+      "choices": {
+        "A": "Broadcast `192.0.2.143`, Subnet Mask `255.255.255.240`",
+        "B": "Broadcast `192.0.2.159`, Subnet Mask `255.255.255.224`",
+        "C": "Broadcast `192.0.2.135`, Subnet Mask `255.255.255.248`",
+        "D": "Broadcast `192.0.2.255`, Subnet Mask `255.255.255.0`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`/28` leaves 4 host bits (`16` addresses per block, mask `.240`). `128 + 15 = 143` -> broadcast `192.0.2.143`.",
+      "explanation_incorrect": {
+        "B": "Block size 32 (`255.255.255.224`) corresponds to `/27`.",
+        "C": "Block size 8 (`255.255.255.248`) corresponds to `/29`.",
+        "D": "`255.255.255.0` corresponds to `/24`."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-03-ip-addressing-cidr-and-subnetting.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q009",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Can the two adjacent allocations `203.0.113.64/26` and `203.0.113.128/26` be aggregated cleanly into a single `/25` route announcement?",
+      "choices": {
+        "A": "No—valid `/25` boundaries sit strictly at `.0/25` (`0–127`) and `.128/25` (`128–255`); `.64/26` and `.128/26` span both halves and cannot share a single `/25` bitmask.",
+        "B": "Yes—any two `/26` ranges anywhere inside a `/24` aggregate into one `/25`.",
+        "C": "Yes—they combine cleanly into `203.0.113.64/25`.",
+        "D": "No—CIDR allows route aggregation only on `/8` boundaries."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Binary prefix aggregation requires matching the leftmost 25 bits (`64` has bit 7 = `0`, bit 6 = `1`; `128` has bit 7 = `1`, bit 6 = `0` -> cannot share 25 common bits).",
+      "explanation_incorrect": {
+        "B": "Only aligned sibling pairs (`0/26 + 64/26` or `128/26 + 192/26`) share a single `/25` prefix.",
+        "C": "`203.0.113.64/25` is an invalid unaligned CIDR network address.",
+        "D": "CIDR aggregates at arbitrary power-of-two bit boundaries (`RFC 4632`)."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-03-ip-addressing-cidr-and-subnetting.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q010",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Expand the compressed RFC 3849 IPv6 prefix `2001:db8:a::1f` into canonical full 8-hextet form.",
+      "choices": {
+        "A": "`2001:0db8:000a:0000:0000:0000:0000:001f`",
+        "B": "`2001:0db8:000a:0000:0000:0000:001f`",
+        "C": "`2001:db80:a000:0000:0000:0000:0000:1f00`",
+        "D": "`2001:0db8:0000:0000:000a:0000:0000:001f`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "3 explicit groups (`2001`, `db8`, `a`) + 1 trailing group (`1f`) leaves 4 omitted all-zero hextets inside `::`, giving 8 total 16-bit groups.",
+      "explanation_incorrect": {
+        "B": "Contains only 7 groups instead of 8 (112 bits).",
+        "C": "Pads omitted *leading* zeros (`0db8`) as trailing zeros (`db80`), altering every numeric value.",
+        "D": "Shifts group `000a` into hextet 5 instead of preserving its position as hextet 3."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-03-ip-addressing-cidr-and-subnetting.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q011",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "In DNS delegation (`RFC 1034`), why must a parent TLD zone embed an IP **glue record** in the Additional section when `org.example` names its authoritative servers `ns1.org.example`?",
+      "choices": {
+        "A": "To prevent a circular lookup deadlock where resolving `ns1.org.example` requires already knowing the IP address of `ns1.org.example`.",
+        "B": "To encrypt UDP/53 queries automatically.",
+        "C": "To enforce DMARC rejection policies on outbound mail.",
+        "D": "To replace `SOA` serial numbers inside child zones."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "In-bailiwick nameservers reside inside the zone they serve; glue `A`/`AAAA` records in parent referrals bootstrap resolution cleanly.",
+      "explanation_incorrect": {
+        "B": "Standard UDP/53 referrals remain unencrypted even when glue records are present.",
+        "C": "DMARC relies on `TXT` records, not parent DNS delegation glue.",
+        "D": "`SOA` serial numbers reside at the child apex zone regardless of glue."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-04-dns-architecture-and-resolution.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q012",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Executing `dig dev.org.example A` returns header `status: NOERROR` and `ANSWER: 0`, whereas `dig nope.org.example A` returns `status: NXDOMAIN`. What critical distinction exists between the two names?",
+      "choices": {
+        "A": "`dev.org.example` actually exists in the zone (`NODATA`, e.g., holding `TXT`, `CNAME`, or child subdomains like `v2.dev.org.example`), whereas `NXDOMAIN` means no domain or sub-labels exist at `nope`.",
+        "B": "`NOERROR` with 0 answers proves a nameserver outage.",
+        "C": "`NXDOMAIN` proves the hostname owns a valid `MX` record.",
+        "D": "Both status codes mean identical non-existence."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`RFC 2308` differentiates `NXDOMAIN` (empty tree slot) from `NOERROR/NODATA` (label exists in DNS tree for other RRtypes or sub-hierarchies).",
+      "explanation_incorrect": {
+        "B": "Server/DNSSEC outages emit `SERVFAIL`, not `NOERROR`.",
+        "C": "`NXDOMAIN` asserts the complete absence of all RRtypes at and below that QNAME.",
+        "D": "Active non-terminal DNS labels (`NODATA`) regularly guide deeper subdomain discovery safely."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-04-dns-architecture-and-resolution.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q013",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When an analyst enables DNS over HTTPS (`DoH`, `RFC 8484`) on a research browser, which link of the DNS lookup path becomes encrypted—and what remains observable downstream?",
+      "choices": {
+        "A": "Only the stub-to-recursive-resolver leg is encrypted over TLS/HTTPS; iterative queries from the recursive resolver onward to root, TLD, and authoritative nameservers still leave standard DNS logs.",
+        "B": "Target authoritative nameservers can no longer see what hostname was queried.",
+        "C": "Every packet from laptop to target nameserver becomes Tor Onion-routed.",
+        "D": "`DoH` replaces DNSSEC signatures automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "DoH/DoT shield queries from local Wi-Fi/ISP observers between endpoint and resolver, NOT from the upstream authoritative servers when cache misses occur.",
+      "explanation_incorrect": {
+        "B": "Authoritative servers must read the queried domain in plaintext to look up the zone record.",
+        "C": "DoH connects directly via TLS HTTPS to the chosen recursive resolver unless tunneled over Tor.",
+        "D": "DoH provides transport confidentiality; DNSSEC provides origin cryptographic authenticity."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-04-dns-architecture-and-resolution.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q014",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "technical",
+      "question": "Which DNS record type specifies which Certificate Authorities (`CAs`) are authorized to issue TLS certificates for a domain?",
+      "choices": {
+        "A": "`CAA` (`RFC 8659`)",
+        "B": "`SRV` (`RFC 2782`)",
+        "C": "`PTR` (`RFC 1035`)",
+        "D": "`MX` (`RFC 1035`)"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Certification Authority Authorization (`CAA`, type 257) constrains permitted CAs (`0 issue \"letsencrypt.org\"`) globally per `RFC 8659`.",
+      "explanation_incorrect": {
+        "B": "`SRV` advertises hostname/port endpoints for protocols like SIP or XMPP.",
+        "C": "`PTR` performs reverse IP-to-hostname mapping.",
+        "D": "`MX` designates inbound SMTP mail gateways."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-05-dns-record-types-and-dnssec.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q015",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Why does an apex domain (`org.example.`) violate DNS protocol rules if configured directly with a `CNAME` record alongside `SOA` and `NS` records?",
+      "choices": {
+        "A": "`RFC 1034` prohibits a `CNAME` from coexisting with any other RRtype (`SOA`, `NS`, `MX`) at the exact same owner name; providers emulate apex aliasing dynamically via `ALIAS`/`ANAME` flattening.",
+        "B": "`CNAME` records only accept IPv6 addresses.",
+        "C": "`CNAME` records expire permanently after 60 seconds.",
+        "D": "Browsers refuse `CNAME` resolution above TLD depth 2."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "A `CNAME` delegates *all* RRtypes at that node to the canonical target—breaking zone `NS`/`SOA`/`MX` lookups if placed at the zone apex.",
+      "explanation_incorrect": {
+        "B": "`CNAME` targets are domain names (`FQDN`), never raw IP addresses.",
+        "C": "`TTL` values are configurable cleanly up to days.",
+        "D": "Subdomain `CNAME` chains resolve routinely across arbitrary domain depths (`app.org.example -> edge.cdn.test`)."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-05-dns-record-types-and-dnssec.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q016",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "In DNSSEC validation (`RFC 4033–4035`), how does a validating resolver link trust from the `.example` parent TLD down to the child `org.example` `DNSKEY`?",
+      "choices": {
+        "A": "The parent zone publishes a cryptographic `DS` (`Delegation Signer`) hash matching the child's Key Signing Key (`KSK`), signed by the parent's `RRSIG`.",
+        "B": "The child emails its private `ZSK` inside an `MX` banner.",
+        "C": "The browser verifies the `SOA` serial integer matches UTC Unix time.",
+        "D": "`TXT` SPF records sign child `A` addresses."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`DS` hashes bind parent delegation securely to the child `KSK`, enabling an unbroken validation chain up to the root zone.",
+      "explanation_incorrect": {
+        "B": "Private signing keys never leave authoritative signing custody.",
+        "C": "`SOA` serials track zone edits without cryptographic verification.",
+        "D": "SPF authorizes mail relays and performs zero DNSSEC validation."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-05-dns-record-types-and-dnssec.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q017",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "During a `PTR` reverse DNS check, why should an investigator verify Forward-Confirmed Reverse DNS (`FCrDNS`) rather than blindly trusting a returned hostname?",
+      "choices": {
+        "A": "Any IP block lessee can configure an uncorroborated arbitrary `PTR` string (`trusted-bank.example`); resolving that `PTR` forward (`A`/`AAAA`) confirms bidirectional operator consistency.",
+        "B": "`PTR` records require paid EV TLS certificates.",
+        "C": "IPv4 `in-addr.arpa` ignores `/24` boundaries.",
+        "D": "`FCrDNS` decrypts DNS over TLS payloads."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Symmetric forward+reverse resolution ensures the domain owner actually acknowledges mapping back to the IP holder's reverse delegation.",
+      "explanation_incorrect": {
+        "B": "Reverse DNS requires zero TLS certificates.",
+        "C": "Standard IPv4 `in-addr.arpa` delegates cleanly per octet (`/8`, `/16`, `/24`) and uses `RFC 2317` classless delegation below `/24`.",
+        "D": "FCrDNS tests logical mapping symmetry, not TLS encryption."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-05-dns-record-types-and-dnssec.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q018",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Where do **Passive DNS (`pDNS`)** sensors capture historical DNS resource records without compromising individual end-user privacy?",
+      "choices": {
+        "A": "Above recursive resolvers—recording only cache-miss iterative answers returned by authoritative servers without logging originating client stub IPs.",
+        "B": "Inside client browser password managers.",
+        "C": "By sending continuous dictionary queries to target nameservers every minute.",
+        "D": "By parsing user emails in IMAP inboxes."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Positioning pDNS sensors *between* recursive resolvers and external authoritative servers strips user PII while building accurate `first_seen`/`last_seen` historical maps passively.",
+      "explanation_incorrect": {
+        "B": "Client browsers store no global passive DNS sensor feeds.",
+        "C": "Dictionary probing is active brute-force discovery, the opposite of passive pDNS observation.",
+        "D": "pDNS inspects DNS protocol packets, not IMAP email folders."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-06-passive-dns-and-historical-infrastructure.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q019",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "scenario",
+      "question": "Passive DNS (`LAB-08-03`) shows `legacy-campaign.test` resolved to `192.0.2.88` from `2023-03` to `2024-06`, while `cafe-bakery.test` resolved to `192.0.2.88` starting `2026-08`. Which conclusion is sound?",
+      "choices": {
+        "A": "With a 26-month gap and zero concurrent resolution overlap on a VPS IP, treat them as independent unrelated tenants due to normal IP recycling unless stronger non-IP proof emerges.",
+        "B": "Confirm high confidence that the same actor controls both sites across three years.",
+        "C": "Assume `192.0.2.88` must be a private home router.",
+        "D": "Declare `pDNS` permanently corrupted."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Cloud/VPS IPv4 leases reassign cleanly across completely different customers over months; temporal overlap is essential before attributing shared IP usage.",
+      "explanation_incorrect": {
+        "B": "Non-overlapping VPS IP reuse produces classic false attribution errors.",
+        "C": "Home routers rarely host multi-year authoritative DNS `A` campaign websites across separate domains cleanly; VPS/hosting churn is standard.",
+        "D": "Accurate historical logging actually saved the analyst from merging two unrelated eras!"
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-06-passive-dns-and-historical-infrastructure.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q020",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why does passive DNS showing zero `last_seen` hits for a niche rural domain NOT guarantee the domain was dormant?",
+      "choices": {
+        "A": "Passive DNS coverage suffers regional sensor bias; if users in a sensor's network region never queried that niche domain, cache misses never cross that sensor.",
+        "B": "Recursive resolvers drop traffic for rural domains.",
+        "C": "Authoritative nameservers hide `.rural` domains from UDP/53.",
+        "D": "Passive DNS omits `A` records completely."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Absence of pDNS observations reflects lack of sensor visibility (`dark spots`), not guaranteed inactivity.",
+      "explanation_incorrect": {
+        "B": "DNS routes globally regardless of regional popularity.",
+        "C": "Authoritative zones answer all valid queries cleanly.",
+        "D": "`A` records are among the most densely recorded pDNS RRtypes."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-06-passive-dns-and-historical-infrastructure.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q021",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What technical advantages drove IETF `RDAP` (`RFC 7480–7484`) to replace legacy port-43 `WHOIS` (`RFC 3912`)?",
+      "choices": {
+        "A": "HTTPS transport encryption, standardized JSON schemas (`events`, `status`, `entities`), IANA bootstrap referrals, UTF-8 support, and explicit privacy-redaction notices.",
+        "B": "RDAP grants anonymous unlogged administrator write access to domain zones.",
+        "C": "RDAP exposes private unredacted GDPR passwords directly.",
+        "D": "WHOIS could not resolve `.com` domains."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "RDAP standardizes machine-readable JSON responses over TLS/HTTPS with HTTP status semantics and tiered privacy signaling.",
+      "explanation_incorrect": {
+        "B": "RDAP is a strictly read-only lookup specification.",
+        "C": "RDAP enforces stricter GDPR redaction notices and standardized tiered access rather than leaking credentials.",
+        "D": "Verisign's legacy port-43 WHOIS served `.com` for decades despite brittle plaintext parsing."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-07-whois-rdap-and-domain-registration.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q022",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A recently registered lookalike domain `ORG-ALERTS-PORTAL.TEST` shows EPP status `server hold` in `osint-rdap`. How does `server hold` affect live DNS resolution?",
+      "choices": {
+        "A": "The TLD registry has suspended the domain (`NS` records omitted from the parent TLD zone), frequently following abuse/phishing takedown, billing hold, or compliance verification failure.",
+        "B": "The domain owner is preventing unauthorized registrar transfer safely (`normal lock`).",
+        "C": "The domain has upgraded automatically to DNSSEC.",
+        "D": "The domain now routes exclusively over Tor."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`serverHold` removes active delegation from the TLD zone—critical evidence that a domain was neutralized or frozen by registry operators (unlike routine `clientTransferProhibited` locks).",
+      "explanation_incorrect": {
+        "B": "Transfer locking uses `clientTransferProhibited` without interrupting live DNS.",
+        "C": "DNSSEC uses `DS` delegation keys, unrelated to `serverHold`.",
+        "D": "`serverHold` suspends public DNS delegation rather than enabling Tor."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-07-whois-rdap-and-domain-registration.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q023",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Two domains return identical registrant organization string `'Domains By Proxy / REDACTED FOR PRIVACY'` in RDAP JSON. What attribution weight does this shared string carry?",
+      "choices": {
+        "A": "Zero—millions of unrelated registrants default to the same registrar privacy proxy or standard GDPR redaction placeholder.",
+        "B": "High confidence—same proxy organization proves common beneficial ownership.",
+        "C": "It proves both domains expired last week.",
+        "D": "It confirms shared backend cloud buckets."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "GDPR redaction and privacy shields serve massive unrelated customer populations through identical placeholder strings.",
+      "explanation_incorrect": {
+        "B": "Shared registrar privacy/redaction labels are non-diagnostic high-base-rate noise.",
+        "C": "Expiration state sits inside `events` and `status`, not redaction placeholders.",
+        "D": "Privacy proxies hide registrant identity without dictating cloud storage."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-07-whois-rdap-and-domain-registration.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q024",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which five Regional Internet Registries (`RIRs`) manage IPv4/IPv6 number prefixes and ASNs worldwide under IANA?",
+      "choices": {
+        "A": "`ARIN`, `RIPE NCC`, `APNIC`, `LACNIC`, and `AFRINIC`",
+        "B": "`ICANN`, `Verisign`, `NIST`, `IETF`, and `W3C`",
+        "C": "`Cloudflare`, `AWS`, `Azure`, `Google`, and `Akamai`",
+        "D": "`Root`, `.com`, `.org`, `.net`, and `.gov`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "ARIN (North America), RIPE NCC (Europe/Middle East/Central Asia), APNIC (Asia-Pacific), LACNIC (Latin America/Caribbean), and AFRINIC (Africa) administer global IP/ASN space.",
+      "explanation_incorrect": {
+        "B": "Those manage domain policy, protocol standards, or US federal frameworks—not regional IP blocks.",
+        "C": "Hyperscalers and CDNs are commercial network operators leasing/receiving space from RIRs.",
+        "D": "Those describe DNS Root and Top-Level Domain namespaces."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-08-internet-registries-and-ip-allocation.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q025",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An RIR RDAP lookup for `198.51.100.15` returns two overlapping network objects: a `/24 DIRECT ALLOCATION` registered to `Doc ISP Backbone` and a `/26 REASSIGNED` customer record (`198.51.100.0–63`) for `Civic Monitoring Org Example`. Why must an analyst inspect the `/26 REASSIGNED` object?",
+      "choices": {
+        "A": "The broad `/24` marks only the upstream telecom ISP allocation; the more-specific `/26 REASSIGNED` (`SWIP`/`inetnum`) identifies the downstream entity actually assigned that IP sub-range.",
+        "B": "RIR `/24` parent records are always fabricated.",
+        "C": "ISP allocations ignore subnet boundaries.",
+        "D": "`REASSIGNED` records expose private residential Wi-Fi passwords."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Longest-prefix matching applies to RIR registries too: customer sub-assignments refine broad ISP allocations accurately when present.",
+      "explanation_incorrect": {
+        "B": "Parent ISP `DIRECT ALLOCATION` entries are authentic top-level telecom assignments.",
+        "C": "Both allocations follow strict CIDR boundaries cleanly.",
+        "D": "RIR objects store administrative contact/organization metadata only."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-08-internet-registries-and-ip-allocation.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q026",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does an ARIN RIR record showing a postal address in Ashburn, Virginia for `198.51.100.0/24` NOT prove a server using `198.51.100.10` sits physically inside Virginia?",
+      "choices": {
+        "A": "Organizations announce RIR-registered prefixes globally across Anycast PoPs or remote overseas data centers, so RIR records reflect corporate administrative custody rather than server GPS.",
+        "B": "ARIN records apply only to Virginia.",
+        "C": "IP geolocation databases always ignore Virginia.",
+        "D": "Anycast operates only on UDP/53."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Portable PI/PA prefixes and anycast routing mean RIR headquarters contacts regularly differ by thousands of kilometers from physical blade chassis.",
+      "explanation_incorrect": {
+        "B": "ARIN serves all of North America plus parts of the Caribbean.",
+        "C": "MaxMind/Commercial DBs often fall back mistakenly to HQ cities too unless latency measurements adjust them.",
+        "D": "Anycast routes HTTP, TLS, DNS, and CDN traffic seamlessly."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-08-internet-registries-and-ip-allocation.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q027",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "technical",
+      "question": "In a BGP collector table showing `Prefix: 198.51.100.0/25`, `AS_PATH: [64510, 64512, 64520, 64520]`, which ASN is the Originator and why does `64520` appear twice at the end?",
+      "choices": {
+        "A": "Rightmost `AS64520` is the Origin ASN; repeating itself (`prepending`) artificially lengthens the `AS_PATH` to steer inbound traffic away from a secondary link.",
+        "B": "`AS64510` is the Origin ASN and `64520` indicates a routing loop.",
+        "C": "Repeated ASNs double BGP packet bandwidth.",
+        "D": "Prepending triggers automatic RPKI `invalid_asn` rejection."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Reading BGP `AS_PATH` left-to-right ends at the Origin ASN; legitimate operators deliberately prepend their own ASN to bias inbound path selection.",
+      "explanation_incorrect": {
+        "B": "Leftmost `AS64510` is the collector/observing peer adjacent to the path; intentional self-prepending at the right is normal, unlike non-contiguous loops.",
+        "C": "Prepending modifies path preference weight rather than circuit throughput.",
+        "D": "RPKI ROV checks only unique origin ASN vs ROA, unaffected by origin self-prepending."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-09-autonomous-systems-and-bgp.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q028",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "An active RPKI ROA authorizes `AS64520` to announce `198.51.100.0/24` with `max_length: 24`. How does `osint-asn bgp` (`RFC 6811`) classify an announcement for `198.51.100.0/25` from `AS64520`, and one for `198.51.100.128/25` from `AS64599`?",
+      "choices": {
+        "A": "`198.51.100.0/25` (`AS64520`) -> `invalid_length`; `198.51.100.128/25` (`AS64599`) -> `invalid_asn`",
+        "B": "Both are `valid` because `/25` fits inside `/24`.",
+        "C": "Both are `not_found`.",
+        "D": "`AS64520` is `invalid_asn` and `AS64599` is `valid`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`prefixlen 25 > max_length 24` makes the owner's own more-specific `/25` `invalid_length`, while `AS64599 != AS64520` triggers `invalid_asn`.",
+      "explanation_incorrect": {
+        "B": "Strict `max_length: 24` rejects `/25` de-aggregation even when announced by the authorized ASN.",
+        "C": "Both fall under the covering `198.51.100.0/24` ROA, preventing `not_found` status.",
+        "D": "`AS64599` lacks authorization under the ROA completely."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-09-autonomous-systems-and-bgp.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q029",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "What distinguishes a BGP **Route Leak (`RFC 7908`)** from an **Origin Hijack**, and why do standard `ROAs` fail to block route leaks?",
+      "choices": {
+        "A": "A route leak violates valley-free business policy by re-exporting routes from one provider/peer into another while keeping the legitimate Origin ASN intact—passing origin-only RPKI ROA validation cleanly.",
+        "B": "Route leaks alter DNS `MX` priorities inside recursive caches.",
+        "C": "Origin hijacks occur exclusively on IPv6 networks.",
+        "D": "RPKI ROAs cryptographically sign every intermediate transit hop in `AS_PATH`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "RPKI ROAs bind prefixes strictly to the rightmost Origin ASN (`RFC 6811`), leaving commercial transit-hop policy enforcement (`valley-free`) to filtering/ASPA.",
+      "explanation_incorrect": {
+        "B": "BGP operates at Layer-3 routing, separate from DNS application records.",
+        "C": "IPv4 BGP hijacks and leaks occur regularly on IPv4 prefixes too.",
+        "D": "ROAs validate origin only; full path authentication requires extensions like BGPsec/ASPA."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-09-autonomous-systems-and-bgp.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q030",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When performing passive network traffic capture over TLS 1.3 vs TLS 1.2 (`RFC 8446`), what change affects offline passive certificate inspection?",
+      "choices": {
+        "A": "TLS 1.3 encrypts the `Server Certificate` handshake message directly after `ServerHello`, meaning passive wire captures observe only cleartext ClientHello `SNI` (unless `ECH` encrypts that too) rather than the leaf X.509 certificate.",
+        "B": "TLS 1.3 eliminates X.509 certificates entirely.",
+        "C": "TLS 1.2 encrypts `SNI` hostnames in ClientHello.",
+        "D": "TLS 1.3 sends private server RSA keys in cleartext."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Encrypting TLS 1.3 certificate messages makes public CT logs (`crt.sh`) or active TLS client connections essential for reading leaf certificate metadata.",
+      "explanation_incorrect": {
+        "B": "TLS 1.3 still uses standard X.509 certificate chains—simply inside the encrypted handshake segment.",
+        "C": "Standard TLS 1.2 leaves `SNI` cleartext in `ClientHello`.",
+        "D": "Server private keys are never transmitted in any valid TLS version."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-10-tls-and-x509-certificate-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q031",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "technical",
+      "question": "In modern X.509 TLS validation (`RFC 6125`), which certificate field governs hostname matching when a browser connects to `staging-api.org.example`?",
+      "choices": {
+        "A": "`Subject Alternative Name` (`SAN` DNS extension)",
+        "B": "`Common Name` (`CN`) inside Subject DN exclusively",
+        "C": "`Issuer` Organizational Unit (`OU`)",
+        "D": "`Basic Constraints: CA:FALSE`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Modern TLS clients ignore legacy `CN=` values and match strictly against `Subject Alternative Name` entries.",
+      "explanation_incorrect": {
+        "B": "Browsers deprecated `CN`-only matching years ago in favor of explicit `SAN` extensions.",
+        "C": "Issuer metadata identifies the signing CA, not target hostnames.",
+        "D": "`Basic Constraints` distinguishes CA signers from leaf end-entity certs."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-10-tls-and-x509-certificate-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q032",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A newly observed lookalike website `org-support-login.test` serves a green-padlock valid Domain Validated (`DV`) certificate issued by a public automated CA (`ACME`). What does that valid TLS certificate prove?",
+      "choices": {
+        "A": "Only that someone controlling `org-support-login.test`'s DNS or HTTP response completed an automated domain-control challenge—zero proof of corporate legitimacy or safe intent.",
+        "B": "An auditor physically verified government incorporation documents for the website owner.",
+        "C": "DMARC is configured as `p=reject` on `org.example`.",
+        "D": "The hosting server cannot reside on a cloud VPS."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Automated DV certificates prove control over a lookalike domain name only—not organizational identity (`OV/EV`) or trustworthy behavior.",
+      "explanation_incorrect": {
+        "B": "DV validation requires zero business registration or human document vetting.",
+        "C": "TLS certificates and SMTP DMARC records are independent mechanisms.",
+        "D": "Automated ACME DV scripts run seamlessly on any VPS or container."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-10-tls-and-x509-certificate-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q033",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Why does `openssl s_client -connect 203.0.113.50:443` sometimes return an unexpected default error or wrong site certificate unless `-servername portal.org.example` is added?",
+      "choices": {
+        "A": "Without `-servername`, `ClientHello` omits the TLS **Server Name Indication (`SNI`)**, preventing multi-tenant proxies from selecting the virtual host's specific certificate.",
+        "B": "OpenSSL disables SHA-256 verification without `-servername`.",
+        "C": "`-servername` skips certificate expiration checking.",
+        "D": "OpenSSL queries DNS root servers automatically only when `-servername` is present."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Multi-tenant webservers and CDNs rely on cleartext `SNI` to route TLS handshakes to the intended domain's certificate bundle.",
+      "explanation_incorrect": {
+        "B": "Cryptographic hashing runs normally regardless of SNI selection.",
+        "C": "`s_client` displays validity dates independently of SNI.",
+        "D": "`-connect` specifies the exact IP:port already without DNS resolution."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-10-tls-and-x509-certificate-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q034",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "In Certificate Transparency (`CT`, `RFC 6962` / `RFC 9162`), why do Merkle trees prepend `0x00` to leaf bytes and `0x01` to concatenated interior child hashes?",
+      "choices": {
+        "A": "Domain separation prevents second-preimage ambiguity between leaf node digests and interior tree node digests (`RFC 6962 Section 2.1`).",
+        "B": "It compresses X.509 certificates by 50%.",
+        "C": "It denotes IPv4 vs IPv6 certificates.",
+        "D": "It bypasses CA `CAA` restrictions."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Explicit `0x00` leaf vs `0x01` interior node prefixing guarantees attackers cannot collide an internal node hash structure with a synthetic certificate leaf.",
+      "explanation_incorrect": {
+        "B": "SHA-256 hashes produce fixed 32-byte digests with zero compression role.",
+        "C": "Prefix bytes govern Merkle tree level separation, not IP versions.",
+        "D": "CT logging is independent of CA `CAA` DNS policy checks."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-11-certificate-transparency-and-correlation.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q035",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Inspecting `ct_logs.json` (`LAB-08-06`), why do two CT rows share exact serial number `1001A` and SAN list `[portal.org.example, staging-api.org.example]` on `2026-10-01`?",
+      "choices": {
+        "A": "One entry logs the **precertificate** (containing the CT poison extension submitted to obtain `SCT`s prior to final signing) and the second logs the final signed **leaf certificate**; deduplicate by `(issuer, serial)`.",
+        "B": "The organization accidentally purchased twice as many webservers.",
+        "C": "One row must be malicious tampering.",
+        "D": "Pre-certificates only exist for expired domains."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Standard CA issuance embeds SCTs into final certificates by first logging a precertificate, producing paired CT rows with one `(issuer, serial)` identity.",
+      "explanation_incorrect": {
+        "B": "Paired precert/leaf logs reflect normal TLS issuance mechanics for one single deployment.",
+        "C": "Matching serial pairs are standard CA workflow behavior.",
+        "D": "Active modern ACME certificates routinely log both precert and leaf."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-11-certificate-transparency-and-correlation.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q036",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A CT certificate (`serial 9988F`, `Edge CDN Public CA`) lists `portal.org.example`, `cafe-bakery.test`, `city-library.test`, and three other domains inside `SAN`. What does `osint-ct` report?",
+      "choices": {
+        "A": "A multi-tenant SAN warning instructing analysts NOT to infer shared corporate ownership across unrelated apex domains.",
+        "B": "Definitive evidence that `portal.org.example` acquired the local bakery and ferry service.",
+        "C": "An `Invalid_ASN` BGP alert.",
+        "D": "Automatic DNS `TXT` record deletion."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Cloudflare/Fastly/Edge CDNs aggregate dozens of unrelated free-tier or enterprise customers onto shared SAN certificates.",
+      "explanation_incorrect": {
+        "B": "Co-hosting on a shared CDN SAN proves use of the same CDN provider, zero ownership tie.",
+        "C": "SAN counts belong to X.509 PKI, not BGP route origin validation.",
+        "D": "CT logging never touches DNS TXT zone records."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-11-certificate-transparency-and-correlation.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q037",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does issuing a single wildcard TLS certificate (`*.org.example`) reduce visibility during passive CT log subdomain discovery?",
+      "choices": {
+        "A": "Individual hostnames (`vpn.org.example`, `dev.org.example`) served under `*.org.example` never appear explicitly inside public CT certificate SAN lists.",
+        "B": "Wildcard certificates are exempt from CT Merkle tree logging.",
+        "C": "Wildcards block `dig A` lookups on subdomains.",
+        "D": "Wildcard certificates strip all `TXT` records."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "CAs log only the string `*.org.example` into CT, keeping specific internal host labels invisible inside CT until surfaced via passive DNS, HTML links, or authorized scope probes.",
+      "explanation_incorrect": {
+        "B": "Publicly trusted wildcard certs are fully logged into CT; they simply reveal `*.domain` rather than specific prefixes.",
+        "C": "TLS wildcards affect PKI presentation only, not DNS resolution.",
+        "D": "TLS certs operate independently of DNS TXT policies."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-11-certificate-transparency-and-correlation.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q038",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Before running a scoped authorized DNS validation (`dnsx`) over 2,000 candidate subdomain strings, why must the analyst query two random nonexistent strings (such as `8f3c91a2e4.org.example`) first?",
+      "choices": {
+        "A": "To establish whether a wildcard DNS record (`*.org.example`) catches every unmatched name and returns synthetic baseline IPs that must be filtered out of valid inventory.",
+        "B": "To warm up the target firewall into disabling rate limits.",
+        "C": "To force ICANN to publish private RDAP fields.",
+        "D": "To compute SHA-256 hashes of `MX` gateways."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Wildcard zones reply cleanly to random probes; capturing that baseline prevents reporting thousands of false positive nonexistent subdomains.",
+      "explanation_incorrect": {
+        "B": "Wildcard checks protect output quality; they never bypass rate limiting.",
+        "C": "RDAP registries operate independently of DNS zone queries.",
+        "D": "Baseline probes detect wildcard DNS resolution, not SHA-256 mail digests."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-12-domain-and-subdomain-relationship-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q039",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `LAB-08-02`, `status.org.example` resolves as a `CNAME` to `org-status.saas-vendor.test` where the external target returns `NXDOMAIN` (`target_nxdomain: true`). What defensive remediation step applies immediately?",
+      "choices": {
+        "A": "Report the dangling `CNAME` to `org.example`'s administrators for immediate DNS zone deletion so an external actor cannot claim the lapsed SaaS tenant (`subdomain takeover` risk).",
+        "B": "Register `org-status` on the SaaS vendor yourself without permission to prove risk.",
+        "C": "Delete `MX` and `SOA` records from `org.example`.",
+        "D": "Lower the `CNAME` TTL to 1 second."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Ethical defensive OSINT documents dangling `CNAME` evidence cleanly for internal deletion rather than claiming third-party tenants or publishing live exploits.",
+      "explanation_incorrect": {
+        "B": "Claiming unclaimed third-party SaaS names without explicit test authorization risks unauthorized hijacking.",
+        "C": "Deleting apex `SOA`/`MX` breaks core domain routing and inbound email.",
+        "D": "Lowering TTL preserves the dangling takeover vulnerability."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-12-domain-and-subdomain-relationship-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q040",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "technical",
+      "question": "Why does observing `Server: nginx/1.24.0` inside an HTTP response header fail to establish that the host lacks recent security patches on Debian or Ubuntu?",
+      "choices": {
+        "A": "Enterprise Linux distributions backport CVE security fixes into older package version strings (`1.24.0`) without incrementing the base upstream banner version, plus reverse proxies often rewrite `Server` headers.",
+        "B": "`nginx` strips minor patches only on Tuesdays.",
+        "C": "HTTP/1.1 forbids minor patch numbers in headers.",
+        "D": "TLS certificates hide HTTP headers inside `dnsx`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "OS package maintainers retain ABI/version numbers while backporting patches; banner-only vulnerability claims produce rampant false positives unless confirmed directly via authenticated patch audits.",
+      "explanation_incorrect": {
+        "B": "Package backporting is standard LTS Linux maintenance practice continuously.",
+        "C": "Any valid `product/version` token is permitted by `RFC 9110`.",
+        "D": "TLS protects transport; decrypted HTTP responses reveal raw server banners intact."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-13-http-metadata-and-web-technology-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q041",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Which HTTP response header routinely discloses permitted script sources, third-party API hosts, and embedded analytics endpoints safely from cached scans without querying internal APIs?",
+      "choices": {
+        "A": "`Content-Security-Policy` (`CSP`)",
+        "B": "`Content-Length`",
+        "C": "`Accept-Ranges`",
+        "D": "`Connection: keep-alive`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`Content-Security-Policy` explicitly enumerates allowed external CDN, script, font, and `connect-src` origins for browser enforcement.",
+      "explanation_incorrect": {
+        "B": "`Content-Length` specifies response body byte size only.",
+        "C": "`Accept-Ranges` advertises HTTP byte-range downloads.",
+        "D": "`Connection` controls TCP persistence only."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-13-http-metadata-and-web-technology-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q042",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What critical operational security mistake occurs if an analyst submits an unredacted internal portal URL containing a password-reset or secret query token directly into a public `URLScan.io` scan?",
+      "choices": {
+        "A": "Public URLScan submissions execute live fetches from external workers AND publish full URLs, query tokens, DOM HTML, and screenshots globally for anyone to search.",
+        "B": "URLScan refuses to scan `HTTPS` endpoints.",
+        "C": "Public scans strip query strings locally before uploading.",
+        "D": "Submitting a URL resets DNS `SOA` records."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Public scanning portals become searchable intelligence archives worldwide; never submit sensitive URLs or private case links publicly (`08-13` / URLScan guide).",
+      "explanation_incorrect": {
+        "B": "URLScan routinely scans HTTPS web pages.",
+        "C": "Requested URL strings remain visible inside public scan metadata unless submitted under explicit private Enterprise visibility.",
+        "D": "Web crawlers cannot modify authoritative DNS zone `SOA` state."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/tools/urlscan.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q043",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "technical",
+      "question": "When inspecting `.eml` `Received:` headers to trace actual SMTP delivery sequence, in what order must the investigator read them and where does header trustworthiness stop?",
+      "choices": {
+        "A": "Read **bottom-to-top** (each MTA prepends at the top); trust stops below the earliest hop written by your own controlled receiving MTA boundary.",
+        "B": "Read **top-to-bottom**; every `Received:` line is cryptographically signed by ICANN.",
+        "C": "Read alphabetically by hostname.",
+        "D": "Trust only `10.x.x.x` private hops at the bottom."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Top headers are appended last by known trusted receiving servers; hops appearing lower (earlier) than external entry could have been crafted prior to handoff.",
+      "explanation_incorrect": {
+        "B": "Top-to-bottom reverses chronological flow and ICANN never signs SMTP `Received:` lines.",
+        "C": "Alphabetical sorting destroys physical hop order.",
+        "D": "Lowest untrusted private hops (`10.99.99.5` in `LAB-08-07`) are trivially injectable before delivery."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-14-email-headers-spf-dkim-and-dmarc.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q044",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `notice_impersonation.eml` (`LAB-08-07`), `Authentication-Results` reports `spf=pass` (`smtp.mailfrom=notice-alerts.test`) and `dkim=pass` (`header.d=notice-alerts.test`), yet the visible header claims `From: compliance@org.example`. Why does DMARC fail (`dmarc=fail`)?",
+      "choices": {
+        "A": "Neither the envelope `Return-Path` domain nor the `DKIM` signing `d=` domain aligns with the visible `RFC 5322.From` domain (`org.example`), violating `RFC 7489` identifier alignment.",
+        "B": "`SPF` ignores IPv4 blocks inside `TXT` records.",
+        "C": "`DKIM` fails automatically whenever `Reply-To` differs.",
+        "D": "`DMARC` requires `SPF` and `DKIM` to use identical IP addresses."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "An actor owning `notice-alerts.test` can pass SPF and DKIM trivially for *their own domain*, so DMARC enforces alignment specifically against what users see in `From:`!",
+      "explanation_incorrect": {
+        "B": "SPF evaluated `notice-alerts.test`'s `TXT` policy cleanly (`pass`).",
+        "C": "Cryptographic `DKIM` checks `h=` signed headers intact regardless of unrelated domain mismatch—alignment is DMARC's job.",
+        "D": "DMARC aligns *domain identifiers*, requiring either SPF OR DKIM alignment cleanly."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-14-email-headers-spf-dkim-and-dmarc.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q045",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A partner email forwarded through a discussion list (`legitimate_forwarded.eml`) records `spf=softfail` at the final inbox, yet `dkim=pass` (`d=civic-partner.example`) and `arc=pass`. How does the receiving MTA evaluate DMARC?",
+      "choices": {
+        "A": "`DMARC=pass`—forwarding predictably breaks IP-based `SPF` (`Return-Path` vs list IP), while aligned cryptographic `DKIM` (and `ARC`) survives intact.",
+        "B": "`DMARC=fail`—`SPF` takes absolute precedence over `DKIM`.",
+        "C": "`DKIM` becomes void whenever `ARC` appears.",
+        "D": "Forwarding automatically alters the `From:` address to the forwarder."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "DMARC passes if *either* SPF OR DKIM passes *with alignment*; surviving DKIM (assisted by `ARC` when lists edit footers) preserves authentic forwarded mail cleanly.",
+      "explanation_incorrect": {
+        "B": "DMARC uses logical OR across aligned SPF and aligned DKIM.",
+        "C": "`ARC` supplements forwarders by preserving upstream validation seals without invalidating DKIM.",
+        "D": "Forwarders normally preserve the original author `From:` header (or lose DMARC if rewritten)."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-14-email-headers-spf-dkim-and-dmarc.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q046",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "scenario",
+      "question": "Parsing raw `Received:` timestamps bottom-to-top reveals Hop 1 (`from forged.local [10.99.99.5]`) reads `16:00:00 +0000` while Hop 2 (`by mx-in.org.example`) reads `14:05:05 +0000` (nearly two hours *earlier*). What does this anomaly indicate?",
+      "choices": {
+        "A": "Hop 1 either carries severe clock misconfiguration or was injected artificially by the external sender (`192.0.2.77`) prior to touching the trusted receiving boundary `mx-in.org.example`.",
+        "B": "Faster-than-light network routing occurred between LAN switches.",
+        "C": "Email bodies were compressed cleanly with gzip.",
+        "D": "`mx-in.org.example` corrupted the DKIM public key."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Backward chronological jumps below the receiving trust boundary commonly mark pre-crafted dummy headers inserted to confuse analysts (`osint-eml` clock jump detection).",
+      "explanation_incorrect": {
+        "B": "Physical causality prohibits true later deliveries carrying earlier accurate UTC times.",
+        "C": "MIME compression leaves `Received:` header timestamps untouched.",
+        "D": "Inbound edge MTAs prepend timestamps without editing upstream DKIM DNS keys."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-14-email-headers-spf-dkim-and-dmarc.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q047",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should an OSINT analyst inspecting a suspicious `.eml` file extract MIME headers using `osint-eml` (or a plain text viewer) rather than opening the file directly inside a web browser or full email GUI?",
+      "choices": {
+        "A": "HTML email viewers may auto-execute scripts or load remote tracking pixels (`02-10`), leaking investigator IP/user-agent back to the sender.",
+        "B": "Browsers refuse to render ISO-8601 UTC timestamps.",
+        "C": "Email clients delete `DKIM-Signature` fields automatically on open.",
+        "D": "Text editors repair spoofed `SPF` policies."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Offline pure-text MIME parsing preserves evidence integrity and guarantees zero remote beacon/canary requests trigger during triage.",
+      "explanation_incorrect": {
+        "B": "HTML display limitations are unrelated to remote tracking pixels.",
+        "C": "Standard viewers preserve disk files unless re-exported cleanly.",
+        "D": "SPF resides in authoritative DNS, unaltered by client readers."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-14-email-headers-spf-dkim-and-dmarc.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q048",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When an authorized external attack-surface inventory encounters `portal.org.example` fronted by a third-party `Anycast CDN`, how should `203.0.113.50` be modeled inside the organization's risk and attribution graph?",
+      "choices": {
+        "A": "Classify `203.0.113.50` as `shared_cdn_edge` (supernode) so asset teams do not treat vendor edge nodes as owned rack hardware and attribution graphs exclude co-tenant peer links.",
+        "B": "Deploy active brute-force origin-bypass probes to unmask the third-party client's backend cleanly.",
+        "C": "Report all 500 unrelated co-tenants sharing `203.0.113.50` as hidden company subsidiaries.",
+        "D": "Delete DNS `A` records pointing to the CDN."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Accurate external models classify shared cloud/CDN layers transparently without inflating false corporate linkages or violating boundary ethics.",
+      "explanation_incorrect": {
+        "B": "Probing or bypassing third-party protective controls violates scope and OSINT ethical rules (`08-15`).",
+        "C": "Shared CDN IP co-tenancy is high-base-rate noise.",
+        "D": "Removing live production CDN records breaks site availability."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-15-cloud-infrastructure-and-cdn-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q049",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "During an authorized organizational inventory check, an analyst discovers an unclaimed external cloud storage reference (`org-assets.storage-vendor.test`). What is the ONLY authorized handling action?",
+      "choices": {
+        "A": "Record the URL and CNAME pointer read-only and escalate defensively to the owning organization for immediate remediation—never access private files or claim unowned storage namespaces.",
+        "B": "Create the bucket in your personal account to test whether files arrive.",
+        "C": "Download all accessible records onto public GitHub as proof.",
+        "D": "Run automated dictionary brute-force uploads."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Responsible defensive assessment reports exposure metadata cleanly to asset owners without unauthorized data ingestion or resource squatting.",
+      "explanation_incorrect": {
+        "B": "Registering an organization's unclaimed bucket/CNAME hijacks operational traffic outside defensive remediation scope.",
+        "C": "Exfiltrating or publishing discovered data escalates a configuration defect into a data breach.",
+        "D": "Active payload uploads constitute unauthorized modification."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-15-cloud-infrastructure-and-cdn-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q050",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Running `osint-asn inventory-audit` (`LAB-08-08`) highlights four items: (A) a 2022 CT subdomain returning `NXDOMAIN`, (B) `staging-api.org.example` exposing port `5432` with 7 days on TLS cert, (C) `status.org.example` dangling CNAME, and (D) shared CDN `Server: cdn-edge`. Which TWO items warrant highest defensive priority?",
+      "choices": {
+        "A": "Item B (`5432` exposed database port + imminent TLS expiry) and Item C (`status.org.example` dangling external CNAME)",
+        "B": "Item A (`NXDOMAIN` 2022 artifact) and Item D (CDN header)",
+        "C": "Item D only",
+        "D": "All four equally as immediate emergencies"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Active exposed PostgreSQL (`5432`), 7-day certificate expiration risk, and unclaimed dangling CNAMEs pose immediate live organizational risk, unlike resolved CDN headers or dead historical logs.",
+      "explanation_incorrect": {
+        "B": "A dead historical subdomain (`NXDOMAIN`) requires no live patch, and normal CDN headers represent intended architecture.",
+        "C": "CDN edge headers indicate operational proxy usage rather than misconfiguration.",
+        "D": "Effective triage separates urgent live exposure from historical noise."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-16-internet-exposure-and-asset-risk-assessment.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q051",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should technical infrastructure IOCs (IP addresses, short-lived campaign hostnames) always carry explicit observation timestamps (`first_seen`/`last_seen`) and expiration windows?",
+      "choices": {
+        "A": "Elastic cloud IPs reassign across unrelated owners rapidly and compromised sites get remediated, meaning stale undated indicators generate continuous false positives.",
+        "B": "JSON schemas prohibit unquoted integers without dates.",
+        "C": "DNS `SOA` serials reset every midnight UTC.",
+        "D": "Timestamps bypass RPKI ROA enforcement."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Indicator half-life limits how long an IP or endpoint remains reliably attributable to past activity (`08-17`).",
+      "explanation_incorrect": {
+        "B": "Temporal aging is an analytical necessity, not a JSON syntax requirement.",
+        "C": "`SOA` serials increment only upon zone changes.",
+        "D": "RPKI validates active routing declarations continuously regardless of historical IOC logs."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-17-threat-intelligence-enrichment-and-attribution.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q052",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "scenario",
+      "question": "Three commercial threat-intelligence aggregators independently list `198.51.100.77` as malicious, yet inspection shows Feeds B and C mirror Community List A without new primary telemetry, and List A scraped a shared proxy node from a 2024 sandbox trace. What analytical flaw occurred?",
+      "choices": {
+        "A": "Circular threat intelligence reporting—one stale unverified artifact echoed three times creates an illusion of independent multi-source corroboration.",
+        "B": "BGP valley-free routing inversion.",
+        "C": "DNSSEC key rollover mismatch.",
+        "D": "IPv6 compression truncation."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Re-syndicated aggregator feeds frequently amplify single false positives into fake consensus unless traced cleanly to primary evidence (`03-12`, `08-17`).",
+      "explanation_incorrect": {
+        "B": "Circular TI feeds involve publication dependency, not BGP transit policy.",
+        "C": "DNSSEC rollovers govern DNS zone signing.",
+        "D": "IPv4 addresses are 32-bit dotted quads without IPv6 `::` compression."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-17-threat-intelligence-enrichment-and-attribution.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q053",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "scenario",
+      "question": "In `Analysis of Competing Hypotheses` (`ACH`, `08-17`), domains `alpha.test` and `beta.test` both use `Let's Encrypt` DV certificates and rent VMs on the same huge regional cloud ASN (`AS64550`). Why is this evidence **non-diagnostic** between `H1: Common Operator` vs `H2: Unrelated Tenants`?",
+      "choices": {
+        "A": "Both hypotheses are completely consistent with massive-base-rate free ACME certs and popular cloud ASNs; only rare concurrent overlaps distinguish `H1` cleanly from `H2`.",
+        "B": "Only EV certificates work on cloud ASNs.",
+        "C": "Let's Encrypt violates DNS `CAA` rules on ASNs.",
+        "D": "ACH requires deleting all ASN evidence first."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Evidence occurring at high base rates across innocent infrastructure (`Let's Encrypt` + public cloud ASN) has zero diagnostic power to confirm shared control.",
+      "explanation_incorrect": {
+        "B": "DV certificates power millions of unrelated cloud workloads globally.",
+        "C": "Let's Encrypt enforces `CAA` checks rigorously.",
+        "D": "ACH evaluates every datum explicitly across hypotheses—revealing *which* facts discriminate versus which don't."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-17-threat-intelligence-enrichment-and-attribution.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q054",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "When running `osint-infra-graph` (`LAB-08-08`), why does excluding `cert:9988F` and `203.0.113.50` place `cafe-bakery.test` into its own singleton cluster while `org.example` and `staging-api.org.example` stay linked?",
+      "choices": {
+        "A": "`org.example` and `staging-api.org.example` remain connected via private non-supernode invariants (`198.51.100.0/26` `AS64520`, dedicated `cert:1001A`, custom `ns1.org.example`), whereas `cafe-bakery.test` touched only shared CDN supernodes.",
+        "B": "GraphML omits `.test` TLDs automatically.",
+        "C": "`osint-infra-graph` deletes every node matching `ASN` prefixes.",
+        "D": "`staging-api.org.example` shares no records with `org.example`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Filtering high-degree/shared CDN supernodes eliminates false cross-tenant collapses while preserving true dedicated organizational infrastructure links.",
+      "explanation_incorrect": {
+        "B": "TLD names (`*.test`) stay intact as full domain nodes.",
+        "C": "Dedicated organizational ASNs (`AS64520`) remain valid connecting nodes unless marked shared/threshold-exceeded.",
+        "D": "They share custom cert `1001A`, `ns1.org.example`, and `AS64520`."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-17-threat-intelligence-enrichment-and-attribution.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q055",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "What operational clue does an `SOA` record string `ns1.org.example hostmaster.org.example 2026121001 ...` provide during infrastructure reconnaissance?",
+      "choices": {
+        "A": "Primary authoritative master hostname (`mname`), administrative contact email label (`hostmaster@org.example`), and revision serial (`2026-12-10` rev `01`).",
+        "B": "List of all organizational employees and plaintext passwords.",
+        "C": "Exact physical server street latitude and longitude.",
+        "D": "Approved TLS intermediate CA public key."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "SOA exposes administrative zone origin metadata, dot-encoded contact alias (`rname`), change serial cadence, and refresh/minimum negative-cache timers.",
+      "explanation_incorrect": {
+        "B": "SOA contains no user accounts or credentials.",
+        "C": "DNS SOA records hold zero geographic coordinates.",
+        "D": "CA trust belongs to X.509 / DNS `CAA` (`08-05`), not `SOA`."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-05-dns-record-types-and-dnssec.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q056",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "Which DNS record type most reliably discloses external email and SaaS integrations (such as Salesforce, Google Workspace, or domain-ownership verification tokens) without sending a single packet to webservers?",
+      "choices": {
+        "A": "`TXT` records (plus `MX` and `CNAME` targets)",
+        "B": "`PTR` records exclusively",
+        "C": "`SOA` retry timer",
+        "D": "`HINFO` CPU architecture string"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "SaaS onboarding (`TXT ...-verification=...`), `SPF` (`include:third-party.example`), `MX` targets, and third-party `CNAME`s map vendor ecosystems transparently.",
+      "explanation_incorrect": {
+        "B": "`PTR` resolves IP ownership back to hosting ISPs, rarely listing upstream SaaS apps.",
+        "C": "`SOA` retry timers govern zone transfers only.",
+        "D": "`HINFO` is largely obsolete (`RFC 8482` replaces verbose responses)."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-05-dns-record-types-and-dnssec.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q057",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "technical",
+      "question": "In `tcpdump`, why must an OSINT analyst pass `-nn` (especially `-n`) when inspecting a saved offline `.pcap` file containing suspect external IPs?",
+      "choices": {
+        "A": "Without `-n`, `tcpdump` silently issues live reverse-DNS (`PTR`) lookups for every captured IP through your network resolver, leaking targets passively.",
+        "B": "`-nn` enables full HTTPS decryption without keys.",
+        "C": "`-nn` repairs damaged `.pcap` Ethernet checksums.",
+        "D": "`tcpdump` exits with an error unless `-nn` is supplied."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Default host-name lookup behavior during packet parsing causes unmasked live DNS traffic (`02-06`, `tcpdump` guide).",
+      "explanation_incorrect": {
+        "B": "`tcpdump -nn` simply disables IP/port name resolution cleanly.",
+        "C": "Offline read `-r` parses packets verbatim without rewriting checksums.",
+        "D": "`-nn` is optional syntactically, making forgetting it an easy OPSEC leak."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/tools/tcpdump.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q058",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "technical",
+      "question": "During a `Shodan` or `Censys` lookup of an authorized IPv4 prefix (`net:198.51.100.0/24`), why might a `3389/TCP` banner retrieved from Shodan already be closed or belonging to a different VM today?",
+      "choices": {
+        "A": "Exposure search engines cache asynchronous scan snapshots (`timestamp`); subsequent firewall updates or elastic VM recycling invalidate cached states until verified live within authorized scope.",
+        "B": "Shodan invents random port numbers above 1024.",
+        "C": "TCP port 3389 ignores firewalls cleanly.",
+        "D": "RDAP events automatically flush Shodan banners daily."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Always pair passive banner timestamps with authorized live validation before filing emergency tickets on dynamic cloud networks (`08-16`).",
+      "explanation_incorrect": {
+        "B": "Indexed banners come from real past responses observed at crawl time.",
+        "C": "Host firewalls filter 3389 cleanly once rules apply.",
+        "D": "RDAP and Shodan crawl cadences operate completely independently."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-16-internet-exposure-and-asset-risk-assessment.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q059",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "In the 7-stage professional infrastructure investigation workflow (`08-18`), why do analysts execute `RDAP` + `CT logs` + `Passive DNS` + `RouteViews` *before* sending direct `dig` or `curl -I` queries even on authorized domains?",
+      "choices": {
+        "A": "Passive discovery establishes complete historical context, avoids tipping off unnotified third-party lookalikes, and narrows active validation strictly to prioritized live assets.",
+        "B": "RDAP requires an active `curl` scan first to populate JSON.",
+        "C": "CT logs disappear once `dig` queries run.",
+        "D": "Passive tools decode local `.eml` attachments automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Zero-touch passive baseline collection maximizes historical breadth and operational stealth while bounding active queries cleanly (`SOP 08-01`).",
+      "explanation_incorrect": {
+        "B": "RDAP reflects TLD/registrar records independently of target webservers.",
+        "C": "CT Merkle trees are permanent append-only public logs.",
+        "D": "CT/RDAP query external registries rather than local MIME blobs."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-18-professional-infrastructure-investigation-workflow.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M08-Q060",
+      "module": "08",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "scenario",
+      "question": "Combining `osint-infra-time` across `historical_dns.json` and `rdap_records.json` (`LAB-08-03`) shows `portal.org.example` moved from `198.51.100.10` to `203.0.113.50` at `2025-12-01T00:00Z`, followed 15 minutes later by an RDAP `last changed` event (`2025-12-01T00:15Z`), with zero expiration/drop gap. How should the analyst interpret this correlation?",
+      "choices": {
+        "A": "Moderate-to-high confidence of a deliberate planned infrastructure migration (e.g., CDN onboarding / DNS reconfiguration) by the continuing domain holder rather than an ownership takeover.",
+        "B": "Conclusive evidence that a hijack occurred in BGP `AS64599`.",
+        "C": "Proof that `café-bakery.test` owns `org.example`.",
+        "D": "Evidence that DNSSEC failed."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Synchronized DNS transition + registrar metadata update without expiration drop or `serverHold` characterizes continuous authorized operational migration (`08-06`, `08-18`).",
+      "explanation_incorrect": {
+        "B": "CDN IP migrations occur via normal DNS updates without unauthorized BGP origin hijacks.",
+        "C": "Co-hosting behind `203.0.113.50` reflects CDN tenancy only.",
+        "D": "Scheduled migrations preserve DNSSEC signing cleanly."
+      },
+      "lesson_references": ["08-network-and-infrastructure-osint/lessons/08-18-professional-infrastructure-investigation-workflow.md"],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "records": [
+    {
+      "objectClassName": "ip network",
+      "rir": "ARIN",
+      "handle": "NET-198-51-100-0-1",
+      "name": "DOC-ISP-BACKBONE",
+      "startAddress": "198.51.100.0",
+      "endAddress": "198.51.100.255",
+      "type": "DIRECT ALLOCATION",
+      "status": [
+        "active"
+      ],
+      "events": [
+        {
+          "eventAction": "registration",
+          "eventDate": "2020-02-01T00:00:00Z"
+        }
+      ],
+      "entities": [
+        {
+          "roles": [
+            "abuse"
+          ],
+          "vcardArray": [
+            "vcard",
+            [
+              [
+                "fn",
+                {},
+                "text",
+                "abuse@isp.example.net"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "objectClassName": "ip network",
+      "rir": "ARIN",
+      "handle": "NET-198-51-100-0-2",
+      "name": "ORG-EXAMPLE-DMZ",
+      "startAddress": "198.51.100.0",
+      "endAddress": "198.51.100.63",
+      "type": "REASSIGNED",
+      "status": [
+        "active"
+      ],
+      "events": [
+        {
+          "eventAction": "registration",
+          "eventDate": "2023-07-12T00:00:00Z"
+        }
+      ],
+      "entities": [
+        {
+          "roles": [
+            "registrant"
+          ],
+          "vcardArray": [
+            "vcard",
+            [
+              [
+                "fn",
+                {},
+                "text",
+                "Civic Monitoring Org Example"
+              ]
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

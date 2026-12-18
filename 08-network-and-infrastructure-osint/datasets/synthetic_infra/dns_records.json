@@ -1,0 +1,100 @@
+{
+  "metadata": {
+    "license": "CC-BY-SA-4.0",
+    "scope": "synthetic_doc_only"
+  },
+  "records": [
+    {
+      "qname": "org.example",
+      "rrtype": "A",
+      "ttl": 300,
+      "rdata": "198.51.100.10"
+    },
+    {
+      "qname": "org.example",
+      "rrtype": "AAAA",
+      "ttl": 300,
+      "rdata": "2001:db8:10::10"
+    },
+    {
+      "qname": "org.example",
+      "rrtype": "NS",
+      "ttl": 3600,
+      "rdata": "ns1.org.example"
+    },
+    {
+      "qname": "org.example",
+      "rrtype": "NS",
+      "ttl": 3600,
+      "rdata": "ns2.org.example"
+    },
+    {
+      "qname": "org.example",
+      "rrtype": "MX",
+      "ttl": 600,
+      "rdata": "10 mx1.org.example"
+    },
+    {
+      "qname": "org.example",
+      "rrtype": "CAA",
+      "ttl": 3600,
+      "rdata": "0 issue \"ca.example.net\""
+    },
+    {
+      "qname": "org.example",
+      "rrtype": "TXT",
+      "ttl": 300,
+      "rdata": "v=spf1 ip4:198.51.100.0/26 -all"
+    },
+    {
+      "qname": "_dmarc.org.example",
+      "rrtype": "TXT",
+      "ttl": 300,
+      "rdata": "v=DMARC1; p=reject; rua=mailto:dmarc@org.example"
+    },
+    {
+      "qname": "org.example",
+      "rrtype": "SOA",
+      "ttl": 3600,
+      "rdata": "ns1.org.example hostmaster.org.example 2026121001 7200 900 1209600 300"
+    },
+    {
+      "qname": "org.example",
+      "rrtype": "DNSKEY",
+      "ttl": 3600,
+      "rdata": "257 3 13 <ECDSAP256>"
+    },
+    {
+      "qname": "org.example",
+      "rrtype": "RRSIG",
+      "ttl": 300,
+      "rdata": "A 13 2 300 20261224000000 ..."
+    },
+    {
+      "qname": "status.org.example",
+      "rrtype": "CNAME",
+      "ttl": 120,
+      "rdata": "org-status.saas-vendor.test",
+      "target_nxdomain": true
+    },
+    {
+      "qname": "portal.org.example",
+      "rrtype": "CNAME",
+      "ttl": 60,
+      "rdata": "edge-pop.cdn-edge.test",
+      "target_nxdomain": false
+    },
+    {
+      "qname": "10.100.51.198.in-addr.arpa",
+      "rrtype": "PTR",
+      "ttl": 600,
+      "rdata": "portal-origin.org.example"
+    },
+    {
+      "qname": "_sip._tls.org.example",
+      "rrtype": "SRV",
+      "ttl": 600,
+      "rdata": "10 5 5061 sip.org.example"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "url": "https://portal.org.example/",
+  "status_code": 200,
+  "headers": {
+    "Server": "cdn-edge-proxy",
+    "Via": "1.1 cdn-pop-doc01",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+    "Content-Security-Policy": "default-src 'self'; script-src 'self' https://static.org.example",
+    "Set-Cookie": "edge_session=synth123; Secure; HttpOnly; SameSite=Lax"
+  }
+}

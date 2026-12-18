@@ -1,0 +1,1013 @@
+{
+  "module": "10-dark-web-intelligence",
+  "exam_name": "Dark Web Intelligence Specialization Examination (Held-Out Assessment)",
+  "version": "1.0",
+  "passing_score_percent": 75,
+  "questions": [
+    {
+      "id": "DW-SPEC-001",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "An analyst tests `curl --socks5-hostname 127.0.0.1:9050 -I https://example.com` against a properly configured local Tor SOCKS daemon. What does `--socks5-hostname` specifically enforce compared to `--socks5`?",
+      "choices": {
+        "A": "Routes DNS resolution of `example.com` through the Tor exit relay rather than performing clearnet local DNS resolution.",
+        "B": "Disables TLS verification.",
+        "C": "Bypasses Tor circuits over UDP.",
+        "D": "Stores cookies inside `/tmp`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`--socks5-hostname` passes the hostname string over SOCKS5 to the Tor daemon (`MAPADDRESS`/remote resolve), closing local DNS leaks.",
+      "explanation_incorrect": {
+        "B": "HTTPS TLS checks stay intact (`-k` would disable them, which is discouraged).",
+        "C": "SOCKS5 uses TCP through Tor.",
+        "D": "Unrelated to cookie jars."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/commands/dark-web-cli-reference.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-002",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does RFC 7686 mandate that recursive public DNS resolvers return `NXDOMAIN` for queries ending in `.onion`?",
+      "choices": {
+        "A": "Because `.onion` expired as a paid gTLD in 2015.",
+        "B": "To stop Tor `.onion` addresses from leaking onto clearnet DNS root servers when typed into non-Tor applications.",
+        "C": "To route `.onion` sites to Google CDN.",
+        "D": "To force SHA-1 validation."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Special-Use Domain Name RFC 7686 directs clearnet DNS software never to resolve `.onion` publicly, preserving privacy and preventing DNS-hijack interception.",
+      "explanation_incorrect": {
+        "A": "`.onion` was explicitly reserved as special-use rather than sold commercially.",
+        "C": "Prevents resolution onto public IPs.",
+        "D": "Unrelated to SHA-1."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-08-v3-onion-service-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-003",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "In a Tor v3 connection flow, which specific node learns the client's chosen 20-byte cryptographic Rendezvous Cookie first?",
+      "choices": {
+        "A": "All 9 Directory Authorities.",
+        "B": "The Rendezvous Point relay chosen by the client, which later correlates the client's circuit with the onion service's circuit presenting the matching cookie.",
+        "C": "The public Google DNS resolver `8.8.8.8`.",
+        "D": "The client's ISP DHCP server."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "The client establishes `ESTABLISH_RENDEZVOUS` with a random Rendezvous Point relay and sends the encrypted cookie via an Introduction Point to the onion service.",
+      "explanation_incorrect": {
+        "A": "Authorities never join user rendezvous paths.",
+        "C": "Clearnet DNS has no role.",
+        "D": "Local ISP sees only encrypted TLS traffic to the Guard."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/architecture/tor-protocol-and-onion-v3.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-004",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When verifying an onion service's TLS configuration inside an authorized enterprise whistleblowing portal, why do `.onion` sites still gain extra defense from HTTPS even though Tor already encrypts to the onion host?",
+      "choices": {
+        "A": "HTTP disables CSS.",
+        "B": "Only because browser security UI treats clearnet-compromised proxies or locally terminating Tor SOCKS relays cautiously; CA-issued/HARICA `.onion` certs also provide human-readable identity binding against mirror spoofing.",
+        "C": "Tor removes encryption on the last 2 hops of onion circuits.",
+        "D": "Browsers forbid JSON over HTTP."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Although Tor natively provides end-to-end authentication/encryption to the `.onion` public key, `.onion` EV/OV TLS certificates mitigate local proxy termination risks and bind organizational identity visually.",
+      "explanation_incorrect": {
+        "A": "CSS works over both.",
+        "C": "Tor keeps onion-service traffic encrypted end-to-end inside Tor.",
+        "D": "JSON works cleanly over HTTP."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-08-v3-onion-service-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-005",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What does Tor's 'Circuit Padding' / Adaptive Padding framework defend against minimally without breaking interactive browsing?",
+      "choices": {
+        "A": "SQL injection on forum forms.",
+        "B": "Website-fingerprinting timing/direction bursts near the Guard hop during initial v3 onion setup.",
+        "C": "Disk encryption password leaks.",
+        "D": "CoinJoin transaction clustering."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Circuit padding machines inject dummy `DROP` cells during HS handshake phases so an eavesdropping Guard struggles to distinguish HS introduction setups from normal browsing bursts.",
+      "explanation_incorrect": {
+        "A": "Application-layer vulnerability unrelated to circuit padding.",
+        "C": "OS-level storage.",
+        "D": "Blockchain layer."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-06-onion-routing-and-cryptographic-foundations.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-006",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does running two separate browser sessions inside Tor Browser's SAME security level vs using an isolated Docker/VM sandbox differ when a hostile site delivers a zero-day browser exploit?",
+      "choices": {
+        "A": "Two tabs defeat Linux kernel namespaces automatically.",
+        "B": "A browser-renderer or OS-sandbox escape within one workstation still reaches host files/VPN if not wrapped inside a strict disposable VM boundary.",
+        "C": "Docker strips every JavaScript engine.",
+        "D": "Tor Browser patches unpatched host drivers."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Defense-in-depth pairs strict Tor Browser settings (`Safest`) inside a compartmentalized disposable VM so even a hypothetical browser escape stays trapped away from primary credentials.",
+      "explanation_incorrect": {
+        "A": "Tabs share the same underlying OS host unless sandboxed/isolated.",
+        "C": "Containers isolate processes, not browser JS parsers.",
+        "D": "Tor Browser cannot patch kernel/host vulnerabilities."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-04-investigator-threat-modeling-and-research-safety.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-007",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What color-coded security level in Tor Browser completely disables JavaScript across all clearnet and `.onion` sites and turns off certain complex font/SVG/math rendering features?",
+      "choices": {
+        "A": "Standard.",
+        "B": "Safer.",
+        "C": "Safest.",
+        "D": "Developer Preview."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Tor Browser defines `Standard`, `Safer` (disables JS on non-HTTPS), and `Safest` (disables JS everywhere plus WebGL, remote fonts, and dangerous media parsers).",
+      "explanation_incorrect": {
+        "A": "Enables JavaScript everywhere.",
+        "B": "Still leaves JavaScript enabled on HTTPS and `.onion` sites.",
+        "D": "Not a Tor Browser Security Level."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/tools/tor-browser.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-008",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "During an audit of historical leaked-claim evidence, you discover an `.onion` paste archive claiming a June 2026 breach whose timestamps and PGP key creation date say August 2026. Wait\u2014if the claimed *breach post* carries a signed timestamp created in 2021 while claiming a 2026 event, or a file inside has 2021 provenance, what analytical check applies?",
+      "choices": {
+        "A": "Internal chronological consistency auditing.",
+        "B": "BGP AS-path poisoning.",
+        "C": "Spectrum waterfall inversion.",
+        "D": "CSS flexbox validation."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Cross-checking claimed incident dates against PGP key creation, signature dates, internal artifact metadata, and legacy hashes catches backdated or recycled fabrication.",
+      "explanation_incorrect": {
+        "B": "Routing concept.",
+        "C": "RF wireless concept.",
+        "D": "Layout styling."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-16-pgp-digital-signatures-and-source-verification.md",
+        "10-dark-web-intelligence/lessons/10-18-ransomware-intelligence-and-extortion-ecosystems.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-009",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In GnuPG clearsigned text (`-----BEGIN PGP SIGNED MESSAGE-----`), why do security analysts prefer detached signatures (`.asc`/`.sig` accompanying immutable raw bytes) for forensic archives?",
+      "choices": {
+        "A": "Clearsigning deletes newline whitespace.",
+        "B": "Clearsigning modifies line endings and dash-escapes content (`- `), altering the SHA-256 hash of the original file, whereas detached signatures sign exact unmodified raw file bytes.",
+        "C": "Detached signatures skip public keys.",
+        "D": "Clearsigning works only on PDFs."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Detached signatures preserve exact binary/byte identity of evidence containers so file SHA-256 manifests verify cleanly without canonicalization drift.",
+      "explanation_incorrect": {
+        "A": "Line-ending normalization changes byte hashes.",
+        "C": "Detached signatures still verify against full OpenPGP public keys.",
+        "D": "Clearsigning targets ASCII text."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/tools/gnupg.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-010",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-04",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why do mature cybercrime markets rely heavily on multi-signature cryptocurrency escrow or centralized forum escrow plus OpenPGP dispute logs?",
+      "choices": {
+        "A": "Because zero-trust anonymous counterparties face extreme fraud/exit-scam risk without neutral settlement mechanisms.",
+        "B": "To comply with ISO-27001 audits.",
+        "C": "Because OpenPGP mines Monero blocks.",
+        "D": "To boost Google PageRank."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Marketplaces mimic institutional trust using escrow, vendor bonds, and PGP-signed dispute contracts\u2014and intelligence analysts study those governance failures (exit scams) to understand market disruptions.",
+      "explanation_incorrect": {
+        "B": "Criminal infrastructure operates outside legitimate audits.",
+        "C": "OpenPGP signs/encrypts messages; it performs no cryptocurrency PoW.",
+        "D": "Unrelated to web search ranking."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-17-cybercrime-ecosystem-and-economic-models.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-011",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-04",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Which factor primarily drives ransom negotiation dynamics studied in ENISA/FBI threat intelligence rather than technical cipher strength alone?",
+      "choices": {
+        "A": "Whether the victim has tested offline immutable backups, operational downtime tolerance, regulatory notification timelines, and public extortion sensitivity.",
+        "B": "Monitor refresh rate in Hz.",
+        "C": "Use of SVG charts in marketing brochures.",
+        "D": "Number of DNS MX records."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Operational resilience (immutable backups + fast restoration + incident preparedness) sharply reduces ransom leverage.",
+      "explanation_incorrect": {
+        "B": "Hardware metric.",
+        "C": "Irrelevant.",
+        "D": "Unrelated to extortion leverage."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-18-ransomware-intelligence-and-extortion-ecosystems.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-012",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Which STIX 2.1 Cyber Observable Object (SCO) accurately represents an observed Bitcoin wallet address (e.g., inside an intelligence incident bundle)?",
+      "choices": {
+        "A": "`ipv4-addr`.",
+        "B": "A custom extension or `x-crypto-wallet` / `artifact` / `indicator` pattern when using custom objects, or `directory`? Actually STIX 2.1 SCOs define `cryptocurrency-wallet` ONLY via custom extension while core 2.1 SCOs cover `ipv4-addr`, `domain-name`, `file`, `url`, `email-addr`.",
+        "C": "`autonomous-system`.",
+        "D": "`process`."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Standard STIX 2.1 core SCOs include `ipv4-addr`, `domain-name`, `url`, `file`, `email-addr`, `autonomous-system`, and `user-account`; cryptocurrency wallets require STIX 2.1 Custom Object / Extension schemas (`x-*` or OpenCTI `Cryptocurrency-Wallet`)!",
+      "explanation_incorrect": {
+        "A": "Represents IPv4 addresses.",
+        "C": "Represents BGP ASNs.",
+        "D": "Represents OS running processes."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/tools/stix2-taxii2.md",
+        "10-dark-web-intelligence/threat-intelligence/stix-misp-opencti-guide.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-013",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What operational problem can result if an OpenCTI analyst enables auto-enrichment connectors that query external commercial APIs using un-scoped internal IOC artifacts?",
+      "choices": {
+        "A": "External API providers log what victim domains, internal file hashes, or secret incident filenames the analyst is investigating (operational OPSEC leak).",
+        "B": "Connectors automatically reformat STIX into Excel.",
+        "C": "Tor stops syncing consensus.",
+        "D": "YARA rules corrupt Linux filesystems."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Uploading internal unreleased incident hashes/domains blindly to public third-party APIs leaks investigation awareness to passive threat watchers; enforce privacy/scope filters on enrichers.",
+      "explanation_incorrect": {
+        "B": "Not an output formatting issue.",
+        "C": "Enrichment runs outside Tor internals.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-23-stix-taxii-misp-and-opencti-integration.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-014",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In a dark web Cyber Range exercise (`osint-dw-ioc`), running `extract_indicators('198.51.100.44 8.8.8.8')` suppresses `8.8.8.8`. Why must an analyst STILL log what was suppressed in `warninglist_suppressed`?",
+      "choices": {
+        "A": "To keep an audit trail proving benign resolvers were intentionally filtered rather than silently dropped without trace.",
+        "B": "To attack 8.8.8.8 later.",
+        "C": "Because STIX requires `8.8.8.8` in every bundle.",
+        "D": "To disable SQLite journaling."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Auditable suppression lets peer reviewers confirm why an extracted string was excluded from active firewall blocks.",
+      "explanation_incorrect": {
+        "B": "Suppression protects legitimate resolvers.",
+        "C": "No such STIX mandate exists.",
+        "D": "Unrelated to SQLite internals."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-22-threat-intelligence-indicators-and-mitre-attack.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-015",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Which feature differentiates a MISP `Galaxy` cluster from a flat free-text `Tag`?",
+      "choices": {
+        "A": "Galaxies map standardized, machine-linked knowledge dictionaries (MITRE ATT&CK techniques, Threat Actors, Ransomware families) with descriptions, synonyms, and UUIDs rather than arbitrary ad-hoc text tags.",
+        "B": "Galaxies rotate Tor Exit nodes.",
+        "C": "Tags store PNG screenshots inside DNS records.",
+        "D": "Galaxies delete overlapping IOCs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "MISP Galaxies prevent synonym drift (`APT28` vs `Fancy Bear` vs `STRONTIUM`) by grounding terminology in shared UUID-referenced dictionaries.",
+      "explanation_incorrect": {
+        "B": "MISP uses zero Tor circuit control.",
+        "C": "Tags are short label metadata.",
+        "D": "Deduplication works by attribute matching, not deleting cluster definitions."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/tools/misp.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-016",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "If two ransomware incidents share an identical proprietary custom packer stub hash AND identical non-public custom C2 URI path, what attribution weight does that carry vs sharing `T1059.001` PowerShell?",
+      "choices": {
+        "A": "Identical weight \u2014 both are generic.",
+        "B": "Exclusive overlapping binary/C2 infrastructure artifacts carry dramatically stronger diagnostic attribution value than ubiquitous `T1059.001` commodity execution.",
+        "C": "PowerShell usage alone proves nation-state sponsorship.",
+        "D": "Shared custom C2 URIs prove innocent coincidence 100% of the time."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Rarity and exclusivity drive diagnostic weight in ACH: uncommon custom builders/C2 patterns discriminate between clusters far more sharply than commoditized execution behaviors.",
+      "explanation_incorrect": {
+        "A": "Rarity creates enormous diagnostic divergence.",
+        "C": "`T1059.001` is pervasive across admins, red teams, commodity crimeware, and state groups alike.",
+        "D": "Exclusive C2 URIs warrant cluster linkage investigation while considering shared-vendor builder possibilities."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-21-threat-actor-profiling-and-attribution-limitations.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-017",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In UTXO blockchain forensics, what happens to leftover coins if a sender spends a `2.0 BTC` UTXO to pay `0.4 BTC` (`Output 0`) and explicitly creates NO change output (`Output 1`)?",
+      "choices": {
+        "A": "The network refunds `1.6 BTC` automatically via email.",
+        "B": "The entire unallocated `1.6 BTC` difference is claimed as the miner transaction fee!",
+        "C": "The transaction runs as Ethereum gas.",
+        "D": "CoinJoin splits the `1.6 BTC` back."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "In Bitcoin's UTXO model, `miner_fee = sum(inputs) - sum(outputs)`. This invariant also provides forensic sanity verification in ledger parsers like `osint-dw-chain`.",
+      "explanation_incorrect": {
+        "A": "Bitcoin has no automated fee refund mechanism.",
+        "C": "Wrong chain model.",
+        "D": "CoinJoin requires coordinated multi-party inputs/outputs."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-24-cryptocurrency-and-blockchain-fundamentals.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-018",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does `osint-dw-chain` compute net inflow/outflow balances and implied transaction fees per transaction when loading JSON blockchain fixtures?",
+      "choices": {
+        "A": "To mine blocks inside Python.",
+        "B": "To enforce conservation-of-value sanity invariants (`total_in >= total_out`) and catch fabricated or corrupted transaction records.",
+        "C": "To brute-force ECDSA private keys.",
+        "D": "To convert BTC directly into USD."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "In any valid non-coinbase UTXO transaction, output sum cannot exceed input sum; violating conservation immediately signals invalid data.",
+      "explanation_incorrect": {
+        "A": "Analytical verifier, not a PoW miner.",
+        "C": "ECDSA keys cannot be brute-forced from transaction values.",
+        "D": "Historical fiat conversion requires time-indexed price feeds."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/cryptocurrency-intelligence/blockchain-analytics-guide.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-019",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When tracing suspicious transactions onto a decentralized mixer or privacy swap contract, which honest investigative phrasing matches analytical best practice?",
+      "choices": {
+        "A": "'Definitive proof of exact end-wallet destination inside Tornado-style pool.'",
+        "B": "'Trace terminated at mixing/anonymity pool contract; direct deterministic on-chain linkage beyond this point cannot be established solely from public ledger state.'",
+        "C": "'Blockchain proved completely unusable for all crime investigations.'",
+        "D": "'VASP KYC subpoena decrypted the pool zero-knowledge proof.'"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Marking exact termination boundaries preserves court credibility and avoids speculative correlation claims.",
+      "explanation_incorrect": {
+        "A": "Zero-knowledge pools sever deterministic input-output tracing unless users commit severe timing/deposit-size OPSEC blunders.",
+        "C": "Transparent hops prior to the pool remain valuable forensic evidence.",
+        "D": "VASPs cannot decrypt external decentralized ZK contracts."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-26-financial-intelligence-and-attribution-limitations.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-020",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In a dark web Cyber Range simulation (`range_server.py`), why should analysts verify both `/advisory` (defensive feed) AND `/archive` (historical repository) before issuing an alert from `/forum`?",
+      "choices": {
+        "A": "To check whether `/forum` merely recycles historical 2021 breaches documented in `/archive` and align CVEs against real KEV defense priorities in `/advisory`.",
+        "B": "Because `/archive` clears all Tor relays.",
+        "C": "Because `/advisory` contains forum passwords.",
+        "D": "To force an HTTP 500 error."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Triangulating criminal forum claims against historical baselines and authoritative defensive advisories prevents over-escalation of recycled claims.",
+      "explanation_incorrect": {
+        "B": "Local Cyber Range mirrors isolated training endpoints.",
+        "C": "Advisories track vulnerabilities/TTPs, never passwords.",
+        "D": "Verification checks valid data rather than causing server faults."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/cyber-range/scenarios/scenario_01_riverwatch_leak.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-021",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "How does organizing Case Studies across 8 distinct failure modes (sockpuppet padding, recycled extortion, missing PGP continuity, shared CDN collision, CoinJoin break, KEV triage) train better OSINT analysts than reading syntax manuals alone?",
+      "choices": {
+        "A": "It teaches skeptical falsification habits\u2014testing alternative explanations and disconfirming signals before trusting automated similarity or surface claims.",
+        "B": "It guarantees automated 100% score on every exam without practice.",
+        "C": "It replaces Linux commands completely.",
+        "D": "It installs commercial threat feeds automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Real intelligence failures almost always stem from analytical errors (confirmation bias, circular reporting, base-rate merges, blind automation) rather than forgetting CLI flags.",
+      "explanation_incorrect": {
+        "B": "No course guarantees certification scores.",
+        "C": "Hands-on CLI execution remains mandatory in labs.",
+        "D": "OSINT-ATLAS uses open/free reproducible tooling."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/case-studies/README.md",
+        "10-dark-web-intelligence/lessons/10-28-professional-dark-web-investigation-and-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-022",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What distinguishes `OSINT-ATLAS` SOP-DW-08 (`Ransomware Extortion Validation`) from simple leak-site screenshot scraping?",
+      "choices": {
+        "A": "SOP-DW-08 requires checking claimed victim sample schemas against historical breach baselines, verifying PGP continuity, logging collection hashes, and escalating SOC checks before assuming a novel intrusion.",
+        "B": "SOP-DW-08 submits ransom payments via Tor.",
+        "C": "SOP-DW-08 bypasses site CAPTCHAs automatically.",
+        "D": "SOP-DW-08 deletes internal SIEM rules."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Methodical validation separates genuine active compromises from hoaxes/recycled claims while triggering rapid containment when warranted.",
+      "explanation_incorrect": {
+        "B": "Paying extortion violates ethical/analytical rules.",
+        "C": "CAPTCHA bypassing is prohibited.",
+        "D": "CTI strengthens rather than deletes SIEM coverage."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/methodologies/sop-dw-08-ransomware-extortion-validation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-023",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-04",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does `v3` onion address discovery typically rely on either publicized cross-links, clearnet mirrors, PGP-signed directories, or consented threat feeds rather than naive IPv4 port scanning (`nmap 192.0.2.0/24`)?",
+      "choices": {
+        "A": "Tor v3 onion space spans 2^256 Ed25519 keys; brute-force address enumeration is computationally impossible without knowing the blinded public key.",
+        "B": "Nmap blocks port 80.",
+        "C": "IPv4 addresses cannot host TCP.",
+        "D": "Onion hosts disable HTTP GET."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Unlike IPv4's 32-bit address space (`~4.3B` addresses), 256-bit blinded Ed25519 onion identities are un-scannable by brute force.",
+      "explanation_incorrect": {
+        "B": "Nmap scans arbitrary TCP ports on IP hosts.",
+        "C": "TCP runs natively over IPv4.",
+        "D": "HTTP GET works normally over established onion streams."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-08-v3-onion-service-architecture.md",
+        "10-dark-web-intelligence/lessons/10-13-dark-web-search-and-source-discovery-methodology.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-024",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What privacy leak happens if a compromised Windows VM still accesses corporate Active Directory shares (`SMB port 445`) via a secondary bridge network card while the primary adapter uses Tor?",
+      "choices": {
+        "A": "Dual-homed interfaces or host-shared folders allow malware/links (`file://` or UNC `\\\\server\\share` NTLM requests) to leak host credentials and identity directly off the Tor boundary.",
+        "B": "SMB automatically forces Tor circuits through 6 hops.",
+        "C": "Tor converts SMB traffic to STIX.",
+        "D": "Secondary NICs double Tor upload speeds safely."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Never mount personal/corporate host shares or configure split dual-homed access inside an adversarial research VM; SMB/UNC requests trigger NTLMv2 leaks immediately.",
+      "explanation_incorrect": {
+        "B": "SMB bypasses Tor completely across local adapters.",
+        "C": "No protocol conversion.",
+        "D": "Compromises compartmentalization catastrophically."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-04-investigator-threat-modeling-and-research-safety.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-025",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What specific flaw occurs when an analyst stores KeePassXC research account databases on the same unencrypted cloud-synced laptop folder as personal passwords?",
+      "choices": {
+        "A": "Cloud sync corrupts AES keys.",
+        "B": "Lack of workspace separation allows accidental cross-account credential pasting or compromise of both identities simultaneously.",
+        "C": "KeePassXC cannot run inside Linux.",
+        "D": "Tor Browser reads KeePassXC automatically."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Dedicated `.kdbx` vaults scoped strictly per compartmentalized VM prevent cross-contamination.",
+      "explanation_incorrect": {
+        "A": "Sync replicates files.",
+        "C": "KeePassXC runs natively on Linux.",
+        "D": "Tor Browser has no access unless pasted."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-04-investigator-threat-modeling-and-research-safety.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-026",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should analysts inspect custom HTTP `User-Agent` strings when writing Python `requests` or `urllib` scripts for authorized Tor/Cyber-Range endpoints?",
+      "choices": {
+        "A": "Unique custom scripts emitting `python-urllib/3.13` distinguish automated clients immediately from normal Tor Browser traffic patterns.",
+        "B": "Python cannot talk HTTP without Edge headers.",
+        "C": "`.onion` servers drop requests containing letters.",
+        "D": "User-Agent hides Tor relay selection."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Non-standard headers stand out trivially in server logs; in lab environments use explicit documented collection agents, while recognizing uniform browser behavior principles.",
+      "explanation_incorrect": {
+        "B": "HTTP works with standard strings.",
+        "C": "Standard ASCII headers work cleanly.",
+        "D": "Circuits are already constructed before HTTP headers travel."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-09-tor-browser-security-and-isolation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-027",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "How does Tor Browser's `New Circuit` panel display current 3-hop path telemetry without revealing the user's real residential IP inside screenshots?",
+      "choices": {
+        "A": "It prints only the 3 relay countries/IPs in the circuit diagram (`This browser -> Guard -> Middle -> Exit`) without exposing private client identifiers.",
+        "B": "It embeds passport photos inside the diagram.",
+        "C": "It hides all relay countries permanently.",
+        "D": "It streams circuit keys to clearnet."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Even so, analysts must blur or avoid publishing active Guard IPs on public screenshots because persistent Guards correlate long-lived session profiles.",
+      "explanation_incorrect": {
+        "B": "No personal data.",
+        "C": "Relay countries/IPs display cleanly for debugging.",
+        "D": "Local browser UI only."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/tools/tor-browser.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-028",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Which Tor pluggable transport helps human-rights researchers and authorized analysts bypass basic ISP Deep Packet Inspection (DPI) blocking standard Tor TLS handshakes?",
+      "choices": {
+        "A": "obfs4 or Snowflake (via ephemeral WebRTC volunteer proxies).",
+        "B": "Telnet port 23.",
+        "C": "Plaintext FTP.",
+        "D": "SNMPv1 community strings."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Pluggable transports like `obfs4` randomize byte streams and `Snowflake` proxies traffic over browser WebRTC peers to resist simple Tor DPI fingerprinting.",
+      "explanation_incorrect": {
+        "B": "Cleartext terminal protocol.",
+        "C": "Unencrypted file transfer.",
+        "D": "Legacy monitoring protocol."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-07-tor-circuits-relays-and-directory-authorities.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-029",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "Within Hyphanet (formerly Freenet), what differentiates an immutable `CHK@` reference from a mutable `USK@` (Updateable Subspace Key) edition?",
+      "choices": {
+        "A": "CHK@ is permanent content-addressed hashes, whereas USK@ tracks signed versioned editions (`.../site/1/`, `/2/`) allowing publishers to issue updated pages without changing the root key.",
+        "B": "USK@ is strictly unencrypted HTTP.",
+        "C": "CHK@ routes over ICANN DNS.",
+        "D": "USK@ expires after 5 seconds globally."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "USK keys give publishers a signed monotonically advancing edition mechanism on top of content-addressed blocks.",
+      "explanation_incorrect": {
+        "B": "All Hyphanet datastores encrypt stored chunks.",
+        "C": "Overlay datastore independent of ICANN DNS.",
+        "D": "Editions persist while blocks stay cached on peers."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-10-i2p-freenet-and-alternative-network-concepts.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-030",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-04",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "In OpenPGP operational key hygiene, what advantage does separating an offline primary Certify (`C`) master key from a day-to-day Signing (`S`) subkey give a researcher or publication?",
+      "choices": {
+        "A": "Allows revoking and rotating a compromised daily signing subkey while keeping the trusted master fingerprint continuity intact.",
+        "B": "Removes need for passphrases.",
+        "C": "Converts RSA keys into Base32 `.onion` addresses automatically.",
+        "D": "Bypasses SHA-256 verification."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Master Certify key offline protection prevents full identity loss if an operational workstation key is rotated or retired.",
+      "explanation_incorrect": {
+        "B": "Strong passphrases remain vital.",
+        "C": "Separate cryptographic layers.",
+        "D": "Verification checks SHA-256/SHA-512 signatures normally."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/tools/gnupg.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-031",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In OASIS TAXII 2.1 polling, how do CTI clients retrieve incremental new threat intelligence since yesterday without re-downloading an entire multi-gigabyte collection?",
+      "choices": {
+        "A": "Using the `added_after` query timestamp parameter and pagination `next` headers on collection object endpoints.",
+        "B": "Reinstalling the operating system daily.",
+        "C": "Querying WHOIS port 43.",
+        "D": "Splitting bundles into GIF images."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "TAXII 2.1 standardizes `added_after` and cursor `next` parameters for efficient, idempotent synchronization.",
+      "explanation_incorrect": {
+        "B": "Unrelated.",
+        "C": "WHOIS holds no STIX streams.",
+        "D": "TAXII uses JSON REST endpoints."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/tools/stix2-taxii2.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-032",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In ATT&CK-mapped threat reporting, pairing technique `T1486` (Data Encrypted for Impact) with mitigation `M1053` (Data Backup) translates intelligence into what defensive output?",
+      "choices": {
+        "A": "Concrete architectural remediation guidance (immutable offline tested backups) prioritized directly from observed adversary behaviors.",
+        "B": "Offensive exploit delivery.",
+        "C": "Cryptocurrency mining configuration.",
+        "D": "Social media username enumeration."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Linking adversary techniques to official ATT&CK Mitigations (`M10xx`) grounds dark web CTI in measurable security engineering improvements.",
+      "explanation_incorrect": {
+        "B": "Defensive remediation, not offensive exploitation.",
+        "C": "Unrelated.",
+        "D": "Unrelated to ATT&CK mitigations."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/tools/mitre-attack-navigator.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-033",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "On Ethereum / EVM account-model blockchains, what analytical complication arises from Smart Contract 'internal transactions' (message calls triggered by contract execution) compared to top-level EOA transfers?",
+      "choices": {
+        "A": "Standard block transaction fields show only the outer call to the contract address; analysts must trace EVM execution traces (`internal txs` / ERC-20 `Transfer` logs) to follow downstream token and ETH splits.",
+        "B": "Ethereum forbids smart contracts from forwarding ETH.",
+        "C": "Internal calls run through Tor Onion relays.",
+        "D": "ERC-20 tokens exist outside Ethereum blocks."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Ignoring contract event logs (`Logs` / execution traces) hides bridged, swapped, or routed token destinations inside EVM forensics.",
+      "explanation_incorrect": {
+        "B": "Smart contracts routinely redistribute ETH and tokens.",
+        "C": "EVM execution runs deterministically inside Ethereum validators.",
+        "D": "ERC-20 state transitions emit logs inside Ethereum blocks."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-24-cryptocurrency-and-blockchain-fundamentals.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-034",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "Why can `ZeroLink` / `WabiSabi` / `Whirlpool` CoinJoin coordinators fail to conceal a user's post-mix identity if the user later **consolidates** multiple post-mix change outputs (`remixes`/`doxxic change`) with KYC funds in one transaction?",
+      "choices": {
+        "A": "Coordinator servers keep plaintext passports forever.",
+        "B": "Spending mixed outputs alongside unmixed/change UTXOs in a single future transaction re-establishes Common-Input-Ownership linkage across the user's pre-mix and post-mix activity!",
+        "C": "Bitcoin blocks reverse prior transactions automatically.",
+        "D": "Wallets embed Tor IP addresses into UTXO scripts."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Post-mix spend hygiene errors ('UTXO toxic change consolidation') remain one of the primary ways on-chain analysts legitimately re-link clusters after mixing.",
+      "explanation_incorrect": {
+        "A": "Chaumian blind signatures prevent coordinators from trivially pairing inputs/outputs during a round.",
+        "C": "Bitcoin blocks are append-only.",
+        "D": "No IP metadata sits inside Bitcoin scripts."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-25-blockchain-transaction-and-graph-analysis.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-035",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "Running `.venv/bin/osint-dw-stix bundle.json --db out.sqlite --domain-ioc c2-mirror.test` in Module 10 validates the bundle and creates what persistent local artifact?",
+      "choices": {
+        "A": "A SQLite database (`out.sqlite`) storing validated STIX 2.1 objects indexed by ID, type, and serialized JSON payload for offline analyst querying.",
+        "B": "A live dark web onion mirror.",
+        "C": "An unencrypted email blast.",
+        "D": "A Windows registry backup."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`osint-dw-stix` provides local schema validation plus reproducible SQLite persistence without heavy cloud database infrastructure.",
+      "explanation_incorrect": {
+        "B": "Never launches public onion nodes.",
+        "C": "No network transmissions occur.",
+        "D": "Platform-independent SQLite storage."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/commands/dark-web-cli-reference.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-036",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "When reviewing an automated `osint-dw-monitor` digest before forwarding to a CISO, why should analysts verify both `duplicates_suppressed` count AND original source Admiralty ratings?",
+      "choices": {
+        "A": "To confirm that ten viral reposts represent a single primary claim (`Admiralty weight = 1 independent source`), preventing inflated perceived urgency.",
+        "B": "To verify Python indentation.",
+        "C": "To bypass TLP distribution agreements.",
+        "D": "To erase historical incident logs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Separating repetition frequency from independent corroboration keeps executive risk assessments calibrated.",
+      "explanation_incorrect": {
+        "B": "Code formatting occurs at build time.",
+        "C": "TLP compliance remains mandatory.",
+        "D": "Retaining manifests preserves history."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-27-dark-web-monitoring-and-intelligence-pipelines.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-037",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What distinguishes 'passive collection of a cybercrime forum archive already preserved offline by a consortium' from 'active infiltration inside an invitation-only closed marketplace'?",
+      "choices": {
+        "A": "Offline archive analysis avoids interacting with live illicit hosts, requires zero impersonation/social-engineering contact, and poses zero active operational tipping risk.",
+        "B": "Active infiltration requires no legal authorization.",
+        "C": "Offline archives automatically violate Tor DNS rules.",
+        "D": "Both carry identical malware and legal liabilities."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Preferring vetted offline/consortium research fixtures and defender advisories fulfills analytical objectives cleanly with zero active infiltration hazards.",
+      "explanation_incorrect": {
+        "B": "Active infiltration carries acute legal, policy, and safety constraints.",
+        "C": "Offline files perform zero DNS lookups.",
+        "D": "Risk profiles differ enormously."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-04-investigator-threat-modeling-and-research-safety.md",
+        "10-dark-web-intelligence/lessons/10-12-intelligence-requirements-and-collection-planning.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-038",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-04",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why can darknet actor linguistic analysis ('stylometry') yield misleading national origin conclusions if treated as standalone proof?",
+      "choices": {
+        "A": "Because machine translation, deliberate slang imitation, multi-operator teams, and shared idiomatic templates blur authorship signals.",
+        "B": "Because Tor corrupts Unicode UTF-8 characters.",
+        "C": "Because English cannot be typed inside Tor Browser.",
+        "D": "Because OpenPGP rewrites prose."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Stylometry acts at most as weak supporting context alongside stronger cryptographic, infrastructure, or behavioral evidence.",
+      "explanation_incorrect": {
+        "B": "Tor transports UTF-8 losslessly.",
+        "C": "Tor Browser supports all scripts and languages.",
+        "D": "OpenPGP signs/encrypts exact bytes."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-21-threat-actor-profiling-and-attribution-limitations.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-039",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Which MITRE ATT&CK matrix covers behaviors specific to cloud infrastructure API abuse and IAM token theft frequently traded via initial access logs?",
+      "choices": {
+        "A": "ATT&CK Enterprise (including Cloud IaaS / SaaS / Identity techniques).",
+        "B": "TCP/UDP Well-Known Ports Table.",
+        "C": "POSIX Exit Codes.",
+        "D": "EXIF Orientation Tags."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "MITRE ATT&CK Enterprise explicitly integrates Cloud (Azure AD/Entra, AWS, GCP, M365, SaaS) tactics and techniques for unified identity defense.",
+      "explanation_incorrect": {
+        "B": "IANA service assignments.",
+        "C": "Operating system conventions.",
+        "D": "Image metadata specification."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/tools/mitre-attack-navigator.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "DW-SPEC-040",
+      "module": "10-dark-web-intelligence",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "In Capstone P5-02 (`CAP-P5-02`), an extortion blog claims a fresh December 2026 compromise of `riverwatch.example`, yet `/archive` reveals identical field schemas from 2021 and `osint-dw-chain` flags a CoinJoin breakpoint. What integrated judgment satisfies every rubric requirement?",
+      "choices": {
+        "A": "Conclude the breach claim is partially/likely recycled (low claim credibility, pending internal SOC log verification), suppress T1059/CDN merges, document valid vs forged PGP keys, halt UTXO attribution at CoinJoin/VASP custody boundaries, and export an Admiralty-graded brief + STIX 2.1 bundle.",
+        "B": "Assert 100% attribution to a named individual based on Coinbase withdrawal guesses.",
+        "C": "Recommend paying the extortion immediately.",
+        "D": "Ignore TTP mitigations cleanly."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Integrating technical verification (PGP, hashes, STIX), ACH skepticism (recycled leak), graph hygiene (suppress T1059/CDN), and blockchain limits (CoinJoin + VASP breaks) exemplifies elite CTI practice.",
+      "explanation_incorrect": {
+        "B": "Violates attribution limits and privacy ethics.",
+        "C": "Unsafe and unjustified.",
+        "D": "Defender value depends on ATT&CK mitigations and KEV triage."
+      },
+      "lesson_references": [
+        "10-dark-web-intelligence/lessons/10-28-professional-dark-web-investigation-and-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

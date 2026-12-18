@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSINT-ATLAS Module 09 Corporate Entity Schema",
+  "type": "object",
+  "properties": {
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["legal_name", "jurisdiction", "company_number"],
+        "properties": {
+          "legal_name": {"type": "string"},
+          "jurisdiction": {"type": "string"},
+          "company_number": {"type": "string"},
+          "status": {"type": "string"},
+          "lei": {"type": "string"}
+        }
+      }
+    }
+  },
+  "required": ["entities"]
+}

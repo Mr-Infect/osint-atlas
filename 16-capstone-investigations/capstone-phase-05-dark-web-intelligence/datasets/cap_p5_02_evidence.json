@@ -1,0 +1,117 @@
+{
+  "scenario": "Riverwatch Municipal Water Authority Dark Web Extortion & Threat Exposure Case",
+  "signed_canary": "Riverwatch Official Threat Verification Token: 2026-Q4-CLEAN",
+  "forged_claim": "Riverwatch Unverified Extortion Note: Dec-2026 Pay 4.5 BTC Now",
+  "extortion_post": {
+    "claimed_victim": "riverwatch.example",
+    "claimed_date_utc": "2026-12-01T12:00:00Z",
+    "sample_file_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sample_schema_fields": [
+      "legacy_fax_pager",
+      "old_contractor_2020"
+    ],
+    "archive_baseline_match_id": "DOC-2021-04"
+  },
+  "raw_intel_notes": "Extortion mirror references c2-mirror.test and 198.51.100.44 alongside 8.8.8.8 resolver, T1486, CVE-2024-99999, plus cdn-edge.test edge proxy.",
+  "actor_profiles": [
+    {
+      "name": "VortexVault-Affiliate",
+      "ttps": [
+        "T1059",
+        "T1486"
+      ],
+      "indicators": [
+        "c2-mirror.test",
+        "cdn-edge.test"
+      ]
+    },
+    {
+      "name": "Unrelated-Commodity-Spammer",
+      "ttps": [
+        "T1059",
+        "T1566"
+      ],
+      "indicators": [
+        "spam-box.test",
+        "cdn-edge.test"
+      ]
+    }
+  ],
+  "blockchain_ledger": {
+    "chain": "BTC-TEST-SIM",
+    "labels": {
+      "bc1q_extort": "Extortion Note Addr",
+      "VASP_Exch_1": "Regulated VASP Offramp"
+    },
+    "transactions": [
+      {
+        "txid": "tx_hop_1",
+        "tx_type": "standard",
+        "inputs": [
+          {
+            "address": "bc1q_extort",
+            "amount": 2.0
+          },
+          {
+            "address": "bc1q_extort_change",
+            "amount": 1.0
+          }
+        ],
+        "outputs": [
+          {
+            "address": "bc1q_cj_in",
+            "amount": 2.999
+          }
+        ]
+      },
+      {
+        "txid": "tx_coinjoin_round",
+        "tx_type": "coinjoin",
+        "inputs": [
+          {
+            "address": "bc1q_cj_in",
+            "amount": 1.0
+          },
+          {
+            "address": "bc1q_peer_b",
+            "amount": 1.0
+          },
+          {
+            "address": "bc1q_peer_c",
+            "amount": 1.0
+          }
+        ],
+        "outputs": [
+          {
+            "address": "bc1q_out_a",
+            "amount": 0.99
+          },
+          {
+            "address": "bc1q_out_b",
+            "amount": 0.99
+          },
+          {
+            "address": "bc1q_out_c",
+            "amount": 0.99
+          }
+        ]
+      },
+      {
+        "txid": "tx_vasp_sweep",
+        "tx_type": "standard",
+        "inputs": [
+          {
+            "address": "bc1q_out_a",
+            "amount": 0.99
+          }
+        ],
+        "outputs": [
+          {
+            "address": "VASP_Exch_1",
+            "amount": 0.985
+          }
+        ]
+      }
+    ]
+  }
+}

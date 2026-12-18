@@ -1,0 +1,41 @@
+{
+  "case_id": "CASE-2026-ACH-01",
+  "domain": "login-bridge.example",
+  "items": [
+    {
+      "id": "E-01",
+      "source_type": "anonymous_paste",
+      "origin_ref": "paste-2026-12-01",
+      "claim": "login-bridge.example flagged as suspected phishing in unverified paste.",
+      "suggested_admiralty": "F4"
+    },
+    {
+      "id": "E-02",
+      "source_type": "ct_log_primary",
+      "origin_ref": "ct-log-synthetic",
+      "claim": "login-bridge.example holds a valid Let's Encrypt TLS certificate.",
+      "suggested_admiralty": "A1"
+    },
+    {
+      "id": "E-03",
+      "source_type": "secondary_aggregator",
+      "origin_ref": "paste-2026-12-01",
+      "claim": "Aggregator mirror repeats paste-2026-12-01 phishing tag verbatim.",
+      "suggested_admiralty": "D4"
+    },
+    {
+      "id": "E-04",
+      "source_type": "dns_txt_primary",
+      "origin_ref": "dns-cedar-systems",
+      "claim": "DNS TXT record references signed Cedar Systems contractor verification token.",
+      "suggested_admiralty": "A1"
+    },
+    {
+      "id": "E-05",
+      "source_type": "public_vendor_portal",
+      "origin_ref": "cedar-release-notes",
+      "claim": "Cedar Systems public status portal announces login-bridge.example SSO sandbox.",
+      "suggested_admiralty": "B1"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+CASE FIXTURE: Harborlight Logistics Ltd. (Fictional)
+Jurisdiction: Synthetic Registry
+Registration ID: REG-0049182-SYN
+Registered Address: 100 Harbor Way, Example Port (Fictional)
+Status: Active
+Primary Domain (Self-Reported): harborlight.example

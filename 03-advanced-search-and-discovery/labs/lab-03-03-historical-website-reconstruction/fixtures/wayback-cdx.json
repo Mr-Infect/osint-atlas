@@ -1,0 +1,8 @@
+[
+  ["urlkey", "timestamp", "original", "mimetype", "statuscode", "digest"],
+  ["example,northstar-group)/compliance.html", "20230615090000", "https://northstar-group.example/compliance.html", "text/html", "200", "DIGESTA111"],
+  ["example,northstar-group)/compliance.html", "20240410142000", "https://northstar-group.example/compliance.html", "text/html", "200", "DIGESTB222"],
+  ["example,northstar-group)/compliance.html", "20240902110000", "https://northstar-group.example/compliance.html", "text/html", "200", "DIGESTB222"],
+  ["example,northstar-group)/compliance.html", "20251118120000", "https://northstar-group.example/compliance.html", "text/html", "404", "DIGESTC333"],
+  ["example,northstar-group)/compliance.html", "20260801150000", "https://northstar-group.example/compliance.html", "text/html", "301", "DIGESTD444"]
+]

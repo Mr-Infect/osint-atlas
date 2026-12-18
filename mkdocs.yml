@@ -1,0 +1,859 @@
+site_name: OSINT-ATLAS
+site_description: Free, independent, reproducible OSINT training, laboratories, and GIAC GOSI preparation ecosystem.
+docs_dir: docs
+site_dir: site
+strict: true
+use_directory_urls: true
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: cyan
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Curriculum Alignment:
+      - Overview: curriculum-alignment.md
+      - Full Curriculum Matrix: CURRICULUM_MAP.md
+  - "Module 00: Orientation":
+      - Overview: modules/00-course-orientation/README.md
+      - Study Guide & Objectives:
+          - Learning Objectives: modules/00-course-orientation/LEARNING_OBJECTIVES.md
+          - Prerequisites: modules/00-course-orientation/PREREQUISITES.md
+          - Study Guide: modules/00-course-orientation/STUDY_GUIDE.md
+          - Exam Alignment: modules/00-course-orientation/EXAM_ALIGNMENT.md
+          - Glossary: modules/00-course-orientation/GLOSSARY.md
+          - Module Review: modules/00-course-orientation/MODULE_REVIEW.md
+          - References: modules/00-course-orientation/references/SOURCES.md
+      - Lessons:
+          - "00-01: What OSINT Is and Is Not": modules/00-course-orientation/lessons/00-01-what-osint-is-and-is-not.md
+          - "00-02: Environment Setup & Virtualization": modules/00-course-orientation/lessons/00-02-environment-setup-and-virtualization.md
+          - "00-03: Linux, Networking, Python & Git": modules/00-course-orientation/lessons/00-03-linux-networking-python-and-git-foundations.md
+          - "00-04: Notebooks, Provenance & Indexing": modules/00-course-orientation/lessons/00-04-investigation-notebooks-and-exam-indexing.md
+      - Labs:
+          - "LAB-00-01: Workspace & SHA-256 Verification": modules/00-course-orientation/labs/lab-00-01-research-workspace-and-hash-verification/README.md
+          - "LAB-00-02: Notebook & Evidence Manifest": modules/00-course-orientation/labs/lab-00-02-investigation-notebook-and-evidence-workflow/README.md
+      - Tools & References:
+          - Pathway Decision Tree: modules/00-course-orientation/methodologies/pathway-and-scope-decision-tree.md
+          - Command Reference: modules/00-course-orientation/commands/orientation-command-reference.md
+          - Cheat Sheet: modules/00-course-orientation/cheat-sheets/orientation-and-index-cheatsheet.md
+          - "Tool: osint-hash": modules/00-course-orientation/tools/osint-hash.md
+          - "Tool: osint-meta": modules/00-course-orientation/tools/osint-meta.md
+          - "Tool: Git": modules/00-course-orientation/tools/git-for-investigators.md
+      - Practice Questions: modules/00-course-orientation/assessments/practice-questions.md
+  - "Module 01: Intelligence":
+      - Overview: modules/01-intelligence-fundamentals/README.md
+      - Study Guide & Objectives:
+          - Learning Objectives: modules/01-intelligence-fundamentals/LEARNING_OBJECTIVES.md
+          - Prerequisites: modules/01-intelligence-fundamentals/PREREQUISITES.md
+          - Study Guide: modules/01-intelligence-fundamentals/STUDY_GUIDE.md
+          - Exam Alignment: modules/01-intelligence-fundamentals/EXAM_ALIGNMENT.md
+          - Glossary: modules/01-intelligence-fundamentals/GLOSSARY.md
+          - Module Review: modules/01-intelligence-fundamentals/MODULE_REVIEW.md
+          - References: modules/01-intelligence-fundamentals/references/SOURCES.md
+      - Lessons:
+          - "01-01: DIKI & Intelligence Lifecycle": modules/01-intelligence-fundamentals/lessons/01-01-data-information-intelligence-and-lifecycle.md
+          - "01-02: PIRs, Planning & Disciplines": modules/01-intelligence-fundamentals/lessons/01-02-requirements-collection-planning-and-disciplines.md
+          - "01-03: Admiralty Code & Confidence": modules/01-intelligence-fundamentals/lessons/01-03-source-evaluation-admiralty-code-and-confidence.md
+          - "01-04: Cognitive Biases & ACH": modules/01-intelligence-fundamentals/lessons/01-04-cognitive-biases-ach-and-analytic-tradecraft.md
+      - Labs & Case Studies:
+          - "LAB-01-01: Admiralty & ACH Triage": modules/01-intelligence-fundamentals/labs/lab-01-01-admiralty-grading-and-ach-triage/README.md
+          - "CS-01-01: Anchoring Bias & Attribution": modules/01-intelligence-fundamentals/case-studies/cs-01-01-anchoring-bias-and-false-attribution.md
+      - Tools & Methodologies:
+          - ACH & Source Grading Workflow: modules/01-intelligence-fundamentals/methodologies/ach-and-source-grading-workflow.md
+          - Cheat Sheet: modules/01-intelligence-fundamentals/cheat-sheets/admiralty-and-confidence-cheatsheet.md
+          - "Tool: ach_scorer": modules/01-intelligence-fundamentals/tools/ach-matrix-helper.md
+      - Practice Questions: modules/01-intelligence-fundamentals/assessments/practice-questions.md
+  - "Module 02: Privacy & OPSEC":
+      - Overview: modules/02-privacy-and-operational-security/README.md
+      - Study Guide & Objectives:
+          - Learning Objectives: modules/02-privacy-and-operational-security/LEARNING_OBJECTIVES.md
+          - Prerequisites: modules/02-privacy-and-operational-security/PREREQUISITES.md
+          - Study Guide: modules/02-privacy-and-operational-security/STUDY_GUIDE.md
+          - Exam Alignment: modules/02-privacy-and-operational-security/EXAM_ALIGNMENT.md
+          - Glossary: modules/02-privacy-and-operational-security/GLOSSARY.md
+          - Module Review: modules/02-privacy-and-operational-security/MODULE_REVIEW.md
+          - References: modules/02-privacy-and-operational-security/references/SOURCES.md
+      - Lessons:
+          - "02-01: Investigator Threat Modeling": modules/02-privacy-and-operational-security/lessons/02-01-investigator-threat-modeling.md
+          - "02-02: OPSEC Lifecycle": modules/02-privacy-and-operational-security/lessons/02-02-operational-security-lifecycle.md
+          - "02-03: Digital Attribution & Exposure": modules/02-privacy-and-operational-security/lessons/02-03-digital-attribution-and-exposure.md
+          - "02-04: Browser Architecture & Fingerprinting": modules/02-privacy-and-operational-security/lessons/02-04-browser-architecture-and-fingerprinting.md
+          - "02-05: Cookies, Storage & Tracking": modules/02-privacy-and-operational-security/lessons/02-05-cookies-storage-and-tracking.md
+          - "02-06: DNS, IP & WebRTC Exposure": modules/02-privacy-and-operational-security/lessons/02-06-dns-ip-and-webrtc-exposure.md
+          - "02-07: VPN, Proxy & Tor Architecture": modules/02-privacy-and-operational-security/lessons/02-07-vpn-proxy-and-tor-architecture.md
+          - "02-08: Research Environment Isolation": modules/02-privacy-and-operational-security/lessons/02-08-research-environment-isolation.md
+          - "02-09: Safe Document Handling & Metadata": modules/02-privacy-and-operational-security/lessons/02-09-safe-document-handling-and-metadata.md
+          - "02-10: Canary Tokens & Tracking": modules/02-privacy-and-operational-security/lessons/02-10-canary-tokens-and-tracking-mechanisms.md
+          - "02-11: Encryption & Evidence Storage": modules/02-privacy-and-operational-security/lessons/02-11-encryption-and-secure-evidence-storage.md
+          - "02-12: Research Account Management": modules/02-privacy-and-operational-security/lessons/02-12-research-account-and-data-management.md
+          - "02-13: Professional OPSEC Workflow": modules/02-privacy-and-operational-security/lessons/02-13-professional-opsec-workflow.md
+      - Labs & Case Studies:
+          - "LAB-02-01: Threat Modeling": modules/02-privacy-and-operational-security/labs/lab-02-01-investigator-threat-modeling/README.md
+          - "LAB-02-02: Browser Exposure": modules/02-privacy-and-operational-security/labs/lab-02-02-browser-exposure-and-fingerprint-analysis/README.md
+          - "LAB-02-03: Cookies & Tracking": modules/02-privacy-and-operational-security/labs/lab-02-03-cookies-and-tracking-analysis/README.md
+          - "LAB-02-04: DNS & WebRTC Leaks": modules/02-privacy-and-operational-security/labs/lab-02-04-dns-and-webrtc-exposure-analysis/README.md
+          - "LAB-02-05: Metadata & Redaction": modules/02-privacy-and-operational-security/labs/lab-02-05-document-metadata-and-safe-handling/README.md
+          - "LAB-02-06: Encrypted Evidence": modules/02-privacy-and-operational-security/labs/lab-02-06-encrypted-evidence-management/README.md
+          - "CS-02-01: Browser Metadata Exposure": modules/02-privacy-and-operational-security/case-studies/cs-02-01-investigator-exposure-through-browser-metadata.md
+          - "CS-02-02: Shared Document Metadata Leakage": modules/02-privacy-and-operational-security/case-studies/cs-02-02-metadata-leakage-in-shared-documents.md
+      - Methodologies & Cheat Sheets:
+          - Pre-Investigation OPSEC Assessment: modules/02-privacy-and-operational-security/methodologies/pre-investigation-opsec-assessment.md
+          - Environment Preparation: modules/02-privacy-and-operational-security/methodologies/research-environment-preparation.md
+          - Browser Exposure Assessment: modules/02-privacy-and-operational-security/methodologies/browser-exposure-assessment.md
+          - Evidence Security Management: modules/02-privacy-and-operational-security/methodologies/evidence-security-management.md
+          - OPSEC Cheat Sheet: modules/02-privacy-and-operational-security/cheat-sheets/opsec-and-exposure-cheatsheet.md
+      - Tool Guides:
+          - Firefox DevTools: modules/02-privacy-and-operational-security/tools/firefox-devtools.md
+          - Chromium DevTools: modules/02-privacy-and-operational-security/tools/chromium-devtools.md
+          - Wireshark: modules/02-privacy-and-operational-security/tools/wireshark.md
+          - tcpdump: modules/02-privacy-and-operational-security/tools/tcpdump.md
+          - curl: modules/02-privacy-and-operational-security/tools/curl.md
+          - dig: modules/02-privacy-and-operational-security/tools/dig.md
+          - ExifTool: modules/02-privacy-and-operational-security/tools/exiftool.md
+          - GnuPG: modules/02-privacy-and-operational-security/tools/gnupg.md
+          - KeePassXC: modules/02-privacy-and-operational-security/tools/keepassxc.md
+          - Tor Browser: modules/02-privacy-and-operational-security/tools/tor-browser.md
+          - ArchiveBox: modules/02-privacy-and-operational-security/tools/archivebox.md
+          - REMnux: modules/02-privacy-and-operational-security/tools/remnux.md
+          - VirtualBox: modules/02-privacy-and-operational-security/tools/virtualbox.md
+          - Docker: modules/02-privacy-and-operational-security/tools/docker.md
+      - Practice Questions: modules/02-privacy-and-operational-security/assessments/practice-questions.md
+  - "Module 03: Search & Discovery":
+      - Overview: modules/03-advanced-search-and-discovery/README.md
+      - Study Guide & Objectives:
+          - Learning Objectives: modules/03-advanced-search-and-discovery/LEARNING_OBJECTIVES.md
+          - Prerequisites: modules/03-advanced-search-and-discovery/PREREQUISITES.md
+          - Study Guide: modules/03-advanced-search-and-discovery/STUDY_GUIDE.md
+          - Exam Alignment: modules/03-advanced-search-and-discovery/EXAM_ALIGNMENT.md
+          - Glossary: modules/03-advanced-search-and-discovery/GLOSSARY.md
+          - Module Review: modules/03-advanced-search-and-discovery/MODULE_REVIEW.md
+          - References: modules/03-advanced-search-and-discovery/references/SOURCES.md
+      - Search Operator Reference: modules/03-advanced-search-and-discovery/cheat-sheets/search-operator-reference.md
+      - Lessons:
+          - "03-01: Search Engine Architecture": modules/03-advanced-search-and-discovery/lessons/03-01-search-engine-architecture.md
+          - "03-02: Crawling, Indexing & Ranking": modules/03-advanced-search-and-discovery/lessons/03-02-crawling-indexing-and-ranking.md
+          - "03-03: Advanced Search Operators": modules/03-advanced-search-and-discovery/lessons/03-03-advanced-search-operators.md
+          - "03-04: Boolean Query Construction": modules/03-advanced-search-and-discovery/lessons/03-04-boolean-query-construction.md
+          - "03-05: Search Engine Comparison": modules/03-advanced-search-and-discovery/lessons/03-05-search-engine-comparison.md
+          - "03-06: Document & Record Discovery": modules/03-advanced-search-and-discovery/lessons/03-06-document-and-public-record-discovery.md
+          - "03-07: Historical Website Investigation": modules/03-advanced-search-and-discovery/lessons/03-07-historical-website-investigation.md
+          - "03-08: Web Archives & Common Crawl": modules/03-advanced-search-and-discovery/lessons/03-08-web-archives-and-common-crawl.md
+          - "03-09: Multilingual Search Methodology": modules/03-advanced-search-and-discovery/lessons/03-09-multilingual-search-methodology.md
+          - "03-10: Research Pivoting & Discovery": modules/03-advanced-search-and-discovery/lessons/03-10-research-pivoting-and-source-discovery.md
+          - "03-11: Search Monitoring & RSS": modules/03-advanced-search-and-discovery/lessons/03-11-search-monitoring-and-rss.md
+          - "03-12: Search Result Validation": modules/03-advanced-search-and-discovery/lessons/03-12-search-result-validation.md
+          - "03-13: Professional Search Workflow": modules/03-advanced-search-and-discovery/lessons/03-13-professional-search-investigation-workflow.md
+      - Labs & Case Studies:
+          - "LAB-03-01: Search Query Construction": modules/03-advanced-search-and-discovery/labs/lab-03-01-advanced-search-query-construction/README.md
+          - "LAB-03-02: Engine Result Comparison": modules/03-advanced-search-and-discovery/labs/lab-03-02-search-engine-result-comparison/README.md
+          - "LAB-03-03: Historical Website Reconstruction": modules/03-advanced-search-and-discovery/labs/lab-03-03-historical-website-reconstruction/README.md
+          - "LAB-03-04: Public Document Discovery": modules/03-advanced-search-and-discovery/labs/lab-03-04-public-document-discovery-and-validation/README.md
+          - "LAB-03-05: Multilingual Verification": modules/03-advanced-search-and-discovery/labs/lab-03-05-multilingual-information-verification/README.md
+          - "LAB-03-06: Pivoting & Circular Reporting": modules/03-advanced-search-and-discovery/labs/lab-03-06-research-pivoting-and-circular-reporting/README.md
+          - "CS-03-01: Historical Website Reconstruction": modules/03-advanced-search-and-discovery/case-studies/cs-03-01-historical-website-reconstruction.md
+          - "CS-03-02: Circular Reporting Conclusions": modules/03-advanced-search-and-discovery/case-studies/cs-03-02-circular-reporting-false-conclusions.md
+      - Methodologies:
+          - Search Query Development: modules/03-advanced-search-and-discovery/methodologies/advanced-search-query-development.md
+          - Historical Website Research: modules/03-advanced-search-and-discovery/methodologies/historical-website-research.md
+          - Public Source Verification: modules/03-advanced-search-and-discovery/methodologies/public-source-verification.md
+          - Multilingual Research: modules/03-advanced-search-and-discovery/methodologies/multilingual-research.md
+          - Research Pivoting: modules/03-advanced-search-and-discovery/methodologies/research-pivoting.md
+      - Tool Guides:
+          - Google Search: modules/03-advanced-search-and-discovery/tools/google-search.md
+          - Bing: modules/03-advanced-search-and-discovery/tools/bing.md
+          - DuckDuckGo: modules/03-advanced-search-and-discovery/tools/duckduckgo.md
+          - Brave Search: modules/03-advanced-search-and-discovery/tools/brave-search.md
+          - Wayback Machine: modules/03-advanced-search-and-discovery/tools/wayback-machine.md
+          - Common Crawl: modules/03-advanced-search-and-discovery/tools/common-crawl.md
+          - ArchiveBox: modules/03-advanced-search-and-discovery/tools/archivebox.md
+          - RSS Readers: modules/03-advanced-search-and-discovery/tools/rss-readers.md
+          - curl: modules/03-advanced-search-and-discovery/tools/curl.md
+          - wget: modules/03-advanced-search-and-discovery/tools/wget.md
+      - Practice Questions: modules/03-advanced-search-and-discovery/assessments/practice-questions.md
+  - "Module 04: Collection & Processing":
+      - Overview: modules/04-data-collection-and-processing/README.md
+      - Study Guide & Objectives:
+          - Learning Objectives: modules/04-data-collection-and-processing/LEARNING_OBJECTIVES.md
+          - Prerequisites: modules/04-data-collection-and-processing/PREREQUISITES.md
+          - Study Guide: modules/04-data-collection-and-processing/STUDY_GUIDE.md
+          - Exam Alignment: modules/04-data-collection-and-processing/EXAM_ALIGNMENT.md
+          - Glossary: modules/04-data-collection-and-processing/GLOSSARY.md
+          - Module Review: modules/04-data-collection-and-processing/MODULE_REVIEW.md
+          - References: modules/04-data-collection-and-processing/references/SOURCES.md
+          - Cheat Sheet: modules/04-data-collection-and-processing/cheat-sheets/data-processing-cheatsheet.md
+      - Lessons:
+          - "04-01: Information Collection Architecture": modules/04-data-collection-and-processing/lessons/04-01-information-collection-architecture.md
+          - "04-02: HTTP, HTTPS & Web Communication": modules/04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md
+          - "04-03: HTML, DOM & Structured Web Data": modules/04-data-collection-and-processing/lessons/04-03-html-dom-and-structured-web-data.md
+          - "04-04: JSON, XML, CSV & Data Formats": modules/04-data-collection-and-processing/lessons/04-04-json-xml-csv-and-data-formats.md
+          - "04-05: REST APIs & Authentication": modules/04-data-collection-and-processing/lessons/04-05-rest-apis-and-authentication.md
+          - "04-06: Pagination, Rate Limits & Retries": modules/04-data-collection-and-processing/lessons/04-06-pagination-rate-limits-and-retries.md
+          - "04-07: Web Scraping Methodology": modules/04-data-collection-and-processing/lessons/04-07-web-scraping-methodology.md
+          - "04-08: Browser Automation & Dynamic Content": modules/04-data-collection-and-processing/lessons/04-08-browser-automation-and-dynamic-content.md
+          - "04-09: Regex & Text Processing": modules/04-data-collection-and-processing/lessons/04-09-regular-expressions-and-text-processing.md
+          - "04-10: Normalization & Deduplication": modules/04-data-collection-and-processing/lessons/04-10-data-normalization-and-deduplication.md
+          - "04-11: SQLite, DuckDB & Data Analysis": modules/04-data-collection-and-processing/lessons/04-11-sqlite-duckdb-and-data-analysis.md
+          - "04-12: Metadata & Evidence Acquisition": modules/04-data-collection-and-processing/lessons/04-12-document-metadata-and-evidence-acquisition.md
+          - "04-13: Reproducible Intelligence Pipelines": modules/04-data-collection-and-processing/lessons/04-13-reproducible-intelligence-data-pipelines.md
+      - Labs & Case Studies:
+          - "LAB-04-01: HTTP Investigation": modules/04-data-collection-and-processing/labs/lab-04-01-http-investigation/README.md
+          - "LAB-04-02: Structured Extraction": modules/04-data-collection-and-processing/labs/lab-04-02-structured-data-extraction/README.md
+          - "LAB-04-03: API Collection Pipeline": modules/04-data-collection-and-processing/labs/lab-04-03-api-collection-pipeline/README.md
+          - "LAB-04-04: Dynamic Website Analysis": modules/04-data-collection-and-processing/labs/lab-04-04-dynamic-website-analysis/README.md
+          - "LAB-04-05: Large Dataset (100k)": modules/04-data-collection-and-processing/labs/lab-04-05-large-dataset-investigation/README.md
+          - "LAB-04-06: Evidence Pipeline": modules/04-data-collection-and-processing/labs/lab-04-06-evidence-collection-pipeline/README.md
+          - "CS-04-01: Public Record Collection": modules/04-data-collection-and-processing/case-studies/cs-04-01-public-record-collection-and-normalization.md
+          - "CS-04-02: Provenance Failure": modules/04-data-collection-and-processing/case-studies/cs-04-02-evidence-provenance-failure.md
+      - Tool Guides:
+          - curl & wget Collection: modules/04-data-collection-and-processing/tools/curl-and-wget-data-collection.md
+          - jq: modules/04-data-collection-and-processing/tools/jq.md
+          - grep & ripgrep: modules/04-data-collection-and-processing/tools/grep-and-ripgrep.md
+          - awk & sed: modules/04-data-collection-and-processing/tools/awk-and-sed.md
+          - Python Requests: modules/04-data-collection-and-processing/tools/python-requests.md
+          - HTTPX: modules/04-data-collection-and-processing/tools/httpx.md
+          - BeautifulSoup: modules/04-data-collection-and-processing/tools/beautifulsoup.md
+          - lxml: modules/04-data-collection-and-processing/tools/lxml.md
+          - Scrapy: modules/04-data-collection-and-processing/tools/scrapy.md
+          - Playwright: modules/04-data-collection-and-processing/tools/playwright.md
+          - Pandas: modules/04-data-collection-and-processing/tools/pandas.md
+          - SQLite: modules/04-data-collection-and-processing/tools/sqlite.md
+          - DuckDB: modules/04-data-collection-and-processing/tools/duckdb.md
+          - ExifTool & ArchiveBox Provenance: modules/04-data-collection-and-processing/tools/exiftool-and-archivebox-provenance.md
+      - Practice Questions: modules/04-data-collection-and-processing/assessments/practice-questions.md
+  - "Module 05: Digital Identity":
+      - Overview: modules/05-digital-identity-investigations/README.md
+      - Study Guide & Objectives:
+          - Learning Objectives: modules/05-digital-identity-investigations/LEARNING_OBJECTIVES.md
+          - Prerequisites: modules/05-digital-identity-investigations/PREREQUISITES.md
+          - Study Guide: modules/05-digital-identity-investigations/STUDY_GUIDE.md
+          - Exam Alignment: modules/05-digital-identity-investigations/EXAM_ALIGNMENT.md
+          - Glossary: modules/05-digital-identity-investigations/GLOSSARY.md
+          - Module Review: modules/05-digital-identity-investigations/MODULE_REVIEW.md
+          - References: modules/05-digital-identity-investigations/references/SOURCES.md
+          - Cheat Sheet: modules/05-digital-identity-investigations/cheat-sheets/identity-resolution-cheatsheet.md
+          - Synthetic Datasets: modules/05-digital-identity-investigations/datasets/README.md
+      - Lessons:
+          - "05-01: Digital Identity & Footprints": modules/05-digital-identity-investigations/lessons/05-01-digital-identity-and-digital-footprints.md
+          - "05-02: Selectors & Evidence Models": modules/05-digital-identity-investigations/lessons/05-02-identity-selectors-and-evidence-models.md
+          - "05-03: Username Correlation": modules/05-digital-identity-investigations/lessons/05-03-username-correlation-principles.md
+          - "05-04: Emails & Domain Context": modules/05-digital-identity-investigations/lessons/05-04-email-addresses-and-domain-context.md
+          - "05-05: Telephone Numbering": modules/05-digital-identity-investigations/lessons/05-05-telephone-numbering-and-verification.md
+          - "05-06: Identity Verification Method": modules/05-digital-identity-investigations/lessons/05-06-public-identity-verification-methodology.md
+          - "05-07: Entity Resolution & Linkage": modules/05-digital-identity-investigations/lessons/05-07-entity-resolution-and-record-linkage.md
+          - "05-08: Exact & Fuzzy Matching": modules/05-digital-identity-investigations/lessons/05-08-exact-and-fuzzy-matching-algorithms.md
+          - "05-09: Collisions & False Attribution": modules/05-digital-identity-investigations/lessons/05-09-identity-collisions-and-false-attribution.md
+          - "05-10: Authenticity & Fraud": modules/05-digital-identity-investigations/lessons/05-10-account-authenticity-and-fraud-indicators.md
+          - "05-11: Breach Exposure Assessment": modules/05-digital-identity-investigations/lessons/05-11-authorized-breach-exposure-assessment.md
+          - "05-12: Confidence Scoring": modules/05-digital-identity-investigations/lessons/05-12-confidence-scoring-and-evidence-correlation.md
+          - "05-13: Privacy-Preserving Workflows": modules/05-digital-identity-investigations/lessons/05-13-privacy-preserving-investigation-workflows.md
+      - Labs & Case Studies:
+          - "LAB-05-01: Identity Collisions": modules/05-digital-identity-investigations/labs/lab-05-01-identity-collision-investigation/README.md
+          - "LAB-05-02: Entity Resolution": modules/05-digital-identity-investigations/labs/lab-05-02-entity-resolution-engineering/README.md
+          - "LAB-05-03: Account Authenticity": modules/05-digital-identity-investigations/labs/lab-05-03-account-authenticity-assessment/README.md
+          - "LAB-05-04: Exposure Triage": modules/05-digital-identity-investigations/labs/lab-05-04-authorized-exposure-assessment/README.md
+          - "CS-05-01: Collision Attribution": modules/05-digital-identity-investigations/case-studies/cs-05-01-identity-collision-false-attribution.md
+          - "CS-05-02: Brand Impersonation": modules/05-digital-identity-investigations/case-studies/cs-05-02-organizational-impersonation-assessment.md
+      - Tool Guides:
+          - Maltego CE: modules/05-digital-identity-investigations/tools/maltego-ce.md
+          - SpiderFoot: modules/05-digital-identity-investigations/tools/spiderfoot.md
+          - Have I Been Pwned: modules/05-digital-identity-investigations/tools/have-i-been-pwned.md
+          - Sherlock: modules/05-digital-identity-investigations/tools/sherlock.md
+          - RapidFuzz: modules/05-digital-identity-investigations/tools/rapidfuzz.md
+          - phonenumbers: modules/05-digital-identity-investigations/tools/phonenumbers.md
+          - Python Email Parsing: modules/05-digital-identity-investigations/tools/python-email-parsing.md
+          - NetworkX (Entity Graph): modules/05-digital-identity-investigations/tools/networkx.md
+          - SQLite Record Linkage: modules/05-digital-identity-investigations/tools/sqlite-record-linkage.md
+          - Gephi (Entity Graph): modules/05-digital-identity-investigations/tools/gephi.md
+      - Practice Questions: modules/05-digital-identity-investigations/assessments/practice-questions.md
+  - "Module 06: SOCMINT":
+      - Overview: modules/06-social-media-intelligence/README.md
+      - Study Guide & Objectives:
+          - Learning Objectives: modules/06-social-media-intelligence/LEARNING_OBJECTIVES.md
+          - Prerequisites: modules/06-social-media-intelligence/PREREQUISITES.md
+          - Study Guide: modules/06-social-media-intelligence/STUDY_GUIDE.md
+          - Exam Alignment: modules/06-social-media-intelligence/EXAM_ALIGNMENT.md
+          - Glossary: modules/06-social-media-intelligence/GLOSSARY.md
+          - Module Review: modules/06-social-media-intelligence/MODULE_REVIEW.md
+          - References: modules/06-social-media-intelligence/references/SOURCES.md
+          - Cheat Sheet: modules/06-social-media-intelligence/cheat-sheets/socmint-analysis-cheatsheet.md
+          - Synthetic Datasets: modules/06-social-media-intelligence/datasets/README.md
+      - Lessons:
+          - "06-01: SOCMINT Fundamentals": modules/06-social-media-intelligence/lessons/06-01-socmint-fundamentals-and-architecture.md
+          - "06-02: Platform Data Models": modules/06-social-media-intelligence/lessons/06-02-social-platform-data-models.md
+          - "06-03: Public Content Collection": modules/06-social-media-intelligence/lessons/06-03-public-content-collection-methodology.md
+          - "06-04: Social Graph Theory": modules/06-social-media-intelligence/lessons/06-04-social-graph-theory.md
+          - "06-05: Centrality & Communities": modules/06-social-media-intelligence/lessons/06-05-network-centrality-and-community-analysis.md
+          - "06-06: Temporal Activity Analysis": modules/06-social-media-intelligence/lessons/06-06-temporal-analysis-and-activity-patterns.md
+          - "06-07: Hashtag & Narrative Analysis": modules/06-social-media-intelligence/lessons/06-07-hashtag-topic-and-narrative-analysis.md
+          - "06-08: Sentiment & NLP": modules/06-social-media-intelligence/lessons/06-08-sentiment-analysis-and-language-processing.md
+          - "06-09: Account Authenticity & Bots": modules/06-social-media-intelligence/lessons/06-09-account-authenticity-and-bot-indicators.md
+          - "06-10: Coordinated Behavior (CIB)": modules/06-social-media-intelligence/lessons/06-10-coordinated-inauthentic-behavior.md
+          - "06-11: Disinformation & Source Check": modules/06-social-media-intelligence/lessons/06-11-disinformation-and-source-verification.md
+          - "06-12: AI Content & C2PA Provenance": modules/06-social-media-intelligence/lessons/06-12-ai-generated-content-and-provenance.md
+          - "06-13: Professional SOCMINT Workflow": modules/06-social-media-intelligence/lessons/06-13-professional-socmint-investigation-workflow.md
+      - Labs & Case Studies:
+          - "LAB-06-01: Social Graph Analysis": modules/06-social-media-intelligence/labs/lab-06-01-social-network-graph-analysis/README.md
+          - "LAB-06-02: Temporal Activity": modules/06-social-media-intelligence/labs/lab-06-02-temporal-activity-analysis/README.md
+          - "LAB-06-03: Narrative Analysis": modules/06-social-media-intelligence/labs/lab-06-03-narrative-and-topic-analysis/README.md
+          - "LAB-06-04: Coordinated Assessment": modules/06-social-media-intelligence/labs/lab-06-04-coordinated-activity-assessment/README.md
+          - "LAB-06-05: Info Verification": modules/06-social-media-intelligence/labs/lab-06-05-information-verification/README.md
+          - "CS-06-01: Narrative Verification": modules/06-social-media-intelligence/case-studies/cs-06-01-public-narrative-verification.md
+          - "CS-06-02: CIB vs Organic Spike": modules/06-social-media-intelligence/case-studies/cs-06-02-coordinated-vs-organic-synchronization.md
+      - Tool Guides:
+          - Tool Comparison Matrices: modules/06-social-media-intelligence/tools/tool-comparison-matrices.md
+          - NetworkX (SOCMINT): modules/06-social-media-intelligence/tools/networkx.md
+          - Gephi (SOCMINT): modules/06-social-media-intelligence/tools/gephi.md
+          - Cytoscape: modules/06-social-media-intelligence/tools/cytoscape.md
+          - Pandas (Time Series): modules/06-social-media-intelligence/tools/pandas.md
+          - Matplotlib: modules/06-social-media-intelligence/tools/matplotlib.md
+          - Plotly: modules/06-social-media-intelligence/tools/plotly.md
+          - spaCy: modules/06-social-media-intelligence/tools/spacy.md
+          - NLTK: modules/06-social-media-intelligence/tools/nltk.md
+          - scikit-learn: modules/06-social-media-intelligence/tools/scikit-learn.md
+          - VADER Sentiment: modules/06-social-media-intelligence/tools/vader-sentiment.md
+          - Platform Public APIs: modules/06-social-media-intelligence/tools/platform-public-apis.md
+          - C2PA Content Credentials: modules/06-social-media-intelligence/tools/c2pa-tools.md
+      - Practice Questions: modules/06-social-media-intelligence/assessments/practice-questions.md
+  - "Module 07: Multimedia & GEOINT":
+      - Overview: modules/07-image-video-and-geospatial-osint/README.md
+      - Study Guide & Objectives:
+          - Learning Objectives: modules/07-image-video-and-geospatial-osint/LEARNING_OBJECTIVES.md
+          - Prerequisites: modules/07-image-video-and-geospatial-osint/PREREQUISITES.md
+          - Study Guide: modules/07-image-video-and-geospatial-osint/STUDY_GUIDE.md
+          - Exam Alignment: modules/07-image-video-and-geospatial-osint/EXAM_ALIGNMENT.md
+          - Glossary: modules/07-image-video-and-geospatial-osint/GLOSSARY.md
+          - Module Review: modules/07-image-video-and-geospatial-osint/MODULE_REVIEW.md
+          - References: modules/07-image-video-and-geospatial-osint/references/SOURCES.md
+          - Cheat Sheet: modules/07-image-video-and-geospatial-osint/cheat-sheets/multimedia-geoint-cheatsheet.md
+          - Synthetic Datasets: modules/07-image-video-and-geospatial-osint/datasets/README.md
+      - SOP Methodologies:
+          - Image Provenance Verification: modules/07-image-video-and-geospatial-osint/methodologies/image-provenance-verification.md
+          - Image Metadata Analysis: modules/07-image-video-and-geospatial-osint/methodologies/image-metadata-analysis.md
+          - Video Evidence Acquisition: modules/07-image-video-and-geospatial-osint/methodologies/video-evidence-acquisition.md
+          - Audio Transcription Validation: modules/07-image-video-and-geospatial-osint/methodologies/audio-transcription-validation.md
+          - Geospatial Verification: modules/07-image-video-and-geospatial-osint/methodologies/geospatial-evidence-verification.md
+          - Historical Imagery Comparison: modules/07-image-video-and-geospatial-osint/methodologies/historical-imagery-comparison.md
+      - Lessons:
+          - "07-01: Multimedia Fundamentals": modules/07-image-video-and-geospatial-osint/lessons/07-01-multimedia-intelligence-fundamentals.md
+          - "07-02: Digital Image Architecture": modules/07-image-video-and-geospatial-osint/lessons/07-02-digital-image-architecture-and-formats.md
+          - "07-03: Image EXIF & Metadata": modules/07-image-video-and-geospatial-osint/lessons/07-03-image-metadata-and-exif-analysis.md
+          - "07-04: Perceptual Hashing": modules/07-image-video-and-geospatial-osint/lessons/07-04-image-hashing-and-perceptual-similarity.md
+          - "07-05: Reverse Image Search": modules/07-image-video-and-geospatial-osint/lessons/07-05-reverse-image-search-methodology.md
+          - "07-06: Image Forensics & Limits": modules/07-image-video-and-geospatial-osint/lessons/07-06-image-manipulation-and-forensic-limitations.md
+          - "07-07: Video Containers & GoP": modules/07-image-video-and-geospatial-osint/lessons/07-07-video-architecture-codecs-and-containers.md
+          - "07-08: Video Frame Extraction": modules/07-image-video-and-geospatial-osint/lessons/07-08-video-frame-extraction-and-timeline-analysis.md
+          - "07-09: OCR & Document Imagery": modules/07-image-video-and-geospatial-osint/lessons/07-09-ocr-and-document-image-analysis.md
+          - "07-10: Audio & Transcription": modules/07-image-video-and-geospatial-osint/lessons/07-10-audio-analysis-and-transcription.md
+          - "07-11: Synthetic Media & C2PA": modules/07-image-video-and-geospatial-osint/lessons/07-11-synthetic-media-and-content-provenance.md
+          - "07-12: GEOINT Fundamentals": modules/07-image-video-and-geospatial-osint/lessons/07-12-geospatial-intelligence-fundamentals.md
+          - "07-13: CRS & Map Projections": modules/07-image-video-and-geospatial-osint/lessons/07-13-coordinate-systems-and-map-projections.md
+          - "07-14: GIS & Spatial Joins": modules/07-image-video-and-geospatial-osint/lessons/07-14-gis-and-spatial-data-analysis.md
+          - "07-15: Satellite & NDVI Sensing": modules/07-image-video-and-geospatial-osint/lessons/07-15-satellite-imagery-and-remote-sensing.md
+          - "07-16: Landmark Verification": modules/07-image-video-and-geospatial-osint/lessons/07-16-landmark-and-environmental-verification.md
+          - "07-17: Chronolocation & Shadows": modules/07-image-video-and-geospatial-osint/lessons/07-17-chronolocation-and-temporal-verification.md
+          - "07-18: Multimedia Workflow": modules/07-image-video-and-geospatial-osint/lessons/07-18-professional-multimedia-investigation-workflow.md
+      - Labs & Case Studies:
+          - "LAB-07-01: Image Metadata": modules/07-image-video-and-geospatial-osint/labs/lab-07-01-image-metadata-investigation/README.md
+          - "LAB-07-02: Image Hashing": modules/07-image-video-and-geospatial-osint/labs/lab-07-02-image-hashing-and-duplicate-detection/README.md
+          - "LAB-07-03: Manipulation Checks": modules/07-image-video-and-geospatial-osint/labs/lab-07-03-image-manipulation-verification/README.md
+          - "LAB-07-04: Video Extraction": modules/07-image-video-and-geospatial-osint/labs/lab-07-04-video-evidence-reconstruction/README.md
+          - "LAB-07-05: OCR & Audio CER/WER": modules/07-image-video-and-geospatial-osint/labs/lab-07-05-ocr-and-audio-transcription/README.md
+          - "LAB-07-06: GIS & CRS Math": modules/07-image-video-and-geospatial-osint/labs/lab-07-06-coordinate-systems-and-gis/README.md
+          - "LAB-07-07: Satellite NDVI": modules/07-image-video-and-geospatial-osint/labs/lab-07-07-satellite-imagery-interpretation/README.md
+          - "LAB-07-08: Landmark Context": modules/07-image-video-and-geospatial-osint/labs/lab-07-08-multimedia-verification-investigation/README.md
+          - "CS-07-01: Recycled Flood Photo": modules/07-image-video-and-geospatial-osint/case-studies/cs-07-01-image-reuse-and-misleading-context.md
+          - "CS-07-02: Video Timeline Sync": modules/07-image-video-and-geospatial-osint/case-studies/cs-07-02-video-evidence-timeline-reconstruction.md
+          - "CS-07-03: Satellite Environmental Delta": modules/07-image-video-and-geospatial-osint/case-studies/cs-07-03-environmental-change-satellite-imagery.md
+      - Tool Guides:
+          - ExifTool: modules/07-image-video-and-geospatial-osint/tools/exiftool.md
+          - ImageMagick: modules/07-image-video-and-geospatial-osint/tools/imagemagick.md
+          - Pillow: modules/07-image-video-and-geospatial-osint/tools/pillow.md
+          - OpenCV: modules/07-image-video-and-geospatial-osint/tools/opencv.md
+          - ImageHash: modules/07-image-video-and-geospatial-osint/tools/imagehash.md
+          - FFmpeg: modules/07-image-video-and-geospatial-osint/tools/ffmpeg.md
+          - FFprobe: modules/07-image-video-and-geospatial-osint/tools/ffprobe.md
+          - Tesseract OCR: modules/07-image-video-and-geospatial-osint/tools/tesseract-ocr.md
+          - OCRmyPDF: modules/07-image-video-and-geospatial-osint/tools/ocrmypdf.md
+          - Audacity: modules/07-image-video-and-geospatial-osint/tools/audacity.md
+          - Whisper: modules/07-image-video-and-geospatial-osint/tools/whisper.md
+          - C2PA Tools: modules/07-image-video-and-geospatial-osint/tools/c2pa-tools.md
+          - QGIS: modules/07-image-video-and-geospatial-osint/tools/qgis.md
+          - GDAL: modules/07-image-video-and-geospatial-osint/tools/gdal.md
+          - GeoPandas: modules/07-image-video-and-geospatial-osint/tools/geopandas.md
+          - Shapely: modules/07-image-video-and-geospatial-osint/tools/shapely.md
+          - PyProj: modules/07-image-video-and-geospatial-osint/tools/pyproj.md
+          - Rasterio: modules/07-image-video-and-geospatial-osint/tools/rasterio.md
+          - Folium: modules/07-image-video-and-geospatial-osint/tools/folium.md
+          - OpenStreetMap: modules/07-image-video-and-geospatial-osint/tools/openstreetmap.md
+          - Google Earth: modules/07-image-video-and-geospatial-osint/tools/google-earth.md
+          - Copernicus Browser: modules/07-image-video-and-geospatial-osint/tools/copernicus-browser.md
+          - USGS EarthExplorer: modules/07-image-video-and-geospatial-osint/tools/usgs-earthexplorer.md
+      - Practice Questions: modules/07-image-video-and-geospatial-osint/assessments/practice-questions.md
+  - "Module 08: Network & Infrastructure":
+      - Overview: modules/08-network-and-infrastructure-osint/README.md
+      - Study Guide & Objectives:
+          - Learning Objectives: modules/08-network-and-infrastructure-osint/LEARNING_OBJECTIVES.md
+          - Prerequisites: modules/08-network-and-infrastructure-osint/PREREQUISITES.md
+          - Study Guide: modules/08-network-and-infrastructure-osint/STUDY_GUIDE.md
+          - Exam Alignment: modules/08-network-and-infrastructure-osint/EXAM_ALIGNMENT.md
+          - Glossary: modules/08-network-and-infrastructure-osint/GLOSSARY.md
+          - Module Review: modules/08-network-and-infrastructure-osint/MODULE_REVIEW.md
+          - References: modules/08-network-and-infrastructure-osint/references/SOURCES.md
+          - Cheat Sheet: modules/08-network-and-infrastructure-osint/cheat-sheets/network-infra-cheatsheet.md
+          - Synthetic Datasets: modules/08-network-and-infrastructure-osint/datasets/data-dictionary.md
+      - SOP Methodologies:
+          - Authorized Org Inventory: modules/08-network-and-infrastructure-osint/methodologies/authorized-infrastructure-inventory.md
+          - DNS Collection: modules/08-network-and-infrastructure-osint/methodologies/dns-intelligence-collection.md
+          - RDAP & RIR Correlation: modules/08-network-and-infrastructure-osint/methodologies/rdap-and-registry-correlation.md
+          - Certificate & CT Analysis: modules/08-network-and-infrastructure-osint/methodologies/certificate-and-ct-analysis.md
+          - Email Header Forensics: modules/08-network-and-infrastructure-osint/methodologies/email-header-authentication-forensics.md
+          - Attribution & Confidence: modules/08-network-and-infrastructure-osint/methodologies/infrastructure-attribution-and-confidence.md
+      - Lessons:
+          - "08-01: Infra Fundamentals": modules/08-network-and-infrastructure-osint/lessons/08-01-infrastructure-intelligence-fundamentals.md
+          - "08-02: TCP/IP & NAT": modules/08-network-and-infrastructure-osint/lessons/08-02-tcp-ip-and-internet-architecture.md
+          - "08-03: IP Addressing & CIDR": modules/08-network-and-infrastructure-osint/lessons/08-03-ip-addressing-cidr-and-subnetting.md
+          - "08-04: DNS Architecture": modules/08-network-and-infrastructure-osint/lessons/08-04-dns-architecture-and-resolution.md
+          - "08-05: DNS Records & DNSSEC": modules/08-network-and-infrastructure-osint/lessons/08-05-dns-record-types-and-dnssec.md
+          - "08-06: Passive DNS History": modules/08-network-and-infrastructure-osint/lessons/08-06-passive-dns-and-historical-infrastructure.md
+          - "08-07: WHOIS & RDAP": modules/08-network-and-infrastructure-osint/lessons/08-07-whois-rdap-and-domain-registration.md
+          - "08-08: Internet Registries (RIRs)": modules/08-network-and-infrastructure-osint/lessons/08-08-internet-registries-and-ip-allocation.md
+          - "08-09: ASNs, BGP & RPKI": modules/08-network-and-infrastructure-osint/lessons/08-09-autonomous-systems-and-bgp.md
+          - "08-10: TLS & X.509 Chains": modules/08-network-and-infrastructure-osint/lessons/08-10-tls-and-x509-certificate-architecture.md
+          - "08-11: Certificate Transparency": modules/08-network-and-infrastructure-osint/lessons/08-11-certificate-transparency-and-correlation.md
+          - "08-12: Domain & Subdomain Trees": modules/08-network-and-infrastructure-osint/lessons/08-12-domain-and-subdomain-relationship-analysis.md
+          - "08-13: HTTP & Web Stack": modules/08-network-and-infrastructure-osint/lessons/08-13-http-metadata-and-web-technology-analysis.md
+          - "08-14: Email SPF/DKIM/DMARC": modules/08-network-and-infrastructure-osint/lessons/08-14-email-headers-spf-dkim-and-dmarc.md
+          - "08-15: Cloud & CDN Architecture": modules/08-network-and-infrastructure-osint/lessons/08-15-cloud-infrastructure-and-cdn-architecture.md
+          - "08-16: Asset Exposure Risk": modules/08-network-and-infrastructure-osint/lessons/08-16-internet-exposure-and-asset-risk-assessment.md
+          - "08-17: CTI & Attribution Limits": modules/08-network-and-infrastructure-osint/lessons/08-17-threat-intelligence-enrichment-and-attribution.md
+          - "08-18: End-to-End Infra Workflow": modules/08-network-and-infrastructure-osint/lessons/08-18-professional-infrastructure-investigation-workflow.md
+      - Labs & Case Studies:
+          - "LAB-08-01: IP & CIDR Mapping": modules/08-network-and-infrastructure-osint/labs/lab-08-01-ip-addressing-and-infrastructure-mapping/README.md
+          - "LAB-08-02: Local DNS & dig": modules/08-network-and-infrastructure-osint/labs/lab-08-02-dns-investigation/README.md
+          - "LAB-08-03: Historical DNS & RDAP": modules/08-network-and-infrastructure-osint/labs/lab-08-03-historical-dns-and-rdap-correlation/README.md
+          - "LAB-08-04: ASN, BGP & RPKI ROV": modules/08-network-and-infrastructure-osint/labs/lab-08-04-asn-and-bgp-analysis/README.md
+          - "LAB-08-05: X.509 Chain Analysis": modules/08-network-and-infrastructure-osint/labs/lab-08-05-tls-and-certificate-analysis/README.md
+          - "LAB-08-06: CT & Merkle Logs": modules/08-network-and-infrastructure-osint/labs/lab-08-06-certificate-transparency-investigation/README.md
+          - "LAB-08-07: Email Header Forensics": modules/08-network-and-infrastructure-osint/labs/lab-08-07-email-header-and-authentication-forensics/README.md
+          - "LAB-08-08: Org Exposure Assessment": modules/08-network-and-infrastructure-osint/labs/lab-08-08-authorized-organizational-exposure-assessment/README.md
+          - "CS-08-01: Shared Hosting False Leads": modules/08-network-and-infrastructure-osint/case-studies/cs-08-01-shared-hosting-false-attribution.md
+          - "CS-08-02: CT & DNS Correlation": modules/08-network-and-infrastructure-osint/case-studies/cs-08-02-certificate-and-dns-infrastructure-correlation.md
+          - "CS-08-03: Email Auth Deception": modules/08-network-and-infrastructure-osint/case-studies/cs-08-03-email-authentication-and-impersonation.md
+      - Tool Guides:
+          - dig: modules/08-network-and-infrastructure-osint/tools/dig.md
+          - nslookup: modules/08-network-and-infrastructure-osint/tools/nslookup.md
+          - host: modules/08-network-and-infrastructure-osint/tools/host.md
+          - whois: modules/08-network-and-infrastructure-osint/tools/whois.md
+          - RDAP Clients: modules/08-network-and-infrastructure-osint/tools/rdap-clients.md
+          - OpenSSL: modules/08-network-and-infrastructure-osint/tools/openssl.md
+          - curl (Infra): modules/08-network-and-infrastructure-osint/tools/curl.md
+          - Wireshark (DNS/TLS/BGP): modules/08-network-and-infrastructure-osint/tools/wireshark.md
+          - tcpdump: modules/08-network-and-infrastructure-osint/tools/tcpdump.md
+          - RIPEstat: modules/08-network-and-infrastructure-osint/tools/ripestat.md
+          - BGPView: modules/08-network-and-infrastructure-osint/tools/bgpview.md
+          - RouteViews: modules/08-network-and-infrastructure-osint/tools/routeviews.md
+          - RIPE RIS: modules/08-network-and-infrastructure-osint/tools/ripe-ris.md
+          - crt.sh: modules/08-network-and-infrastructure-osint/tools/crtsh.md
+          - Amass: modules/08-network-and-infrastructure-osint/tools/amass.md
+          - Subfinder: modules/08-network-and-infrastructure-osint/tools/subfinder.md
+          - DNSx: modules/08-network-and-infrastructure-osint/tools/dnsx.md
+          - Shodan: modules/08-network-and-infrastructure-osint/tools/shodan.md
+          - Censys: modules/08-network-and-infrastructure-osint/tools/censys.md
+          - URLScan: modules/08-network-and-infrastructure-osint/tools/urlscan.md
+          - VirusTotal: modules/08-network-and-infrastructure-osint/tools/virustotal.md
+          - Wappalyzer: modules/08-network-and-infrastructure-osint/tools/wappalyzer.md
+          - Python dnspython: modules/08-network-and-infrastructure-osint/tools/python-dnspython.md
+          - Python ipaddress: modules/08-network-and-infrastructure-osint/tools/python-ipaddress.md
+          - Python cryptography: modules/08-network-and-infrastructure-osint/tools/python-cryptography.md
+          - Python email: modules/08-network-and-infrastructure-osint/tools/python-email.md
+          - NetworkX (Infra Graph): modules/08-network-and-infrastructure-osint/tools/networkx.md
+      - Practice Questions: modules/08-network-and-infrastructure-osint/assessments/practice-questions.md
+  - "09: Corporate & Business Intelligence":
+      - Module Overview: modules/09-business-and-corporate-intelligence/README.md
+      - Learning Objectives: modules/09-business-and-corporate-intelligence/LEARNING_OBJECTIVES.md
+      - Study Guide: modules/09-business-and-corporate-intelligence/STUDY_GUIDE.md
+      - Exam Alignment: modules/09-business-and-corporate-intelligence/EXAM_ALIGNMENT.md
+      - Cheat Sheet: modules/09-business-and-corporate-intelligence/cheat-sheets/corporate-intelligence-cheatsheet.md
+      - Glossary & Sources:
+          - Glossary: modules/09-business-and-corporate-intelligence/GLOSSARY.md
+          - Verified Sources: modules/09-business-and-corporate-intelligence/references/SOURCES.md
+      - Lessons:
+          - "09-01: Corporate Intelligence Fundamentals": modules/09-business-and-corporate-intelligence/lessons/09-01-corporate-intelligence-fundamentals.md
+          - "09-02: Legal Entities & Governance": modules/09-business-and-corporate-intelligence/lessons/09-02-corporate-structures-and-legal-entities.md
+          - "09-03: Business Registries & Filings": modules/09-business-and-corporate-intelligence/lessons/09-03-business-registries-and-public-records.md
+          - "09-04: Beneficial Ownership (UBO)": modules/09-business-and-corporate-intelligence/lessons/09-04-beneficial-ownership-and-ownership-structures.md
+          - "09-05: Financial Statement Intelligence": modules/09-business-and-corporate-intelligence/lessons/09-05-financial-statements-and-corporate-filings.md
+          - "09-06: Corporate Relationship Graphs": modules/09-business-and-corporate-intelligence/lessons/09-06-subsidiaries-and-corporate-relationship-graphs.md
+          - "09-07: Supply Chain & Third-Party Risk": modules/09-business-and-corporate-intelligence/lessons/09-07-supply-chain-and-third-party-risk.md
+          - "09-08: Sanctions & Regulatory Screening": modules/09-business-and-corporate-intelligence/lessons/09-08-sanctions-and-regulatory-risk-intelligence.md
+          - "09-09: Public Procurement Intelligence": modules/09-business-and-corporate-intelligence/lessons/09-09-public-procurement-and-contract-intelligence.md
+          - "09-10: Fraud & Impersonation Cues": modules/09-business-and-corporate-intelligence/lessons/09-10-corporate-fraud-and-impersonation-indicators.md
+          - "09-11: Brand Exposure & IP Research": modules/09-business-and-corporate-intelligence/lessons/09-11-brand-protection-and-digital-exposure.md
+          - "09-12: Corporate Due Diligence": modules/09-business-and-corporate-intelligence/lessons/09-12-professional-corporate-due-diligence.md
+      - Labs & Case Studies:
+          - "LAB-09-01: Entity Verification": modules/09-business-and-corporate-intelligence/labs/lab-09-01-corporate-registration-and-entity-verification/README.md
+          - "LAB-09-02: Ownership Graph": modules/09-business-and-corporate-intelligence/labs/lab-09-02-corporate-ownership-and-subsidiary-graph-analysis/README.md
+          - "LAB-09-03: Financial Ratios": modules/09-business-and-corporate-intelligence/labs/lab-09-03-public-financial-statement-interpretation/README.md
+          - "LAB-09-04: Vendor Supply Risk": modules/09-business-and-corporate-intelligence/labs/lab-09-04-vendor-due-diligence-and-supply-chain-risk/README.md
+          - "LAB-09-05: Brand & Digital Exposure": modules/09-business-and-corporate-intelligence/labs/lab-09-05-corporate-impersonation-and-digital-exposure/README.md
+          - "CS-09-01: Registered Agent Collisions": modules/09-business-and-corporate-intelligence/case-studies/cs-09-01-registered-agent-name-collision.md
+          - "CS-09-02: Procurement & Impersonation": modules/09-business-and-corporate-intelligence/case-studies/cs-09-02-procurement-conflict-and-brand-impersonation.md
+      - Tool Guides:
+          - OpenCorporates: modules/09-business-and-corporate-intelligence/tools/opencorporates.md
+          - SEC EDGAR APIs: modules/09-business-and-corporate-intelligence/tools/sec-edgar-api.md
+          - GLEIF LEI APIs: modules/09-business-and-corporate-intelligence/tools/gleif-api.md
+          - Sanctions Lists: modules/09-business-and-corporate-intelligence/tools/sanctions-lists.md
+          - OpenRefine: modules/09-business-and-corporate-intelligence/tools/openrefine.md
+          - Maltego CE: modules/09-business-and-corporate-intelligence/tools/maltego-ce.md
+          - Gephi: modules/09-business-and-corporate-intelligence/tools/gephi.md
+          - NetworkX: modules/09-business-and-corporate-intelligence/tools/networkx.md
+          - Pandas: modules/09-business-and-corporate-intelligence/tools/pandas.md
+          - SQLite & DuckDB: modules/09-business-and-corporate-intelligence/tools/sqlite-and-duckdb.md
+          - Financial Analysis Libraries: modules/09-business-and-corporate-intelligence/tools/financial-analysis-libraries.md
+      - Practice Questions: modules/09-business-and-corporate-intelligence/assessments/practice-questions.md
+  - "10: Dark Web Intelligence (Specialization)":
+      - Flagship Hub Overview: modules/10-dark-web-intelligence/README.md
+      - Specialization Roadmap: modules/10-dark-web-intelligence/SPECIALIZATION_ROADMAP.md
+      - Learning Objectives: modules/10-dark-web-intelligence/LEARNING_OBJECTIVES.md
+      - Study Guide: modules/10-dark-web-intelligence/STUDY_GUIDE.md
+      - Exam Alignment: modules/10-dark-web-intelligence/EXAM_ALIGNMENT.md
+      - Cheat Sheet: modules/10-dark-web-intelligence/cheat-sheets/dark-web-intelligence-cheatsheet.md
+      - Glossary & Sources:
+          - Glossary: modules/10-dark-web-intelligence/GLOSSARY.md
+          - Verified Sources: modules/10-dark-web-intelligence/references/SOURCES.md
+      - Technical Deep Dives:
+          - Tor & Onion v3 Protocol: modules/10-dark-web-intelligence/architecture/tor-protocol-and-onion-v3.md
+          - STIX 2.1, MISP & OpenCTI: modules/10-dark-web-intelligence/threat-intelligence/stix-misp-opencti-guide.md
+          - Blockchain Analytics: modules/10-dark-web-intelligence/cryptocurrency-intelligence/blockchain-analytics-guide.md
+          - Investigation Tradecraft: modules/10-dark-web-intelligence/investigations/dark-web-investigation-tradecraft.md
+          - CLI Command Reference: modules/10-dark-web-intelligence/commands/dark-web-cli-reference.md
+      - Cyber Range:
+          - Range Overview: modules/10-dark-web-intelligence/cyber-range/README.md
+          - Network Architecture: modules/10-dark-web-intelligence/cyber-range/architecture.md
+          - "Scenario 01: Riverwatch Leak": modules/10-dark-web-intelligence/cyber-range/scenarios/scenario_01_riverwatch_leak.md
+      - Chapters (10-01 to 10-28):
+          - "10-01: Surface, Deep & Dark Web": modules/10-dark-web-intelligence/lessons/10-01-surface-deep-and-dark-web.md
+          - "10-02: Darknet Ecosystem History": modules/10-dark-web-intelligence/lessons/10-02-history-and-evolution-of-darknet-ecosystems.md
+          - "10-03: Professional Use Cases": modules/10-dark-web-intelligence/lessons/10-03-dark-web-intelligence-and-professional-use-cases.md
+          - "10-04: Investigator Threat Modeling": modules/10-dark-web-intelligence/lessons/10-04-investigator-threat-modeling-and-research-safety.md
+          - "10-05: Tor Network Architecture": modules/10-dark-web-intelligence/lessons/10-05-tor-network-architecture.md
+          - "10-06: Onion Routing & Crypto": modules/10-dark-web-intelligence/lessons/10-06-onion-routing-and-cryptographic-foundations.md
+          - "10-07: Circuits, Relays & Authorities": modules/10-dark-web-intelligence/lessons/10-07-tor-circuits-relays-and-directory-authorities.md
+          - "10-08: v3 Onion Services": modules/10-dark-web-intelligence/lessons/10-08-v3-onion-service-architecture.md
+          - "10-09: Tor Browser Isolation": modules/10-dark-web-intelligence/lessons/10-09-tor-browser-security-and-isolation.md
+          - "10-10: I2P & Hyphanet Overlays": modules/10-dark-web-intelligence/lessons/10-10-i2p-freenet-and-alternative-network-concepts.md
+          - "10-11: Source Classification": modules/10-dark-web-intelligence/lessons/10-11-dark-web-information-source-classification.md
+          - "10-12: Requirements & Collection": modules/10-dark-web-intelligence/lessons/10-12-intelligence-requirements-and-collection-planning.md
+          - "10-13: Dark Web Search & Discovery": modules/10-dark-web-intelligence/lessons/10-13-dark-web-search-and-source-discovery-methodology.md
+          - "10-14: Forum & Sockpuppet Analysis": modules/10-dark-web-intelligence/lessons/10-14-forum-and-ecosystem-intelligence-analysis.md
+          - "10-15: Evidence Preservation": modules/10-dark-web-intelligence/lessons/10-15-dark-web-evidence-acquisition-and-preservation.md
+          - "10-16: OpenPGP Verification": modules/10-dark-web-intelligence/lessons/10-16-pgp-digital-signatures-and-source-verification.md
+          - "10-17: Cybercrime Economics": modules/10-dark-web-intelligence/lessons/10-17-cybercrime-ecosystem-and-economic-models.md
+          - "10-18: Ransomware & Extortion": modules/10-dark-web-intelligence/lessons/10-18-ransomware-intelligence-and-extortion-ecosystems.md
+          - "10-19: Credential Exposure Triage": modules/10-dark-web-intelligence/lessons/10-19-credential-exposure-and-data-breach-intelligence.md
+          - "10-20: Malware & IAB Ecosystems": modules/10-dark-web-intelligence/lessons/10-20-malware-and-initial-access-ecosystem-analysis.md
+          - "10-21: Threat Actor Attribution Limits": modules/10-dark-web-intelligence/lessons/10-21-threat-actor-profiling-and-attribution-limitations.md
+          - "10-22: IOCs, Warninglists & ATT&CK": modules/10-dark-web-intelligence/lessons/10-22-threat-intelligence-indicators-and-mitre-attack.md
+          - "10-23: STIX, TAXII, MISP & OpenCTI": modules/10-dark-web-intelligence/lessons/10-23-stix-taxii-misp-and-opencti-integration.md
+          - "10-24: Blockchain Fundamentals": modules/10-dark-web-intelligence/lessons/10-24-cryptocurrency-and-blockchain-fundamentals.md
+          - "10-25: UTXO Graph Analytics": modules/10-dark-web-intelligence/lessons/10-25-blockchain-transaction-and-graph-analysis.md
+          - "10-26: Financial Attribution Limits": modules/10-dark-web-intelligence/lessons/10-26-financial-intelligence-and-attribution-limitations.md
+          - "10-27: Continuous Monitoring Pipelines": modules/10-dark-web-intelligence/lessons/10-27-dark-web-monitoring-and-intelligence-pipelines.md
+          - "10-28: Professional Investigation Reporting": modules/10-dark-web-intelligence/lessons/10-28-professional-dark-web-investigation-and-reporting.md
+      - Standard Operating Procedures:
+          - "SOP-DW-01: Pre-Investigation Assessment": modules/10-dark-web-intelligence/methodologies/sop-dw-01-pre-investigation-threat-assessment.md
+          - "SOP-DW-02: Authorized Research Prep": modules/10-dark-web-intelligence/methodologies/sop-dw-02-authorized-research-environment-preparation.md
+          - "SOP-DW-03: Collection Planning": modules/10-dark-web-intelligence/methodologies/sop-dw-03-source-selection-and-collection-planning.md
+          - "SOP-DW-04: Source Credibility": modules/10-dark-web-intelligence/methodologies/sop-dw-04-dark-web-source-credibility-assessment.md
+          - "SOP-DW-05: Evidence Acquisition": modules/10-dark-web-intelligence/methodologies/sop-dw-05-evidence-acquisition-and-preservation.md
+          - "SOP-DW-06: PGP Verification": modules/10-dark-web-intelligence/methodologies/sop-dw-06-pgp-signature-verification.md
+          - "SOP-DW-07: Ransomware Assessment": modules/10-dark-web-intelligence/methodologies/sop-dw-07-ransomware-intelligence-assessment.md
+          - "SOP-DW-08: Org Exposure Assessment": modules/10-dark-web-intelligence/methodologies/sop-dw-08-organizational-exposure-assessment.md
+          - "SOP-DW-09: Actor Profiles": modules/10-dark-web-intelligence/methodologies/sop-dw-09-threat-actor-profile-construction.md
+          - "SOP-DW-10: Indicator Extraction": modules/10-dark-web-intelligence/methodologies/sop-dw-10-indicator-extraction-and-validation.md
+          - "SOP-DW-11: STIX Production": modules/10-dark-web-intelligence/methodologies/sop-dw-11-stix-intelligence-production.md
+          - "SOP-DW-12: Blockchain Analysis": modules/10-dark-web-intelligence/methodologies/sop-dw-12-blockchain-intelligence-analysis.md
+          - "SOP-DW-13: Alert Monitoring": modules/10-dark-web-intelligence/methodologies/sop-dw-13-intelligence-monitoring-and-alert-triage.md
+          - "SOP-DW-14: Executive Reporting": modules/10-dark-web-intelligence/methodologies/sop-dw-14-executive-intelligence-reporting.md
+          - "SOP-DW-15: Escalation & Safety": modules/10-dark-web-intelligence/methodologies/sop-dw-15-sensitive-material-handling-and-escalation.md
+      - Laboratories (LAB-10-01..14):
+          - "LAB-10-01: Threat Modeling": modules/10-dark-web-intelligence/labs/lab-10-01-investigator-threat-model/README.md
+          - "LAB-10-02: Onion v3 Math": modules/10-dark-web-intelligence/labs/lab-10-02-tor-onion-v3-math/README.md
+          - "LAB-10-03: Overlays Comparison": modules/10-dark-web-intelligence/labs/lab-10-03-i2p-hyphanet-comparison/README.md
+          - "LAB-10-04: Cyber Range Acquisition": modules/10-dark-web-intelligence/labs/lab-10-04-local-cyber-range-onion/README.md
+          - "LAB-10-05: Search Spoof Triage": modules/10-dark-web-intelligence/labs/lab-10-05-dark-web-search-validation/README.md
+          - "LAB-10-06: Forum Sockpuppets": modules/10-dark-web-intelligence/labs/lab-10-06-forum-sockpuppet-detection/README.md
+          - "LAB-10-07: OpenPGP Verification": modules/10-dark-web-intelligence/labs/lab-10-07-pgp-signature-verification/README.md
+          - "LAB-10-08: Extortion Validation": modules/10-dark-web-intelligence/labs/lab-10-08-ransomware-extortion-validation/README.md
+          - "LAB-10-09: Exposure Redaction": modules/10-dark-web-intelligence/labs/lab-10-09-credential-exposure-triage/README.md
+          - "LAB-10-10: Actor Graph ACH": modules/10-dark-web-intelligence/labs/lab-10-10-threat-actor-ach/README.md
+          - "LAB-10-11: STIX & SQLite": modules/10-dark-web-intelligence/labs/lab-10-11-stix21-extraction-sqlite/README.md
+          - "LAB-10-12: Advisory Dedup & KEV": modules/10-dark-web-intelligence/labs/lab-10-12-mitre-attack-advisory/README.md
+          - "LAB-10-13: Blockchain CoinJoin": modules/10-dark-web-intelligence/labs/lab-10-13-blockchain-coinjoin-vasp/README.md
+          - "LAB-10-14: Monitoring Pipeline": modules/10-dark-web-intelligence/labs/lab-10-14-continuous-dw-monitoring/README.md
+      - Case Studies & Templates:
+          - "CS-10-01: Silk Road Ecosystem": modules/10-dark-web-intelligence/case-studies/cs-10-01-silk-road-historical-ecosystem.md
+          - "CS-10-02: AlphaBay & Hansa": modules/10-dark-web-intelligence/case-studies/cs-10-02-alphabay-hansa-disruptions.md
+          - "CS-10-03: Operation Cronos": modules/10-dark-web-intelligence/case-studies/cs-10-03-operation-cronos-lockbit.md
+          - "CS-10-04: Ransomware Rebranding": modules/10-dark-web-intelligence/case-studies/cs-10-04-ransomware-rebranding-attribution.md
+          - "CS-10-05: Recycled Leak Claims": modules/10-dark-web-intelligence/case-studies/cs-10-05-exposure-claim-verification.md
+          - "CS-10-06: PGP Key Continuity": modules/10-dark-web-intelligence/case-studies/cs-10-06-pgp-key-continuity-authentication.md
+          - "CS-10-07: UTXO Trace Limits": modules/10-dark-web-intelligence/case-studies/cs-10-07-blockchain-transaction-analysis.md
+          - "CS-10-08: Shared Indicator Traps": modules/10-dark-web-intelligence/case-studies/cs-10-08-false-attribution-shared-indicators.md
+          - Dark Web Assessment Template: modules/10-dark-web-intelligence/report-templates/dark-web-intelligence-assessment.md
+          - Executive Threat Briefing Template: modules/10-dark-web-intelligence/report-templates/executive-threat-briefing.md
+          - Ransomware Bulletin Template: modules/10-dark-web-intelligence/report-templates/ransomware-intelligence-bulletin.md
+          - Blockchain Assessment Template: modules/10-dark-web-intelligence/report-templates/blockchain-intelligence-assessment.md
+      - Tool Guides:
+          - Tor Browser: modules/10-dark-web-intelligence/tools/tor-browser.md
+          - Tor CLI, Stem & Chutney: modules/10-dark-web-intelligence/tools/tor-cli-stem-chutney.md
+          - GnuPG (OpenPGP): modules/10-dark-web-intelligence/tools/gnupg.md
+          - MISP: modules/10-dark-web-intelligence/tools/misp.md
+          - OpenCTI: modules/10-dark-web-intelligence/tools/opencti.md
+          - MITRE ATT&CK Navigator: modules/10-dark-web-intelligence/tools/mitre-attack-navigator.md
+          - STIX 2.1 & TAXII 2.1: modules/10-dark-web-intelligence/tools/stix2-taxii2.md
+          - YARA & Sigma: modules/10-dark-web-intelligence/tools/yara-and-sigma.md
+          - Neo4j CE: modules/10-dark-web-intelligence/tools/neo4j-ce.md
+          - Blockchain & Web3 Explorers: modules/10-dark-web-intelligence/tools/blockchain-explorers-web3.md
+          - Shared OSINT Tools Catalog: modules/10-dark-web-intelligence/tools/shared-tools-catalog.md
+      - Assessments:
+          - "Module 10 Bank (120 Questions)": modules/10-dark-web-intelligence/assessments/practice-questions.md
+          - "Held-Out Specialization Exam (40 Questions)": modules/10-dark-web-intelligence/assessments/dark-web-specialization-exam.md
+  - "11: Wireless & Technical OSINT":
+      - Module Overview: modules/11-wireless-and-technical-osint/README.md
+      - Learning Objectives: modules/11-wireless-and-technical-osint/LEARNING_OBJECTIVES.md
+      - Study Guide: modules/11-wireless-and-technical-osint/STUDY_GUIDE.md
+      - Exam Alignment: modules/11-wireless-and-technical-osint/EXAM_ALIGNMENT.md
+      - Cheat Sheet: modules/11-wireless-and-technical-osint/cheat-sheets/wireless-technical-osint-cheatsheet.md
+      - Glossary & Sources:
+          - Glossary: modules/11-wireless-and-technical-osint/GLOSSARY.md
+          - Verified Sources: modules/11-wireless-and-technical-osint/references/SOURCES.md
+      - Lessons:
+          - "11-01: RF & EM Fundamentals": modules/11-wireless-and-technical-osint/lessons/11-01-radio-frequency-and-electromagnetic-fundamentals.md
+          - "11-02: Modulation Architecture": modules/11-wireless-and-technical-osint/lessons/11-02-modulation-analog-and-digital-signals.md
+          - "11-03: SDR & Complex I/Q": modules/11-wireless-and-technical-osint/lessons/11-03-software-defined-radio-architecture.md
+          - "11-04: FFT Spectrum & Waterfalls": modules/11-wireless-and-technical-osint/lessons/11-04-spectrum-analysis-and-fft-waterfall.md
+          - "11-05: Public Broadcasts & Telemetry": modules/11-wireless-and-technical-osint/lessons/11-05-public-broadcast-and-civic-telemetry-signals.md
+          - "11-06: Wi-Fi 802.11 Management": modules/11-wireless-and-technical-osint/lessons/11-06-wifi-80211-architecture-and-frame-analysis.md
+          - "11-07: Bluetooth & BLE Advertising": modules/11-wireless-and-technical-osint/lessons/11-07-bluetooth-and-ble-advertising-architecture.md
+          - "11-08: MAC Randomization Privacy": modules/11-wireless-and-technical-osint/lessons/11-08-mac-randomization-and-wireless-privacy.md
+          - "11-09: WiGLE & Wardriving Validation": modules/11-wireless-and-technical-osint/lessons/11-09-public-wireless-datasets-and-wigle-methodology.md
+          - "11-10: RF Geolocation Limits": modules/11-wireless-and-technical-osint/lessons/11-10-wireless-geolocation-principles-and-limits.md
+          - "11-11: SDR Hardware & SigMF Offline": modules/11-wireless-and-technical-osint/lessons/11-11-sdr-hardware-selection-and-offline-iq-workflows.md
+          - "11-12: Defensive Wireless Audits": modules/11-wireless-and-technical-osint/lessons/11-12-defensive-wireless-audit-and-technical-reporting.md
+      - Labs & Case Studies:
+          - "LAB-11-01: SigMF IQ Validation": modules/11-wireless-and-technical-osint/labs/lab-11-01-rf-physics-and-sigmf-validation/README.md
+          - "LAB-11-02: FFT Peak Detection": modules/11-wireless-and-technical-osint/labs/lab-11-02-fft-spectrum-peak-detection/README.md
+          - "LAB-11-03: MAC Randomization Audit": modules/11-wireless-and-technical-osint/labs/lab-11-03-wifi-80211-mac-randomization/README.md
+          - "LAB-11-04: Wardriving Skepticism": modules/11-wireless-and-technical-osint/labs/lab-11-04-public-wireless-wardriving-audit/README.md
+          - "LAB-11-05: Wireless Audit Report": modules/11-wireless-and-technical-osint/labs/lab-11-05-integrated-defensive-wireless-report/README.md
+          - "CS-11-01: Phantom Location & MACs": modules/11-wireless-and-technical-osint/case-studies/cs-11-01-mac-randomization-and-phantom-geolocation.md
+          - "CS-11-02: Rogue AP Audit": modules/11-wireless-and-technical-osint/case-studies/cs-11-02-enterprise-rogue-ap-defensive-audit.md
+      - Tool Guides:
+          - GNU Radio: modules/11-wireless-and-technical-osint/tools/gnu-radio.md
+          - SDR++: modules/11-wireless-and-technical-osint/tools/sdrpp.md
+          - Gqrx: modules/11-wireless-and-technical-osint/tools/gqrx.md
+          - CubicSDR: modules/11-wireless-and-technical-osint/tools/cubicsdr.md
+          - RTL-SDR: modules/11-wireless-and-technical-osint/tools/rtl-sdr.md
+          - HackRF One: modules/11-wireless-and-technical-osint/tools/hackrf.md
+          - Wireshark & TShark: modules/11-wireless-and-technical-osint/tools/wireshark.md
+          - Kismet: modules/11-wireless-and-technical-osint/tools/kismet.md
+          - NumPy: modules/11-wireless-and-technical-osint/tools/numpy.md
+          - SciPy Signal: modules/11-wireless-and-technical-osint/tools/scipy.md
+          - Matplotlib: modules/11-wireless-and-technical-osint/tools/matplotlib.md
+          - SigMF: modules/11-wireless-and-technical-osint/tools/sigmf.md
+          - Scapy & osint-wifi: modules/11-wireless-and-technical-osint/tools/scapy.md
+      - Practice Questions: modules/11-wireless-and-technical-osint/assessments/practice-questions.md
+  - "12: Advanced Intelligence Analysis":
+      - Module Overview: modules/12-intelligence-analysis-and-reporting/README.md
+      - Learning Objectives: modules/12-intelligence-analysis-and-reporting/LEARNING_OBJECTIVES.md
+      - Study Guide: modules/12-intelligence-analysis-and-reporting/STUDY_GUIDE.md
+      - Exam Alignment: modules/12-intelligence-analysis-and-reporting/EXAM_ALIGNMENT.md
+      - Cheat Sheet: modules/12-intelligence-analysis-and-reporting/cheat-sheets/intelligence-analysis-cheatsheet.md
+      - SAT Decision Tree: modules/12-intelligence-analysis-and-reporting/methodologies/structured-analytic-decision-tree.md
+      - Glossary & Sources:
+          - Glossary: modules/12-intelligence-analysis-and-reporting/GLOSSARY.md
+          - Verified Sources: modules/12-intelligence-analysis-and-reporting/references/SOURCES.md
+      - Lessons:
+          - "12-01: Intelligence Cycle & Requirements": modules/12-intelligence-analysis-and-reporting/lessons/12-01-intelligence-cycle-and-requirements.md
+          - "12-02: Collection Management & Gaps": modules/12-intelligence-analysis-and-reporting/lessons/12-02-collection-management-and-intelligence-gaps.md
+          - "12-03: Source Reliability & Circularity": modules/12-intelligence-analysis-and-reporting/lessons/12-03-source-reliability-and-information-credibility.md
+          - "12-04: Cognitive Biases & Fallacies": modules/12-intelligence-analysis-and-reporting/lessons/12-04-cognitive-biases-and-analytical-fallacies.md
+          - "12-05: Structured Analytic Techniques": modules/12-intelligence-analysis-and-reporting/lessons/12-05-structured-analytical-techniques.md
+          - "12-06: Competing Hypotheses (ACH)": modules/12-intelligence-analysis-and-reporting/lessons/12-06-analysis-of-competing-hypotheses.md
+          - "12-07: Bayes, Confusion & Brier Scores": modules/12-intelligence-analysis-and-reporting/lessons/12-07-probability-uncertainty-and-confidence.md
+          - "12-08: Reversible Entity Resolution": modules/12-intelligence-analysis-and-reporting/lessons/12-08-entity-resolution-and-relationship-analysis.md
+          - "12-09: Link Analysis & Provenance Graphs": modules/12-intelligence-analysis-and-reporting/lessons/12-09-link-analysis-and-intelligence-graphs.md
+          - "12-10: Temporal UTC Reconstruction": modules/12-intelligence-analysis-and-reporting/lessons/12-10-temporal-analysis-and-event-reconstruction.md
+          - "12-11: Indications, Warning & Risk": modules/12-intelligence-analysis-and-reporting/lessons/12-11-indications-warning-and-risk-assessment.md
+          - "12-12: Integrated All-Source Analysis": modules/12-intelligence-analysis-and-reporting/lessons/12-12-professional-all-source-intelligence-analysis.md
+      - Laboratories:
+          - "LAB-12-01: PIR & EEI Planning": modules/12-intelligence-analysis-and-reporting/labs/lab-12-01-requirements-and-collection-planning/README.md
+          - "LAB-12-02: Circular Reporting Triage": modules/12-intelligence-analysis-and-reporting/labs/lab-12-02-source-reliability-circular-reporting/README.md
+          - "LAB-12-03: ACH Attribution Matrix": modules/12-intelligence-analysis-and-reporting/labs/lab-12-03-ach-ransomware-attribution/README.md
+          - "LAB-12-04: Bayes Base-Rate & Brier": modules/12-intelligence-analysis-and-reporting/labs/lab-12-04-bayesian-base-rate-and-brier/README.md
+          - "LAB-12-05: Knowledge Graph Centrality": modules/12-intelligence-analysis-and-reporting/labs/lab-12-05-entity-resolution-and-intel-graph/README.md
+          - "LAB-12-06: UTC Contradiction Audit": modules/12-intelligence-analysis-and-reporting/labs/lab-12-06-temporal-reconstruction-and-warning/README.md
+      - Practice Questions: modules/12-intelligence-analysis-and-reporting/assessments/practice-questions.md
+  - "13: Python Intelligence Engineering":
+      - Module Overview: modules/13-python-and-osint-automation/README.md
+      - Learning Objectives: modules/13-python-and-osint-automation/LEARNING_OBJECTIVES.md
+      - Study Guide: modules/13-python-and-osint-automation/STUDY_GUIDE.md
+      - Exam Alignment: modules/13-python-and-osint-automation/EXAM_ALIGNMENT.md
+      - Cheat Sheet: modules/13-python-and-osint-automation/cheat-sheets/python-intelligence-engineering-cheatsheet.md
+      - Glossary & Sources:
+          - Glossary: modules/13-python-and-osint-automation/GLOSSARY.md
+          - Verified Sources: modules/13-python-and-osint-automation/references/SOURCES.md
+      - Lessons:
+          - "13-01: Python Engineering Foundations": modules/13-python-and-osint-automation/lessons/13-01-python-for-intelligence-engineering.md
+          - "13-02: Composable CLI Applications": modules/13-python-and-osint-automation/lessons/13-02-professional-cli-application-development.md
+          - "13-03: Resilient HTTP & Async APIs": modules/13-python-and-osint-automation/lessons/13-03-http-apis-and-asynchronous-collection.md
+          - "13-04: Safe HTML, DOM & XML Parsing": modules/13-python-and-osint-automation/lessons/13-04-html-parsing-and-structured-data-extraction.md
+          - "13-05: Unified Schemas & Contracts": modules/13-python-and-osint-automation/lessons/13-05-data-formats-and-schema-validation.md
+          - "13-06: Non-Destructive Normalization": modules/13-python-and-osint-automation/lessons/13-06-data-cleaning-and-normalization.md
+          - "13-07: SQLite 12-Table Database & Migrations": modules/13-python-and-osint-automation/lessons/13-07-database-design-for-intelligence-systems.md
+          - "13-08: SHA-256 CAS & Chain of Custody": modules/13-python-and-osint-automation/lessons/13-08-evidence-storage-and-data-provenance.md
+          - "13-09: Deterministic Text Extraction": modules/13-python-and-osint-automation/lessons/13-09-text-processing-and-information-extraction.md
+          - "13-10: FTS5 BM25 & TF-IDF Search": modules/13-python-and-osint-automation/lessons/13-10-search-indexing-and-information-retrieval.md
+          - "13-11: Idempotent ETL Pipelines": modules/13-python-and-osint-automation/lessons/13-11-intelligence-pipelines-and-workflow-automation.md
+          - "13-12: Local Intelligence Service API": modules/13-python-and-osint-automation/lessons/13-12-intelligence-api-and-service-development.md
+          - "13-13: Defensive AppSec & Testing": modules/13-python-and-osint-automation/lessons/13-13-testing-security-and-software-quality.md
+          - "13-14: Production Platform Architecture": modules/13-python-and-osint-automation/lessons/13-14-production-intelligence-platform-architecture.md
+      - Engineering Tool Guides:
+          - Python >=3.10 & Stdlib: modules/13-python-and-osint-automation/tools/python.md
+          - uv Package Manager: modules/13-python-and-osint-automation/tools/uv.md
+          - argparse, Click, Typer & Rich: modules/13-python-and-osint-automation/tools/argparse-typer-click-rich.md
+          - requests, HTTPX & asyncio: modules/13-python-and-osint-automation/tools/requests-httpx-asyncio.md
+          - BeautifulSoup, lxml & Playwright: modules/13-python-and-osint-automation/tools/beautifulsoup-lxml-playwright.md
+          - jsonschema & Pydantic: modules/13-python-and-osint-automation/tools/pydantic-and-jsonschema.md
+          - Pandas, Polars & DuckDB: modules/13-python-and-osint-automation/tools/pandas-polars-duckdb.md
+          - SQLAlchemy & Alembic: modules/13-python-and-osint-automation/tools/sqlalchemy-and-alembic.md
+          - Jinja2 & FastAPI/OpenAPI: modules/13-python-and-osint-automation/tools/fastapi-and-jinja2.md
+          - NumPy, SciPy, scikit, RapidFuzz, spaCy: modules/13-python-and-osint-automation/tools/numpy-scipy-scikit-rapidfuzz-spacy.md
+          - NetworkX, Gephi, Graphviz & Neo4j: modules/13-python-and-osint-automation/tools/networkx-gephi-graphviz-neo4j.md
+          - SQLite & FTS5: modules/13-python-and-osint-automation/tools/sqlite-and-fts5.md
+          - PostgreSQL & OpenSearch: modules/13-python-and-osint-automation/tools/postgresql-and-opensearch.md
+          - Pytest, Ruff & Mypy: modules/13-python-and-osint-automation/tools/pytest-and-ruff-mypy.md
+          - Bandit, pip-audit & Gitleaks: modules/13-python-and-osint-automation/tools/bandit-pip-audit-gitleaks.md
+          - Docker Compose & CI: modules/13-python-and-osint-automation/tools/docker-compose-and-ci.md
+          - Matplotlib, Plotly & SVG: modules/13-python-and-osint-automation/tools/matplotlib-and-plotly.md
+      - Laboratories:
+          - "LAB-13-01: Composable CLI Contract": modules/13-python-and-osint-automation/labs/lab-13-01-intelligence-cli-contract/README.md
+          - "LAB-13-02: Allowlisted API & SSRF Guard": modules/13-python-and-osint-automation/labs/lab-13-02-allowlisted-http-api-client/README.md
+          - "LAB-13-03: Canonical Schema Validation": modules/13-python-and-osint-automation/labs/lab-13-03-structured-html-xml-schema-validation/README.md
+          - "LAB-13-04: SQLite DB & Reversible Merges": modules/13-python-and-osint-automation/labs/lab-13-04-sqlite-database-and-migrations/README.md
+          - "LAB-13-05: SHA-256 CAS & Traversal Safety": modules/13-python-and-osint-automation/labs/lab-13-05-cas-evidence-custody-security/README.md
+          - "LAB-13-06: FTS5 BM25 & TF-IDF Search": modules/13-python-and-osint-automation/labs/lab-13-06-fts5-and-tfidf-corpus-search/README.md
+          - "LAB-13-07: Idempotent End-to-End Pipeline": modules/13-python-and-osint-automation/labs/lab-13-07-idempotent-end-to-end-pipeline/README.md
+      - Practice Questions: modules/13-python-and-osint-automation/assessments/practice-questions.md
+  - "14: Professional Intelligence Reporting":
+      - Module Overview: modules/14-professional-intelligence-reporting/README.md
+      - Learning Objectives: modules/14-professional-intelligence-reporting/LEARNING_OBJECTIVES.md
+      - Study Guide: modules/14-professional-intelligence-reporting/STUDY_GUIDE.md
+      - Exam Alignment: modules/14-professional-intelligence-reporting/EXAM_ALIGNMENT.md
+      - Cheat Sheet: modules/14-professional-intelligence-reporting/cheat-sheets/reporting-and-tlp-cheatsheet.md
+      - Confidence Language Guide: modules/14-professional-intelligence-reporting/methodologies/confidence-language-guide.md
+      - Glossary & Sources:
+          - Glossary: modules/14-professional-intelligence-reporting/GLOSSARY.md
+          - Verified Sources: modules/14-professional-intelligence-reporting/references/SOURCES.md
+      - Lessons:
+          - "14-01: Intelligence Product Tiers": modules/14-professional-intelligence-reporting/lessons/14-01-intelligence-products-and-consumer-requirements.md
+          - "14-02: Professional Intelligence Writing": modules/14-professional-intelligence-reporting/lessons/14-02-professional-intelligence-writing.md
+          - "14-03: Citations & Evidence Traceability": modules/14-professional-intelligence-reporting/lessons/14-03-evidence-citation-and-analytical-traceability.md
+          - "14-04: ICD 203 Confidence & Uncertainty": modules/14-professional-intelligence-reporting/lessons/14-04-confidence-language-and-uncertainty-reporting.md
+          - "14-05: Technical CTI & STIX Reporting": modules/14-professional-intelligence-reporting/lessons/14-05-technical-threat-intelligence-reporting.md
+          - "14-06: Strategic & Executive Briefings": modules/14-professional-intelligence-reporting/lessons/14-06-strategic-and-executive-intelligence-briefings.md
+          - "14-07: Evidence Packages & Minimization": modules/14-professional-intelligence-reporting/lessons/14-07-investigative-reporting-and-evidence-packages.md
+          - "14-08: Unbiased Data Visualizations": modules/14-professional-intelligence-reporting/lessons/14-08-data-visualization-and-intelligence-dashboards.md
+          - "14-09: Sharing Governance & TLP 2.0": modules/14-professional-intelligence-reporting/lessons/14-09-intelligence-sharing-and-information-governance.md
+          - "14-10: Peer Review & Dissemination": modules/14-professional-intelligence-reporting/lessons/14-10-peer-review-quality-control-and-dissemination.md
+      - Report Templates (20):
+          - "01: Executive Briefing": modules/14-professional-intelligence-reporting/templates/01-executive-intelligence-briefing.md
+          - "02: Technical Threat Report": modules/14-professional-intelligence-reporting/templates/02-technical-intelligence-report.md
+          - "03: Threat Actor Assessment": modules/14-professional-intelligence-reporting/templates/03-threat-actor-assessment.md
+          - "04: Ransomware Bulletin": modules/14-professional-intelligence-reporting/templates/04-ransomware-intelligence-bulletin.md
+          - "05: Corporate Due Diligence": modules/14-professional-intelligence-reporting/templates/05-corporate-due-diligence-report.md
+          - "06: Infrastructure Report": modules/14-professional-intelligence-reporting/templates/06-infrastructure-intelligence-report.md
+          - "07: Multimedia Verification": modules/14-professional-intelligence-reporting/templates/07-multimedia-verification-report.md
+          - "08: Geospatial Assessment": modules/14-professional-intelligence-reporting/templates/08-geospatial-evidence-assessment.md
+          - "09: Dark Web Exposure": modules/14-professional-intelligence-reporting/templates/09-dark-web-exposure-assessment.md
+          - "10: Blockchain Intelligence": modules/14-professional-intelligence-reporting/templates/10-blockchain-intelligence-report.md
+          - "11: Wireless Security Report": modules/14-professional-intelligence-reporting/templates/11-wireless-security-intelligence-report.md
+          - "12: Incident Summary": modules/14-professional-intelligence-reporting/templates/12-incident-intelligence-summary.md
+          - "13: Source Reliability": modules/14-professional-intelligence-reporting/templates/13-source-reliability-assessment.md
+          - "14: Collection Plan": modules/14-professional-intelligence-reporting/templates/14-intelligence-collection-plan.md
+          - "15: ACH Matrix Report": modules/14-professional-intelligence-reporting/templates/15-analysis-of-competing-hypotheses.md
+          - "16: Evidence Acquisition": modules/14-professional-intelligence-reporting/templates/16-evidence-acquisition-record.md
+          - "17: Chain of Custody": modules/14-professional-intelligence-reporting/templates/17-chain-of-custody-record.md
+          - "18: Intelligence Gap Assessment": modules/14-professional-intelligence-reporting/templates/18-intelligence-gap-assessment.md
+          - "19: Weekly Summary": modules/14-professional-intelligence-reporting/templates/19-weekly-intelligence-summary.md
+          - "20: Final Investigative Report": modules/14-professional-intelligence-reporting/templates/20-final-investigative-report.md
+      - Case Studies (8):
+          - "CS-14-01: Shared Infra Ransomware": modules/14-professional-intelligence-reporting/case-studies/cs-14-01-false-ransomware-shared-infra.md
+          - "CS-14-02: Circular Confidence": modules/14-professional-intelligence-reporting/case-studies/cs-14-02-circular-reporting-confidence.md
+          - "CS-14-03: Corporate Collision": modules/14-professional-intelligence-reporting/case-studies/cs-14-03-corporate-name-collision.md
+          - "CS-14-04: Multimedia Timestamp": modules/14-professional-intelligence-reporting/case-studies/cs-14-04-multimedia-timestamp-contradiction.md
+          - "CS-14-05: Bayes False Positives": modules/14-professional-intelligence-reporting/case-studies/cs-14-05-exposure-false-positive-bayes.md
+          - "CS-14-06: Multi-Source Reconstruction": modules/14-professional-intelligence-reporting/case-studies/cs-14-06-multi-source-incident-reconstruction.md
+          - "CS-14-07: Malformed ETL Failure": modules/14-professional-intelligence-reporting/case-studies/cs-14-07-malformed-duplicate-etl-failure.md
+          - "CS-14-08: Uncited Executive Error": modules/14-professional-intelligence-reporting/case-studies/cs-14-08-executive-decision-uncited-error.md
+      - Laboratories:
+          - "LAB-14-01: Raw Evidence to Report": modules/14-professional-intelligence-reporting/labs/lab-14-01-evidence-to-professional-report/README.md
+          - "LAB-14-02: Confidence & Uncertainty": modules/14-professional-intelligence-reporting/labs/lab-14-02-confidence-judgment-contradictory/README.md
+          - "LAB-14-03: CTI STIX & Exec Brief": modules/14-professional-intelligence-reporting/labs/lab-14-03-threat-intel-and-executive-stix/README.md
+          - "LAB-14-04: Charts & XSS-Safe HTML": modules/14-professional-intelligence-reporting/labs/lab-14-04-unbiased-charts-and-html-visuals/README.md
+          - "LAB-14-05: Peer Review & TLP Gate": modules/14-professional-intelligence-reporting/labs/lab-14-05-peer-review-tlp-dissemination/README.md
+      - Practice Questions: modules/14-professional-intelligence-reporting/assessments/practice-questions.md
+  - "ATLAS Workbench": workbench.md
+  - "Role Pathways": learning-pathways.md
+  - "Capstones":
+      - Overview: modules/16-capstone-investigations/README.md
+      - "CAP-P3-01: Intelligence Pipeline": modules/16-capstone-investigations/capstone-phase-03-intelligence-data-pipeline/README.md
+      - "CAP-P4-01: Multimedia & Infrastructure": modules/16-capstone-investigations/capstone-phase-04-multimedia-infrastructure/README.md
+      - "CAP-P5-01: Corporate Due Diligence": modules/16-capstone-investigations/capstone-phase-05-corporate-due-diligence/README.md
+      - "CAP-P5-02: Flagship Dark Web": modules/16-capstone-investigations/capstone-phase-05-dark-web-intelligence/README.md
+      - "CAP-P5-03: Wireless Technical Audit": modules/16-capstone-investigations/capstone-phase-05-wireless-intelligence/README.md
+      - "CAP-P6-01: All-Source Intelligence": modules/16-capstone-investigations/capstone-phase-06-all-source-intelligence/README.md
+  - Toolkit Reference: toolkit-reference.md
+  - Laboratories: labs-guide.md
+  - Certification Prep: certification-prep.md
+  - Ethics & Governance:
+      - Policy: ethics-and-scope.md
+      - Full ETHICS.md: ETHICS.md
+      - Verified Sources: SOURCES.md
+  - Glossary: glossary.md

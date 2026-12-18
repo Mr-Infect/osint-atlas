@@ -1,0 +1,34 @@
+{
+  "periods": [
+    {
+      "entity": "Harbor Freight Test Corp",
+      "fiscal_year": 2025,
+      "current_assets": 2200,
+      "inventory": 500,
+      "current_liabilities": 1400,
+      "total_liabilities": 2100,
+      "total_equity": 1900,
+      "revenue": 4800,
+      "operating_income": 520,
+      "net_income": 380,
+      "operating_cash_flow": 410,
+      "top_customer_revenue_pct": 18.0,
+      "material_related_party_notes": false
+    },
+    {
+      "entity": "Harbor Freight Test Corp",
+      "fiscal_year": 2026,
+      "current_assets": 1800,
+      "inventory": 600,
+      "current_liabilities": 2000,
+      "total_liabilities": 4500,
+      "total_equity": 1500,
+      "revenue": 5000,
+      "operating_income": 510,
+      "net_income": 400,
+      "operating_cash_flow": -120,
+      "top_customer_revenue_pct": 62.0,
+      "material_related_party_notes": true
+    }
+  ]
+}

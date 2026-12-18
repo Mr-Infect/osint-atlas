@@ -1,0 +1,28 @@
+{
+  "edges": [
+    {
+      "owner": "Elena Vance (Person A)",
+      "owner_type": "natural_person",
+      "owned": "Northcrest Holdings LLC",
+      "share_pct": 60.0
+    },
+    {
+      "owner": "Northcrest Holdings LLC",
+      "owner_type": "company",
+      "owned": "Target Operating Vendor",
+      "share_pct": 50.0
+    },
+    {
+      "owner": "Elena Vance (Person A)",
+      "owner_type": "natural_person",
+      "owned": "Target Operating Vendor",
+      "share_pct": 10.0
+    },
+    {
+      "owner": "Joint Venture Partner Corp",
+      "owner_type": "company",
+      "owned": "Target Operating Vendor",
+      "share_pct": 40.0
+    }
+  ]
+}

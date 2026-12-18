@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /staging-reports/
+Disallow: /internal-exports/
+Allow: /public-filings/
+Sitemap: https://northstar-group.example/sitemap.xml

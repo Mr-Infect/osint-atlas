@@ -1,0 +1,702 @@
+[
+  {
+    "account_id": "ACCT-000001",
+    "handle": "northwind_transit_desk",
+    "created_utc": "2021-11-16T00:00:00Z",
+    "cohort_ground_truth": "organic_journalist_bridge",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000002",
+    "handle": "civic_watch_0001",
+    "created_utc": "2026-12-08T16:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000003",
+    "handle": "civic_watch_0002",
+    "created_utc": "2026-12-09T00:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000004",
+    "handle": "civic_watch_0003",
+    "created_utc": "2026-12-08T16:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000005",
+    "handle": "civic_watch_0004",
+    "created_utc": "2026-12-08T17:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000006",
+    "handle": "civic_watch_0005",
+    "created_utc": "2026-12-08T19:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000007",
+    "handle": "civic_watch_0006",
+    "created_utc": "2026-12-08T18:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000008",
+    "handle": "civic_watch_0007",
+    "created_utc": "2026-12-08T22:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000009",
+    "handle": "civic_watch_0008",
+    "created_utc": "2026-12-08T19:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000010",
+    "handle": "civic_watch_0009",
+    "created_utc": "2026-12-08T22:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000011",
+    "handle": "civic_watch_0010",
+    "created_utc": "2026-12-08T19:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000012",
+    "handle": "civic_watch_0011",
+    "created_utc": "2026-12-07T14:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000013",
+    "handle": "civic_watch_0012",
+    "created_utc": "2026-12-08T13:00:00Z",
+    "cohort_ground_truth": "cib_synthetic_ring",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000014",
+    "handle": "commuter_0013",
+    "created_utc": "2024-02-05T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000015",
+    "handle": "commuter_0014",
+    "created_utc": "2024-01-06T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000016",
+    "handle": "commuter_0015",
+    "created_utc": "2021-07-05T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000017",
+    "handle": "commuter_0016",
+    "created_utc": "2022-03-06T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000018",
+    "handle": "commuter_0017",
+    "created_utc": "2021-04-25T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000019",
+    "handle": "commuter_0018",
+    "created_utc": "2022-01-27T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000020",
+    "handle": "commuter_0019",
+    "created_utc": "2024-07-30T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000021",
+    "handle": "commuter_0020",
+    "created_utc": "2021-03-22T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000022",
+    "handle": "commuter_0021",
+    "created_utc": "2024-09-17T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000023",
+    "handle": "commuter_0022",
+    "created_utc": "2022-04-16T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000024",
+    "handle": "commuter_0023",
+    "created_utc": "2021-09-02T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000025",
+    "handle": "commuter_0024",
+    "created_utc": "2023-12-18T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000026",
+    "handle": "commuter_0025",
+    "created_utc": "2022-02-21T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000027",
+    "handle": "commuter_0026",
+    "created_utc": "2023-08-09T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000028",
+    "handle": "commuter_0027",
+    "created_utc": "2025-06-19T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000029",
+    "handle": "commuter_0028",
+    "created_utc": "2024-05-22T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000030",
+    "handle": "commuter_0029",
+    "created_utc": "2026-02-21T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000031",
+    "handle": "commuter_0030",
+    "created_utc": "2022-05-03T00:00:00Z",
+    "cohort_ground_truth": "organic_civic_community",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000032",
+    "handle": "citizen_0031",
+    "created_utc": "2023-10-20T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000033",
+    "handle": "citizen_0032",
+    "created_utc": "2023-05-17T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000034",
+    "handle": "citizen_0033",
+    "created_utc": "2020-12-14T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000035",
+    "handle": "citizen_0034",
+    "created_utc": "2026-02-09T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000036",
+    "handle": "citizen_0035",
+    "created_utc": "2023-01-23T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000037",
+    "handle": "citizen_0036",
+    "created_utc": "2025-04-19T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000038",
+    "handle": "citizen_0037",
+    "created_utc": "2022-12-05T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000039",
+    "handle": "citizen_0038",
+    "created_utc": "2025-06-09T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000040",
+    "handle": "citizen_0039",
+    "created_utc": "2020-12-06T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000041",
+    "handle": "citizen_0040",
+    "created_utc": "2020-03-08T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000042",
+    "handle": "citizen_0041",
+    "created_utc": "2021-01-02T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000043",
+    "handle": "citizen_0042",
+    "created_utc": "2023-08-31T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000044",
+    "handle": "citizen_0043",
+    "created_utc": "2023-04-15T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000045",
+    "handle": "citizen_0044",
+    "created_utc": "2024-11-19T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000046",
+    "handle": "citizen_0045",
+    "created_utc": "2025-01-12T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000047",
+    "handle": "citizen_0046",
+    "created_utc": "2024-01-20T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000048",
+    "handle": "citizen_0047",
+    "created_utc": "2026-09-06T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000049",
+    "handle": "citizen_0048",
+    "created_utc": "2023-08-31T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000050",
+    "handle": "citizen_0049",
+    "created_utc": "2023-02-11T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000051",
+    "handle": "citizen_0050",
+    "created_utc": "2021-05-17T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000052",
+    "handle": "citizen_0051",
+    "created_utc": "2022-03-07T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000053",
+    "handle": "citizen_0052",
+    "created_utc": "2024-09-17T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000054",
+    "handle": "citizen_0053",
+    "created_utc": "2025-09-20T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000055",
+    "handle": "citizen_0054",
+    "created_utc": "2022-08-25T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000056",
+    "handle": "citizen_0055",
+    "created_utc": "2020-03-19T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000057",
+    "handle": "citizen_0056",
+    "created_utc": "2020-12-01T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000058",
+    "handle": "citizen_0057",
+    "created_utc": "2020-04-02T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000059",
+    "handle": "citizen_0058",
+    "created_utc": "2025-09-06T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000060",
+    "handle": "citizen_0059",
+    "created_utc": "2019-12-24T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000061",
+    "handle": "citizen_0060",
+    "created_utc": "2024-10-31T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000062",
+    "handle": "citizen_0061",
+    "created_utc": "2023-09-28T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000063",
+    "handle": "citizen_0062",
+    "created_utc": "2020-01-28T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000064",
+    "handle": "citizen_0063",
+    "created_utc": "2022-12-09T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000065",
+    "handle": "citizen_0064",
+    "created_utc": "2025-01-26T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000066",
+    "handle": "citizen_0065",
+    "created_utc": "2025-10-04T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000067",
+    "handle": "citizen_0066",
+    "created_utc": "2024-09-27T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000068",
+    "handle": "citizen_0067",
+    "created_utc": "2024-09-09T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000069",
+    "handle": "citizen_0068",
+    "created_utc": "2024-10-28T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000070",
+    "handle": "citizen_0069",
+    "created_utc": "2026-08-07T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000071",
+    "handle": "citizen_0070",
+    "created_utc": "2025-09-13T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000072",
+    "handle": "citizen_0071",
+    "created_utc": "2021-10-13T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000073",
+    "handle": "citizen_0072",
+    "created_utc": "2022-02-12T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000074",
+    "handle": "citizen_0073",
+    "created_utc": "2020-03-22T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000075",
+    "handle": "citizen_0074",
+    "created_utc": "2025-11-23T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000076",
+    "handle": "citizen_0075",
+    "created_utc": "2025-08-10T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000077",
+    "handle": "citizen_0076",
+    "created_utc": "2020-12-13T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000078",
+    "handle": "citizen_0077",
+    "created_utc": "2026-07-10T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000079",
+    "handle": "citizen_0078",
+    "created_utc": "2021-12-11T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000080",
+    "handle": "citizen_0079",
+    "created_utc": "2023-12-19T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000081",
+    "handle": "citizen_0080",
+    "created_utc": "2023-02-20T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000082",
+    "handle": "citizen_0081",
+    "created_utc": "2022-04-15T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000083",
+    "handle": "citizen_0082",
+    "created_utc": "2021-04-27T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000084",
+    "handle": "citizen_0083",
+    "created_utc": "2021-03-02T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000085",
+    "handle": "citizen_0084",
+    "created_utc": "2021-02-14T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000086",
+    "handle": "citizen_0085",
+    "created_utc": "2022-06-06T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000087",
+    "handle": "citizen_0086",
+    "created_utc": "2023-06-29T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000088",
+    "handle": "citizen_0087",
+    "created_utc": "2026-07-23T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000089",
+    "handle": "citizen_0088",
+    "created_utc": "2024-06-29T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000090",
+    "handle": "citizen_0089",
+    "created_utc": "2023-03-26T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000091",
+    "handle": "citizen_0090",
+    "created_utc": "2025-05-21T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000092",
+    "handle": "citizen_0091",
+    "created_utc": "2025-12-07T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000093",
+    "handle": "citizen_0092",
+    "created_utc": "2021-12-28T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000094",
+    "handle": "citizen_0093",
+    "created_utc": "2024-10-29T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000095",
+    "handle": "citizen_0094",
+    "created_utc": "2023-12-30T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000096",
+    "handle": "citizen_0095",
+    "created_utc": "2023-07-18T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000097",
+    "handle": "citizen_0096",
+    "created_utc": "2024-08-28T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000098",
+    "handle": "citizen_0097",
+    "created_utc": "2022-11-17T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000099",
+    "handle": "citizen_0098",
+    "created_utc": "2020-09-22T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  },
+  {
+    "account_id": "ACCT-000100",
+    "handle": "citizen_0099",
+    "created_utc": "2024-06-26T00:00:00Z",
+    "cohort_ground_truth": "organic_general",
+    "primary_lang": "en"
+  }
+]

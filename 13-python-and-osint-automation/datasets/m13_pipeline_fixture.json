@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "record_id": "M13-R1",
+      "record_type": "domain",
+      "source_id": "lab_feed",
+      "observed_utc": "2026-12-01T10:00:00Z",
+      "value": "  C2-MIRROR.TEST. "
+    },
+    {
+      "record_id": "M13-R2",
+      "record_type": "text",
+      "source_id": "lab_feed",
+      "observed_utc": "2026-12-01T10:05:00Z",
+      "value": "Saw c2-mirror.test on 198.51.100.44 and CVE-2026-10042"
+    },
+    {
+      "record_id": "M13-R3",
+      "record_type": "text",
+      "source_id": "lab_echo",
+      "observed_utc": "2026-12-01T10:06:00Z",
+      "value": "Echo copy: 198.51.100.44 / c2-mirror.test CVE-2026-10042"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "entities": [
+    {"id": "ENT-001", "name": "Northwind Civic Transit", "jurisdiction": "Example-State", "meta": {"tier": 1, "tags": ["transit", "civic"]}},
+    {"id": "ENT-002", "name": "Harborlight Logistics", "jurisdiction": "Port-District", "meta": {"tier": 2, "tags": ["freight"]}}
+  ]
+}

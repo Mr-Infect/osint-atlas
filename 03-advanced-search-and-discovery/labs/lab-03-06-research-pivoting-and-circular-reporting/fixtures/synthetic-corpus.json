@@ -1,0 +1,31 @@
+{
+  "corpus_name": "Northstar Group Synthetic Investigation Web Corpus",
+  "sites": [
+    {
+      "domain": "northstar-group.example",
+      "title": "Northstar Group Official Portal",
+      "registry_id": "REG-77410",
+      "footer": "Powered by OpenTheme",
+      "claim": "Facility B operating normally under tender 2026-44."
+    },
+    {
+      "domain": "harbor-gazette.example",
+      "title": "Harbor Gazette",
+      "claim": "Anonymous tip alleges Facility B closed November 2026.",
+      "origin_id": "OR-TIP-01"
+    },
+    {
+      "domain": "unrelated-bakery.example",
+      "title": "Green Valley Bakery",
+      "footer": "Powered by OpenTheme",
+      "note": "Shares only generic CMS footer—false positive pivot!"
+    },
+    {
+      "domain": "port-authority.gov.example",
+      "title": "Port Authority Official Berth Schedule",
+      "registry_id": "REG-77410",
+      "claim": "Berth B scheduled vessel arrivals active December 2026.",
+      "origin_id": "OR-PORT-AUTH"
+    }
+  ]
+}

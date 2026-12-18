@@ -1,0 +1,26 @@
+services:
+  osint-darkweb-range:
+    image: python:3.12-slim
+    container_name: osint-atlas-darkweb-range
+    working_dir: /opt/osint-atlas
+    volumes:
+      - ../../:/opt/osint-atlas:ro
+    command: ["python3", "10-dark-web-intelligence/cyber-range/scripts/range_server.py", "--host", "0.0.0.0", "--port", "8780"]
+    ports:
+      - "127.0.0.1:8780:8780"
+    networks:
+      - range_internal
+    mem_limit: 256m
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8780/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+networks:
+  range_internal:
+    driver: bridge
+    internal: true

@@ -1,0 +1,983 @@
+{
+  "module": "03",
+  "title": "Module 03: Advanced Search and Discovery Assessment",
+  "questions": [
+    {
+      "id": "M03-Q001",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "When an analyst runs a query on Google or Bing, what is the search engine actually querying?",
+      "choices": {
+        "A": "Every live web server on the internet in real time",
+        "B": "A pre-built distributed inverted index constructed from prior crawler fetches",
+        "C": "Only the user's local browser cache",
+        "D": "Authoritative DNS zone transfers from every TLD"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Search engines build inverted indexes ahead of time from crawler downloads; results reflect the state at last crawl rather than live internet state.",
+      "explanation_incorrect": {
+        "A": "Scanning billions of live web servers per query is physically impossible; engines serve pre-indexed snapshots.",
+        "C": "Search engines run on cloud datacenters, not local browser history.",
+        "D": "Search crawlers fetch HTTP/HTTPS resources rather than performing DNS zone transfers."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-01-search-engine-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q002",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does an exact-phrase search such as `\"Northwind Civic Transit\"` require positional offsets inside an inverted index?",
+      "choices": {
+        "A": "To verify TLS certificates on each matching domain",
+        "B": "To confirm that the individual tokens appear immediately adjacent and in the exact requested order inside the document",
+        "C": "To bypass `robots.txt` directives",
+        "D": "To translate non-Latin scripts automatically"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "An inverted index stores token posting lists with word-position offsets (`p, p+1, p+2`) so phrase queries can verify adjacency and order efficiently.",
+      "explanation_incorrect": {
+        "A": "TLS certificate verification happens during crawling/browsing, not inside inverted index postings.",
+        "C": "Inverted index lookups never alter crawler `robots.txt` compliance.",
+        "D": "Positional offsets track word sequence, not translation."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-01-search-engine-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q003",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "Searching `site:target.example \"compliance\"` returns zero hits. What is the only conclusion an analyst can safely draw initially?",
+      "choices": {
+        "A": "The word 'compliance' definitely does not exist anywhere on target.example.",
+        "B": "No currently indexed, crawler-accessible page in that specific engine matched the query—unindexed, JS-gated, or disallowed pages may still exist.",
+        "C": "target.example has been permanently deleted from DNS.",
+        "D": "The domain uses Tor onion routing."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Absence of a search hit is not proof of absence on the target site; `robots.txt`, crawl budget limits, form-gated pages, or un-OCR'd PDFs can hide public content from search indexes.",
+      "explanation_incorrect": {
+        "A": "Zero SERP results never guarantee content does not exist on the host.",
+        "C": "A domain can resolve cleanly in DNS while having zero indexed search pages.",
+        "D": "Clearnet sites blocked by `robots.txt` or `noindex` return zero results without using Tor."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-01-search-engine-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q004",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What is the critical technical difference between `Disallow: /drafts/` in `/robots.txt` (RFC 9309) and `<meta name=\"robots\" content=\"noindex\">`?",
+      "choices": {
+        "A": "`robots.txt` controls crawling (and is publicly readable), whereas `noindex` instructs a crawler that already fetched the page to drop it from search indexing.",
+        "B": "`robots.txt` encrypts `/drafts/` with a password.",
+        "C": "`noindex` deletes the HTML file from the web server disk.",
+        "D": "Both directives block `curl` and browsers from downloading the URL."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`robots.txt` is an advisory crawl rule; if another site links to a disallowed URL, engines may still index the URL stub, whereas `noindex` tells crawlers not to display the page in search results.",
+      "explanation_incorrect": {
+        "B": "`robots.txt` provides zero authentication or encryption.",
+        "C": "`noindex` affects search engine indexes only, not server storage.",
+        "D": "Neither directive blocks HTTP clients or browsers from fetching a public URL directly."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-02-crawling-indexing-and-ranking.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q005",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "tool_selection",
+      "question": "Which public file at a website's root often lists canonical URLs, sub-indexes, and `<lastmod>` timestamps missed by generic keyword searches?",
+      "choices": {
+        "A": "`/etc/shadow`",
+        "B": "`/sitemap.xml` (referenced in `/robots.txt`)",
+        "C": "`/.git/index`",
+        "D": "`/favicon.ico`"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "XML sitemaps (`/sitemap.xml` or `sitemap_index.xml`) intentionally expose canonical URLs and modification timestamps to assist search discovery.",
+      "explanation_incorrect": {
+        "A": "`/etc/shadow` is a restricted Linux system file, never a public web discovery file.",
+        "C": "Accessing exposed `.git` internals is not standard XML sitemap discovery.",
+        "D": "`/favicon.ico` is a small icon asset rather than a URL directory."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-02-crawling-indexing-and-ranking.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q006",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "You run `osint-url \"HTTPS://Example.ORG:443/reports/Q4.pdf?utm_source=feed&id=42#page=3\"`. What normalized URL is produced?",
+      "choices": {
+        "A": "`https://example.org/reports/Q4.pdf?id=42`",
+        "B": "`http://example.org:443/reports/q4.pdf`",
+        "C": "`https://example.org/reports/Q4.pdf?id=42&utm_source=feed#page=3`",
+        "D": "`example.org/reports/Q4.pdf`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`osint-url` lowercases scheme/host, strips default `:443`, strips tracking `utm_source` and `#page=3` fragment, and preserves path case (`/reports/Q4.pdf`) and substantive query `id=42`.",
+      "explanation_incorrect": {
+        "B": "Scheme remains `https`, default `:443` is removed, and URL paths remain case-sensitive.",
+        "C": "`utm_source` and fragments are stripped by default to prevent duplicate counting.",
+        "D": "Valid RFC 3986 URLs retain the `https://` scheme and query parameter `id=42`."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-02-crawling-indexing-and-ranking.md",
+        "03-advanced-search-and-discovery/labs/lab-03-02-search-engine-result-comparison/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q007",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which Google search operator was officially retired and disabled in September 2024, requiring analysts to rely on Wayback Machine or Common Crawl instead?",
+      "choices": {
+        "A": "`site:`",
+        "B": "`cache:`",
+        "C": "`filetype:`",
+        "D": "`before:`"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Google removed cached links in early 2024 and officially retired the `cache:` operator in September 2024; `before:`, `after:`, `site:`, and `filetype:` remain active.",
+      "explanation_incorrect": {
+        "A": "`site:` remains actively supported.",
+        "C": "`filetype:` remains actively supported.",
+        "D": "`before:` remains actively supported on Google."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-03-advanced-search-operators.md",
+        "03-advanced-search-and-discovery/cheat-sheets/search-operator-reference.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q008",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "What investigative goal does the query `site:example.org -site:www.example.org` achieve?",
+      "choices": {
+        "A": "Deletes `www.example.org` from Google's index",
+        "B": "Discovers indexed subdomains under `example.org` (such as `portal.example.org` or `docs.example.org`) while hiding the noisy primary `www` host",
+        "C": "Finds external sites linking to `example.org`",
+        "D": "Forces Bing to use Google's index"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Restricting to `site:example.org` while excluding `-site:www.example.org` surfaces alternative subdomains indexed by the search engine.",
+      "explanation_incorrect": {
+        "A": "Search queries filter your results only; they never remove pages from an index.",
+        "C": "All results still come strictly from `*.example.org`, not external referring sites.",
+        "D": "Query operators do not cross-query between independent engine indexes."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-03-advanced-search-operators.md",
+        "03-advanced-search-and-discovery/cheat-sheets/search-operator-reference.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q009",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "command_interpretation",
+      "question": "Why does typing `site: example.org` or `audit - careers` fail to apply the intended operators?",
+      "choices": {
+        "A": "Whitespace after `site:` or `-` breaks operator binding, causing the engine to treat them as plain text keywords/subtraction symbols.",
+        "B": "Search operators must always be written in uppercase (`SITE:`).",
+        "C": "Domains ending in `.org` cannot use `site:`.",
+        "D": "Hyphens cannot be used in search engines."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Both `site:` and exclusion `-` require zero whitespace between the operator and its target value (`site:example.org`, `-careers`).",
+      "explanation_incorrect": {
+        "B": "`site:` and `filetype:` are lowercase; Boolean `OR` is uppercase.",
+        "C": "`.org` domains work identically with `site:`.",
+        "D": "Hyphens attached immediately to a word (`-careers`) act as exclusion operators."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-03-advanced-search-operators.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q010",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "What flaw exists in the unparenthesized query `site:northstar-group.example audit OR compliance`?",
+      "choices": {
+        "A": "Google ignores `site:` completely whenever `OR` appears.",
+        "B": "Without parentheses `site:northstar-group.example (audit OR compliance)`, engines can interpret the right side of `OR` as matching `compliance` across the ENTIRE internet rather than only inside `northstar-group.example`.",
+        "C": "`OR` must be lowercase `or` to group properly.",
+        "D": "Search engines require `XOR` instead of `OR`."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Operator precedence binds tighter than `OR` unless grouped with parentheses; always write `site:domain.example (term1 OR term2)`.",
+      "explanation_incorrect": {
+        "A": "`site:` works cleanly alongside `OR` when properly parenthesized.",
+        "C": "Lowercase `or` is typically ignored as an English stopword rather than treated as Boolean disjunction.",
+        "D": "Web search engines use `OR` / `|`, not `XOR`."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-04-boolean-query-construction.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q011",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An analyst runs a 45-word Boolean query on Google and wonders why terms near the end appear completely ignored. What architectural limit caused this?",
+      "choices": {
+        "A": "Google rejects queries exceeding ~32 words by silently truncating trailing terms.",
+        "B": "Google bans queries containing more than one `filetype:`.",
+        "C": "HTTPS URLs truncate search strings at 20 characters.",
+        "D": "The local OS shell deleted the final 15 words."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Major engines enforce silent token caps (~32 keywords in Google); overlong Boolean queries should be split into focused sub-queries (`osint-query` warns above 30 tokens).",
+      "explanation_incorrect": {
+        "B": "Multiple `filetype:` terms combined via `OR` work cleanly within the token budget.",
+        "C": "Search URLs easily carry hundreds of characters.",
+        "D": "Web browser search boxes do not use POSIX shell word splitting."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-04-boolean-query-construction.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q012",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "Why does pairing Google Search with Brave Search provide stronger index diversity than pairing Microsoft Bing with DuckDuckGo?",
+      "choices": {
+        "A": "DuckDuckGo draws its web results heavily from Bing's index, whereas Brave Search operates an independent web discovery index.",
+        "B": "DuckDuckGo only indexes `.onion` domains.",
+        "C": "Brave Search uses Google's private API internally.",
+        "D": "Bing does not support `site:` queries."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Google, Bing, and Brave maintain independent web indexes, whereas DuckDuckGo relies substantially on Bing's web index for organic results.",
+      "explanation_incorrect": {
+        "B": "DuckDuckGo searches the clearnet web, not `.onion` sites.",
+        "C": "Brave Search built its own independent index rather than wrapping Google.",
+        "D": "Bing fully supports `site:` queries."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-05-search-engine-comparison.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q013",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "command_interpretation",
+      "question": "In Brave Search documentation, which operators are explicitly documented for filtering file formats and excluding terms?",
+      "choices": {
+        "A": "`ext:` / `filetype:` and uppercase `NOT`",
+        "B": "`cache:` and `link:`",
+        "C": "`warc:` and `surt:`",
+        "D": "`grep:` and `awk:`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Brave Search documents `ext:` (and `filetype:`), `intitle:`, `site:`, and Boolean `AND` / `OR` / `NOT`.",
+      "explanation_incorrect": {
+        "B": "`cache:` and `link:` are retired Google operators.",
+        "C": "WARC and SURT are web archiving terms, not Brave Search operators.",
+        "D": "`grep` and `awk` are local Unix CLI utilities."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-05-search-engine-comparison.md",
+        "03-advanced-search-and-discovery/cheat-sheets/search-operator-reference.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q014",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "Running `osint-search-compare` on SERP exports from Google, Bing, and Brave prints `pairwise_jaccard_overlap: {\"google_vs_bing\": 0.25}` and `unique_to_engine.brave: [\"https://nordstern-gmbh.example/filings/2025-de.pdf\"]`. What does this tell the analyst?",
+      "choices": {
+        "A": "The Brave filing URL is fake because Google didn't return it.",
+        "B": "Google and Bing shared low overlap (25%) on that query, and Brave surfaced a unique PDF filing missed by both Google and Bing.",
+        "C": "Jaccard 0.25 means 25% of the PDFs contain malware.",
+        "D": "All three engines returned identical ranked lists."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Low Jaccard overlap demonstrates index divergence; querying multiple independent engines uncovers primary filings missed by a single search provider.",
+      "explanation_incorrect": {
+        "A": "Different crawlers discover different long-tail PDFs; absence in Google does not imply fabrication.",
+        "C": "Jaccard similarity measures set intersection divided by union (`|A∩B|/|A∪B|`), not malware risk.",
+        "D": "Identical result sets yield a Jaccard score of `1.0`, not `0.25`."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-05-search-engine-comparison.md",
+        "03-advanced-search-and-discovery/labs/lab-03-02-search-engine-result-comparison/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q015",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A municipality publishes an authentic scanned permit PDF online, yet `site:city.gov.example filetype:pdf \"Permit 409\"` returns zero matches. What is the most likely technical reason?",
+      "choices": {
+        "A": "The scanned PDF stores page images without an embedded OCR text layer, so search crawlers indexed zero searchable words from inside the scan.",
+        "B": "`filetype:pdf` cannot match domains containing `.gov`.",
+        "C": "PDF files cannot exceed 10 KB in search indexes.",
+        "D": "Quotes inside `filetype:pdf` queries invert the search."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Image-only scanned PDFs without OCR text streams cannot match keyword queries unless titles/URLs contain the terms or local OCR is run after download.",
+      "explanation_incorrect": {
+        "B": "`filetype:pdf` works extensively on `.gov` sites.",
+        "C": "Search engines routinely index multi-megabyte text-bearing PDFs.",
+        "D": "Quoted phrases narrow text matches cleanly; they do not invert queries."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-06-document-and-public-record-discovery.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q016",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "Why should investigators locate an official corporate/court registry portal via search engines and then query the portal's native search form/API directly?",
+      "choices": {
+        "A": "Most structured database records sit in the Deep Web behind search forms and are not fully crawled by general web search engines.",
+        "B": "Government portals disable HTTPS when queried directly.",
+        "C": "Native portals automatically anonymize your residential IP.",
+        "D": "Web search engines delete all `.csv` files after 24 hours."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Dynamic registry search forms and bulk open-data APIs hold complete structured filings invisible to standard crawler link graphs.",
+      "explanation_incorrect": {
+        "B": "Official registries serve traffic over HTTPS.",
+        "C": "Direct portal queries hit the government/registry host directly—apply OPSEC compartments when needed.",
+        "D": "Search engines retain indexed documents across crawl cycles."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-06-document-and-public-record-discovery.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q017",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "In `LAB-03-03`, `osint-archive cdx` displays transitions `20230615090000:200 -> 20251118120000:404 -> 20260801150000:301` on `northstar-group.example/compliance.html`. What analytical caution does this status transition indicate?",
+      "choices": {
+        "A": "The page never existed in 2023.",
+        "B": "The URL returned `404` in late 2025 and began redirecting (`301`) in 2026—requiring verification of whether domain ownership changed before linking 2026 redirect targets to 2023 operators.",
+        "C": "`301` proves the Wayback Machine server is offline.",
+        "D": "The page was encrypted with OpenPGP."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "A `200 -> 404 -> 301` gap strongly signals deletion, expiration, or repurposing; analysts must not blindly attribute post-redirect sites to historical domain owners.",
+      "explanation_incorrect": {
+        "A": "The `20230615090000:200` snapshot proves HTTP 200 delivery in 2023.",
+        "C": "HTTP `301` is an archived permanent redirect response returned by the target server at capture time.",
+        "D": "HTTP status codes do not indicate OpenPGP encryption."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-07-historical-website-investigation.md",
+        "03-advanced-search-and-discovery/labs/lab-03-03-historical-website-reconstruction/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q018",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When inspecting Wayback Machine CDX records across 500 snapshots of a webpage, how does comparing the `digest` column (or passing `collapse=digest`) accelerate investigation?",
+      "choices": {
+        "A": "It highlights only snapshots where the archived payload bytes actually changed, skipping redundant identical crawls.",
+        "B": "It cracks password-protected ZIP files.",
+        "C": "It forces live sites to restore deleted files.",
+        "D": "It converts HTML into PDF automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Unchanged pages share the exact same payload digest across dozens of crawls; grouping by digest lets analysts jump directly to meaningful content revisions.",
+      "explanation_incorrect": {
+        "B": "CDX digests are payload fingerprints, not password crackers.",
+        "C": "Archives are read-only historical records and cannot alter live servers.",
+        "D": "CDX metadata lists capture records without converting formats."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-07-historical-website-investigation.md",
+        "03-advanced-search-and-discovery/tools/wayback-machine.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q019",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "In Wayback Machine URLs, what does inserting the `id_` flag immediately after the 14-digit timestamp (`https://web.archive.org/web/20240410142000id_/https://...`) accomplish?",
+      "choices": {
+        "A": "Triggers a live re-crawl of the target site",
+        "B": "Retrieves the raw unmodified archived HTTP body without Wayback's injected navigation toolbar or URL-rewriting scripts",
+        "C": "Displays the target site's WHOIS billing email",
+        "D": "Routes the archive fetch over Tor"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "The `id_` (identity) modifier serves the original archived resource untouched by Wayback HTML banner/link-rewriting wrappers, ideal for accurate diffs and SHA-256 verification.",
+      "explanation_incorrect": {
+        "A": "`id_` reads an existing archived capture without triggering a new live crawl.",
+        "C": "Wayback captures HTTP resources, not registrar billing records.",
+        "D": "URL path modifiers do not enable Tor routing."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-07-historical-website-investigation.md",
+        "03-advanced-search-and-discovery/tools/wayback-machine.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q020",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "Why do Wayback CDX and Common Crawl CDXJ indexes transform `https://sub.northstar-group.example/reports` into the SURT key `example,northstar-group,sub)/reports`?",
+      "choices": {
+        "A": "To encrypt domain names from analysts",
+        "B": "Reversing domain labels groups a root domain and all its subdomains adjacently in lexicographically sorted index files for fast prefix lookups",
+        "C": "To convert IPv4 addresses into IPv6",
+        "D": "Because HTTP requires reversed hostnames in `Host:` headers"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "SURT (Sort-friendly URI Reordering Transform) places `example,northstar-group` before `,sub`, allowing binary-search prefix scans across an entire domain tree.",
+      "explanation_incorrect": {
+        "A": "SURT is a reversible sorting transform, not encryption.",
+        "C": "SURT reorders domain strings, not IP addresses.",
+        "D": "HTTP `Host:` headers use standard right-to-left domain order."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-08-web-archives-and-common-crawl.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q021",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "Common Crawl CDXJ records return `filename`, `offset`, and `length`. How do these three fields let an analyst retrieve a single archived page on a 4 GB RAM laptop?",
+      "choices": {
+        "A": "By issuing an HTTP `Range: bytes=offset-(offset+length-1)` request for just that compressed WARC record instead of downloading multi-terabyte crawl archives",
+        "B": "By deleting all other records from Common Crawl's S3 bucket",
+        "C": "By running a full 100-node Spark cluster locally",
+        "D": "By passing `offset` to Google `cache:`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Common Crawl stores individual gzipped WARC records consecutively; `offset` and `length` permit single HTTP byte-range downloads of only the needed page.",
+      "explanation_incorrect": {
+        "B": "Common Crawl S3 buckets are public read-only datasets.",
+        "C": "Byte-range fetching requires only a few kilobytes of RAM via `curl -r` or Python.",
+        "D": "Google `cache:` is retired and unrelated to Common Crawl S3 offsets."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-08-web-archives-and-common-crawl.md",
+        "03-advanced-search-and-discovery/tools/common-crawl.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q022",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why does an ISO 28500 `.warc` capture provide stronger evidentiary provenance than a cropped browser screenshot?",
+      "choices": {
+        "A": "WARC preserves the exact outbound HTTP request, raw server response headers, status line, capture timestamp, and verbatim payload bytes.",
+        "B": "WARC automatically converts images into notarized court affidavits.",
+        "C": "Screenshots cannot be hashed with SHA-256.",
+        "D": "WARC removes all HTML tags so only text remains."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "WARC retains complete protocol-level transaction records (`warcinfo`, `request`, `response`) rather than only a visual crop, allowing full DOM and header verification.",
+      "explanation_incorrect": {
+        "B": "WARC is a technical preservation format, not a legal notarization service.",
+        "C": "Screenshots can be hashed with SHA-256, though they lack underlying HTTP/DOM provenance.",
+        "D": "WARC preserves raw HTTP payload bytes including HTML, scripts, and headers."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-08-web-archives-and-common-crawl.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q023",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "While translating a German corporate registry extract reading `\"ist mit der Northstar Group Ltd. nicht gesellschaftsrechtlich verbunden\"`, a quick summary omitted `nicht`. What error occurred and how is it prevented?",
+      "choices": {
+        "A": "Negation inversion in translation; prevent by preserving the untranslated primary text and back-translating/checking key legal clauses independently.",
+        "B": "Circular reporting; prevent by clearing browser cookies.",
+        "C": "DNS leak; prevent by switching to DoH.",
+        "D": "PDF incremental update; prevent by running `osint-redact`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Machine translators occasionally drop or invert negation (`nicht` = not); analysts must retain untranslated primary sources and verify critical clauses via back-translation or bilingual review.",
+      "explanation_incorrect": {
+        "B": "Circular reporting involves repeated unverified citations, not translation negation flips.",
+        "C": "DoH protects DNS transport, not German-to-English accuracy.",
+        "D": "Metadata redaction does not validate translated text."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-09-multilingual-search-methodology.md",
+        "03-advanced-search-and-discovery/labs/lab-03-05-multilingual-information-verification/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q024",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "scenario",
+      "question": "A European corporate PDF lists share capital as `1.250.000,00 EUR` and registration date as `04/11/2025` (`DD/MM/YYYY`). What are the accurate normalized values?",
+      "choices": {
+        "A": "1,250.00 EUR and April 11, 2025",
+        "B": "1,250,000.00 EUR and 2025-11-04 (November 4, 2025)",
+        "C": "125,000.00 EUR and 2025-04-11",
+        "D": "1.25 EUR and November 4, 2025"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Many European locales use `.` as thousands separator and `,` as decimal separator (`1,250,000.00 EUR`) alongside `DD/MM/YYYY` (`2025-11-04`).",
+      "explanation_incorrect": {
+        "A": "Misreading `.` as a decimal point understates capital by 1,000x and swaps day/month.",
+        "C": "Both the numeric scale and ISO month/day are incorrect.",
+        "D": "Misinterprets the thousands separators."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-09-multilingual-search-methodology.md",
+        "03-advanced-search-and-discovery/labs/lab-03-05-multilingual-information-verification/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q025",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "When searching for official German corporate filings, why is `site:.de \"HRB 99412\" (Handelsregister OR Bekanntmachung)` superior to searching `\"Northstar Germany corporate filing\"` in English?",
+      "choices": {
+        "A": "It uses the exact jurisdictional statutory terminology (`Handelsregister`) and universal registration identifier (`HRB 99412`) on regional `.de` domains.",
+        "B": "English words are blocked by `.de` domains.",
+        "C": "Google only allows `OR` with German nouns.",
+        "D": "It bypasses all German registry paywalls automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Local statutory terms paired with unique registration numbers locate authoritative primary records that English-only queries miss.",
+      "explanation_incorrect": {
+        "B": "`.de` sites can contain English pages, though official statutory notices publish in German.",
+        "C": "Boolean `OR` works in all languages.",
+        "D": "Search operators index public pages only and do not bypass paid registry portals."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-09-multilingual-search-methodology.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q026",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "In `LAB-03-06`, `northstar-group.example` and `unrelated-bakery.example` both display `\"Powered by OpenTheme\"` in their footer, while `northstar-group.example` and `port-authority.gov.example` share `REG-77410`. Which selector is valid for pivoting?",
+      "choices": {
+        "A": "`\"Powered by OpenTheme\"`, because footers prove corporate ownership",
+        "B": "`REG-77410`, because a unique registration number has high diagnosticity, whereas generic CMS footers suffer massive false-positive collisions",
+        "C": "Both selectors prove common corporate control equally",
+        "D": "Neither—only IP addresses can pivot"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "High-diagnosticity pivots rely on rare, entity-specific identifiers (`REG-77410`) rather than ubiquitous template strings or shared CDN hosts.",
+      "explanation_incorrect": {
+        "A": "Thousands of unrelated websites share popular CMS footer strings.",
+        "C": "Equating generic CMS footers with official registration IDs leads directly to false attribution.",
+        "D": "Non-network identifiers (registry IDs, unique boilerplate clauses, document authors) are powerful OSINT pivots."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-10-research-pivoting-and-source-discovery.md",
+        "03-advanced-search-and-discovery/labs/lab-03-06-research-pivoting-and-circular-reporting/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q027",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "tool_selection",
+      "question": "Which public web directory organizes open-source intelligence tools and public data portals hierarchically by investigative category?",
+      "choices": {
+        "A": "OSINT Framework (`osintframework.com`)",
+        "B": "RFC 5737",
+        "C": "GnuPG keyserver",
+        "D": "VirtualBox Guest Additions"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Justin Nordine's OSINT Framework provides a structured public taxonomy of domain-specific OSINT categories and source links.",
+      "explanation_incorrect": {
+        "B": "RFC 5737 defines IPv4 documentation address blocks.",
+        "C": "Keyservers distribute OpenPGP public keys.",
+        "D": "VirtualBox Guest Additions are VM hypervisor drivers."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-10-research-pivoting-and-source-discovery.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q028",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "An analyst needs ongoing updates whenever a government CERT publishes new advisories, without leaking keywords to a cloud search alert service or writing brittle HTML scrapers. Which mechanism fits best?",
+      "choices": {
+        "A": "Subscribing to the agency's official RSS 2.0 / Atom feed via a local feed collector (`osint-rss` / local RSS reader)",
+        "B": "Scraping the HTML homepage every 3 seconds with `curl`",
+        "C": "Creating a Google Alert linked to a personal Gmail account",
+        "D": "Running `tcpdump` on `eth0`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Official RSS/Atom XML feeds deliver structured updates reliably with minimal load and zero personal cloud search-alert attribution.",
+      "explanation_incorrect": {
+        "B": "High-frequency HTML scraping violates polite rate limits and breaks when page CSS changes.",
+        "C": "Personal Gmail alerts create direct investigator attribution and miss unindexed updates.",
+        "D": "`tcpdump` captures local network packets rather than polling public advisories."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-11-search-monitoring-and-rss.md",
+        "03-advanced-search-and-discovery/tools/rss-readers.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q029",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What key limitation applies to almost all public RSS and Atom feeds when conducting historical OSINT research?",
+      "choices": {
+        "A": "RSS feeds usually expose only the latest ~10–50 items rather than complete multi-year historical archives.",
+        "B": "RSS feeds only transmit PNG images, never URLs or dates.",
+        "C": "RSS requires paid API keys on every website.",
+        "D": "Atom feeds cannot be parsed in Python."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "RSS/Atom feeds are rolling syndication windows of recent items; historical items drop off as new entries arrive unless archived continuously.",
+      "explanation_incorrect": {
+        "B": "RSS/Atom are XML metadata feeds carrying titles, links, dates, and summaries.",
+        "C": "Standard RSS/Atom feeds are open public XML endpoints.",
+        "D": "Python's standard `xml.etree.ElementTree` (used by `osint-rss`) parses Atom natively."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-11-search-monitoring-and-rss.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q030",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "Running `osint-rss` on two agency feeds (`public-notices-feed.xml` and `notices-atom.xml`) containing 3 total `<item>`/`<entry>` nodes returns only 2 items. Why?",
+      "choices": {
+        "A": "The Atom feed XML was ignored automatically.",
+        "B": "`osint-rss` canonicalized `HTTPS://...:443/...` and `?utm_source=rss` onto the identical normalized URL and deduplicated the duplicate announcement.",
+        "C": "It deleted the oldest record randomly.",
+        "D": "RSS 2.0 items cannot coexist with Atom entries."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "`osint-rss` pairs `osint-url` canonicalization with content hashing to collapse identical announcements mirrored across RSS 2.0 and Atom.",
+      "explanation_incorrect": {
+        "A": "`osint-rss` parses both RSS 2.0 `<item>` and Atom `<entry>` elements.",
+        "C": "Deduplication collapses matching canonical URLs/digests deterministically, not randomly.",
+        "D": "Combining multiple RSS and Atom inputs is a core feature of `osint-rss`."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-11-search-monitoring-and-rss.md",
+        "03-advanced-search-and-discovery/labs/lab-03-04-public-document-discovery-and-validation/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q031",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "Running `osint-cite` prints `Total Citations: 5 | Independent Origins: 2` and warns `Circular reporting cluster 'OR-TIP-01': 4 sources share one underlying origin`. How should an analyst weigh those 4 news articles?",
+      "choices": {
+        "A": "As four independent high-confidence confirmations",
+        "B": "As a single unverified origin (`1x`) that still requires independent primary corroboration",
+        "C": "As automatic proof that `OR-PORT-AUTH` is fabricated",
+        "D": "By deleting all 5 citations from the case"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Four secondary articles echoing one unverified origin (`OR-TIP-01`) possess only the weight of that single origin and cannot override verified primary records (`A1`).",
+      "explanation_incorrect": {
+        "A": "Treating repeated secondary copies as independent confirmations is the circular reporting fallacy.",
+        "C": "Unverified rumor repetition does not invalidate authoritative primary records.",
+        "D": "Preserve all citations in the audit trail while grading their independence honestly."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-12-search-result-validation.md",
+        "03-advanced-search-and-discovery/case-studies/cs-03-02-circular-reporting-false-conclusions.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q032",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why should an analyst never rely solely on the date displayed in a search engine's SERP snippet when building an investigative timeline?",
+      "choices": {
+        "A": "Search engines estimate dates from crawls, dynamic page footers, or sitemap updates—meaning an old 2021 post can display a 2026 snippet date.",
+        "B": "SERP snippet dates are always formatted in Julian astronomical days.",
+        "C": "Search snippets intentionally add 30 days to every timestamp.",
+        "D": "Only Bing displays accurate dates."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Dynamic copyright footers (`© 2026`), comment updates, or template edits frequently fool search engine date heuristics; verify internal text, HTTP headers, PDF metadata, and archive first-seen timestamps.",
+      "explanation_incorrect": {
+        "B": "Search snippets display standard Gregorian calendar dates.",
+        "C": "Date drift stems from page metadata/footer heuristics, not a fixed +30 day offset.",
+        "D": "All search engines face heuristic date-estimation limits."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-03-advanced-search-operators.md",
+        "03-advanced-search-and-discovery/lessons/03-12-search-result-validation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q033",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "command_interpretation",
+      "question": "Which `wget` flag captures raw HTTP requests and responses directly into a standardized ISO 28500 web archive container during authorized collection?",
+      "choices": {
+        "A": "`--warc-file=<name>`",
+        "B": "`--socks5-hostname`",
+        "C": "`--spider-only`",
+        "D": "`--no-check-certificate`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "GNU `wget --warc-file=<name>` writes a `.warc.gz` archive storing full HTTP request/response streams and capture timestamps.",
+      "explanation_incorrect": {
+        "B": "`--socks5-hostname` is a `curl` proxy flag.",
+        "C": "`--spider` checks URL existence without downloading payload bodies.",
+        "D": "`--no-check-certificate` disables TLS validation and does not create WARC archives."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/tools/wget.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q034",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An analyst searching Google finds a document title matching `\"Northstar Audit\"`, copies the link directly from Google's SERP (`https://www.google.com/url?q=https://northstar-group.example/audit.pdf&sa=U`), and cites that raw wrapper URL in a report. Why is this poor practice?",
+      "choices": {
+        "A": "The `google.com/url?q=` wrapper obscures the canonical target domain, hinders deduplication across engines, and adds tracker parameters; unwrap and normalize with `osint-url`.",
+        "B": "Google wrapper URLs automatically delete the destination PDF.",
+        "C": "Wrapper URLs convert PDFs into HTML.",
+        "D": "Only DuckDuckGo URLs are permitted in citations."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Citations must reference the canonical unwrapped target URL alongside UTC retrieval time and preserved artifact SHA-256 hash.",
+      "explanation_incorrect": {
+        "B": "Redirect wrappers do not delete remote documents.",
+        "C": "Redirect URLs forward clients to the target PDF without converting formats.",
+        "D": "Canonical target URLs—not engine redirect links—belong in citations."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-02-crawling-indexing-and-ranking.md",
+        "03-advanced-search-and-discovery/lessons/03-12-search-result-validation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q035",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What does `<link rel=\"canonical\" href=\"https://example.org/policy\">` inside an HTML page communicate to search engine indexers?",
+      "choices": {
+        "A": "That all URL variants (`?utm_source=x`, `http://`, trailing slashes) should be consolidated onto that single preferred URL in the index",
+        "B": "That the page is blocked from all browsers",
+        "C": "That the server requires client TLS certificates",
+        "D": "That the page is archived in Common Crawl"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Canonical link tags instruct search indexers which authoritative URL represents duplicate or parameterized copies of the same page.",
+      "explanation_incorrect": {
+        "B": "Canonical tags consolidate duplicate URLs; they do not block browsers.",
+        "C": "Mutual TLS is configured at the TLS server layer, not HTML `<link>` tags.",
+        "D": "Canonical tags are crawler hints, not Common Crawl status declarations."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-02-crawling-indexing-and-ranking.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q036",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "tool_selection",
+      "question": "Which DuckDuckGo feature allows an analyst to type `!w OSINT` or `!wayback example.org` to jump directly into an external site's native search?",
+      "choices": {
+        "A": "`!bangs`",
+        "B": "`before:`",
+        "C": "`CDXJ`",
+        "D": "`--warc-file`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "DuckDuckGo `!bang` shortcuts redirect queries directly to thousands of target site searches (Wikipedia `!w`, Wayback `!wayback`, GitHub `!gh`).",
+      "explanation_incorrect": {
+        "B": "`before:` is a Google date operator.",
+        "C": "CDXJ is Common Crawl's JSON-extended capture index format.",
+        "D": "`--warc-file` is a GNU `wget` flag."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/tools/duckduckgo.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q037",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "Which Common Crawl API endpoint returns the JSON list of all available periodic crawl index collections (e.g., `CC-MAIN-2026-10`)?",
+      "choices": {
+        "A": "`https://index.commoncrawl.org/collinfo.json`",
+        "B": "`https://example.org/robots.txt`",
+        "C": "`https://web.archive.org/cache`",
+        "D": "`https://duckduckgo.com/bang`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`https://index.commoncrawl.org/collinfo.json` publishes the authoritative machine-readable list of Common Crawl CDX index endpoints.",
+      "explanation_incorrect": {
+        "B": "`robots.txt` specifies crawl exclusions for a single origin.",
+        "C": "`web.archive.org/cache` is not a valid Common Crawl endpoint.",
+        "D": "DuckDuckGo Bangs lists search shortcuts, not Common Crawl collections."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-08-web-archives-and-common-crawl.md",
+        "03-advanced-search-and-discovery/tools/common-crawl.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q038",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why should an analyst run negative/contradiction queries (e.g., `\"Northstar Group\" (retraction OR hoax OR \"not affiliated\" OR correction)`) after discovering an apparent incriminating news item?",
+      "choices": {
+        "A": "To test for disconfirming evidence, published corrections, or official denials and prevent confirmation bias",
+        "B": "To make Google delete the original article",
+        "C": "To bypass `filetype:pdf` restrictions",
+        "D": "To shorten the URL length"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Actively searching for retractions and counter-claims ensures later corrections aren't missed while early alarming headlines stay ranked high.",
+      "explanation_incorrect": {
+        "B": "Queries never alter search index contents.",
+        "C": "Negative keyword queries do not bypass filetype filters.",
+        "D": "Keyword terms do not shorten target URLs."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-12-search-result-validation.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q039",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A target site renders all its product safety disclosures dynamically via client-side JavaScript `fetch()` calls after initial HTML load. Why might `curl https://target.example/` and Google search miss those disclosures?",
+      "choices": {
+        "A": "`curl` fetches only the static initial HTML without executing JS, and search crawlers with tight rendering budgets may defer or skip heavy JS execution.",
+        "B": "JavaScript `fetch()` traffic uses UDP port 53.",
+        "C": "HTML pages with JavaScript are banned from TLS.",
+        "D": "`curl` automatically strips `<p>` tags."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Non-browser CLI fetchers do not execute client-side JavaScript, and search crawlers queue JS rendering separately—creating indexing gaps on SPAs.",
+      "explanation_incorrect": {
+        "B": "`fetch()` operates over HTTP/HTTPS, not UDP/53.",
+        "C": "JS-heavy sites routinely serve over standard TLS.",
+        "D": "`curl` returns raw HTML bytes verbatim without stripping tags."
+      },
+      "lesson_references": [
+        "03-advanced-search-and-discovery/lessons/03-01-search-engine-architecture.md",
+        "03-advanced-search-and-discovery/tools/curl.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M03-Q040",
+      "module": "03",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "Why must exact Boolean query strings, engine name, regional settings, and UTC execution timestamps be recorded inside `01-collection-log.md`?",
+      "choices": {
+        "A": "Search indexes, rankings, and personalization drift continuously; logging exact queries enables teammates and reviewers to reproduce or audit why results changed later.",
+        "B": "Search engines require logged timestamps before serving page 2.",
+        "C": "Logging queries encrypts the local hard drive.",
+        "D": "Without logged queries, `osint-hash` refuses to hash PDFs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Documenting exact query parameters, engine, and UTC time preserves methodological repeatability and auditability under `GOSI-OBJ-01` and `GOSI-OBJ-03`.",
+      "explanation_incorrect": {
+        "B": "Search engines have no visibility into local Markdown logs.",
+        "C": "Text logs do not encrypt storage.",
+        "D": "`osint-hash` hashes local file bytes independently of Markdown notes."
+      },
+      "lesson_references": ["03-advanced-search-and-discovery/lessons/03-13-professional-search-investigation-workflow.md"],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

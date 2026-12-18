@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSINT-ATLAS Multispectral Raster Fixture",
+  "type": "object",
+  "required": ["acquisition_utc", "sensor", "red", "nir"],
+  "properties": {
+    "acquisition_utc": {"type": "string"},
+    "sensor": {"type": "string"},
+    "red": {"type": "array"},
+    "nir": {"type": "array"},
+    "cloud_mask": {"type": "array"}
+  }
+}

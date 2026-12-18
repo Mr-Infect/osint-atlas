@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Module 11 SigMF Sidecar Minimum Schema",
+  "type": "object",
+  "required": [
+    "global",
+    "captures",
+    "annotations"
+  ],
+  "properties": {
+    "global": {
+      "type": "object",
+      "required": [
+        "core:datatype",
+        "core:sample_rate",
+        "core:version"
+      ]
+    },
+    "captures": {
+      "type": "array"
+    },
+    "annotations": {
+      "type": "array"
+    }
+  }
+}

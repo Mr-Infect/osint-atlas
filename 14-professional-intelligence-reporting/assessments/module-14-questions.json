@@ -1,0 +1,1012 @@
+{
+  "module": "14-professional-intelligence-reporting",
+  "version": "1.0",
+  "description": "40 original questions covering reporting tiers, BLUF, ICD 203 confidence, citations, visualizations, TLP 2.0, and peer review.",
+  "questions": [
+    {
+      "id": "M14-Q001",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does **BLUF (Bottom Line Up Front)** accomplish in professional intelligence products?",
+      "choices": {
+        "A": "Places core analytical judgments, confidence levels, and consumer decision relevance in the opening sentences rather than burying them on Page 12.",
+        "B": "Moves evidence hashes to the trash.",
+        "C": "Hides gaps inside appendices.",
+        "D": "Forces every report to use `TLP:RED`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Busy CISOs, IR leads, and executives immediately grasp impact before drilling into methodological details.",
+      "explanation_incorrect": {
+        "B": "Preserves provenance cleanly downstream.",
+        "C": "Gaps remain prominent.",
+        "D": "TLP matches audience sensitivity."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-02-professional-intelligence-writing.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q002",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Under FIRST's Traffic Light Protocol (`TLP 2.0`), which label permits dissemination within your trusted sector/community peers, but forbids public open-web posting?",
+      "choices": {
+        "A": "`TLP:GREEN`.",
+        "B": "`TLP:CLEAR`.",
+        "C": "`TLP:RED`.",
+        "D": "`TLP:AMBER+STRICT`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`TLP:GREEN` balances industry collaboration with clear prohibition on public disclosure.",
+      "explanation_incorrect": {
+        "B": "Public unrestricted.",
+        "C": "Named individuals only.",
+        "D": "Single organization only (excludes sector peers)."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-09-intelligence-sharing-and-information-governance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q003",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Does `TLP:AMBER+STRICT` qualify as a legally enforced government security classification marking (`TOP SECRET / CONFIDENTIAL`)?",
+      "choices": {
+        "A": "No\u2014TLP is a voluntary community information-sharing protocol rather than a statutory government classification scheme.",
+        "B": "Yes, TLP overrides statutory classification laws globally.",
+        "C": "Yes, FIRST assigns security clearances.",
+        "D": "TLP applies strictly to PNG files."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Misrepresenting industry TLP conventions as classified government markings creates legal/compliance confusion.",
+      "explanation_incorrect": {
+        "B": "Incorrect.",
+        "C": "FIRST is an international incident-response forum.",
+        "D": "Applies across structured threat intel (`STIX`, docs, briefs)."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-09-intelligence-sharing-and-information-governance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q004",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does automated citation validation (`validate_report_citations`) verify cleanly, and what can it **NOT** prove?",
+      "choices": {
+        "A": "Verifies every finding links to non-missing hashed `evidence_id` records + human reviewer sign-off; it NEVER proves underlying source truthfulness automatically.",
+        "B": "Proves 100% legal admissibility in court.",
+        "C": "Rewrites ACH hypotheses automatically.",
+        "D": "Detects audio sample clipping."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Even a cleanly cited SHA-256 forum capture might still contain an author's lie; verification checks linkage completeness only.",
+      "explanation_incorrect": {
+        "B": "Court admissibility depends on chain governance and jurisdiction.",
+        "C": "Structural audit only.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-03-evidence-citation-and-analytical-traceability.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q005",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which statement distinguishes an **Observed Fact** from an **Analyst Inference** cleanly?",
+      "choices": {
+        "A": "Observed Fact: `'SHA-256 checksum matches archive record EV-01'`. Analyst Inference: `'The extortion group likely recycled old victim material'`.",
+        "B": "Observed facts guess adversary motives.",
+        "C": "Inferences require zero evidence.",
+        "D": "Both terms mean identical guesses."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Traceable intelligence separates verifiable observations sharply from reasoned assessments.",
+      "explanation_incorrect": {
+        "B": "Motives are inferences.",
+        "C": "Inferences must rest on cited evidence & assumptions.",
+        "D": "Distinct epistemological tiers."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-02-professional-intelligence-writing.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q006",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which product tier delivers SOC engineers MITRE ATT&CK patterns (`T1486`), defanged/expiring IOCs, Sigma rules, and STIX bundles?",
+      "choices": {
+        "A": "Technical / Tactical Threat Intelligence Report (`14-05`).",
+        "B": "Board M&A Marketing Brochure.",
+        "C": "Personal Diary Note.",
+        "D": "Physical Floorplan Only."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Tailored technical deliverables feed SIEM/EDR detections without burying leadership.",
+      "explanation_incorrect": {
+        "B": "Audience mismatch.",
+        "C": "Informal.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-01-intelligence-products-and-consumer-requirements.md",
+        "14-professional-intelligence-reporting/lessons/14-05-technical-threat-intelligence-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q007",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should analytical charts avoid truncating a bar chart's vertical axis (`starting y at 98 instead of 0`)?",
+      "choices": {
+        "A": "Truncated bar baselines visually exaggerate tiny `1%` fluctuations into dramatic-looking 500% visual spikes, misleading decision-makers.",
+        "B": "Zero-baseline bars cannot render in SVG.",
+        "C": "Truncated bars crash HTML.",
+        "D": "Bar charts forbid labels."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Honest quantitative communication aligns visual proportions linearly with actual magnitude.",
+      "explanation_incorrect": {
+        "B": "SVG scales smoothly from zero.",
+        "C": "Valid markup yet misleading visually.",
+        "D": "Clear axis labeling is vital."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-08-data-visualization-and-intelligence-dashboards.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q008",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "In Jinja2 HTML report pipelines (`osint-report-gen`), why must `autoescape=True` never be switched off when formatting untrusted evidence fields?",
+      "choices": {
+        "A": "Collected adversary notes containing HTML/JS (`<script>...`) get neutralised cleanly as HTML entities (`&lt;script&gt;`) instead of executing XSS inside analyst browsers.",
+        "B": "Makes JSON valid XML.",
+        "C": "Compresses images 5x.",
+        "D": "Assigns Admiralty `A1` automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Treating all evidence prose as untrusted prevents stored XSS payloads cleanly.",
+      "explanation_incorrect": {
+        "B": "Formats separate.",
+        "C": "Unrelated.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-10-peer-review-quality-control-and-dissemination.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q009",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "How does **Analytical Confidence (`High` / `Moderate` / `Low`)** complement **Outcome Probability (`Likely` / `Unlikely`)** cleanly under ODNI ICD 203?",
+      "choices": {
+        "A": "Confidence rates underlying evidence completeness, reliability, and independence; Probability rates how likely a hypothesis holds true given reality.",
+        "B": "Higher likelihood always forces higher confidence.",
+        "C": "Probability numbers (`74.2%`) replace gaps.",
+        "D": "Both combine into a single color pill."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Analysts can hold *High Confidence* in a *Very Unlikely* ruling (e.g., dense verified telemetry refutes an intrusion), OR *Low Confidence* in an *Even Chance* uncertainty.",
+      "explanation_incorrect": {
+        "B": "An event can be `50% coin-flip` with Low or High confidence.",
+        "C": "Unverified decimals mislead.",
+        "D": "Distinct scales protect clarity."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-04-confidence-language-and-uncertainty-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q010",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What concrete distribution boundary separates `TLP:AMBER` from `TLP:AMBER+STRICT`?",
+      "choices": {
+        "A": "`TLP:AMBER` permits sharing with affected clients/contractors strictly needing action to defend themselves, whereas `TLP:AMBER+STRICT` locks sharing strictly INSIDE the recipient organization alone.",
+        "B": "`AMBER+STRICT` is public clearnet.",
+        "C": "`AMBER` forbids internal SOC teams.",
+        "D": "No distinction exists."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "FIRST TLP 2.0 added `+STRICT` explicitly to let senders restrict vendor/client redistribution cleanly.",
+      "explanation_incorrect": {
+        "B": "`CLEAR` is public.",
+        "C": "Always accessible to authorized org responders.",
+        "D": "Significant legal/operational distinction."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-09-intelligence-sharing-and-information-governance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q011",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When auditing a weak intelligence draft (`CS-14-08`) that omits citations and states `'APT-X 100% caused yesterday's outage'`, which THREE defects must peer review catch immediately?",
+      "choices": {
+        "A": "Unfounded certainty (`100%`), missing `evidence_id` citations, and failure to evaluate alternative mundane explanations (`misconfiguration / ISP outage`).",
+        "B": "Using SVG diagrams.",
+        "C": "Sorting tables alphabetically.",
+        "D": "Applying UTF-8 text encoding."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Peer review enforces falsifiable reasoning, traceable provenance, and calibrated uncertainty.",
+      "explanation_incorrect": {
+        "B": "Diagrams aid readability.",
+        "C": "Neutral formatting.",
+        "D": "Standard encoding."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-02-professional-intelligence-writing.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-08-executive-decision-uncited-error.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q012",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should **technical indicator tables** in an intelligence report list BOTH `Expiration / valid_until` dates AND `Indicator Confidence` beside each defanged IP/domain?",
+      "choices": {
+        "A": "Prevents defenders from leaving stale dynamic VPS/cloud IPs blocked indefinitely cleanly avoiding future legitimate outages.",
+        "B": "Forces firewall rules to fail closed immediately.",
+        "C": "Converts IPv4 into IPv6 automatically.",
+        "D": "Eliminates SHA-256 checksums."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Infrastructure churn requires explicit operational indicator decay metadata.",
+      "explanation_incorrect": {
+        "B": "Reduces false outages.",
+        "C": "Unrelated.",
+        "D": "Preserves integrity."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-05-technical-threat-intelligence-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q013",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In `LAB-14-05`, why did `validate_report_citations` flag BOTH `'BAD-1'` (`evidence_ids: []`, `approved_by: ''`) AND `'BAD-2'` (`evidence_ids: ['EV-MISSING']`)?",
+      "choices": {
+        "A": "Claims lacking non-empty evidence IDs fail unsupported, missing `approved_by` fails human sign-off, and unregistered `EV-MISSING` fails referential provenance integrity.",
+        "B": "Because `BAD-1` exceeded 80 characters.",
+        "C": "Because SHA-256 only allows `'b'` hex chars.",
+        "D": "Because `approved_by` rejects lowercase letters."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Catching unsupported, unreviewed, or broken-link assertions automates baseline structural QA cleanly.",
+      "explanation_incorrect": {
+        "B": "No length issue.",
+        "C": "Any valid 64-hex digest works.",
+        "D": "Any non-empty reviewer ID satisfies approval tracking."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-03-evidence-citation-and-analytical-traceability.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q014",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why must every strategic executive briefing (`14-06`) reserve clear space for **Intelligence Gaps & Limitations** even when leadership asks for 'bottom-line certainty'?",
+      "choices": {
+        "A": "Leaders commit budgets and legal filings based on perceived certainty; hiding collection blind spots causes unprepared executives to gamble on unverified assumptions.",
+        "B": "Gaps double page length.",
+        "C": "Gaps remove need for BLUF.",
+        "D": "TLP forbids stating gaps."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Honest risk governance relies on knowing what remains unverified.",
+      "explanation_incorrect": {
+        "B": "Concise 2\u20133 bullet gap tables save time cleanly.",
+        "C": "BLUF + Gaps complement directly.",
+        "D": "TLP governs distribution scope, not analytical honesty."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-06-strategic-and-executive-intelligence-briefings.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q015",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should **Data Visualizations** accompanying network centrality graphs display an explicit caveat explaining that high `Betweenness` or `PageRank` does NOT prove culpability?",
+      "choices": {
+        "A": "Executives naturally interpret massive central hubs on pretty force-directed graphs as 'criminal masterminds' even when the node is merely a neutral CDN, ISP, or shared registrar!",
+        "B": "Because SVG edges invert directions.",
+        "C": "Because color palettes distort integers.",
+        "D": "Because FTS5 ignores graphs."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Visual framing bias must be actively countered via honest captions and neutral layout design.",
+      "explanation_incorrect": {
+        "B": "Edges stay faithful.",
+        "C": "Colors don't change metrics, yet highlight responsibly.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-08-data-visualization-and-intelligence-dashboards.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q016",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does **Deterministic Template Generation (`Jinja2` + approved structured JSON)** protect institutional trust far better than letting unvetted autonomous prose generators fabricate report narratives?",
+      "choices": {
+        "A": "Deterministic templates only render fields traced directly to approved assessments (`approved_by != ''`) and verified evidence IDs, eliminating ungrounded fabrication or invented citations.",
+        "B": "Because Jinja2 checks spellings across 40 languages automatically.",
+        "C": "Because Markdown runs faster than SQLite.",
+        "D": "Because determinism forbids human editing."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Grounded templated output ensures clean factual parity before any future Phase 7 AI drafting support is added behind human gates.",
+      "explanation_incorrect": {
+        "B": "Formatting engine only.",
+        "C": "Different layers.",
+        "D": "Analysts edit and review structured findings directly."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-10-peer-review-quality-control-and-dissemination.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q017",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When tailoring a Corporate Due Diligence Report (`05-corporate-due-diligence-report.md`) vs a Technical Infrastructure Report (`06-infrastructure-intelligence-report.md`), what shifts primarily?",
+      "choices": {
+        "A": "Corporate DD centers on legal entity structures, indirect equity thresholds, financial divergence, and compliance triage; Infrastructure centers on DNS/RDAP/CT, BGP RPKI, email auth, and CDN boundaries.",
+        "B": "Corporate DD uses `TLP:RED` automatically.",
+        "C": "Infrastructure excludes dates.",
+        "D": "Corporate DD omits citations."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Template taxonomy ensures domain-relevant evidence schemas and consumer risk actions appear cleanly.",
+      "explanation_incorrect": {
+        "B": "Classification matches sensitivity.",
+        "C": "UTC timelines remain vital everywhere.",
+        "D": "Citations stay mandatory globally."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-01-intelligence-products-and-consumer-requirements.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q018",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What privacy obligation still holds before disseminating a `Final Investigative Report` (`20-final-investigative-report.md`) even under internal `TLP:AMBER`?",
+      "choices": {
+        "A": "Redact uninvolved bystander PII, mask plaintext credential strings (`[REDACTED]`), and exclude unrelated sensitive private files (**Data Minimization**).",
+        "B": "Include raw plaintext leaked passwords so management sees proof.",
+        "C": "Broadcast full unredacted raw archives to Slack.",
+        "D": "Delete source hashes."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Principle of least-data disclosure minimizes secondary breach harm and regulatory exposure.",
+      "explanation_incorrect": {
+        "B": "Dangerous security violation.",
+        "C": "Violates AMBER + minimization.",
+        "D": "Keep immutable hashes cleanly."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-07-investigative-reporting-and-evidence-packages.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q019",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should **Claim-to-Evidence** validation verify BOTH `sha256` hash length/integrity on disk AND `evidence_id` registration (`validate_report_citations`)?",
+      "choices": {
+        "A": "Ensures neither cited reference keys nor underlying evidence files silently vanished or tampered since collection.",
+        "B": "Validates grammatical commas cleanly.",
+        "C": "Converts PDF into CSV.",
+        "D": "Predicts stock prices."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Continuous integrity checking catches stale references cleanly before publishing.",
+      "explanation_incorrect": {
+        "B": "Unrelated.",
+        "C": "Unrelated.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-03-evidence-citation-and-analytical-traceability.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q020",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In **Peer Review Quality Control (`14-10`)**, why should reviewers read a report's **evidence annex and ACH matrix BEFORE accepting its executive BLUF**?",
+      "choices": {
+        "A": "Exposes confirmation bias leaps, uncited dramatic adjectives, or weak circular citations hiding behind smooth executive prose!",
+        "B": "Makes the BLUF longer automatically.",
+        "C": "Removes need for TLP headers.",
+        "D": "Turns `C3` into `A1`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Polished writing often masks shaky logic; bottom-up evidence audits catch hidden weaknesses cleanly.",
+      "explanation_incorrect": {
+        "B": "Keeps BLUF disciplined.",
+        "C": "TLP stays required.",
+        "D": "Admiralty grades reflect true provenance."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-10-peer-review-quality-control-and-dissemination.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q021",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A SOC analyst drafts a CTI note containing unescaped `<img src=x onerror=alert(1)>` copied straight from a malicious `.onion` HTML form and renders it with `osint-report-gen --format html`. What does Jinja2 `autoescape=True` output?",
+      "choices": {
+        "A": "`&lt;img src=x onerror=alert(1)&gt;`, safely displaying neutral text without executing JS!",
+        "B": "Executes `alert(1)` inside analyst Chrome.",
+        "C": "Deletes the entire finding silently.",
+        "D": "Crashes with 500 Internal Server Error."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`autoescape=True` defends all downstream reviewers cleanly from stored DOM payloads embedded inside threat feeds.",
+      "explanation_incorrect": {
+        "B": "Prevented by Jinja2 autoescaping.",
+        "C": "Preserves exact harmlessly displayed string cleanly.",
+        "D": "Executes cleanly."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-10-peer-review-quality-control-and-dissemination.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q022",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Your threat report needs sharing with trusted regional Water-ISAC utilities (`peer SOCs`) so they can block `c2-mirror[.]test`, yet must NOT be blogged publicly online. Which FIRST `TLP 2.0` mark fits cleanly?",
+      "choices": {
+        "A": "`TLP:GREEN`.",
+        "B": "`TLP:CLEAR`.",
+        "C": "`TLP:AMBER+STRICT`.",
+        "D": "`TLP:RED`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`TLP:GREEN` supports cross-community ISAC peer defense while barring public posting; `AMBER+STRICT` would block peer ISAC members cleanly!",
+      "explanation_incorrect": {
+        "B": "Allows open clearnet publication.",
+        "C": "Blocks sharing outside your own single employer.",
+        "D": "Restricts strictly to named people inside one briefing."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-09-intelligence-sharing-and-information-governance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q023",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An executive asks why your `CAP-P6-01` judgment reports `'Low-Moderate Confidence that recent compromise occurred, Roughly Even Chance pending 90-day endpoint telemetry retrieval'`. What standard does this phrasing uphold?",
+      "choices": {
+        "A": "Strict separation of probability uncertainty from evidence confidence alongside explicit telemetry gap disclosure (ODNI ICD 203).",
+        "B": "Indecisive weak prose lacking metrics.",
+        "C": "Claim-to-evidence violation.",
+        "D": "Truncated bar scale bias."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Communicating exact diagnostic uncertainty honestly builds executive credibility and directs targeted internal forensics cleanly.",
+      "explanation_incorrect": {
+        "B": "Precision calibration avoids dangerous false certainty.",
+        "C": "Fully grounded in documented gaps.",
+        "D": "Narrative clarity concept."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-04-confidence-language-and-uncertainty-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q024",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Comparing Case Studies `CS-14-01` (`Shared CDN False Attribution`) vs `CS-14-05` (`Monitor False-Positive Rate`), what shared analytical antidote solved BOTH reporting failures?",
+      "choices": {
+        "A": "Accounting for background base rates (`ubiquitous shared infrastructure / rare 1% true prevalence`) instead of leaping straight from isolated correlation hits to headline accusations.",
+        "B": "Publishing unverified alerts via `TLP:CLEAR` immediately.",
+        "C": "Raising PDF font sizes cleanly.",
+        "D": "Switching to SHA-1."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Base-rate hygiene governs both graph clustering and monitoring Bayes math.",
+      "explanation_incorrect": {
+        "B": "Escalates harm cleanly avoided via verification.",
+        "C": "Formatting irrelevant.",
+        "D": "SHA-256 remains standard."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/case-studies/cs-14-01-false-ransomware-shared-infra.md",
+        "14-professional-intelligence-reporting/case-studies/cs-14-05-exposure-false-positive-bayes.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q025",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Inspecting `validate_report_citations(spec, ev_registry)` on a pre-release draft, `'invalid_or_corrupt_hashes': ['F-01->EV-01:checksum_mismatch']` fires. What does that indicate?",
+      "choices": {
+        "A": "The file referenced by `EV-01` on disk changed bytes compared to its recorded SHA-256 digest (`tampering or path mix-up`), halting release until evidence integrity is restored!",
+        "B": "STIX UUID format succeeded.",
+        "C": "Confidence is High.",
+        "D": "TLP header converted to Markdown."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Real-time disk digest checks catch accidental file substitution or silent evidence corruption prior to publishing.",
+      "explanation_incorrect": {
+        "B": "Failure alert, not success.",
+        "C": "Compromises integrity confidence cleanly.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-03-evidence-citation-and-analytical-traceability.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q026",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A technical appendix lists `198[.]51[.]100[.]44` cleanly inside human-readable Markdown prose, while an automated SIEM ingestion team asks for machine-readable indicators. Using `osint-report-gen --format stix`, how should the STIX `indicator` represent the IP?",
+      "choices": {
+        "A": "Refanged canonical syntax inside `[ipv4-addr:value = '198.51.100.44']` inside valid STIX 2.1 `pattern`, preserving defanged `198[.]51[.]100[.]44` solely in narrative prose!",
+        "B": "Keep `[.]` inside the STIX pattern breaking downstream SIEM rules.",
+        "C": "Send plaintext unescaped HTML instead.",
+        "D": "Omit the IP totally."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Cleanly splitting safe human prose (`defanged`) from strict machine patterns (`refanged STIX 2.1`) prevents both analyst accidental clicks AND broken SIEM parsing!",
+      "explanation_incorrect": {
+        "B": "Invalid STIX pattern literal for IPv4 matchers.",
+        "C": "Unrelated format.",
+        "D": "Loses tactical defense value."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-05-technical-threat-intelligence-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q027",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Your CISO needs an immediate `Situation Report (SITREP)` cleanly every 6 hours during an active supply-chain triage, while the General Counsel wants a deep formal `Evidence Package` next week. Should one single identical document serve both?",
+      "choices": {
+        "A": "No\u2014tailor rapid succinct `SITREPs` (`observed scope, containment status, urgent blockers, timestamps`) separately from comprehensive legal-auditable evidence packages (`CAS manifests, chain logs, gaps, alternative hypotheses`).",
+        "B": "Yes, delay the CISO SITREP until next week's evidence audit finishes.",
+        "C": "Send lawyers strictly 3 Slack acronyms.",
+        "D": "Mix raw unredacted pcap binaries directly inside CISO emails."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Consumer-driven reporting balances operational tempo cleanly alongside formal depth.",
+      "explanation_incorrect": {
+        "B": "Critical operational visibility cannot stall 7 days.",
+        "C": "Insufficient for legal/regulatory posture.",
+        "D": "Bloated and unsafe."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-01-intelligence-products-and-consumer-requirements.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q028",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "During chart review for `Weekly Intelligence Summary`, an analyst proposes a line plot jumping from `97.2%` availability to `99.1%` with a cropped y-axis `[97%, 100%]` lacking any warning annotation. What correction prevents visual manipulation?",
+      "choices": {
+        "A": "Either start bar/area scales cleanly from `0%`, or display `unavailability outage rate (0.9% vs 2.8%)` with clear y-axis break markers and numeric table labels.",
+        "B": "Remove all numbers completely.",
+        "C": "Invert colors randomly.",
+        "D": "Hide the x-axis dates."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Transparent scaling avoids artificial alarmism or false dramatic trend illusions.",
+      "explanation_incorrect": {
+        "B": "Reduces utility.",
+        "C": "Accessibility requires clear palettes, not confusion.",
+        "D": "Timestamps stay essential."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-08-data-visualization-and-intelligence-dashboards.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q029",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Reviewing `cs-14-02-circular-reporting-confidence.md`, why does a clean peer-review checklist require **root origin tracing** across citations?",
+      "choices": {
+        "A": "Four footnotes pointing to four news websites all paraphrasing one root blog entry count analytically as **ONE single uncorroborated source**, not multi-source confirmation!",
+        "B": "Because URLs cannot contain numbers.",
+        "C": "To enforce alphabetic bibliography ordering.",
+        "D": "Because HTTP 301 deletes SHA-256."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Preventing echo-chamber confidence inflation protects major defensive investments.",
+      "explanation_incorrect": {
+        "B": "Unrelated.",
+        "C": "Order helps reading, provenance prevents error.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/case-studies/cs-14-02-circular-reporting-confidence.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q030",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Under **Recommendations Writing (`14-02`)**, compare: Option X `'Fix cybersecurity soon'` vs Option Y `'Prioritize CVE-2024-99999 edge patch & enforce phishing-resistant MFA on non-MFA service account ops.svc within 48 hours (`EV-01`, Priority P1)'`. Why is Option Y actionable intelligence?",
+      "choices": {
+        "A": "Names specific affected systems/controls, clear priority/timeline, verifiable outcome, and exact supporting evidence reference rather than vague slogans.",
+        "B": "Option X respects TLP better.",
+        "C": "Option Y skips confidence ratings.",
+        "D": "Option X fits FTS5 better."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Specific, owner-assigned, evidence-linked mitigations convert research cleanly into measurable risk reduction.",
+      "explanation_incorrect": {
+        "B": "TLP applies equally.",
+        "C": "Recommendations flow directly from graded findings cleanly.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-02-professional-intelligence-writing.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q031",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An approved report (`TLP:AMBER`) must later be shared safely with an external public-sector research conference (`TLP:CLEAR`). What mandatory governance step precedes downgrade/re-marking?",
+      "choices": {
+        "A": "Explicit source/originator consent + sanitization stripping client names, internal IPs, sensitive operational gaps, and PII prior to issuing a `TLP:CLEAR` edition.",
+        "B": "Simply find-and-replace `'AMBER'` -> `'CLEAR'` blindly in Vim.",
+        "C": "Publish raw SQLite WAL files onto GitHub.",
+        "D": "Convert Markdown to PNG."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "TLP classifications require explicit originator permission and redaction verification before broadening distribution.",
+      "explanation_incorrect": {
+        "B": "Catastrophic leak of protected client/source content!",
+        "C": "Exposes private raw case state.",
+        "D": "Format conversion never redacts secrets safely."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-09-intelligence-sharing-and-information-governance.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q032",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Why do all 20 OSINT-ATLAS templates (`templates/01`..`20`) include dedicated sections for **Intelligence Gaps** AND **Alternative Explanations**?",
+      "choices": {
+        "A": "Institutionalizes intellectual humility cleanly across tactical, corporate, cyber, darknet, wireless, and strategic reporting tiers.",
+        "B": "Because Jinja2 requires 4 headings minimum.",
+        "C": "To duplicate executive summaries twice cleanly.",
+        "D": "To comply with RFC 7686."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Embedding anti-bias guardrails directly inside standard templates normalizes sound tradecraft across every team member.",
+      "explanation_incorrect": {
+        "B": "Jinja2 renders any structure cleanly.",
+        "C": "Distinct substantive sections.",
+        "D": "RFC 7686 reserves `.onion`."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-04-confidence-language-and-uncertainty-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q033",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "Why must automated AI/LLM assistants planned for Phase 7 NEVER bypass `DeterministicWorkbenchAdapter.approve_assessment(...)` and `validate_report_citations(...)` when generating client briefs?",
+      "choices": {
+        "A": "Preserves mandatory human accountability, guarantees zero ungrounded fabricated citations enter deliverables, and enforces bit-verified SHA-256 evidence traceability (`GOSI-OBJ-01`).",
+        "B": "Because LLMs cannot generate Markdown bold syntax cleanly.",
+        "C": "Because HTML does not support paragraphs.",
+        "D": "Because SQLite runs only on Mondays."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Deterministic validation + human approval gates form the non-negotiable safety envelope around future AI synthesis.",
+      "explanation_incorrect": {
+        "B": "Fluency hides subtle factual hallucinations without hard programmatic gates.",
+        "C": "Unrelated.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-03-evidence-citation-and-analytical-traceability.md",
+        "14-professional-intelligence-reporting/lessons/14-10-peer-review-quality-control-and-dissemination.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q034",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "When authoring a **Multi-Domain Incident Intelligence Summary** covering DNS, X.509 certificates, UTXO CoinJoin breaks, and dark web OpenPGP checks (`CAP-P6-01`), why use distinct confidence ratings per sub-finding rather than forcing one blanket `'High Confidence'` stamp across the entire report?",
+      "choices": {
+        "A": "Cryptographic PGP/DNS proofs (`High Confidence`) often coexist alongside murky darknet forum claims (`Low Confidence`) and CoinJoin clustering breaks\u2014per-finding grading prevents stronger technical evidence from falsely laundering weaker inferences!",
+        "B": "Executives prefer inconsistent jargon.",
+        "C": "Markdown forbids single summaries.",
+        "D": "TLP 2.0 forces per-line confidence."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Granular confidence calibration keeps mixed-reliability all-source intelligence truthful and actionable.",
+      "explanation_incorrect": {
+        "B": "Explicit per-claim granularity increases precision cleanly.",
+        "C": "Formats support both cleanly.",
+        "D": "ICD 203 drives analytical grading."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-04-confidence-language-and-uncertainty-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q035",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "In **Data Visualization Ethics (`14-08`)**, how can scaling visual node sizes inside an infrastructure link diagram by `Total Connected Edge Degree` mislead viewers compared to coloring by `Verified vs Shared Commodity Hosting`?",
+      "choices": {
+        "A": "Huge oversized circles around shared public proxies (`Cloudflare`, `GoDaddy`) draw visual panic immediately while true low-degree custom C2 infrastructure shrinks invisibly unless visually encoded thoughtfully.",
+        "B": "Force-directed graphs rotate North upside down.",
+        "C": "SVG circles hide edges cleanly.",
+        "D": "NetworkX drops weights above 10."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Visual encoding carries rhetorical weight\u2014annotate commodity infrastructure distinctly so visual prominence aligns with analytical diagnosticity!",
+      "explanation_incorrect": {
+        "B": "No fixed geographic North inside logical graphs.",
+        "C": "Normal SVG layering works cleanly.",
+        "D": "Arbitrary float weights supported cleanly."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-08-data-visualization-and-intelligence-dashboards.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q036",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "Why do Intelligence Consumers require a clean separation between **Prediction** (`We judge X is unlikely in Q1`) and **Prescriptive Recommendation** (`We advise enforcing MFA + patching CVE-X within 48h`)?",
+      "choices": {
+        "A": "Analysts assess external reality honestly; Decision Owners weigh business budget, uptime risk, and policy tolerances cleanly when choosing which defensive action to execute.",
+        "B": "Because analysts decide executive budgets unilaterally.",
+        "C": "Because predictions must never appear in briefs.",
+        "D": "Recommendations omit citations cleanly."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Keeping analytic objectivity cleanly decoupled from policy advocacy stops analysts from distorting risk odds to push preferred vendor tools.",
+      "explanation_incorrect": {
+        "B": "Consumers hold operational authority and accountability.",
+        "C": "Forward-looking estimates (`likelihood`) remain central when grounded in signposts.",
+        "D": "Tie recommendations directly back to justified findings."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-02-professional-intelligence-writing.md",
+        "14-professional-intelligence-reporting/lessons/14-06-strategic-and-executive-intelligence-briefings.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q037",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "scenario",
+      "question": "During automated multi-format publishing in `workbench_server.py` (`POST /api/reports`), the caller requests `format: 'stix'`, `tlp: 'TLP:GREEN'`. What safeguards ensure clean interoperability cleanly across external TIPs (`OpenCTI`/`MISP`)?",
+      "choices": {
+        "A": "STIX 2.1 `bundle` emits valid RFC UUIDs, refanged `[domain-name:value = '...']` patterns, OASIS TLP:GREEN marking definitions, and `confidence` mapped cleanly without corrupting raw HTML prose.",
+        "B": "Exports unescaped SVG inside CSV.",
+        "C": "Publishes straight to public darknet portals.",
+        "D": "Stores private admin passphrases in STIX."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Clean schema serialization maintains bidirectional fidelity between human reports and SOC automation pipelines.",
+      "explanation_incorrect": {
+        "B": "Clean STIX 2.1 JSON only.",
+        "C": "Strictly local export.",
+        "D": "Zero secrets exported."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-05-technical-threat-intelligence-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q038",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "Suppose peer review detects `'Premature Closure'` in a rushed M&A corporate due diligence report (`Template 05`): the analyst halted after finding one matching Delaware company string without checking officer history or financial cash flow (`OCF < 0`). What structured peer-review gate stops dissemination cleanly?",
+      "choices": {
+        "A": "Mandating completed PIR/EEI coverage audit + alternative hypothesis checks + mandatory cash/ownership verification before reviewer sign-off (`approved_by`).",
+        "B": "Simply re-running spellcheck cleanly.",
+        "C": "Lowering TLP to CLEAR.",
+        "D": "Removing Page 1 BLUF."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Structural checklists enforce minimum domain breadth cleanly prior to signature.",
+      "explanation_incorrect": {
+        "B": "Grammar doesn't cure skipped EEIs.",
+        "C": "Worsens exposure.",
+        "D": "Keeps BLUF yet holds release until full."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-10-peer-review-quality-control-and-dissemination.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q039",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "What happens analytically if a strategic annual threat briefing mixes **relative percent changes (`+200% surge!`)** over tiny baselines (`1 -> 3 incidents`) without printing absolute sample counts (`n`)?",
+      "choices": {
+        "A": "Creates sensationalized panic from tiny statistical noise (`base-rate / small-denominator distortion`); always publish exact absolute denominators (`1 -> 3 cases`) beside relative percentages.",
+        "B": "Improves executive decision speed safely.",
+        "C": "Fixes Brier score errors.",
+        "D": "Eliminates circular reporting cleanly."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Ethical quantitative reporting ALWAYS pairs percentage shifts with exact sample denominators `n`.",
+      "explanation_incorrect": {
+        "B": "Misleading distortion degrades strategic prioritization.",
+        "C": "Unrelated.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-08-data-visualization-and-intelligence-dashboards.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M14-Q040",
+      "module": "14-professional-intelligence-reporting",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "advanced",
+      "question_type": "methodology",
+      "question": "How do Modules 12, 13, and 14 unify with the ATLAS Intelligence Workbench into a single coherent intelligence engineering lifecycle?",
+      "choices": {
+        "A": "Module 13 engineers reproducible immutable collection/CAS/SQLite+FTS5/API pipelines (`evidence -> normalized schema`); Module 12 enforces bias-resistant ACH/Bayes/Graph/Timeline analysis; Module 14 + Workbench enforce citation-audited human-approved BLUF & STIX dissemination.",
+        "B": "They remain isolated standalone essays sharing zero schemas.",
+        "C": "They replace open tools cleanly with paid APIs.",
+        "D": "They deploy autonomous zero-human exploit worms."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "End-to-end provenance links every character in a final brief straight back to SHA-256 CAS objects inside `127.0.0.1` Workbench.",
+      "explanation_incorrect": {
+        "B": "Tight unified SQLite/Protocol/CLI integration verified via tests.",
+        "C": "100% open/free reproducible stack.",
+        "D": "Strictly defensive OSINT governance."
+      },
+      "lesson_references": [
+        "14-professional-intelligence-reporting/lessons/14-10-peer-review-quality-control-and-dissemination.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

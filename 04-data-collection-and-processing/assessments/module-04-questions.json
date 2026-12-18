@@ -1,0 +1,1213 @@
+{
+  "module": "04",
+  "title": "Module 04: Data Collection and Processing Assessment",
+  "questions": [
+    {
+      "id": "M04-Q001",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why does OSINT data collection prefer an ELT (Extract-Load-Transform) architecture over destructive ETL?",
+      "choices": {
+        "A": "ELT deletes raw HTML immediately to save disk space.",
+        "B": "ELT preserves raw acquired responses untouched with SHA-256 hashes before transformation, enabling bug-fix re-parsing and chain-of-custody audits.",
+        "C": "ETL cannot process JSON files.",
+        "D": "ELT automatically bypasses rate limits."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Preserving raw responses first guarantees analysts can audit provenance and re-run fixed parsers without re-contacting target servers.",
+      "explanation_incorrect": {
+        "A": "ELT retains raw files rather than deleting them.",
+        "C": "ETL can parse JSON, though discarding raw responses weakens provenance.",
+        "D": "Architecture choice does not bypass API rate limits."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-01-information-collection-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q002",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "An unauthenticated public webpage returns `HTTP 200 OK` without requiring a password. Does technical accessibility automatically grant permission to bulk-scrape and redistribute its database?",
+      "choices": {
+        "A": "Yes, any `200 OK` response is legally public domain.",
+        "B": "No—technical accessibility is distinct from legal authorization, platform Terms of Service, copyright, and data-protection rules.",
+        "C": "Yes, if `User-Agent` is set to Chrome.",
+        "D": "Only if `robots.txt` is missing."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Lawful OSINT respects platform terms, copyright/licensing, rate limits, and privacy regulations rather than treating every unauthenticated endpoint as unrestricted.",
+      "explanation_incorrect": {
+        "A": "Public websites still carry copyright and terms of service.",
+        "C": "Spoofing headers does not alter legal or TOS boundaries.",
+        "D": "Absence of `robots.txt` does not waive copyright or anti-scraping terms."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-01-information-collection-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q003",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "protocol_analysis",
+      "question": "What is the primary transport difference between HTTP/1.1, HTTP/2 (RFC 9113), and HTTP/3 (RFC 9114)?",
+      "choices": {
+        "A": "HTTP/2 multiplexes binary streams over one TCP+TLS connection, while HTTP/3 runs over QUIC/UDP to eliminate TCP head-of-line blocking.",
+        "B": "HTTP/3 disables TLS encryption.",
+        "C": "HTTP/1.1 uses UDP port 53.",
+        "D": "HTTP/2 only transfers PNG images."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "HTTP/2 introduces binary stream multiplexing + HPACK over TCP; HTTP/3 moves multiplexing onto QUIC (UDP/443) with built-in TLS 1.3.",
+      "explanation_incorrect": {
+        "B": "HTTP/3 mandates TLS 1.3 inside QUIC.",
+        "C": "HTTP/1.1 runs over TCP (typically ports 80/443).",
+        "D": "HTTP/2 transfers arbitrary MIME types."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q004",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "A REST collector receives `HTTP/1.1 302 Found` with `Location: https://external-auth.example/login`. Why should redirect following be inspected before fetching blindly?",
+      "choices": {
+        "A": "302 responses contain encrypted SQLite databases.",
+        "B": "Blindly auto-following redirects can send `Authorization` or cookies to unexpected third-party domains or silently collect HTML login pages as false data.",
+        "C": "302 always indicates server hardware failure.",
+        "D": "curl crashes on 302 unless `--insecure` is passed."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Inspecting `Location` prevents unintended cross-domain hops, token leaks, and Soft-404/login-wall contamination in JSON pipelines.",
+      "explanation_incorrect": {
+        "A": "302 is a standard redirect status code.",
+        "C": "5xx codes indicate server failures, not 302.",
+        "D": "curl handles 302 cleanly; `-L` controls whether it auto-follows."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q005",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A Python `urllib.request` script sends `Accept-Encoding: gzip` and tries `.read().decode('utf-8')`, crashing with `UnicodeDecodeError: 'utf-8' codec can't decode byte 0x8b`. What happened?",
+      "choices": {
+        "A": "The server returned gzip-compressed bytes (`1f 8b` magic header) which `urllib.request` does not auto-decompress.",
+        "B": "The server returned a PNG image.",
+        "C": "UTF-8 does not support JSON.",
+        "D": "TLS decryption failed."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Unlike `requests` or `httpx`, Python's low-level `urllib.request` returns raw compressed HTTP body bytes (`0x1f 0x8b` gzip header) unless explicitly decompressed with `gzip.decompress()`.",
+      "explanation_incorrect": {
+        "B": "PNG headers start with `0x89 50 4e 47`, whereas `0x1f 0x8b` is gzip.",
+        "C": "RFC 8259 JSON is natively UTF-8.",
+        "D": "TLS errors raise `SSLError` before body decoding."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q006",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which HTTP status code indicates an explicit server-side rate-limit throttle (`Too Many Requests`) and is frequently paired with a `Retry-After` header?",
+      "choices": {
+        "A": "`204`",
+        "B": "`304`",
+        "C": "`401`",
+        "D": "`429`"
+      },
+      "correct_answer": "D",
+      "explanation_correct": "HTTP `429 Too Many Requests` signals rate limiting; well-behaved collectors pause for `Retry-After` seconds or use exponential backoff.",
+      "explanation_incorrect": {
+        "A": "`204` is No Content success.",
+        "B": "`304` is Not Modified cache validation.",
+        "C": "`401` indicates missing or invalid authentication credentials."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md",
+        "04-data-collection-and-processing/lessons/04-06-pagination-rate-limits-and-retries.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q007",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should analysts prefer DOM parsers (`BeautifulSoup`, `lxml`) over regular expressions when extracting fields from arbitrary HTML?",
+      "choices": {
+        "A": "Nested tags, varying attribute order, comments, and multiline whitespace break brittle regexes, whereas DOM parsers construct a structural tag tree.",
+        "B": "Regexes cannot match `<a` characters.",
+        "C": "BeautifulSoup executes arbitrary JavaScript automatically.",
+        "D": "HTML files cannot be opened in UTF-8 without `lxml`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "HTML is not a regular language; tree parsers handle nested elements, unquoted attributes, and CSS/XPath queries reliably.",
+      "explanation_incorrect": {
+        "B": "Regexes match characters normally but fail on arbitrary nesting.",
+        "C": "BeautifulSoup parses static HTML only and does not execute JS.",
+        "D": "HTML text is plain UTF-8 readable by any text utility."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-03-html-dom-and-structured-web-data.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q008",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "A webpage uses randomized CSS class names (`class=\"x9a2f\"`), making `.x9a2f` brittle, yet a stable label `<th>Registration ID</th>` sits beside `<td>REG-77410</td>`. Which selector approach handles sibling navigation cleanly?",
+      "choices": {
+        "A": "XPath via `lxml` (`//th[contains(.,'Registration ID')]/following-sibling::td[1]`)",
+        "B": "`grep -c`",
+        "C": "`osint-hash`",
+        "D": "`tar -xzf`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "XPath supports text predicates and sibling/parent axis traversal (`following-sibling::`), surviving obfuscated CSS class changes.",
+      "explanation_incorrect": {
+        "B": "`grep -c` only counts matching lines.",
+        "C": "`osint-hash` computes cryptographic digests.",
+        "D": "`tar` unpacks archives."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-03-html-dom-and-structured-web-data.md",
+        "04-data-collection-and-processing/tools/lxml.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q009",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What advantage does `<script type=\"application/ld+json\">` embedded inside an HTML page offer an OSINT data extractor?",
+      "choices": {
+        "A": "It supplies machine-readable Schema.org JSON metadata (organization name, URL, dates) directly without fragile HTML layout scraping.",
+        "B": "It automatically installs Playwright.",
+        "C": "It hides the website from `robots.txt`.",
+        "D": "It converts CSV into SQLite."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "JSON-LD blocks embedded for search SEO provide structured entities directly inside initial HTML (`osint-extract html` extracts `json_ld`).",
+      "explanation_incorrect": {
+        "B": "JSON-LD is passive static data.",
+        "C": "JSON-LD does not affect `robots.txt`.",
+        "D": "JSON-LD is a JSON embedding format, not a database converter."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-03-html-dom-and-structured-web-data.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q010",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In Python, `csv.DictReader` reads a Windows-exported CSV and raises `KeyError: 'entity_id'` even though the first column visibly says `entity_id`. What invisible prefix commonly causes this?",
+      "choices": {
+        "A": "A UTF-8 Byte Order Mark (`\\ufeff`)—fixed by opening with `encoding=\"utf-8-sig\"`",
+        "B": "A SHA-256 checksum header",
+        "C": "A gzip trailer",
+        "D": "An XML namespace declaration"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Excel/Windows UTF-8 CSV exports prepend `\\xef\\xbb\\xbf` (`\\ufeff`), turning the first column name into `'\\ufeffentity_id'` unless opened with `utf-8-sig`.",
+      "explanation_incorrect": {
+        "B": "CSVs do not embed binary SHA-256 headers.",
+        "C": "Gzip compression fails completely as text, not just column 1.",
+        "D": "XML namespaces do not appear in CSV headers."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-04-json-xml-csv-and-data-formats.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q011",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why is JSON Lines (`.jsonl` / NDJSON) preferred over a single giant JSON array `[...]` when storing 500,000 collected OSINT records on a 4 GB RAM laptop?",
+      "choices": {
+        "A": "Each line is an independent JSON object that can be streamed, appended, and filtered line-by-line with constant low memory.",
+        "B": "JSONL files are automatically encrypted with AES-256.",
+        "C": "JSON arrays cannot store numbers.",
+        "D": "JSONL requires no UTF-8 encoding."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Streaming `.jsonl` line-by-line avoids loading an entire multi-hundred-megabyte JSON array into RAM at once.",
+      "explanation_incorrect": {
+        "B": "JSONL is plaintext UTF-8.",
+        "C": "Standard JSON supports numbers cleanly.",
+        "D": "JSONL uses UTF-8 per RFC 8259."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-04-json-xml-csv-and-data-formats.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q012",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why must Python scripts NEVER pass untrusted YAML configuration or scraped XML through `yaml.load()` or entity-resolving XML parsers?",
+      "choices": {
+        "A": "`yaml.load()` can instantiate arbitrary Python objects (remote code execution), and unsafe XML parsers risk XXE / Billion-Laughs DoS; use `yaml.safe_load()` and hardened XML parsers.",
+        "B": "`yaml.safe_load()` is slower on 10-line files.",
+        "C": "XML files cannot contain attributes.",
+        "D": "YAML files strip SHA-256 hashes."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Unsafe YAML deserialization allows arbitrary object execution and unsafe XML entity expansion allows XXE/DoS.",
+      "explanation_incorrect": {
+        "B": "Safety against arbitrary code execution always outweighs microsecond differences.",
+        "C": "XML natively supports attributes.",
+        "D": "YAML parsing does not alter file hashes."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-04-json-xml-csv-and-data-formats.md",
+        "04-data-collection-and-processing/tools/lxml.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q013",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "After loading an exported CSV of company IDs into Pandas with default settings, `00412` turned into integer `412`. How should analysts prevent leading-zero loss?",
+      "choices": {
+        "A": "Pass explicit string types (`dtype={\"id\": \"string\"}` or `dtype=str`) when reading CSVs.",
+        "B": "Multiply all IDs by 100.",
+        "C": "Save the CSV as `.docx`.",
+        "D": "Use `jq -r` on binary Excel `.xlsx` files."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Type inference coerces numeric-looking identifiers into integers, stripping leading zeros; explicit string `dtype` preserves exact identifier text.",
+      "explanation_incorrect": {
+        "B": "Multiplying corrupts non-zero-padded IDs.",
+        "C": "Word documents are not tabular stores.",
+        "D": "`jq` parses JSON, not `.xlsx` ZIP archives."
+      },
+      "lesson_references": ["04-data-collection-and-processing/tools/pandas.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q014",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should REST API keys and Bearer tokens be sent via HTTP headers (`Authorization: Bearer ...`) and loaded from environment variables rather than passed in URL query strings (`?api_key=...`) or hardcoded in scripts?",
+      "choices": {
+        "A": "URL query strings leak secrets into proxy/webserver access logs and browser history, and hardcoded keys leak if scripts enter Git.",
+        "B": "HTTP headers cannot cross TLS.",
+        "C": "Query strings only accept integers.",
+        "D": "Environment variables encrypt network traffic automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Keeping secrets out of URLs and source code prevents log/history exposure and accidental credential commits.",
+      "explanation_incorrect": {
+        "B": "Headers travel encrypted inside TLS alongside the path/query.",
+        "C": "Query strings accept arbitrary URL-encoded text.",
+        "D": "Env vars isolate secrets from code; TLS encrypts transit."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-05-rest-apis-and-authentication.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q015",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "Why is cursor/keyset pagination (`?cursor=...`) more reliable than numeric offset pagination (`?page=4&limit=50`) when collecting a live updating OSINT API?",
+      "choices": {
+        "A": "Offset pages shift whenever new records are inserted mid-crawl, causing duplicates or skipped items, whereas cursors anchor deterministically.",
+        "B": "Offset pagination requires HTTP/3.",
+        "C": "Cursor pagination automatically removes duplicates from CSV files.",
+        "D": "Cursor tokens bypass authentication."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Cursor pagination bookmarks the exact position in the ordered stream so live insertions above the bookmark do not shift subsequent pages.",
+      "explanation_incorrect": {
+        "B": "Both pagination styles work over HTTP/1.1, HTTP/2, and HTTP/3.",
+        "C": "Pagination governs API traversal, not local CSV cleaning.",
+        "D": "Authenticated endpoints still enforce tokens on cursor requests."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-06-pagination-rate-limits-and-retries.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q016",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `LAB-04-03`, an API client encounters `401 Unauthorized` on the first request and `429 Too Many Requests` (`Retry-After: 2`) on a later authenticated request. What is the correct retry behavior?",
+      "choices": {
+        "A": "Fail immediately on `401` (bad/missing credentials will not heal by hammering) and sleep `>= 2s` before retrying `429`.",
+        "B": "Retry `401` 20 times in a tight loop and abort immediately on `429`.",
+        "C": "Ignore both status codes and parse the error JSON as records.",
+        "D": "Switch HTTP to FTP."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Transient throttle/availability statuses (`429`, `502`, `503`, `504`) justify bounded `Retry-After`/backoff retries, whereas `401`/`403`/`404` indicate permanent failure.",
+      "explanation_incorrect": {
+        "B": "Retrying bad auth locks accounts; aborting on `429` fails valid paginated collection.",
+        "C": "Parsing error payloads as records injects garbage into datasets.",
+        "D": "REST APIs do not serve over FTP."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-06-pagination-rate-limits-and-retries.md",
+        "04-data-collection-and-processing/labs/lab-04-03-api-collection-pipeline/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q017",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "tool_selection",
+      "question": "Which Python HTTP client provides native `asyncio` support (`AsyncClient`), optional HTTP/2 (`http2=True`), and defaults to `follow_redirects=False`?",
+      "choices": {
+        "A": "`HTTPX`",
+        "B": "`sqlite3`",
+        "C": "`BeautifulSoup`",
+        "D": "`ExifTool`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`HTTPX` supports sync + async clients, HTTP/2, and safer default `follow_redirects=False`.",
+      "explanation_incorrect": {
+        "B": "`sqlite3` is an embedded relational database.",
+        "C": "`BeautifulSoup` parses HTML/XML strings.",
+        "D": "`ExifTool` inspects file metadata."
+      },
+      "lesson_references": ["04-data-collection-and-processing/tools/httpx.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q018",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Before launching Playwright to scrape a JavaScript-rendered webpage, what faster, lighter step should an investigator perform in Browser DevTools?",
+      "choices": {
+        "A": "Inspect the `Network -> Fetch/XHR` panel to see if the frontend calls a clean JSON endpoint that can be queried directly via HTTP.",
+        "B": "Disable TLS verification.",
+        "C": "Run `rm -rf` on `/tmp`.",
+        "D": "Convert the webpage to `.wav` audio."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Checking DevTools XHR/Fetch often uncovers structured JSON APIs directly, saving hundreds of MB of headless browser RAM (`LAB-04-04`).",
+      "explanation_incorrect": {
+        "B": "Never disable TLS verification.",
+        "C": "Deleting `/tmp` does not inspect dynamic requests.",
+        "D": "Audio conversion has no relevance to DOM hydration."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-08-browser-automation-and-dynamic-content.md",
+        "04-data-collection-and-processing/labs/lab-04-04-dynamic-website-analysis/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q019",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "In Playwright Python, why is `page.wait_for_selector(\"#dyn-table tbody tr\")` preferred over `time.sleep(3)`?",
+      "choices": {
+        "A": "It waits deterministically until the target DOM element actually renders (up to timeout), avoiding race failures on slow links and wasted delays on fast links.",
+        "B": "`time.sleep(3)` deletes cookies.",
+        "C": "`wait_for_selector` bypasses CAPTCHAs automatically.",
+        "D": "Playwright throws a syntax error if `time` is imported."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Event/selector-driven waits eliminate flaky fixed sleeps while keeping collection reliable.",
+      "explanation_incorrect": {
+        "B": "`time.sleep` pauses execution without touching cookies.",
+        "C": "Playwright never bypasses CAPTCHAs (and bypassing gates is prohibited).",
+        "D": "Python allows importing `time`, though deterministic Playwright waits are superior."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-08-browser-automation-and-dynamic-content.md",
+        "04-data-collection-and-processing/tools/playwright.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q020",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "Running `grep -Eo '\\b(?:[0-9]{1,3}\\.){3}[0-9]{1,3}\\b' report.txt` extracts `999.12.34.56` and `2.14.0.1`. What limitation of regex extraction does this demonstrate?",
+      "choices": {
+        "A": "Syntactic regex patterns cannot validate semantic IPv4 bounds (`0–255`) or distinguish real IPs from software version numbers without post-validation (`ipaddress`).",
+        "B": "`grep -E` failed to escape dots properly.",
+        "C": "`999.12.34.56` is a valid RFC 5737 documentation IP.",
+        "D": "`\\b` matches newlines only."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Regex extracts candidate syntax only; semantic validation (`ipaddress.ip_address`) and context inspection are required to discard invalid octets (`999`) and version strings.",
+      "explanation_incorrect": {
+        "B": "In the command shown, `\\.` is properly escaped.",
+        "C": "IPv4 octets cannot exceed `255`.",
+        "D": "`\\b` is a zero-width word boundary."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-09-regular-expressions-and-text-processing.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q021",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "Why does `ripgrep` (`rg`) handle untrusted multi-megabyte text dumps more safely than naive Python backtracking regexes containing nested quantifiers like `(a+)+b`?",
+      "choices": {
+        "A": "`ripgrep` uses a finite-automaton regex engine with linear time bounds immune to exponential ReDoS backtracking.",
+        "B": "`ripgrep` ignores regular expressions completely.",
+        "C": "`ripgrep` uploads files to a cloud regex server.",
+        "D": "`ripgrep` converts text into DuckDB tables first."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Finite-automaton regex engines evaluate patterns in $O(N)$ linear time without exponential catastrophic backtracking.",
+      "explanation_incorrect": {
+        "B": "`rg` is a full regex search tool.",
+        "C": "`rg` runs 100% locally.",
+        "D": "`rg` scans raw files directly without database loading."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-09-regular-expressions-and-text-processing.md",
+        "04-data-collection-and-processing/tools/grep-and-ripgrep.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q022",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "command_interpretation",
+      "question": "Why does `awk -F',' '{print $2}' entities.csv` produce shifted output on row `\"ENT-001\",\"Northwind, Inc.\",\"Active\"`?",
+      "choices": {
+        "A": "Basic `awk -F','` splits naively on every comma character, breaking on the comma inside `\"Northwind, Inc.\"`.",
+        "B": "`awk` cannot print `$2` when `$1` contains hyphens.",
+        "C": "CSV files must use `#` instead of commas.",
+        "D": "UTF-8 strings cannot be printed by `awk`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Simple `-F','` splitting ignores RFC 4180 quote escaping; use Python `csv`, `osint-csv-clean`, SQLite, or DuckDB for quoted CSVs.",
+      "explanation_incorrect": {
+        "B": "Hyphens inside fields do not affect `$2`.",
+        "C": "RFC 4180 CSVs use commas with double-quote escaping.",
+        "D": "Modern `awk` handles UTF-8 text."
+      },
+      "lesson_references": ["04-data-collection-and-processing/tools/awk-and-sed.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q023",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "Running `osint-time \"04/11/2025\"` without `--date-order` exits with an error: `Ambiguous slash date '04/11/2025': specify --date-order dmy or mdy explicitly`. Why is failing loudly safer than guessing?",
+      "choices": {
+        "A": "`04/11/2025` means November 4 in European/UK registries (`dmy`) vs. April 11 in US registries (`mdy`); guessing silently corrupts investigative timelines by 7 months.",
+        "B": "Unix timestamps cannot represent November.",
+        "C": "ISO 8601 forbids the year 2025.",
+        "D": "Slash dates are always invalid HTML."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Explicitly requiring `--date-order dmy|mdy` prevents silent 7-month timeline corruption when both day and month are <= 12.",
+      "explanation_incorrect": {
+        "B": "Unix timestamps cover all dates cleanly.",
+        "C": "ISO 8601 formats `2025-11-04` and `2025-04-11` unambiguously.",
+        "D": "Date formatting is an analytical ambiguity issue, not HTML validity."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-10-data-normalization-and-deduplication.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q024",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "In `LAB-04-02`, `osint-csv-clean vendors.csv --dedup-key entity_id` outputs `Cleaned 3 -> 2 rows (dups=1, conflicts=1)`. What caused `conflicts=1`?",
+      "choices": {
+        "A": "Two rows shared `entity_id = ENT-002` while carrying different non-empty `status` values (`Active` vs. `Review`).",
+        "B": "The CSV file had two header rows.",
+        "C": "One row contained a `null` value.",
+        "D": "The file was encoded in UTF-8."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`osint-csv-clean` fills blank cells cleanly while flagging contradictory non-empty values on matching dedup keys so analysts don't miss conflicting evidence.",
+      "explanation_incorrect": {
+        "B": "Standard CSVs have one header row.",
+        "C": "Blank/`N/A` values filled by a matching row are not counted as conflicting non-empty disagreements.",
+        "D": "UTF-8 encoding does not count as a data conflict."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-10-data-normalization-and-deduplication.md",
+        "04-data-collection-and-processing/labs/lab-04-02-structured-data-extraction/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q025",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "On a 4 GB RAM laptop, an analyst needs to run `GROUP BY` aggregations and analytical joins over a 1.5 GB CSV file (several million rows). Which engine handles this most efficiently without exhausting RAM?",
+      "choices": {
+        "A": "DuckDB (`read_csv_auto()` vectorized columnar execution)",
+        "B": "Loading the entire CSV into LibreOffice Calc",
+        "C": "Parsing into a single Python list of dictionaries via `json.loads`",
+        "D": "`grep -rn` in Bash"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "DuckDB streams columnar chunks with out-of-core spilling, executing multi-million-row analytical SQL queries cleanly within strict RAM limits.",
+      "explanation_incorrect": {
+        "B": "Desktop spreadsheets freeze or truncate past ~1M rows.",
+        "C": "In-memory Python object lists consume many GB of RAM.",
+        "D": "`grep` cannot perform relational joins or SQL `GROUP BY`."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-11-sqlite-duckdb-and-data-analysis.md",
+        "04-data-collection-and-processing/tools/duckdb.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q026",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should `CREATE INDEX` be run on join/lookup columns (`entity_id`) in a 100,000-row SQLite database?",
+      "choices": {
+        "A": "Indexes turn linear full-table scans into fast logarithmic B-tree lookups during `WHERE` filters and `JOIN`s.",
+        "B": "Indexes automatically strip HTML tags.",
+        "C": "SQLite refuses to execute `SELECT` without an index.",
+        "D": "Indexes encrypt column contents."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "B-tree indexes avoid $O(N \\times M)$ nested full-table scans on joins and lookups.",
+      "explanation_incorrect": {
+        "B": "Indexes do not modify column values.",
+        "C": "SQLite runs `SELECT` without indexes, just much more slowly at scale.",
+        "D": "Indexes speed lookups rather than encrypting data."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-11-sqlite-duckdb-and-data-analysis.md",
+        "04-data-collection-and-processing/tools/sqlite.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q027",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A script inserts scraped company names into SQLite using `cursor.execute(f\"SELECT * FROM orgs WHERE name = '{scraped_name}'\")` and crashes when `scraped_name` is `\"O'Connor Supply\"`. What caused this and how is it fixed?",
+      "choices": {
+        "A": "Unescaped string interpolation caused a SQL syntax error and SQL injection risk; fix with parameterized placeholders (`cursor.execute(\"... WHERE name = ?\", (scraped_name,))`).",
+        "B": "SQLite forbids apostrophes inside UTF-8 text.",
+        "C": "The database needs DuckDB instead.",
+        "D": "Apostrophes require Base64 encoding."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Always pass scraped inputs via SQLite `?` parameterized bindings—never string formatting.",
+      "explanation_incorrect": {
+        "B": "SQLite stores apostrophes cleanly when parameterized.",
+        "C": "DuckDB also requires parameterized queries rather than f-strings.",
+        "D": "Parameterization handles arbitrary text cleanly without Base64."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-11-sqlite-duckdb-and-data-analysis.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q028",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Which three lineage attributes should every normalized record in an OSINT database retain (`LAB-04-06`)?",
+      "choices": {
+        "A": "`source_url`, `source_sha256`, and `collected_utc`",
+        "B": "`local_user`, `ram_gb`, and `screen_width`",
+        "C": "`proxy_password`, `mac_address`, and `pid`",
+        "D": "`font_list`, `webgl_vendor`, and `cursor_color`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Recording canonical `source_url`, raw `source_sha256`, and `collected_utc` links every analytical row back to immutable raw evidence.",
+      "explanation_incorrect": {
+        "B": "Local workstation specs are irrelevant to evidence lineage.",
+        "C": "Credentials and local hardware IDs do not belong in analytic tables.",
+        "D": "Browser fingerprint attributes are not evidence provenance."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-12-document-metadata-and-evidence-acquisition.md",
+        "04-data-collection-and-processing/lessons/04-13-reproducible-intelligence-data-pipelines.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q029",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "In `LAB-04-05`, cleaning 100,000 synthetic records produced `rows_written = 95000`, `duplicates_collapsed = 5000`, and `invalid_ts > 0`. What should the analyst do with rows whose `updated_raw` equals `'not-a-date'`?",
+      "choices": {
+        "A": "Preserve the entity record with `updated_utc = NULL/''` and increment an explicit invalid-timestamp audit counter rather than silently inventing today's date or dropping the entity silently.",
+        "B": "Replace `'not-a-date'` with `datetime.now()` silently.",
+        "C": "Delete the entire 100,000-row dataset.",
+        "D": "Convert `'not-a-date'` into `'1970-01-01'` without logging."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Never fabricate timestamps (`now()` or `1970-01-01`) during cleaning; keep null/empty dates explicitly and record audit metrics.",
+      "explanation_incorrect": {
+        "B": "Injecting `now()` creates false recency on historical entities.",
+        "C": "One malformed field does not invalidate 95,000 valid identifiers.",
+        "D": "Fabricating epoch `1970` misleads timeline queries."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-10-data-normalization-and-deduplication.md",
+        "04-data-collection-and-processing/labs/lab-04-05-large-dataset-investigation/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q030",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "command_interpretation",
+      "question": "What does `jq -r '.entities[] | [.id, .name] | @csv' entities.json` output?",
+      "choices": {
+        "A": "Properly CSV-quoted rows containing `id` and `name` for each object inside the `.entities` array, without outer JSON string quotes (`-r`).",
+        "B": "A SQLite `.sqlite` file.",
+        "C": "The SHA-256 hash of `entities.json`.",
+        "D": "XML `<entity>` tags."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`jq`'s `@csv` formatter combined with `-r` (raw output) emits RFC-compliant CSV lines from JSON arrays.",
+      "explanation_incorrect": {
+        "B": "`jq` outputs text/JSON/CSV, not binary SQLite files.",
+        "C": "`jq` does not compute SHA-256.",
+        "D": "`@csv` formats comma-separated text, not XML."
+      },
+      "lesson_references": ["04-data-collection-and-processing/tools/jq.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q031",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An automated scraper checks `if resp.status_code == 200:` and saves the body, yet 30 saved files actually contain an HTML 'Please enable JavaScript / Rate Limit' interstitial instead of JSON. What validation check was missing?",
+      "choices": {
+        "A": "Validating `Content-Type: application/json` and parsing/checking required JSON schema fields before accepting the response as valid.",
+        "B": "Disabling TLS.",
+        "C": "Checking only `len(body) > 0`.",
+        "D": "Using HTTP/1.0."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Soft errors often return HTTP `200 OK` HTML; verify `Content-Type` and schema fields (`\"records\" in payload`) prior to ingestion.",
+      "explanation_incorrect": {
+        "B": "TLS has nothing to do with Soft-200 HTML bodies.",
+        "C": "An HTML error page has `len(body) > 0` and still passes naive length checks.",
+        "D": "Protocol version does not stop Soft-200 responses."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md",
+        "04-data-collection-and-processing/case-studies/cs-04-02-evidence-provenance-failure.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q032",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What does `osint-json-norm` do when flattening `{\"id\": \"E1\", \"meta\": {\"tier\": 1, \"tags\": [\"a\", \"b\"]}}`?",
+      "choices": {
+        "A": "Produces `{\"id\": \"E1\", \"meta.tier\": 1, \"meta.tags\": \"a; b\"}` so nested dictionaries and primitive lists map cleanly into flat tabular columns.",
+        "B": "Deletes the `meta` sub-object.",
+        "C": "Converts JSON into XML.",
+        "D": "Sorts rows alphabetically by `tags`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Dot-path flattening preserves nested scalar attributes and joins primitive lists into readable delimited fields for CSV/SQL ingestion.",
+      "explanation_incorrect": {
+        "B": "Flattening preserves nested fields rather than discarding them.",
+        "C": "`osint-json-norm` outputs JSONL or CSV.",
+        "D": "Flattening alters structure, not record ordering."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-04-json-xml-csv-and-data-formats.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q033",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What is \"Mojibake\" (such as `MÃ¼nchen` appearing instead of `München`)?",
+      "choices": {
+        "A": "Character encoding corruption caused when UTF-8 multi-byte sequences are misdecoded as Latin-1/Windows-1252 and re-encoded.",
+        "B": "A GnuPG encryption header.",
+        "C": "A HTTP/3 header compression algorithm.",
+        "D": "An SQLite primary key index."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Decoding UTF-8 bytes with single-byte Latin-1/CP1252 maps `0xC3 0xBC` (`ü`) into `Ã¼`; standardize encoding inspection at ingestion.",
+      "explanation_incorrect": {
+        "B": "GnuPG outputs ASCII armor or binary packets, not `Ã¼` text artifacts.",
+        "C": "HTTP/3 uses QPACK.",
+        "D": "SQLite stores UTF-8 cleanly."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-04-json-xml-csv-and-data-formats.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q034",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why is CSV Formula Injection (`=CMD|...` or `+1+1` inside a scraped CSV cell) an operational safety concern?",
+      "choices": {
+        "A": "Opening untrusted CSVs directly in desktop Excel/LibreOffice can execute embedded spreadsheet formulas or external DDE/hyperlink calls.",
+        "B": "Spreadsheets cannot save UTF-8.",
+        "C": "It alters the remote server's DNS records.",
+        "D": "Python `csv.DictReader` executes Excel formulas automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "GUI spreadsheets evaluate cells starting with `=`, `+`, `-`, or `@`; always triage untrusted CSVs in CLI/Python/SQLite first.",
+      "explanation_incorrect": {
+        "B": "Spreadsheets can export UTF-8, though often with BOM or type coercion.",
+        "C": "Local CSV files do not touch DNS.",
+        "D": "Python's `csv` module reads strings passively and never executes formulas."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-04-json-xml-csv-and-data-formats.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q035",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `Scrapy`, an analyst sets `CONCURRENT_REQUESTS = 64` and `ROBOTSTXT_OBEY = False` against a small municipal open-data portal. What two operational failures occur?",
+      "choices": {
+        "A": "Disregards crawl exclusion preferences and floods a modest public server, risking service disruption and rapid IP/WAF blocking.",
+        "B": "Forces the portal to switch to DuckDB.",
+        "C": "Encrypts all HTML pages with GnuPG.",
+        "D": "Guarantees zero duplicate records."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Polite OSINT collection obeys `ROBOTSTXT_OBEY = True`, low per-domain concurrency (`1–2`), and `AUTOTHROTTLE_ENABLED = True`.",
+      "explanation_incorrect": {
+        "B": "Client concurrency does not alter server databases.",
+        "C": "Scrapy settings do not encrypt HTML.",
+        "D": "Concurrency has no impact on upstream duplicates."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-07-web-scraping-methodology.md",
+        "04-data-collection-and-processing/tools/scrapy.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q036",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "command_interpretation",
+      "question": "What does `sed -n '1,15p' bulk-100k.csv` accomplish on a 100,000-row CSV file?",
+      "choices": {
+        "A": "Prints only lines 1 through 15 cleanly to inspect headers and formatting without loading the whole file or modifying it.",
+        "B": "Deletes lines 1 through 15 from disk.",
+        "C": "Sorts all 100,000 rows alphabetically.",
+        "D": "Converts CSV to JSONL."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`-n` suppresses default printing and `'1,15p'` prints only the first 15 lines in read-only streaming mode.",
+      "explanation_incorrect": {
+        "B": "Without `-i`, `sed` never edits files on disk.",
+        "C": "`sed` streams line-by-line without sorting.",
+        "D": "`sed` does not parse CSV to JSONL."
+      },
+      "lesson_references": ["04-data-collection-and-processing/tools/awk-and-sed.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q037",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "Why does sending `Accept: application/json` in an HTTP `GET` request sometimes return clean structured data from a URL that normally serves HTML to a web browser?",
+      "choices": {
+        "A": "Server-side HTTP content negotiation inspects the `Accept` header and serves JSON representation when supported.",
+        "B": "`Accept` bypasses OAuth authentication.",
+        "C": "`Accept: application/json` forces HTML5 parsing inside `curl`.",
+        "D": "Servers always ignore `Accept` headers."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Content negotiation (RFC 9110) lets clients declare preferred MIME types via `Accept`, which REST endpoints frequently honor.",
+      "explanation_incorrect": {
+        "B": "Content negotiation does not bypass authentication.",
+        "C": "`curl` outputs raw response bytes without an HTML5 parser.",
+        "D": "REST frameworks commonly route responses based on `Accept`."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q038",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A Playwright script captures 50 pages inside a loop on a 4 GB RAM laptop, and memory grows until the OS kills the process. Which cleanup bug usually causes this?",
+      "choices": {
+        "A": "Opening new browser instances or pages repeatedly without calling `page.close()` / `browser.close()` or blocking unneeded heavy media.",
+        "B": "Passing `timeout=10000`.",
+        "C": "Running in headless mode.",
+        "D": "Saving outputs as JSONL."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Leaked Chromium renderer processes exhaust 4–8 GB RAM quickly; always close pages/contexts deterministically via `with sync_playwright()`.",
+      "explanation_incorrect": {
+        "B": "Timeouts prevent hangs rather than leaking memory.",
+        "C": "Headless mode uses *less* RAM than full GUI.",
+        "D": "JSONL writing uses constant tiny memory."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-08-browser-automation-and-dynamic-content.md",
+        "04-data-collection-and-processing/tools/playwright.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q039",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "advanced",
+      "question_type": "output_interpretation",
+      "question": "A SQLite query `SELECT entity_id, COUNT(*) c FROM records GROUP BY entity_id HAVING c > 1` returns `ENT-002 | 2`, and `SELECT DISTINCT status FROM records WHERE entity_id = 'ENT-002'` returns `Active` and `Dissolved`. What does this indicate?",
+      "choices": {
+        "A": "Two records for `ENT-002` hold contradictory statuses—requiring timestamp/source-authority inspection rather than blind deletion.",
+        "B": "SQLite corrupted its B-tree index.",
+        "C": "Both rows are guaranteed to be `Active`.",
+        "D": "`HAVING c > 1` filters out duplicates."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "SQL `GROUP BY ... HAVING c > 1` surfaces duplicate keys so analysts can audit contradictory attributes (`Active` vs. `Dissolved`) against provenance timestamps.",
+      "explanation_incorrect": {
+        "B": "Returning multiple values reflects the ingested data, not database corruption.",
+        "C": "Two distinct status strings prove disagreement.",
+        "D": "`HAVING c > 1` selects *only* keys appearing more than once."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-11-sqlite-duckdb-and-data-analysis.md",
+        "04-data-collection-and-processing/case-studies/cs-04-01-public-record-collection-and-normalization.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q040",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does `HTTP 304 Not Modified` returned in response to an `If-None-Match` header tell a periodic OSINT collector?",
+      "choices": {
+        "A": "The remote resource's ETag has not changed since the previous fetch, saving bandwidth and confirming unchanged state.",
+        "B": "The resource was permanently deleted.",
+        "C": "The collector's API key expired.",
+        "D": "The server switched to XML."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Conditional caching (`If-None-Match` / `If-Modified-Since`) returns `304` with empty body when content is unchanged, avoiding redundant downloads.",
+      "explanation_incorrect": {
+        "B": "Deleted resources return `404` or `410`.",
+        "C": "Expired credentials return `401`.",
+        "D": "`304` does not indicate a format change."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q041",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In Python, why is `unicodedata.normalize(\"NFC\", text)` applied during OSINT text normalization?",
+      "choices": {
+        "A": "Two visually identical Unicode strings (e.g., composed `'é'` vs. `'e' + combining acute`) differ at the byte level unless normalized to one canonical form before exact matching.",
+        "B": "NFC converts text into SHA-256.",
+        "C": "NFC translates non-English text into English.",
+        "D": "NFC removes all punctuation."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Composed vs. decomposed Unicode representations fail `==` string equality and SQL joins until normalized via `NFC` (or `NFKC`).",
+      "explanation_incorrect": {
+        "B": "Unicode normalization transforms codepoints, not cryptographic hashes.",
+        "C": "Normalization does not translate languages.",
+        "D": "NFC preserves punctuation and diacritics cleanly in canonical form."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-10-data-normalization-and-deduplication.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q042",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "In DuckDB, what does `SELECT status, COUNT(*) FROM read_csv_auto('bulk-100k.csv') GROUP BY status` execute?",
+      "choices": {
+        "A": "Streams `bulk-100k.csv` directly via DuckDB's vectorized columnar reader and counts records per `status` without creating an intermediate Pandas DataFrame.",
+        "B": "Uploads the CSV to an external DuckDB cloud server.",
+        "C": "Modifies `bulk-100k.csv` in place.",
+        "D": "Drops duplicate rows permanently from disk."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "DuckDB runs in-process locally and reads CSV/Parquet/JSONL files directly with minimal memory overhead.",
+      "explanation_incorrect": {
+        "B": "DuckDB is embedded and local—zero external cloud transfer.",
+        "C": "`SELECT` is strictly read-only.",
+        "D": "`GROUP BY` aggregates query output without mutating the source CSV."
+      },
+      "lesson_references": ["04-data-collection-and-processing/tools/duckdb.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q043",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does exponential backoff with jitter do after receiving transient `503 Service Unavailable` or `429` responses?",
+      "choices": {
+        "A": "Increases retry wait intervals exponentially (`base * 2^attempt`) plus small random jitter so concurrent workers do not hammer a recovering server simultaneously.",
+        "B": "Doubles request rate per second.",
+        "C": "Rotates user accounts automatically.",
+        "D": "Converts JSON responses into CSV."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Exponential backoff gives overloaded services breathing room while jitter prevents synchronized 'thundering herd' retry spikes.",
+      "explanation_incorrect": {
+        "B": "Backoff *reduces* request frequency, never doubles it.",
+        "C": "Backoff manages timing, not account rotation.",
+        "D": "Retry logic does not change serialization format."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-06-pagination-rate-limits-and-retries.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q044",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An analyst runs `osint-collect --url https://api.example/records --dry-run`. What happens?",
+      "choices": {
+        "A": "Validates the URL, rate-limit, and timeout configuration locally and prints the planned action without sending any network packets.",
+        "B": "Downloads 25 pages of data into `raw/`.",
+        "C": "Deletes existing `manifest.json`.",
+        "D": "Launches Chromium."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`--dry-run` performs pre-flight configuration validation safely offline before touching any target network endpoint.",
+      "explanation_incorrect": {
+        "B": "Dry-run skips network I/O.",
+        "C": "Dry-run never deletes existing manifests.",
+        "D": "`osint-collect` is an HTTP client, not a browser launcher."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-06-pagination-rate-limits-and-retries.md",
+        "04-data-collection-and-processing/labs/lab-04-03-api-collection-pipeline/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q045",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "In `LAB-04-06`, `osint-pipeline` records `raw_files_manifested = 3` and `normalized_record_count = 5`. Which raw artifacts were hashed into `raw/manifest.json`?",
+      "choices": {
+        "A": "`page-001.json`, `page-002.json` (from paginated API), and `organization-page.html` (from `/org`)",
+        "B": "Only `analytics.sqlite`",
+        "C": "Only `investigation-report.md`",
+        "D": "Temporary Python `.pyc` files"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`osint-pipeline` preserves every raw API page and raw HTML page inside `raw/` and hashes them into `raw/manifest.json` before normalizing.",
+      "explanation_incorrect": {
+        "B": "`analytics.sqlite` is the derived downstream store, not raw input.",
+        "C": "Reports summarize findings after manifest creation.",
+        "D": "Compiled bytecode is never evidence."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-13-reproducible-intelligence-data-pipelines.md",
+        "04-data-collection-and-processing/labs/lab-04-06-evidence-collection-pipeline/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q046",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What is the \"Norway Problem\" when parsing YAML 1.1 configuration files containing two-letter ISO country codes?",
+      "choices": {
+        "A": "Unquoted `NO` (for Norway) is parsed as boolean `False` instead of string `\"NO\"` unless quoted or parsed under YAML 1.2.",
+        "B": "YAML rejects UTF-8 Nordic letters.",
+        "C": "YAML limits files to 100 lines.",
+        "D": "YAML reverses array order."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "YAML 1.1 treats unquoted `NO`/`YES`/`ON`/`OFF` as booleans; always quote country codes (`\"NO\"`) and use `yaml.safe_load()`.",
+      "explanation_incorrect": {
+        "B": "YAML supports UTF-8 characters.",
+        "C": "YAML has no 100-line cap.",
+        "D": "YAML sequences preserve order."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-04-json-xml-csv-and-data-formats.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q047",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "What does `osint-time \"1794744000\"` convert?",
+      "choices": {
+        "A": "A 10-digit Unix epoch seconds integer into canonical UTC ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ`).",
+        "B": "A telephone number into E.164 format.",
+        "C": "An IPv4 integer into CIDR notation.",
+        "D": "A 10-digit registration ID into SHA-256."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`osint-time` converts 10-digit seconds and 13-digit millisecond Unix epochs, RFC 2822 strings, and ISO 8601 dates into normalized UTC `Z` timestamps.",
+      "explanation_incorrect": {
+        "B": "Phone normalization uses `phonenumbers` (Module 05).",
+        "C": "IP parsing uses `ipaddress` (Module 08).",
+        "D": "Hashing uses `osint-hash`."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-10-data-normalization-and-deduplication.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q048",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "tool_selection",
+      "question": "Which Python standard-library module provides built-in `HTMLParser` without installing third-party packages, used internally by `osint-extract html`?",
+      "choices": {
+        "A": "`html.parser`",
+        "B": "`sqlite3`",
+        "C": "`hashlib`",
+        "D": "`zipfile`"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Python's stdlib `html.parser.HTMLParser` parses HTML tags, attributes, tables, and `<script>` blocks cleanly with zero external dependencies.",
+      "explanation_incorrect": {
+        "B": "`sqlite3` manages relational databases.",
+        "C": "`hashlib` computes cryptographic digests.",
+        "D": "`zipfile` reads/writes ZIP archives."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-03-html-dom-and-structured-web-data.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q049",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why should automated OSINT collectors never implement CAPTCHA-solving services or anti-bot WAF evasion?",
+      "choices": {
+        "A": "CAPTCHA and access-control gates signal explicit protective boundaries imposed by the resource owner; circumventing them violates ethics, platform terms, and potentially computer-access laws.",
+        "B": "CAPTCHAs only protect `robots.txt`.",
+        "C": "Bypassing CAPTCHAs corrupts SQLite B-trees.",
+        "D": "Playwright automatically disables all CAPTCHAs legally."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Bypassing anti-bot or access-control mechanisms breaches OSINT ethical boundaries (`ETHICS.md`)—stop and report the access block instead.",
+      "explanation_incorrect": {
+        "B": "CAPTCHAs gate endpoints/forms rather than `robots.txt`.",
+        "C": "Ethics/authorization—not SQLite—governs access boundaries.",
+        "D": "Playwright does not grant permission to bypass anti-bot controls."
+      },
+      "lesson_references": ["04-data-collection-and-processing/lessons/04-01-information-collection-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M04-Q050",
+      "module": "04",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `LAB-04-01`, `curl -sS -I http://127.0.0.1:8781/legacy-notice` prints `HTTP/1.1 302 Found` and `Location: /api/v1/records`. Why is seeing `302` *without* `-L` helpful during initial endpoint reconnaissance?",
+      "choices": {
+        "A": "It reveals the exact redirect target path (`/api/v1/records`) and allows verifying whether the destination remains inside authorized scope before requesting it.",
+        "B": "It downloads the entire JSON body twice.",
+        "C": "It proves `/api/v1/records` requires a client certificate.",
+        "D": "It clears browser `localStorage`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Inspecting `HEAD`/`-I` without auto-redirect exposes redirect chains and target scope cleanly prior to payload retrieval.",
+      "explanation_incorrect": {
+        "B": "`-I` sends `HEAD` without downloading bodies.",
+        "C": "A `Location` header reveals the target URI, not mutual TLS requirements.",
+        "D": "`curl` has no browser `localStorage`."
+      },
+      "lesson_references": [
+        "04-data-collection-and-processing/lessons/04-02-http-https-and-web-communication.md",
+        "04-data-collection-and-processing/labs/lab-04-01-http-investigation/README.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

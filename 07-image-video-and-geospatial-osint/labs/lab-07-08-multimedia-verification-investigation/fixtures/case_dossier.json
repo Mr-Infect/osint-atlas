@@ -1,0 +1,19 @@
+{
+  "claimed_post": {
+    "posted_utc": "2026-12-14T16:00:00Z",
+    "claimed_city": "Miami, FL",
+    "claimed_lat": 25.7617,
+    "claimed_lon": -80.1918
+  },
+  "archival_match": {
+    "earliest_indexed_utc": "2021-08-19T18:10:00Z",
+    "landmark_name": "Civic Waterfront Pier Plaza",
+    "verified_lat": 47.6062,
+    "verified_lon": -122.3401
+  },
+  "measured_shadow_geometry": {
+    "bollard_height_m": 1.80,
+    "flat_shadow_length_m": 2.40,
+    "compass_bearing_deg": 15.0
+  }
+}

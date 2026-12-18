@@ -1,0 +1,199 @@
+{
+  "target_org": "Vanguard Civic Systems Corp",
+  "case_id": "CAP-P6-2026",
+  "pirs": [
+    "PIR-01: Determine whether December 2026 multi-source cyber leak rumors reflect an active 2026 intrusion or recycled bluff.",
+    "PIR-02: Correlate disputed DNS/CT certificates, corporate vendor namesakes, synthetic UTXO breaks, and media timestamps cleanly into a cited CISO brief."
+  ],
+  "sources": [
+    {
+      "item_id": "S-01",
+      "source_id": "extort_blog",
+      "root_origin_id": "legacy_2021_post",
+      "reliability": "D",
+      "credibility": "4"
+    },
+    {
+      "item_id": "S-02",
+      "source_id": "telegram_repost",
+      "root_origin_id": "legacy_2021_post",
+      "reliability": "E",
+      "credibility": "4"
+    },
+    {
+      "item_id": "S-03",
+      "source_id": "cisa_advisory_sim",
+      "root_origin_id": "cisa_advisory_sim",
+      "reliability": "A",
+      "credibility": "1"
+    },
+    {
+      "item_id": "S-04",
+      "source_id": "vanguard_soc_siem",
+      "root_origin_id": "vanguard_soc_siem",
+      "reliability": "A",
+      "credibility": "1"
+    }
+  ],
+  "ach_case": {
+    "question": "What caused the contradictory December 2026 extortion allegations targeting Vanguard Civic Systems Corp?",
+    "hypotheses": [
+      {
+        "id": "H1",
+        "title": "Recycled 2021 supplier snapshot amplified via circular repos + opportunistic phishing probe"
+      },
+      {
+        "id": "H2",
+        "title": "Full current 2026 ransomware encryption & database exfiltration"
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E1",
+        "description": "Extortion sample schema matches archived 2021 supplier JSON (`legacy_2021_post`)",
+        "reliability": "high",
+        "dependency_group": "g2021",
+        "ratings": {
+          "H1": "CC",
+          "H2": "II"
+        }
+      },
+      {
+        "id": "E2",
+        "description": "Duplicate Telegram mirror repeating E1 identically",
+        "reliability": "medium",
+        "dependency_group": "g2021",
+        "ratings": {
+          "H1": "CC",
+          "H2": "II"
+        }
+      },
+      {
+        "id": "E3",
+        "description": "SOC SIEM & `.eml` DMARC telemetry verify 2026 phishing attempt blocked clean (`no data transfer`)",
+        "reliability": "high",
+        "ratings": {
+          "H1": "C",
+          "H2": "I"
+        }
+      },
+      {
+        "id": "E4",
+        "description": "Contradictory video timestamp claims Dec 2026 09:00-0500 (14:00Z) preceded 13:30Z check",
+        "reliability": "high",
+        "ratings": {
+          "H1": "C",
+          "H2": "I"
+        }
+      }
+    ]
+  },
+  "entities": [
+    {
+      "legal_name": "Vanguard Civic Systems Corp",
+      "jurisdiction": "us-de",
+      "company_number": "DE-77102",
+      "status": "active",
+      "registered_address": "100 Civic Way"
+    }
+  ],
+  "sanctions": [
+    {
+      "name": "VANGUARD CIVIC SYSTEMS EXPORT LTD",
+      "jurisdiction": "pa",
+      "company_number": "PA-99102",
+      "list_source": "SynthWatchlist"
+    }
+  ],
+  "timeline_events": [
+    {
+      "event_id": "EVT-P6-1",
+      "timestamp": "2026-12-01 14:30:00",
+      "timestamp_kind": "publication",
+      "uncertainty_seconds": 30,
+      "title": "Recycled forum bluff posted",
+      "source_id": "extort_blog",
+      "evidence_ref": "EV-CAP-1",
+      "precedes_event_id": "EVT-P6-2"
+    },
+    {
+      "event_id": "EVT-P6-2",
+      "timestamp": "Thu, 01 Dec 2026 09:00:00 -0500",
+      "timestamp_kind": "observation",
+      "uncertainty_seconds": 60,
+      "title": "SOC SIEM verified perimeter clean (14:00Z precedes 14:30Z bluff)",
+      "source_id": "vanguard_soc_siem",
+      "evidence_ref": "EV-CAP-2"
+    }
+  ],
+  "blockchain": {
+    "chain": "BTC-TEST-SIM",
+    "labels": {
+      "VASP_Exch_Cap": "Regulated VASP Custody"
+    },
+    "transactions": [
+      {
+        "txid": "tx_cj_cap",
+        "tx_type": "coinjoin",
+        "inputs": [
+          {
+            "address": "addr_x",
+            "amount": 1.0
+          },
+          {
+            "address": "addr_y",
+            "amount": 1.0
+          },
+          {
+            "address": "addr_z",
+            "amount": 1.0
+          }
+        ],
+        "outputs": [
+          {
+            "address": "o1",
+            "amount": 0.99
+          },
+          {
+            "address": "o2",
+            "amount": 0.99
+          },
+          {
+            "address": "VASP_Exch_Cap",
+            "amount": 0.99
+          }
+        ]
+      }
+    ]
+  },
+  "knowledge_graph": {
+    "nodes": [
+      {
+        "id": "Vanguard_Civic",
+        "type": "organization"
+      },
+      {
+        "id": "cdn-edge.test",
+        "type": "infrastructure"
+      },
+      {
+        "id": "phish-van.test",
+        "type": "domain"
+      }
+    ],
+    "edges": [
+      {
+        "source": "Vanguard_Civic",
+        "target": "cdn-edge.test",
+        "rel_type": "uses_cdn",
+        "evidence_ref": "EV-CAP-2"
+      },
+      {
+        "source": "phish-van.test",
+        "target": "cdn-edge.test",
+        "rel_type": "uses_cdn",
+        "evidence_ref": "EV-CAP-2"
+      }
+    ]
+  }
+}

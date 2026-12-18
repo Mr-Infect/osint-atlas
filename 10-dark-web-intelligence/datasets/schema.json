@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSINT-ATLAS Module 10 Synthetic Datasets Schema",
+  "type": "object",
+  "properties": {
+    "synthetic_forum.json": {
+      "type": "object",
+      "required": ["metadata", "posts"],
+      "properties": {
+        "posts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["post_id", "thread_id", "author_handle", "timestamp_utc", "body"]
+          }
+        }
+      }
+    },
+    "synthetic_advisories.json": {
+      "type": "object",
+      "required": ["items"],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["advisory_id", "source", "title", "published_utc"]
+          }
+        }
+      }
+    },
+    "synthetic_stix_bundle.json": {
+      "type": "object",
+      "required": ["type", "id", "objects"],
+      "properties": {
+        "type": {"const": "bundle"},
+        "objects": {"type": "array"}
+      }
+    },
+    "synthetic_blockchain.json": {
+      "type": "object",
+      "required": ["transactions"],
+      "properties": {
+        "transactions": {"type": "array"}
+      }
+    }
+  }
+}

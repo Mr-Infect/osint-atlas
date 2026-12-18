@@ -1,0 +1,40 @@
+{
+  "description": "Circular reporting and mixed-reliability source evaluation fixture",
+  "items": [
+    {
+      "item_id": "SRC-01",
+      "source_id": "blog_echo_alpha",
+      "root_origin_id": "anon_paste_W",
+      "reliability": "D",
+      "credibility": "4"
+    },
+    {
+      "item_id": "SRC-02",
+      "source_id": "telegram_mirror_beta",
+      "root_origin_id": "anon_paste_W",
+      "reliability": "E",
+      "credibility": "4"
+    },
+    {
+      "item_id": "SRC-03",
+      "source_id": "news_aggregator_gamma",
+      "root_origin_id": "anon_paste_W",
+      "reliability": "C",
+      "credibility": "4"
+    },
+    {
+      "item_id": "SRC-04",
+      "source_id": "vendor_csirt_report",
+      "root_origin_id": "vendor_csirt_report",
+      "reliability": "A",
+      "credibility": "5"
+    },
+    {
+      "item_id": "SRC-05",
+      "source_id": "internal_fw_telemetry",
+      "root_origin_id": "internal_fw_telemetry",
+      "reliability": "A",
+      "credibility": "1"
+    }
+  ]
+}

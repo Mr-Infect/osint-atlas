@@ -1,0 +1,61 @@
+{
+  "case_id": "CASE-M05-COLLISION-01",
+  "profiles": [
+    {
+      "record_id": "P-01",
+      "source_platform": "vendor_registry",
+      "full_name": "Morgan Ellis",
+      "username": "m.ellis_sec",
+      "email": "morgan.ellis@northwind-civic.example",
+      "phone_e164": "+15550142010",
+      "organization": "Northwind Civic Systems",
+      "org_domain": "northwind-civic.example",
+      "city": "Seattle",
+      "birth_year": "1989",
+      "created_utc": "2020-05-11T00:00:00Z",
+      "notes": "Verified Northwind contributor profile"
+    },
+    {
+      "record_id": "P-02",
+      "source_platform": "public_code_forge",
+      "full_name": "Ellis, Morgan",
+      "username": "m_ellis_sec",
+      "email": "morgan.ellis+audit@northwind-civic.example",
+      "phone_e164": "",
+      "organization": "Northwind Civic",
+      "org_domain": "northwind-civic.example",
+      "city": "Seattle",
+      "birth_year": "1989",
+      "created_utc": "2020-06-02T00:00:00Z",
+      "notes": "Publishes open audit scripts linking to northwind-civic.example"
+    },
+    {
+      "record_id": "P-03",
+      "source_platform": "community_forum",
+      "full_name": "Morgan Ellis",
+      "username": "m_ellis_sec",
+      "email": "mellis@bristol-radio.example",
+      "phone_e164": "+447700900412",
+      "organization": "Bristol Amateur Repeater Club",
+      "org_domain": "bristol-radio.example",
+      "city": "Bristol",
+      "birth_year": "1974",
+      "created_utc": "2017-02-19T00:00:00Z",
+      "notes": "UK hobbyist radio operator sharing handle collision"
+    },
+    {
+      "record_id": "P-04",
+      "source_platform": "conference_roster",
+      "full_name": "Marcus Ellis",
+      "username": "m_ellis_sec2",
+      "email": "marcus.ellis@bluejay-harbor.example",
+      "phone_e164": "+15550198811",
+      "organization": "Bluejay Harbor Logistics",
+      "org_domain": "bluejay-harbor.example",
+      "city": "Toronto",
+      "birth_year": "1993",
+      "created_utc": "2024-09-01T00:00:00Z",
+      "notes": "Distinct professional sharing handle prefix"
+    }
+  ]
+}

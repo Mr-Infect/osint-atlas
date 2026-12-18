@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 360" role="img" aria-labelledby="t d">
+  <title id="t">Video Container Multiplexing and I/P/B Frame Group of Pictures (GoP)</title>
+  <desc>Shows MP4/MKV/WebM container holding Video, Audio, and Subtitle tracks alongside I-frame, P-frame, and B-frame GoP dependencies and PTS vs DTS ordering.</desc>
+  <rect width="920" height="360" fill="#0f172a"/>
+  <text x="460" y="30" fill="#f8fafc" font-family="DejaVu Sans, Arial" font-size="17" font-weight="bold" text-anchor="middle">Video Container Multiplexing &amp; Inter-Frame GoP Prediction</text>
+  <g font-family="DejaVu Sans, Arial" font-size="12" text-anchor="middle">
+    <rect x="30" y="60" width="240" height="145" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+    <text x="150" y="85" fill="#38bdf8" font-weight="bold">Container (MP4 / MKV / WebM)</text>
+    <rect x="48" y="100" width="204" height="28" rx="4" fill="#0f172a" stroke="#60a5fa"/>
+    <text x="150" y="118" fill="#e2e8f0">Stream 0: Video (H.264 / HEVC / VP9)</text>
+    <rect x="48" y="135" width="204" height="28" rx="4" fill="#0f172a" stroke="#34d399"/>
+    <text x="150" y="153" fill="#e2e8f0">Stream 1: Audio (AAC / Opus / PCM)</text>
+    <rect x="48" y="170" width="204" height="24" rx="4" fill="#0f172a" stroke="#a78bfa"/>
+    <text x="150" y="186" fill="#cbd5e1">Tracks: Subtitles + moov Tags</text>
+
+    <rect x="305" y="60" width="585" height="145" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <text x="597" y="85" fill="#fbbf24" font-weight="bold">Group of Pictures (GoP): Display Order (PTS) vs Decode Order (DTS)</text>
+    <circle cx="360" cy="135" r="24" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+    <text x="360" y="139" fill="#fff" font-weight="bold">I_0</text>
+    <circle cx="455" cy="135" r="20" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="455" y="139" fill="#fff" font-weight="bold">B_1</text>
+    <circle cx="550" cy="135" r="20" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="550" y="139" fill="#fff" font-weight="bold">B_2</text>
+    <circle cx="645" cy="135" r="22" fill="#059669" stroke="#6ee7b7" stroke-width="2"/>
+    <text x="645" y="139" fill="#fff" font-weight="bold">P_3</text>
+    <circle cx="740" cy="135" r="20" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="740" y="139" fill="#fff" font-weight="bold">B_4</text>
+    <circle cx="835" cy="135" r="24" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+    <text x="835" y="139" fill="#fff" font-weight="bold">I_5</text>
+
+    <path d="M384 135 L623 135 M382 120 Q500 95 624 120 M475 135 L623 135" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+    <text x="597" y="185" fill="#cbd5e1">I-frame = standalone keyframe | P-frame = forward delta | B-frame = uses past &amp; future frames (DTS != PTS)</text>
+
+    <rect x="30" y="235" width="860" height="92" rx="8" fill="#172554" stroke="#60a5fa" stroke-width="1.5"/>
+    <text x="460" y="264" fill="#93c5fd" font-weight="bold">Forensic Principle: Extracting ONLY I-frames (`-skip_frame nokey`) preserves exact original compression shots cleanly,</text>
+    <text x="460" y="286" fill="#e2e8f0">while Variable Frame Rate (VFR) phones require inspecting packet `pkt_pts_time` via `ffprobe`—not assuming fixed 30 fps!</text>
+    <text x="460" y="308" fill="#94a3b8">Unexpected GoP structure resets or spliced audio streams flag re-encoding or edits (`07-08`).</text>
+  </g>
+</svg>

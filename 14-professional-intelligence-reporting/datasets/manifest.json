@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "case_id": "DS-M14-REPORT",
+  "collector": "osint-atlas-analyst",
+  "generated_at_utc": "2026-12-18T04:46:55.816967+00:00",
+  "evidence_root": "datasets",
+  "file_count": 4,
+  "files": [
+    {
+      "path": "data-dictionary.md",
+      "algorithm": "sha256",
+      "digest": "0f987a446f3235ddd2862f468269f6dfde13b9f92d8e82ff2222472a16347407",
+      "size_bytes": 142,
+      "hashed_at_utc": "2026-12-18T04:46:55.816852+00:00"
+    },
+    {
+      "path": "m14_ev_registry.json",
+      "algorithm": "sha256",
+      "digest": "d36683ee1d7f98007c882457a422cb1aa41d99378cc07bc8444b0ae35ec9d766",
+      "size_bytes": 143,
+      "hashed_at_utc": "2026-12-18T04:46:55.816911+00:00"
+    },
+    {
+      "path": "m14_report_spec.json",
+      "algorithm": "sha256",
+      "digest": "5c9032d93ea09b11fd84d7d4dfd131e61f384bf70610da8e67eb031d34ed6731",
+      "size_bytes": 564,
+      "hashed_at_utc": "2026-12-18T04:46:55.816937+00:00"
+    },
+    {
+      "path": "schema.json",
+      "algorithm": "sha256",
+      "digest": "a0311c353aec0c57946a8ca657370a474532175265455995160cfe83d8ce2b4f",
+      "size_bytes": 84,
+      "hashed_at_utc": "2026-12-18T04:46:55.816958+00:00"
+    }
+  ]
+}

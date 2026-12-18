@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 300" width="840" height="300" role="img" aria-label="OSINT Legal, Analytical, and Evidence Boundary">
+  <rect width="840" height="300" fill="#0f172a" rx="12"/>
+  <text x="420" y="34" fill="#f8fafc" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">OSINT Scope, Verification &amp; Preservation Boundary</text>
+
+  <rect x="30" y="70" width="170" height="90" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="115" y="105" fill="#38bdf8" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">1. Publicly Available</text>
+  <text x="115" y="126" fill="#e2e8f0" font-family="sans-serif" font-size="11" text-anchor="middle">No auth bypass,</text>
+  <text x="115" y="142" fill="#e2e8f0" font-family="sans-serif" font-size="11" text-anchor="middle">lawful access only</text>
+
+  <line x1="200" y1="115" x2="235" y2="115" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="235,110 245,115 235,120" fill="#94a3b8"/>
+
+  <rect x="245" y="70" width="170" height="90" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+  <text x="330" y="105" fill="#22c55e" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">2. Preserve &amp; Hash</text>
+  <text x="330" y="126" fill="#e2e8f0" font-family="sans-serif" font-size="11" text-anchor="middle">UTC timestamp +</text>
+  <text x="330" y="142" fill="#e2e8f0" font-family="sans-serif" font-size="11" text-anchor="middle">SHA-256 manifest</text>
+
+  <line x1="415" y1="115" x2="450" y2="115" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="450,110 460,115 450,120" fill="#94a3b8"/>
+
+  <rect x="460" y="70" width="170" height="90" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="545" y="105" fill="#f59e0b" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">3. Verify &amp; Analyze</text>
+  <text x="545" y="126" fill="#e2e8f0" font-family="sans-serif" font-size="11" text-anchor="middle">Admiralty grade +</text>
+  <text x="545" y="142" fill="#e2e8f0" font-family="sans-serif" font-size="11" text-anchor="middle">competing hypotheses</text>
+
+  <line x1="630" y1="115" x2="665" y2="115" stroke="#94a3b8" stroke-width="2"/>
+  <polygon points="665,110 675,115 665,120" fill="#94a3b8"/>
+
+  <rect x="675" y="70" width="135" height="90" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="2"/>
+  <text x="742" y="105" fill="#a855f7" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">4. OSINT</text>
+  <text x="742" y="126" fill="#e2e8f0" font-family="sans-serif" font-size="11" text-anchor="middle">Decision-ready</text>
+  <text x="742" y="142" fill="#e2e8f0" font-family="sans-serif" font-size="11" text-anchor="middle">intelligence</text>
+
+  <rect x="30" y="195" width="780" height="75" rx="8" fill="#450a0a" stroke="#ef4444" stroke-width="2"/>
+  <text x="420" y="222" fill="#fca5a5" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">OUT OF SCOPE (NOT OSINT)</text>
+  <text x="420" y="246" fill="#fecaca" font-family="sans-serif" font-size="12" text-anchor="middle">Credential stuffing • Bypassing auth • Port/vuln scanning without authorization • Doxxing • Real leaked PII</text>
+</svg>

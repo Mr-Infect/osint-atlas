@@ -1,0 +1,3 @@
+# Briefing — LAB-05-04: Authorized Exposure Assessment
+
+Northwind Civic Systems IT Security verified ownership of `northwind-civic.example` via DNS `TXT` record (`osint-atlas-verify=nwc-2026-ok`) and pulled an offline breach notification feed (`fixtures/hibp_mock_feed.json`) alongside active employee roster statuses (`fixtures/employee_roster.json`). No cleartext passwords or third-party real PII exist in this lab. Your job is to classify risk priority cleanly, verify *k*-anonymity prefix splitting on a synthetic test token, redact bystander addresses, and recommend password rotation & MFA actions.

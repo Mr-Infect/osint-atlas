@@ -1,0 +1,35 @@
+{
+  "authorized_domain": "northwind-civic.example",
+  "domain_auth_txt": "osint-atlas-verify=nwc-2026-ok",
+  "roster": {
+    "morgan.ellis@northwind-civic.example": {"status": "active", "mfa_enforced": false},
+    "alex.chen@northwind-civic.example": {"status": "active", "mfa_enforced": true},
+    "former.staff@northwind-civic.example": {"status": "disabled", "mfa_enforced": true}
+  },
+  "breach_hits": [
+    {
+      "email": "morgan.ellis@northwind-civic.example",
+      "breach": "SyntheticVendorForum2025",
+      "breach_date": "2025-11-12",
+      "data_classes": ["Email addresses", "Passwords", "Usernames"]
+    },
+    {
+      "email": "alex.chen@northwind-civic.example",
+      "breach": "CivicNewsletterDump2022",
+      "breach_date": "2022-04-08",
+      "data_classes": ["Email addresses", "Job titles"]
+    },
+    {
+      "email": "former.staff@northwind-civic.example",
+      "breach": "LegacyPortal2019",
+      "breach_date": "2019-06-19",
+      "data_classes": ["Email addresses", "Passwords"]
+    },
+    {
+      "email": "bystander@example.org",
+      "breach": "SyntheticVendorForum2025",
+      "breach_date": "2025-11-12",
+      "data_classes": ["Email addresses"]
+    }
+  ]
+}

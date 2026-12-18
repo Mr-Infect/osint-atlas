@@ -1,0 +1,7 @@
+{
+  "engine": "google",
+  "site": ".de",
+  "filetype": "pdf",
+  "terms": ["HRB 99412"],
+  "any_terms": ["Handelsregister", "Bekanntmachung"]
+}

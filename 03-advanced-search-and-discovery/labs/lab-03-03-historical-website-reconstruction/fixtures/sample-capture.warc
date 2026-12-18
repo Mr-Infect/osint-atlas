@@ -1,0 +1,32 @@
+WARC/1.1
+WARC-Type: warcinfo
+WARC-Date: 2024-04-10T14:20:00Z
+WARC-Record-ID: <urn:uuid:00000000-0000-4000-8000-000000000001>
+Content-Type: application/warc-fields
+Content-Length: 42
+
+software: OSINT-ATLAS Synthetic Archiver
+
+WARC/1.1
+WARC-Type: request
+WARC-Target-URI: https://northstar-group.example/compliance.html
+WARC-Date: 2024-04-10T14:20:00Z
+WARC-Record-ID: <urn:uuid:00000000-0000-4000-8000-000000000002>
+Content-Type: application/http; msgtype=request
+Content-Length: 55
+
+GET /compliance.html HTTP/1.1
+Host: northstar-group.example
+
+WARC/1.1
+WARC-Type: response
+WARC-Target-URI: https://northstar-group.example/compliance.html
+WARC-Date: 2024-04-10T14:20:00Z
+WARC-Record-ID: <urn:uuid:00000000-0000-4000-8000-000000000003>
+Content-Type: application/http; msgtype=response
+Content-Length: 132
+
+HTTP/1.1 200 OK
+Content-Type: text/html
+
+<html><body><h1>Compliance</h1><p>ISO-13485 audit pending - not yet certified.</p></body></html>

@@ -1,0 +1,1012 @@
+{
+  "module": "11-wireless-and-technical-osint",
+  "version": "1.0",
+  "description": "40 original Wireless & Technical OSINT questions aligned to passive RF/SigMF/802.11 competencies.",
+  "questions": [
+    {
+      "id": "M11-Q001",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What is the exact physical relationship linking speed of light `c`, frequency `f`, and wavelength `lambda` in free space?",
+      "choices": {
+        "A": "`lambda = c * f`.",
+        "B": "`lambda = c / f`.",
+        "C": "`lambda = f / c^2`.",
+        "D": "`lambda = 10 * log10(f)`."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Higher carrier frequencies correspond linearly to shorter wavelengths (`~12.2 cm` at `2.45 GHz`).",
+      "explanation_incorrect": {
+        "A": "Multiplies rather than dividing.",
+        "C": "Dimensionally incorrect.",
+        "D": "Decibel logarithmic formula, not wavelength."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-01-radio-frequency-and-electromagnetic-fundamentals.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q002",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "On the logarithmic dBm power scale, what milliwatt value equals exactly `0 dBm`?",
+      "choices": {
+        "A": "`0 mW`.",
+        "B": "`1 mW`.",
+        "C": "`10 mW`.",
+        "D": "`1000 mW`."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "`P_dBm = 10 * log10(1 mW) = 0 dBm`; `+30 dBm` equals `1000 mW` (`1 W`).",
+      "explanation_incorrect": {
+        "A": "Logarithm of zero is undefined (-infinity dBm).",
+        "C": "`10 mW` equals `+10 dBm`.",
+        "D": "`1000 mW` equals `+30 dBm`."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-01-radio-frequency-and-electromagnetic-fundamentals.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q003",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In Free-Space Path Loss (FSPL), doubling the distance `d` between transmitter and receiver in open air decreases ideal received power by approximately how many decibels?",
+      "choices": {
+        "A": "`2 dB`.",
+        "B": "`6 dB` (`20 * log10(2)`).",
+        "C": "`20 dB`.",
+        "D": "`30 dB`."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Inverse-square spherical spreading yields `20 * log10(2) ~= 6.02 dB` loss per distance doubling.",
+      "explanation_incorrect": {
+        "A": "Underestimates inverse-square spreading.",
+        "C": "Tenfold distance increase causes 20 dB loss.",
+        "D": "Overestimates ideal free-space attenuation."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-01-radio-frequency-and-electromagnetic-fundamentals.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q004",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why can a complex Quadrature SDR (`I + jQ`) resolve a `-240 kHz` tone below center frequency `Fc` distinctly from a `+240 kHz` tone above `Fc`, whereas a single real ADC collapses them together?",
+      "choices": {
+        "A": "Quadrature sampling captures 90-degree phase sign information encoding positive vs negative complex frequency rotation.",
+        "B": "Real ADCs do not run on USB 3.0.",
+        "C": "Negative frequencies travel slower than light.",
+        "D": "Sine mixers strip antennas."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Complex conjugate symmetry forces real signals' `-f` and `+f` spectra to overlap; separate `I` and `Q` orthogonality breaks that symmetry cleanly.",
+      "explanation_incorrect": {
+        "B": "Bus type is irrelevant.",
+        "C": "Negative baseband offsets are mathematical signed frequency shifts around `Fc`.",
+        "D": "Hardware mixers operate prior to ADC."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-03-software-defined-radio-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q005",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What happens when a strong nearby transmitter falls OUTSIDE a SDR's Nyquist bandwidth (`Fs`) with inadequate analog front-end anti-aliasing filtering?",
+      "choices": {
+        "A": "Aliasing folds out-of-band energy back inside the displayed baseband waterfall as phantom false signals.",
+        "B": "FFT converts into OpenPGP.",
+        "C": "Wireshark removes SSID tags.",
+        "D": "dBm turns negative automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Aliasing mirrors signals exceeding Nyquist limits back across baseband unless analog bandpass filters attenuate them before sampling.",
+      "explanation_incorrect": {
+        "B": "Unrelated.",
+        "C": "PCAP tools operate at Layer 2.",
+        "D": "Sign of dBm depends on `1 mW` reference."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-03-software-defined-radio-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q006",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "For an 8-bit SDR ADC (such as RTL-SDR), what is its theoretical maximum ideal quantization Signal-to-Quantization-Noise Ratio (`6.02*N + 1.76 dB`)?",
+      "choices": {
+        "A": "`~12 dB`.",
+        "B": "`~50 dB`.",
+        "C": "`~98 dB`.",
+        "D": "`~150 dB`."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "`6.02 * 8 + 1.76 = 49.92 dB`; strong adjacent FM/TV towers can overload 8-bit stages unless gain is managed carefully.",
+      "explanation_incorrect": {
+        "A": "Far too low.",
+        "C": "Typical of 16-bit ADCs.",
+        "D": "Typical of 24-bit audio ADCs."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-03-software-defined-radio-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q007",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "An SDR records complex IQ at `Fs = 1,024,000 Hz` and `osint-fft` runs a `1024`-point FFT. What is the exact Resolution Bandwidth (`RBW` / bin spacing)?",
+      "choices": {
+        "A": "`1000 Hz` (`1 kHz` per bin).",
+        "B": "`10 Hz`.",
+        "C": "`1024 kHz`.",
+        "D": "`512 Hz`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`RBW = Fs / N = 1,024,000 / 1024 = 1000 Hz`, confirmed directly in `osint-fft` output.",
+      "explanation_incorrect": {
+        "B": "Requires N = 102,400.",
+        "C": "Total Nyquist span, not per-bin RBW.",
+        "D": "Requires N = 2000."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-04-spectrum-analysis-and-fft-waterfall.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q008",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does applying a smooth Hann window function prior to computing an FFT prevent strong narrowband CW signals from hiding weak nearby transmitters?",
+      "choices": {
+        "A": "Tapering edges smoothly to zero eliminates discontinuous periodic jumps, slashing spectral sidelobe leakage across adjacent FFT bins.",
+        "B": "Windowing boosts RF transmit power by 20 dB.",
+        "C": "Hann windows turn AM into FSK.",
+        "D": "Windowing removes the need for antennas."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Rectangular unweighted slices suffer `-13 dB` first-sidelobe ringing; Hann tapers drop sidelobes below `-31 dB` cleanly.",
+      "explanation_incorrect": {
+        "B": "Receive DSP does not transmit.",
+        "C": "Modulation stays unchanged.",
+        "D": "DSP acts only after capture."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-04-spectrum-analysis-and-fft-waterfall.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q009",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "If an analyst sees a razor-sharp permanent single-bin spike sitting exactly at `0 Hz` offset (`Fc`) regardless of what frequency the Zero-IF SDR tunes to, what is the likeliest explanation?",
+      "choices": {
+        "A": "A secret alien beacon following every tuning step.",
+        "B": "ADC/mixer DC offset imperfection inherent to direct-conversion (Zero-IF) architectures rather than a genuine external transmitter.",
+        "C": "BLE channel 37 interference.",
+        "D": "Wi-Fi beacon frame."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Direct-conversion hardware self-mixes LO leakage into DC `0 Hz`; tuning slightly off-center (`offset tuning`) verifies whether a signal stays real in RF space or glued to `0 Hz` baseband.",
+      "explanation_incorrect": {
+        "A": "Tuning offset moves real signals across bins while hardware DC remains stuck at `0 Hz`.",
+        "C": "BLE sits fixed at `2402 MHz`.",
+        "D": "Wi-Fi uses wideband 20+ MHz OFDM channels."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-04-spectrum-analysis-and-fft-waterfall.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q010",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which SigMF file pair separates immutable raw sample arrays from JSON capture descriptions, SHA-512 verification checksums, and frequency annotations?",
+      "choices": {
+        "A": "`.sigmf-data` and `.sigmf-meta`.",
+        "B": "`.exe` and `.dll`.",
+        "C": "`.html` and `.css`.",
+        "D": "`.torrc` and `.onion`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Splitting raw binary IQ from human-readable JSON metadata guarantees clean preservation across GNU Radio, SDR++, Python, and `osint-iq`.",
+      "explanation_incorrect": {
+        "B": "Windows binaries.",
+        "C": "Web markup.",
+        "D": "Tor files."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/tools/sigmf.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q011",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Which modulation family encodes digital binary data cleanly by shifting a carrier between discrete upper and lower frequencies (`Mark` and `Space`) while maintaining constant envelope amplitude?",
+      "choices": {
+        "A": "Frequency Shift Keying (FSK).",
+        "B": "Amplitude Modulation (AM).",
+        "C": "On-Off Keying (OOK).",
+        "D": "Single Sideband (SSB)."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "FSK preserves constant envelope making it resilient to non-linear power amplifiers and simple FM discriminators.",
+      "explanation_incorrect": {
+        "B": "Modulates amplitude.",
+        "C": "Switches carrier power on/off cleanly.",
+        "D": "Analog voice compression."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-02-modulation-analog-and-digital-signals.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q012",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which public unencrypted maritime and aviation radio telemetry broadcasts are routinely observed legally in many jurisdictions to corroborate open vessel/flight movements?",
+      "choices": {
+        "A": "AIS (`161.975 / 162.025 MHz`) and ADS-B (`1090 MHz`).",
+        "B": "Private encrypted cellular LTE VoLTE calls.",
+        "C": "Closed proprietary military tactical encrypted nets.",
+        "D": "Private police encrypted trunked dispatch channels."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "AIS and ADS-B broadcast intentional unencrypted public safety positioning beacons; passive OSINT strictly avoids decrypting restricted/private channels.",
+      "explanation_incorrect": {
+        "B": "Private cellular comms are protected and encrypted.",
+        "C": "Restricted/encrypted communications are off-limits.",
+        "D": "Encrypted public safety comms are excluded."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-05-public-broadcast-and-civic-telemetry-signals.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q013",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "When using ADS-B `1090 MHz` open telemetry in transport verification, why must analysts still treat single aircraft tracks cautiously?",
+      "choices": {
+        "A": "ADS-B transmits unauthenticated cleartext aircraft self-reported telemetry, subject to GPS interference, missing coverage zones, and misconfigured/spoofed transponders.",
+        "B": "ADS-B encrypts every packet with Ed25519.",
+        "C": "ADS-B operates underwater.",
+        "D": "ADS-B automatically transmits passenger passports."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Lack of cryptographic authentication on standard 1090ES ADS-B means independent radar/registry corroboration strengthens verification.",
+      "explanation_incorrect": {
+        "B": "Standard ADS-B 1090ES messages carry no cryptographic signature.",
+        "C": "VHF/UHF attenuates immediately in seawater.",
+        "D": "Broadcasts airframe ICAO hex, altitude, velocity, and squawk\u2014not passenger lists."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-05-public-broadcast-and-civic-telemetry-signals.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q014",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "In IEEE 802.11 Wi-Fi frames, which Frame Control `Type` (`2-bit` field) encompasses Beacons and Probe Requests?",
+      "choices": {
+        "A": "Type `0` (Management frames).",
+        "B": "Type `1` (Control RTS/CTS).",
+        "C": "Type `2` (Encrypted Data payload).",
+        "D": "Type `3` (Reserved)."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Even on WPA3-Enterprise encrypted networks, Management (`Type 0`) BSSID and SSID capability headers broadcast openly to allow scanning/association.",
+      "explanation_incorrect": {
+        "B": "Handles medium access timing (`ACK`).",
+        "C": "Carries upper-layer IP traffic.",
+        "D": "Reserved/extension."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-06-wifi-80211-architecture-and-frame-analysis.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q015",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What specific bit inside the first byte of a 48-bit MAC address (`byte0`) indicates a **locally administered** (typically privacy-randomized) address vs a **globally unique** IEEE vendor OUI?",
+      "choices": {
+        "A": "Bit `1` (`0x02` \u2014 the `U/L` bit).",
+        "B": "Bit `7` (`0x80`).",
+        "C": "The last byte (`byte5`).",
+        "D": "CRC-32 trailer."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`(raw[0] & 0x02) != 0` sets the second hex digit of octet 0 into `{2, 3, 6, 7, a, b, e, f}`, warning analysts NEVER to resolve vendor names or assume persistent device identity!",
+      "explanation_incorrect": {
+        "B": "MSB of byte 0 has no U/L meaning.",
+        "C": "Last octet is NIC-specific.",
+        "D": "Trailer validates frame FCS."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-08-mac-randomization-and-wireless-privacy.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q016",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "Inspecting MAC `da:10:20:30:40:01` observed inside `osint-wifi` output, what does the second hex character `'a'` (`0xda & 0x02 == 0x02`) immediately tell the investigator?",
+      "choices": {
+        "A": "It is a globally unique Apple iPhone serial MAC.",
+        "B": "It is locally administered (`U/L = 1`), meaning it is likely a randomized probe address unsuitable for OUI vendor lookup or cross-day person counting.",
+        "C": "It is a broadcast address.",
+        "D": "It proves WPA3-SAE is compromised."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Binary `0xda = 11011010`: bit 1 (`0x02`) is set (`1`) and bit 0 multicast (`0x01`) is `0` (unicast locally administered).",
+      "explanation_incorrect": {
+        "A": "Wait: global OUI addresses keep bit 1 clear (`{0,1,4,5,8,9,c,d}` as second nibble).",
+        "C": "Broadcast is `ff:ff:ff:ff:ff:ff`.",
+        "D": "Randomization protects scanning privacy independently of WPA3."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-08-mac-randomization-and-wireless-privacy.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q017",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "In `osint-wifi` output for `synth_80211_capture.pcap`, `Corp-Guest-Test` appears under `ssid_multi_bssid_collisions` with both `00:11:22:33:44:55` (Channel 6, Global) and `02:aa:bb:cc:dd:01` (Channel 11, Local). What enterprise audit concern does this raise?",
+      "choices": {
+        "A": "A confirmed external Russian state actor.",
+        "B": "Potential unauthorized Rogue AP / Evil Twin / unapproved test lab device advertising the corporate SSID on a non-standard locally administered MAC (`02:...`) requiring physical/switch-port inventory check.",
+        "C": "FFT resolution bandwidth is set too low.",
+        "D": "BLE Channel 37 crashed."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Seeing a company SSID advertised outside its registered vendor OUI range (`02:...` locally administered) warrants authorized on-site verification for rogue APs.",
+      "explanation_incorrect": {
+        "A": "Attribution cannot jump from one local AP MAC.",
+        "C": "PCAP Layer-2 finding unrelated to FFT RBW.",
+        "D": "Distinct 2.4 GHz channel/protocol."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/case-studies/cs-11-02-enterprise-rogue-ap-defensive-audit.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q018",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why did Bluetooth Low Energy (BLE) place primary advertising channels `37 (2402 MHz)`, `38 (2426 MHz)`, and `39 (2480 MHz)` at those exact frequencies?",
+      "choices": {
+        "A": "To avoid overlapping the heavy center traffic of non-overlapping Wi-Fi channels `1, 6, and 11` in the `2.4 GHz` ISM band.",
+        "B": "Because Bluetooth cannot operate below 2.4 GHz or above 2.5 GHz on Channel 1.",
+        "C": "To jam emergency services.",
+        "D": "To comply with Tor v3 spec."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Placing channels 37/38/39 in the quiet spectral gaps between Wi-Fi 1, 6, and 11 improves advertising reliability.",
+      "explanation_incorrect": {
+        "B": "BLE uses 40 channels spanning 2402\u20132480 MHz.",
+        "C": "Coexistence minimizes interference.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-07-bluetooth-and-ble-advertising-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q019",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A public WiGLE-like wardriving query locates corporate SSID `MetroShuttle-WiFi` across 9 disjoint neighborhoods over a 3-hour window (`Case Study CS-11-01`). What non-stationary explanation prevents false multi-branch conclusions?",
+      "choices": {
+        "A": "The corporate HQ physically teleported.",
+        "B": "The BSSID belongs to a mobile cellular-backhaul router mounted inside a moving transit shuttle bus or delivery vehicle.",
+        "C": "GPS satellites inverted latitude signs every 20 minutes.",
+        "D": "802.11 routers amplify range to 30 km reliably."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Mobile hotspots inside vehicles/trains/aircraft distort static wardriving maps dramatically if treated as fixed buildings.",
+      "explanation_incorrect": {
+        "A": "Impossible.",
+        "C": "GPS signs remain accurate.",
+        "D": "Standard Wi-Fi ERP covers tens of meters, not 30 km."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-09-public-wireless-datasets-and-wigle-methodology.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q020",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why can single-receiver Received Signal Strength Indicator (`RSSI`, e.g., `-78 dBm`) fail to predict exact distance within even `+/- 30 meters` inside urban office interiors?",
+      "choices": {
+        "A": "Brick walls, elevator shafts, glass reflections (multipath constructive/destructive fading), body absorption, and variable vendor TX power distort RSSI non-linearly.",
+        "B": "RSSI increases linearly with frequency squared.",
+        "C": "Wi-Fi switches off beacons inside buildings.",
+        "D": "macOS blocks RSSI math."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Indoor multipath variance reaches `15\u201325 dB`, turning naive single-sensor RSSI circles unreliable for narrow geolocation.",
+      "explanation_incorrect": {
+        "B": "Inverse-square depends on path distance + walls + antenna gain, not simple linear rise.",
+        "C": "Beacons remain continuous.",
+        "D": "Physics governs airwaves independently of OS."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-10-wireless-geolocation-principles-and-limits.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q021",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "For students on 4 GB RAM machines learning RF signal analysis completely safely without risking unlawful accidental RF transmission, which hardware choice vs workflow fits best?",
+      "choices": {
+        "A": "Mandatory HackRF One transmitting with max PA gain at `433 MHz`.",
+        "B": "Zero-cost offline SigMF archives (`osint-iq`, `osint-fft`, GNU Radio/SDR++ file source) first, with an inexpensive RX-only `RTL-SDR` dongle strictly if physical VHF/UHF reception is desired.",
+        "C": "Modifying airport radar domes.",
+        "D": "Purchasing military jamming pods."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "RTL-SDR hardware is physically incapable of transmitting (`RX-only`), and offline SigMF files run everywhere with `$0` hardware.",
+      "explanation_incorrect": {
+        "A": "Blind transmission risks severe legal/interference penalties.",
+        "C": "Illegal and unsafe.",
+        "D": "Illegal."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-11-sdr-hardware-selection-and-offline-iq-workflows.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q022",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "How do synchronized multi-receiver `TDoA` (Time Difference of Arrival) arrays localize a steady transmitter far more accurately outdoors than simple RSSI loudness comparisons?",
+      "choices": {
+        "A": "By measuring picosecond/nanosecond propagation arrival time deltas (`delta_d = c * delta_t`) across GPS-synchronized stations along hyperbolic intersections, independent of fluctuations in TX amplitude.",
+        "B": "By scanning MAC addresses inside FM radio.",
+        "C": "By sending deauthentication packets.",
+        "D": "By checking WHOIS DNS TXT strings."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Time-of-flight geometry resists unknown TX power settings and amplitude fading far better than RSSI loudness.",
+      "explanation_incorrect": {
+        "B": "FM voice lacks MAC addresses.",
+        "C": "Passive arrays do not transmit deauth frames.",
+        "D": "RF timing has no DNS relation."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-10-wireless-geolocation-principles-and-limits.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q023",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "When troubleshooting a physical USB RTL-SDR dongle inside Windows 11 + WSL2 Ubuntu (`usbipd-win`), why does `osint-iq` / `osint-fft` analyzing `.sigmf-meta` offline captures remain the reliable fallback?",
+      "choices": {
+        "A": "USB virtualization overhead and ring-buffer overruns in WSL2 drop live high-sample-rate IQ packets, whereas deterministic SigMF files guarantee exact reproducible lab output.",
+        "B": "WSL2 disables Python `math.sin`.",
+        "C": "Ubuntu lacks TCP/IP stacks.",
+        "D": "SigMF files bypass all OS filesystems."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Offline SigMF captures remove flaky VM USB latency from analytical verification.",
+      "explanation_incorrect": {
+        "B": "Python standard math works identically inside WSL2.",
+        "C": "WSL2 ships full networking.",
+        "D": "SigMF reads normal files."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/tools/rtl-sdr.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q024",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "If a dark web poster claims an adversary operates 'a rogue cell tower outside your office' solely because an employee saw 1 bar of LTE signal indoors, how should an analyst assess this?",
+      "choices": {
+        "A": "Escalate immediately to federal arrest teams.",
+        "B": "Grade claim credibility very low unless corroborated by authorized carrier/RF engineering telemetry; low signal bars normally stem from building shielding, tower handoffs, or congestion.",
+        "C": "Build a personal rogue IMSI catcher to retaliate.",
+        "D": "Shut off hospital power."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Mundane cellular RF fading causes low bars constantly; never launch unauthorized active RF countermeasures (`IMSI catchers` are illegal for unlicensed private actors).",
+      "explanation_incorrect": {
+        "A": "Premature panic without technical evidence.",
+        "C": "Illegal rogue cellular base station interference.",
+        "D": "Absurd overreaction."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-12-defensive-wireless-audit-and-technical-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q025",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What important operational safeguard distinguishes authorized HackRF One lab usage from RTL-SDR usage?",
+      "choices": {
+        "A": "HackRF supports half-duplex transmit (`hackrf_transfer -t`), so researchers MUST keep TX power disabled, terminate TX ports cleanly into a 50-ohm dummy load or licensed band shield, and verify receive-only flags.",
+        "B": "HackRF receives only DC 0 Hz.",
+        "C": "RTL-SDR transmits up to 100 Watts.",
+        "D": "HackRF cannot open SigMF files."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Transceivers create inadvertent spurious RF emission risks if miscommanded.",
+      "explanation_incorrect": {
+        "B": "HackRF spans `1 MHz\u20136 GHz`.",
+        "C": "RTL-SDR hardware has no transmit circuit.",
+        "D": "SigMF converts cleanly via Python or GNU Radio."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/tools/hackrf.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q026",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In BLE privacy engineering, what prevents static long-term passive tracking of modern smartphones via their `2.4 GHz` Bluetooth advertising beacons?",
+      "choices": {
+        "A": "Resolvable Private Addresses (RPAs) encrypted with a rotated Identity Resolving Key (IRK) shared solely with paired devices.",
+        "B": "Changing BLE to 900 GHz.",
+        "C": "Turning off RAM.",
+        "D": "Sending OpenPGP signatures in every packet."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Randomizing BLE MACs every ~15 minutes blocks naive static BSSID-style tracking unless the observer holds the paired device's secret IRK.",
+      "explanation_incorrect": {
+        "B": "BLE operates in `2.4 GHz` ISM.",
+        "C": "Unrelated.",
+        "D": "Advertising packets are 31-byte payloads without PGP."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-07-bluetooth-and-ble-advertising-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q027",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why do `802.11` Probe Request frames (`Subtype 4`) historically raise privacy concerns on older non-randomized client drivers?",
+      "choices": {
+        "A": "Active probing periodically broadcasts a Preferred Network List (PNL) containing previously visited SSID names like `Hotel-X` or `Home-Net` in plaintext.",
+        "B": "Probe Requests transmit the Wi-Fi WPA2 PSK passphrase.",
+        "C": "Probe Requests overwrite AP firmware remotely.",
+        "D": "Probe Requests reveal browser passwords."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Directed probe frames leak past SSID associations unless suppressed by modern OS wildcard probing (`\"\"`) + MAC randomization.",
+      "explanation_incorrect": {
+        "B": "PSKs are never broadcast in probe requests.",
+        "C": "Client scanning frames do not flash AP firmware.",
+        "D": "Layer-2 wireless management is isolated from HTTPS/browser passwords."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-06-wifi-80211-architecture-and-frame-analysis.md",
+        "11-wireless-and-technical-osint/lessons/11-08-mac-randomization-and-wireless-privacy.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q028",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What happens in `.sigmf-meta` validation (`osint-iq`) if an analyst modifies a single byte inside `.sigmf-data` without updating `core:sha512`?",
+      "choices": {
+        "A": "Silent rounding occurs.",
+        "B": "`read_sigmf_iq` immediately raises `ValueError: SigMF core:sha512 integrity check failed`, alerting the analyst to tampering or disk corruption.",
+        "C": "Sample rate doubles automatically.",
+        "D": "Python repairs the byte."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Cryptographic sidecar hashing guarantees bit-level evidence integrity identically to `.tar` manifest verification.",
+      "explanation_incorrect": {
+        "A": "Hash checks fail loudly rather than proceeding silently.",
+        "C": "Metadata stays constant.",
+        "D": "Forward error correction is absent from raw SigMF arrays."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/tools/sigmf.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q029",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In complex `cf32_le` IQ captures, how many bytes on disk correspond to `1024` complex samples (`I` float32 + `Q` float32)?",
+      "choices": {
+        "A": "`4,096` bytes (`4` per sample).",
+        "B": "`8,192` bytes (`8` bytes per complex sample = `4B I + 4B Q`).",
+        "C": "`2,048` bytes (`2` per sample).",
+        "D": "`16,384` bytes."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "IEEE 754 `float32` occupies 4 bytes each for `I` and `Q`, totaling 8 bytes/sample (`16,384` bytes for `2048` samples in `synth_ism_433mhz.sigmf-data`).",
+      "explanation_incorrect": {
+        "A": "Half the complex size (real-only float32).",
+        "C": "Complex 8-bit int (`ci8`).",
+        "D": "`2048` complex float32 samples, not `1024`."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-03-software-defined-radio-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q030",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What does Crest Factor (`peak_dB - rms_dB`) measured by `osint-iq` help an RF analyst distinguish between a clean single continuous-wave (CW) sine carrier and multi-carrier OFDM / pulsed signals?",
+      "choices": {
+        "A": "A pure unit-amplitude complex exponential `e^{j*omega*t}` has constant instantaneous magnitude (`crest factor ~= 0 dB`), whereas multi-tone/OFDM/pulsed waveforms exhibit higher peak-to-average power ratio (`crest > 3 dB`).",
+        "B": "Crest factor reveals GPS street coordinates.",
+        "C": "Crest factor measures Wi-Fi SSID length.",
+        "D": "Pure noise has 0 dB crest factor."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Adding a pulsed `-240 kHz` burst and noise atop a `+125 kHz` carrier raises `crest_factor_db` to `~3.8 dB` (`synth_ism_433mhz`), signaling multi-component modulation.",
+      "explanation_incorrect": {
+        "B": "Amplitude ratio metric has no geospatial component.",
+        "C": "Unrelated.",
+        "D": "Gaussian noise exhibits high instantaneous peaks (`~10\u201312 dB`)."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-02-modulation-analog-and-digital-signals.md",
+        "11-wireless-and-technical-osint/lessons/11-03-software-defined-radio-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q031",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why can `osint-fft` require `N_fft` to be an exact power of two (`1024`, `2048`, `4096`) when running its fast Cooley-Tukey radix-2 solver cleanly in pure Python?",
+      "choices": {
+        "A": "Radix-2 divide-and-conquer recursively halves even and odd indices (`O(N log N)` instead of `O(N^2)` naive DFT), requiring `2^k` buffer sizing (padding zeros if needed).",
+        "B": "Because `2^10` is maximum memory in Python.",
+        "C": "Radio waves only exist in powers of two.",
+        "D": "SVG monitors only support 1024 pixels."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Splitting even/odd sub-arrays cuts a `4096`-point DFT from `~16.7 million` operations down to `~49,000` complex operations cleanly in pure stdlib Python!",
+      "explanation_incorrect": {
+        "B": "Python allocates multi-GB lists if RAM permits.",
+        "C": "Physical phenomena are continuous.",
+        "D": "SVG renders vector paths at arbitrary resolution."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-04-spectrum-analysis-and-fft-waterfall.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q032",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In an offline Wi-Fi capture, you observe an Access Point advertising `WPA2-Personal / TKIP` alongside an employee corporate SSID. From a defensive technical audit standpoint, why flag `TKIP`?",
+      "choices": {
+        "A": "TKIP (`RC4`) is deprecated by Wi-Fi Alliance / IEEE 802.11 due to known cryptographic weaknesses; defenders should migrate to WPA3-SAE or WPA2-AES (`CCMP`) with Protected Management Frames (`PMF`).",
+        "B": "TKIP disables RF propagation completely.",
+        "C": "TKIP prevents MAC randomization.",
+        "D": "TKIP encrypts Tor traffic cleanly."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Management beacon RSN Information Elements expose legacy ciphers without touching any client data payloads.",
+      "explanation_incorrect": {
+        "B": "Operates normally over airwaves.",
+        "C": "Client MAC policy is client-side.",
+        "D": "Link-layer cipher only."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-06-wifi-80211-architecture-and-frame-analysis.md",
+        "11-wireless-and-technical-osint/lessons/11-12-defensive-wireless-audit-and-technical-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q033",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "During an authorized campus wireless audit, Kismet detects an unauthorized Evil Twin AP mimicking `Corp-Guest-Test` (`02:aa:bb:cc:dd:01`). Which lawful containment path must an OSINT analyst recommend rather than running unauthorized over-the-air deauthentication jamming?",
+      "choices": {
+        "A": "Locate and disconnect the unauthorized switch port / rogue access point physically via internal NAC/switch-port MAC tables and WIDS remediation workflows.",
+        "B": "Flood the entire campus 2.4 GHz band continuously with spoofed deauthentication frames targeting all student laptops.",
+        "C": "Cut building mains power without notice.",
+        "D": "Publish all student MACs publicly."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Unauthorized RF jamming / blanket deauthentication disrupts innocent bystanders and violates FCC/national anti-jamming statutes; wire-side port shutdown or physical removal is lawful and surgical.",
+      "explanation_incorrect": {
+        "B": "FCC enforcement treats malicious deauth flooding as illegal intentional RF interference.",
+        "C": "Unnecessary disruption.",
+        "D": "Unrelated and harmful."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-12-defensive-wireless-audit-and-technical-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q034",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "When exporting a fast panoramic spectral view on a headless Linux CI server or 4 GB RAM laptop without installing heavyweight GUI toolkits, which OSINT-ATLAS command produces an interactive-scale vector chart directly?",
+      "choices": {
+        "A": "`.venv/bin/osint-fft capture.sigmf-meta --svg out.svg`.",
+        "B": "`wireshark --gui-3d`.",
+        "C": "`gnu-radio --no-python`.",
+        "D": "`exiftool capture.sigmf-data`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "`osint-fft --svg` computes FFT peaks and emits a lightweight standalone `<svg>` cleanly with zero GUI or C-extension dependencies.",
+      "explanation_incorrect": {
+        "B": "Invalid CLI syntax; GUI heavy.",
+        "C": "GNU Radio relies heavily on Python + Qt for flowgraph UIs.",
+        "D": "ExifTool parses image/PDF tags, not IQ arrays."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/cheat-sheets/wireless-technical-osint-cheatsheet.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q035",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "How does `Case Study CS-11-01` illustrate confirmation bias in wireless OSINT geolocation?",
+      "choices": {
+        "A": "The analyst saw two wardriving dots near a competitor's warehouse and stopped checking timestamps, missing that a city transit bus carrying that mobile router drove through multiple districts all afternoon.",
+        "B": "The analyst refused to convert hex to binary.",
+        "C": "The analyst ran too many FFT bins.",
+        "D": "The analyst rotated OpenPGP subkeys."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Always verify spatial mobility over time before mapping a BSSID to a stationary legal entity or residence.",
+      "explanation_incorrect": {
+        "B": "Math wasn't the issue; temporal movement correlation was.",
+        "C": "PCAP analysis used Layer-2 frames, not FFT.",
+        "D": "Unrelated."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/case-studies/cs-11-01-mac-randomization-and-phantom-geolocation.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q036",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What architectural distinction separates `GNU Radio` flowgraph processing from `Wireshark` packet dissection?",
+      "choices": {
+        "A": "GNU Radio processes continuous physical-layer I/Q waveforms (`PHY`: filtering, demodulation, symbol slicing), whereas Wireshark decodes structured Layer-2+ framed packets (`MAC/IP/HTTP`) already demodulated into `.pcap` bytes.",
+        "B": "Wireshark demodulates raw antennas directly via USB Audio.",
+        "C": "GNU Radio edits HTML stylesheets.",
+        "D": "Both only display CSV spreadsheets."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "SDR tools (`GNU Radio`, `SDR++`, `osint-fft`) bridge RF -> frames; packet tools (`Wireshark`, `Kismet`, `osint-wifi`) inspect decoded MAC/network headers.",
+      "explanation_incorrect": {
+        "B": "Wireshark requires an already-captured frame stream / driver capture.",
+        "C": "Unrelated.",
+        "D": "Both inspect deep telemetry/signals."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/tools/gnu-radio.md",
+        "11-wireless-and-technical-osint/tools/wireshark.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q037",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should students verify unlicensed ISM frequency rules (`e.g., 433.92 MHz in ITU Region 1 vs 915 MHz in Region 2`) before configuring regional passive SDR scan bands?",
+      "choices": {
+        "A": "Legally permitted unlicensed telemetry devices (weather sensors, garage meters, LoRa) occupy region-specific allocations; tuning the wrong region's frequency finds different licensed services instead.",
+        "B": "ITU regions change the speed of light.",
+        "C": "433 MHz cannot reflect off aluminum.",
+        "D": "Wi-Fi moves to 10 MHz in Europe."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Knowing ITU Region 1/2/3 spectrum allocations prevents hunting European 433/868 LoRa IoT plans inside US 902\u2013928 MHz bands or misreading regional allocations.",
+      "explanation_incorrect": {
+        "B": "`c` is constant in vacuum/air.",
+        "C": "Physics works globally.",
+        "D": "Wi-Fi uses globally harmonized 2.4/5/6 GHz channels (with minor upper-channel edge differences)."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-05-public-broadcast-and-civic-telemetry-signals.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q038",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-05",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Suppose `LAB-11-02` displays an FFT peak with `noise_floor_dbfs = -54.7 dBFS` and carrier peak `+2.27 dBFS`. What is the carrier Signal-to-Noise Ratio (`SNR`) inside that narrow FFT bin?",
+      "choices": {
+        "A": "`+56.97 dB` (`+2.27 - (-54.7)`).",
+        "B": "`-52.43 dB`.",
+        "C": "`0 dB`.",
+        "D": "`433.92 dB`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Subtracting the negative dBFS noise median cleanly computes `2.27 - (-54.70) = 56.97 dB` bin SNR!",
+      "explanation_incorrect": {
+        "B": "Adds instead of taking difference (`P_sig - P_noise`).",
+        "C": "Signal clearly towers above noise.",
+        "D": "Confuses MHz carrier with decibel SNR."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-04-spectrum-analysis-and-fft-waterfall.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q039",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should analysts refrain from publishing raw PCAP captures from public spaces or unmanaged guest networks openly without stripping or hashing client MAC addresses?",
+      "choices": {
+        "A": "Static legacy devices (medical implants, embedded sensors, unpatched hardware) still emit persistent vendor OUIs + preferred network lists enabling unwanted physical tracking/re-identification.",
+        "B": "PCAP files contain executable malware automatically.",
+        "C": "Publishing PCAP violates `zlib` patents.",
+        "D": "802.11 frames encrypt vendor OUIs automatically."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Data minimization and privacy ethics apply even when frames are broadcast unencrypted over open radio spectrum.",
+      "explanation_incorrect": {
+        "B": "Libpcap stores raw packet byte records rather than self-executing code.",
+        "C": "Open standard.",
+        "D": "MAC source/destination addresses remain plaintext in 802.11 headers."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-08-mac-randomization-and-wireless-privacy.md",
+        "11-wireless-and-technical-osint/lessons/11-12-defensive-wireless-audit-and-technical-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M11-Q040",
+      "module": "11-wireless-and-technical-osint",
+      "objective_id": "GOSI-OBJ-06",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "When grading a standalone RF energy spike seen only once on an uncalibrated indoor SDR scan with unknown antenna gain, what Admiralty Credibility score fits best before multi-sensor/physical corroboration?",
+      "choices": {
+        "A": "1 (`Confirmed by other sources`).",
+        "B": "5 or 6 (`Improbable` / `Truth Cannot Be Judged`) paired with clear local interference/multipath caveats.",
+        "C": "Always A1.",
+        "D": "Zero confidence grading needed for radio waves."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Single uncalibrated RF spikes routinely come from switching power supplies, USB-3 hub EMI harmonics, or intermodulation\u2014never assert source identity without physical/corroborative checks.",
+      "explanation_incorrect": {
+        "A": "Single uncalibrated sensor lack corroboration.",
+        "C": "Premature maximum confidence.",
+        "D": "Technical OSINT requires identical Admiralty/confidence discipline."
+      },
+      "lesson_references": [
+        "11-wireless-and-technical-osint/lessons/11-12-defensive-wireless-audit-and-technical-reporting.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

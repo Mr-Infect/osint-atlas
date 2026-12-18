@@ -1,0 +1,29 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"id": "POLY-WATERSHED", "name": "Cedar Basin Monitoring Zone"},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-122.3600, 47.6000],
+          [-122.3200, 47.6000],
+          [-122.3200, 47.6300],
+          [-122.3600, 47.6300],
+          [-122.3600, 47.6000]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"id": "LM-01", "name": "Seattle Center Public Tower"},
+      "geometry": {"type": "Point", "coordinates": [-122.3493, 47.6205]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"id": "LM-02", "name": "Civic Waterfront Pier"},
+      "geometry": {"type": "Point", "coordinates": [-122.3401, 47.6062]}
+    }
+  ]
+}

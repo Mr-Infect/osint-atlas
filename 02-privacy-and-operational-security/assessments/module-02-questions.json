@@ -1,0 +1,980 @@
+{
+  "module": "02",
+  "title": "Module 02: Privacy and Operational Security Assessment",
+  "questions": [
+    {
+      "id": "M02-Q001",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which statement accurately distinguishes privacy from anonymity in an OSINT investigation?",
+      "choices": {
+        "A": "Privacy hides your IP address from every network relay, while anonymity only encrypts files on disk.",
+        "B": "Privacy protects content confidentiality and minimizes data, whereas anonymity makes your identity unlinkable within a broader anonymity set.",
+        "C": "TLS encryption guarantees complete anonymity on any website.",
+        "D": "Anonymity and privacy are identical terms when using HTTPS."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Privacy protects what is transmitted or stored (e.g., TLS or GnuPG), whereas anonymity hides who is acting by blending traffic into a large, uniform anonymity set.",
+      "explanation_incorrect": {
+        "A": "Hiding IP addresses across relays relates to anonymity routing, whereas disk encryption protects data confidentiality/privacy.",
+        "C": "TLS encrypts payload contents between client and server, but the server still observes your source IP and SNI.",
+        "D": "HTTPS provides transport privacy/integrity, not source-IP anonymity."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-01-investigator-threat-modeling.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q002",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "During confidential pre-merger due diligence, an analyst queries obscure internal-looking subdomains directly against the target company's authoritative nameserver from a VPN IP. Even without exposing the analyst's personal name, what critical asset was exposed?",
+      "choices": {
+        "A": "The analyst's local workstation MAC address",
+        "B": "The investigative interest and specific selector scope being researched",
+        "C": "The analyst's GnuPG private key",
+        "D": "The VPN provider's source code"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Threat modeling protects investigative intent and selectors as critical assets; querying unique hostnames on target-controlled DNS alerts the target to active scrutiny.",
+      "explanation_incorrect": {
+        "A": "Layer-2 MAC addresses are not routed across the internet past the local subnet.",
+        "C": "DNS queries do not transmit local GnuPG keys.",
+        "D": "Querying an authoritative DNS server does not expose VPN server code."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-01-investigator-threat-modeling.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q003",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What is the correct sequence of the five-step Operational Security (OPSEC) lifecycle?",
+      "choices": {
+        "A": "Apply countermeasures, buy VPN, analyze threats, delete logs, identify assets",
+        "B": "Identify critical information, analyze threats, analyze vulnerabilities, assess risk, apply countermeasures",
+        "C": "Assess risk, collect data, identify critical information, analyze vulnerabilities, ignore feedback",
+        "D": "Install Tor Browser, scan ports, analyze threats, encrypt disk, publish report"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "The five-step OPSEC process starts by defining critical information, then evaluates threats, vulnerabilities, and risk before selecting proportionate countermeasures.",
+      "explanation_incorrect": {
+        "A": "Selecting tools before identifying critical assets and threats leads to mismatched or incomplete protections.",
+        "C": "Risk cannot be assessed accurately prior to identifying critical information and vulnerabilities.",
+        "D": "Port scanning without authorization violates OSINT scope and skips structured threat modeling."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-02-operational-security-lifecycle.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q004",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "While working inside an isolated research VM routed through a VPN, an analyst pastes a target URL directly into a corporate Slack channel to bookmark it. Why is this an OPSEC failure?",
+      "choices": {
+        "A": "Slack converts HTTPS links into plaintext FTP links.",
+        "B": "Chat platforms' server-side link-unfurl bots immediately fetch the URL from corporate/cloud IPs, exposing investigative interest and firing HTTP tokens.",
+        "C": "Pasting a URL into Slack automatically disables the VM's disk encryption.",
+        "D": "Slack broadcasts pasted messages over local Wi-Fi mDNS."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Link-preview crawlers operated by chat apps connect directly to the pasted URL from cloud servers, alerting targets or firing canary tokens outside your VM.",
+      "explanation_incorrect": {
+        "A": "Chat services do not downgrade HTTPS URLs to FTP.",
+        "C": "Host chat messages do not disable hypervisor or OS disk encryption.",
+        "D": "Chat messages are sent over TLS to the chat server, not local mDNS."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-02-operational-security-lifecycle.md",
+        "02-privacy-and-operational-security/lessons/02-10-canary-tokens-and-tracking-mechanisms.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q005",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "An analyst runs `curl -A 'Mozilla/5.0 (Windows NT 10.0)' https://target.example` from Python/curl against a modern WAF. Why can the server still identify the request as automated CLI tooling?",
+      "choices": {
+        "A": "curl always appends '(via curl)' to the User-Agent string automatically.",
+        "B": "The TLS ClientHello handshake fingerprint (ciphers, extensions, ALPN ordering) and missing browser header patterns contradict the spoofed Windows User-Agent.",
+        "C": "TCP SYN packets carry the Python script filename.",
+        "D": "HTTPS encrypts the User-Agent so the server guesses curl by default."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "TLS fingerprinting (e.g., JA3/JA4) inspects the unencrypted ClientHello cipher and extension profile, exposing a mismatch between a CLI TLS stack and a Windows browser User-Agent.",
+      "explanation_incorrect": {
+        "A": "Setting `-A` replaces User-Agent verbatim; curl does not append '(via curl)'.",
+        "C": "TCP SYN headers contain network/transport fields, not local filenames.",
+        "D": "Inside TLS, the server decrypts HTTP headers normally; it does not guess blindly."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-03-digital-attribution-and-exposure.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q006",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In browser fingerprinting, approximately how many bits of independent entropy are required to uniquely distinguish one browser among 8 billion users?",
+      "choices": {
+        "A": "8 bits",
+        "B": "16 bits",
+        "C": "33 bits",
+        "D": "128 bits"
+      },
+      "correct_answer": "C",
+      "explanation_correct": "2^33 is roughly 8.59 billion, meaning ~33 bits of combined independent entropy from headers, fonts, GPU, and locale suffices to single out an individual browser globally.",
+      "explanation_incorrect": {
+        "A": "8 bits distinguishes only 256 states (2^8).",
+        "B": "16 bits distinguishes only 65,536 states (2^16).",
+        "D": "128 bits is vastly larger than global human population (~33 bits)."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-04-browser-architecture-and-fingerprinting.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q007",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "Which HTTP header mechanism in Chromium-based browsers can expose CPU architecture (`arm`) and OS platform (`macOS`) after a server responds with `Accept-CH` even if the legacy `User-Agent` header is frozen or spoofed?",
+      "choices": {
+        "A": "X-Forwarded-For",
+        "B": "User-Agent Client Hints (`Sec-CH-UA-Arch`, `Sec-CH-UA-Platform`)",
+        "C": "Strict-Transport-Security",
+        "D": "Content-Security-Policy"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "User-Agent Client Hints (`Sec-CH-UA-*`) transmit structured OS, architecture, and version metadata when opted in by the server via `Accept-CH`.",
+      "explanation_incorrect": {
+        "A": "X-Forwarded-For is added by upstream HTTP proxies/CDNs, not browser Client Hints.",
+        "C": "Strict-Transport-Security is a server response header enforcing HTTPS.",
+        "D": "Content-Security-Policy restricts resource origins on the page rather than reporting client CPU architecture."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-04-browser-architecture-and-fingerprinting.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q008",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "How does Canvas fingerprinting differentiate two browsers running the exact same version of Firefox on different hardware?",
+      "choices": {
+        "A": "By reading `/etc/passwd` through HTML5 file APIs",
+        "B": "By drawing off-screen text/graphics and reading pixel output variations caused by differing OS font rasterizers and GPU drivers",
+        "C": "By installing a persistent kernel driver via WebAssembly",
+        "D": "By querying the local DHCP server over HTML canvas"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Subtle differences in OS font rendering (DirectWrite, CoreText, FreeType), anti-aliasing, and graphics drivers yield distinct pixel bytes from `canvas.toDataURL()`.",
+      "explanation_incorrect": {
+        "A": "Browsers strictly sandbox local filesystem access; Canvas cannot read `/etc/passwd`.",
+        "C": "WebAssembly runs inside the browser sandbox and cannot install kernel drivers.",
+        "D": "Canvas is a 2D/3D graphics rendering API, not a DHCP protocol client."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-04-browser-architecture-and-fingerprinting.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q009",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An analyst opens an internal corporate case index (`https://wiki.internal.example/case-42`) and clicks an external link to `https://target-site.example/`. Which HTTP request header can leak the internal case URL to `target-site.example`?",
+      "choices": {
+        "A": "Accept-Encoding",
+        "B": "Referer",
+        "C": "ETag",
+        "D": "Host"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "The `Referer` header carries the originating page URL across clicked links unless restricted by `Referrer-Policy` or opened cleanly in a new isolated tab.",
+      "explanation_incorrect": {
+        "A": "Accept-Encoding lists compression formats like gzip or br.",
+        "C": "ETag is a server cache validator response header, not the originating navigation URL.",
+        "D": "Host identifies the destination server (`target-site.example`), not the source page."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-03-digital-attribution-and-exposure.md",
+        "02-privacy-and-operational-security/lessons/02-04-browser-architecture-and-fingerprinting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q010",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why does opening two unrelated OSINT targets in two tabs of the SAME Private/Incognito browser window still allow tracking correlation?",
+      "choices": {
+        "A": "Private mode disables TLS encryption.",
+        "B": "All tabs in the same private session share one ephemeral cookie jar, cache, and storage pool until every private window is closed.",
+        "C": "Private mode automatically uploads cookies to public search engines.",
+        "D": "Private mode forces WebGL to broadcast your MAC address."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Private browsing isolates state from your normal profile, not between tabs within the same private session—use separate browser containers or separate profiles per case.",
+      "explanation_incorrect": {
+        "A": "TLS functions identically in private and normal browser windows.",
+        "C": "Private windows do not upload cookies to search engines.",
+        "D": "WebGL does not access or broadcast Layer-2 MAC addresses."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-05-cookies-storage-and-tracking.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q011",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "How does browser Storage Partitioning (e.g., Firefox Total Cookie Protection) neutralize traditional third-party tracking cookies?",
+      "choices": {
+        "A": "By deleting every first-party login cookie every 5 seconds",
+        "B": "By keying third-party cookies and storage to the `(top-level site, embedded origin)` pair so each site receives a separate isolated jar",
+        "C": "By rewriting all JavaScript `localStorage` calls into random SHA-256 errors",
+        "D": "By blocking all HTTPS connections on port 443"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Partitioning gives an embedded third-party domain a distinct storage jar per top-level site visited, preventing cross-site tracking while preserving embedded widget functionality.",
+      "explanation_incorrect": {
+        "A": "First-party logins remain intact under storage partitioning.",
+        "C": "localStorage continues to work normally within its partitioned origin.",
+        "D": "Blocking port 443 would break the entire modern web."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-05-cookies-storage-and-tracking.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q012",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "An investigator clears all browser cookies (`document.cookie`), yet a local tracking server still recognizes the returning browser via `If-None-Match: \"etag-1234\"`. What mechanism persisted the identifier?",
+      "choices": {
+        "A": "HTTP cache `ETag` conditional validation",
+        "B": "DNSSEC RRSIG records",
+        "C": "ICMP Echo requests",
+        "D": "SSH agent forwarding"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "If browser HTTP cache is retained when cookies alone are cleared, the browser sends the server-assigned `ETag` back inside `If-None-Match` headers on subsequent asset requests.",
+      "explanation_incorrect": {
+        "B": "DNSSEC signatures validate DNS zones and are not HTTP client tracking headers.",
+        "C": "ICMP Echo is a network ping packet unrelated to browser HTTP cache.",
+        "D": "SSH agent forwarding is an SSH authentication feature."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-05-cookies-storage-and-tracking.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q013",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "What is CNAME cloaking in web tracking?",
+      "choices": {
+        "A": "Disguising a third-party tracker endpoint under a target's own subdomain via a DNS CNAME record so cookies appear first-party",
+        "B": "Encrypting cookies inside DNS TXT records",
+        "C": "Using Tor onion addresses for CDN static images",
+        "D": "Blocking all third-party scripts with Content-Security-Policy"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "CNAME cloaking points a first-party subdomain (e.g., `metrics.site.example`) via DNS CNAME to a third-party analytics vendor, bypassing naive third-party cookie restrictions.",
+      "explanation_incorrect": {
+        "B": "DNS TXT records do not store browser HTTP session cookies.",
+        "C": "CNAME cloaking operates on standard public DNS records, not Tor onion services.",
+        "D": "CSP is a defensive browser policy, not a tracking evasion method."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-05-cookies-storage-and-tracking.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q014",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "Why must an analyst use `curl --socks5-hostname 127.0.0.1:9050` instead of `curl --socks5 127.0.0.1:9050` when routing requests through Tor or a SOCKS5 tunnel?",
+      "choices": {
+        "A": "`--socks5` disables TLS certificate validation.",
+        "B": "`--socks5` resolves DNS hostnames locally before connecting to the proxy (leaking queries to the host DNS resolver), whereas `--socks5-hostname` delegates DNS resolution to the proxy.",
+        "C": "`--socks5-hostname` automatically strips EXIF metadata from downloaded JPEGs.",
+        "D": "`--socks5` only works on Windows systems."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Plain `--socks5` performs local `getaddrinfo()` DNS resolution on the host before forwarding the resolved IP; `--socks5-hostname` sends the hostname inside the SOCKS5 handshake.",
+      "explanation_incorrect": {
+        "A": "TLS verification is controlled by `-k`/`--insecure`, not `--socks5`.",
+        "C": "curl does not parse or strip JPEG EXIF segments.",
+        "D": "Both flags work across Linux, macOS, and Windows."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-06-dns-ip-and-webrtc-exposure.md",
+        "02-privacy-and-operational-security/lessons/02-07-vpn-proxy-and-tor-architecture.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q015",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "You inspect a captured WebRTC ICE candidate dump and observe `candidate:2 1 udp 1686052607 198.51.100.25 61204 typ srflx`. What does `typ srflx` indicate?",
+      "choices": {
+        "A": "A private RFC 1918 LAN IP read from the local NIC",
+        "B": "A Server-Reflexive public IP discovered via a STUN UDP request—which bypasses TCP-only HTTP proxies",
+        "C": "A Tor exit relay address",
+        "D": "An invalid loopback address"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "`srflx` (Server Reflexive) represents the NAT-translated public WAN IP seen by an external STUN server over UDP, exposing real location even behind a TCP HTTP proxy.",
+      "explanation_incorrect": {
+        "A": "Local interface addresses are labeled `typ host`.",
+        "C": "Tor Browser disables/restricts WebRTC; `srflx` indicates direct STUN discovery.",
+        "D": "198.51.100.25 is an RFC 5737 documentation public-format IPv4 address, not 127.0.0.1 loopback."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-06-dns-ip-and-webrtc-exposure.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q016",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "command_interpretation",
+      "question": "When inspecting an offline packet capture with `tcpdump -nn -r capture.pcap`, what OPSEC and diagnostic purpose does `-nn` serve?",
+      "choices": {
+        "A": "Decrypts AES-256 TLS payloads automatically",
+        "B": "Disables hostname and port name resolution so tcpdump does not emit outbound DNS PTR queries while reading the trace",
+        "C": "Deletes all UDP packets from the capture file",
+        "D": "Routes tcpdump output through Tor"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Without `-n`/`-nn`, tcpdump attempts reverse DNS lookups for every IP in the capture, leaking target IPs to your local DNS resolver during offline analysis.",
+      "explanation_incorrect": {
+        "A": "tcpdump does not decrypt TLS sessions.",
+        "C": "`-nn` affects display formatting/resolution only and never edits files.",
+        "D": "tcpdump reads local sockets/files and does not route traffic through Tor."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-06-dns-ip-and-webrtc-exposure.md",
+        "02-privacy-and-operational-security/tools/tcpdump.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q017",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Which statement accurately describes the security limitation of DNS over HTTPS (DoH, RFC 8484)?",
+      "choices": {
+        "A": "DoH hides your source IP address from every website you subsequently connect to.",
+        "B": "DoH encrypts DNS queries between your client and the chosen DoH resolver, but shifts query visibility to that resolver and does not anonymize subsequent HTTPS connections.",
+        "C": "DoH prevents WebRTC STUN leaks automatically.",
+        "D": "DoH uses UDP port 53 without TLS."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "DoH protects DNS queries from local LAN/ISP passive sniffing on port 443, but the DoH provider sees your queries and target web servers still see your IP/TLS ClientHello.",
+      "explanation_incorrect": {
+        "A": "Web connections still establish direct TCP/TLS sockets from your IP unless routed through a VPN or Tor.",
+        "C": "WebRTC STUN uses separate UDP peer-connection channels unaffected by DoH.",
+        "D": "DoH operates over HTTPS (TCP/443 or HTTP/3), whereas plaintext DNS uses port 53."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-06-dns-ip-and-webrtc-exposure.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q018",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "In a standard three-hop Tor circuit (Guard -> Middle -> Exit), which relay knows BOTH your real IP address and the destination website hostname?",
+      "choices": {
+        "A": "The Guard relay",
+        "B": "The Middle relay",
+        "C": "The Exit relay",
+        "D": "None of the individual relays"
+      },
+      "correct_answer": "D",
+      "explanation_correct": "Onion routing separates trust: the Guard knows your IP (not destination), the Middle knows neither, and the Exit knows destination (not your IP).",
+      "explanation_incorrect": {
+        "A": "The Guard sees your IP and encrypted layers destined for the Middle relay, not the final target.",
+        "B": "The Middle sees only Guard and Exit relay hops.",
+        "C": "The Exit sees the destination connection, not the originating client's IP."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-07-vpn-proxy-and-tor-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q019",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "An analyst needs to perform 10,000 automated REST API queries against an authorized public registry where rate limits apply and Tor exits are blocked. Which network architecture fits best?",
+      "choices": {
+        "A": "Tor Browser clicking manually 10,000 times",
+        "B": "An isolated research VM or dedicated cloud research host over a standard authorized connection with explicit rate limiting",
+        "C": "Scripting curl over Tor circuits at 100 requests per second",
+        "D": "Disabling TLS and running over raw telnet"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "High-volume authorized API collection belongs in a dedicated research VM/host honoring rate limits, avoiding harm to volunteer Tor exit bandwidth.",
+      "explanation_incorrect": {
+        "A": "Manual clicking does not scale to 10,000 structured queries.",
+        "C": "High-rate scraping over Tor harms volunteer network capacity and triggers immediate exit IP blocks.",
+        "D": "API endpoints require HTTPS; disabling TLS breaks security and fails authentication."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-07-vpn-proxy-and-tor-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q020",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "scenario",
+      "question": "Why should an investigator leave Tor Browser at its default letterboxed window dimensions rather than maximizing it to full-screen on a 4K monitor?",
+      "choices": {
+        "A": "Tor Browser crashes at 4K resolution.",
+        "B": "Maximizing exposes your exact monitor viewport resolution, shrinking your anonymity set and aiding fingerprinting.",
+        "C": "Letterboxing accelerates onion circuit speed.",
+        "D": "Full-screen mode disables onion encryption."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Tor Browser uses rounded letterboxed window sizes so all users report uniform viewport dimensions; maximizing reveals unique screen geometry.",
+      "explanation_incorrect": {
+        "A": "Maximizing does not crash Tor Browser; it undermines fingerprint uniformity.",
+        "C": "Window size has no impact on Tor relay latency.",
+        "D": "Encryption remains active regardless of window geometry."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-04-browser-architecture-and-fingerprinting.md",
+        "02-privacy-and-operational-security/tools/tor-browser.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q021",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "What is a key security limitation of standard Linux Docker containers compared to Type-2 VirtualBox VMs when opening risky browser pages or untrusted binaries?",
+      "choices": {
+        "A": "Docker containers cannot mount read-only volumes.",
+        "B": "Containers share the host Linux kernel directly, offering a weaker isolation boundary against kernel exploits than a VM with its own guest kernel.",
+        "C": "VirtualBox VMs cannot take snapshots.",
+        "D": "Docker containers automatically open host SSH ports to the internet."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Containers isolate processes via namespaces and cgroups atop a shared host kernel, whereas a hypervisor VM runs a separate guest OS kernel.",
+      "explanation_incorrect": {
+        "A": "Docker explicitly supports `:ro` read-only mounts and `--read-only` root filesystems.",
+        "C": "Snapshots are one of VirtualBox's core isolation strengths.",
+        "D": "Containers do not expose host SSH ports by default."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-08-research-environment-isolation.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q022",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "In `docker run --rm --network=none --read-only --cap-drop=ALL -v \"$PWD/evidence:/evidence:ro\" python:3.12-slim ...`, what does `--network=none` guarantee?",
+      "choices": {
+        "A": "Traffic routes automatically over Tor.",
+        "B": "The container has no external network interfaces, blocking any outbound DNS, HTTP, or SMB tracking callback from inspected files.",
+        "C": "The container runs with root kernel privileges.",
+        "D": "The host Wi-Fi adapter is permanently disabled."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "`--network=none` isolates the container's network namespace to loopback only, preventing parsed files from phoning home.",
+      "explanation_incorrect": {
+        "A": "`--network=none` disables external networking entirely; it does not start Tor.",
+        "C": "`--cap-drop=ALL` reduces capabilities rather than granting kernel privileges.",
+        "D": "Container network namespaces do not modify the host's physical Wi-Fi state."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-08-research-environment-isolation.md",
+        "02-privacy-and-operational-security/tools/docker.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q023",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "scenario",
+      "question": "When configuring a VirtualBox VM for investigating suspicious links, why must Shared Clipboard and Drag-and-Drop be set to Disabled?",
+      "choices": {
+        "A": "To double VM RAM speed",
+        "B": "To prevent accidental pasting of host secrets into the VM and stop malicious guest scripts from snooping host clipboard contents",
+        "C": "To enable USB passthrough automatically",
+        "D": "To convert NAT networking into Tor routing"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "A bidirectional shared clipboard bridges the host-guest isolation boundary, risking secret leakage into the VM or clipboard hijacking from inside it.",
+      "explanation_incorrect": {
+        "A": "Clipboard settings have negligible effect on RAM speed.",
+        "C": "USB passthrough is a separate setting that should also remain restricted.",
+        "D": "Clipboard sharing does not alter virtual network routing."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-08-research-environment-isolation.md",
+        "02-privacy-and-operational-security/tools/virtualbox.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q024",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "tool_selection",
+      "question": "An analyst needs to inspect a suspicious `.docx` file downloaded from a threat forum for hidden macros and external XML template URLs without launching LibreOffice or Word. Which toolkit is purposefully built for this static triage?",
+      "choices": {
+        "A": "REMnux (`olevba` / `oledump` inside an isolated VM or container)",
+        "B": "Google Docs cloud import",
+        "C": "Wireshark live capture on `wlan0`",
+        "D": "KeePassXC"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "REMnux provides static document triage tools (`olevba`, `pdfid`, `exiftool`) safe for inspecting malicious Office/PDF artifacts offline without executing macros or external links.",
+      "explanation_incorrect": {
+        "B": "Uploading an unvetted target file to a cloud office viewer leaks the file externally and may execute remote references.",
+        "C": "Wireshark captures packets rather than statically parsing `.docx` XML structures.",
+        "D": "KeePassXC is a password vault, not a document malware triage suite."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-08-research-environment-isolation.md",
+        "02-privacy-and-operational-security/tools/remnux.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q025",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why does running `exiftool -all= report.pdf` fail to guarantee permanent removal of sensitive `/Author` or `/Creator` metadata from a PDF file?",
+      "choices": {
+        "A": "ExifTool does not support PDF files at all.",
+        "B": "ExifTool writes incremental updates to PDFs, leaving previous metadata objects recoverable inside raw file bytes unless linearized or re-rendered.",
+        "C": "PDF metadata is stored in the BIOS.",
+        "D": "`-all=` only deletes image height and width."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Because ExifTool updates PDFs incrementally, deleted tags remain embedded in earlier PDF objects within the raw byte stream until flattened/linearized (e.g., via `qpdf` or clean re-render).",
+      "explanation_incorrect": {
+        "A": "ExifTool can read and incrementally edit PDF metadata, though with that documented caveat.",
+        "C": "PDF metadata resides inside the PDF file structure itself.",
+        "D": "`-all=` targets writable metadata tags, not image dimensions."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-09-safe-document-handling-and-metadata.md",
+        "02-privacy-and-operational-security/tools/exiftool.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q026",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "During an investigation, you capture a JPEG photograph from a public source that contains GPS coordinates and camera serial tags. Should you run `osint-redact` on the file inside `evidence/raw/`?",
+      "choices": {
+        "A": "Yes, always strip all collected evidence immediately to save disk space.",
+        "B": "No—preserve raw collected evidence untouched with its SHA-256 hash; only strip metadata on copies or outgoing reports you author.",
+        "C": "Yes, because SHA-256 hashes require empty EXIF headers.",
+        "D": "Only after renaming the JPEG extension to `.txt`."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Original collected evidence may hold crucial investigative metadata and must stay immutable under chain of custody; metadata stripping applies to derived outgoing deliverables.",
+      "explanation_incorrect": {
+        "A": "Destroying metadata on collected evidence erases investigative leads and breaks SHA-256 provenance.",
+        "C": "SHA-256 hashes any byte sequence regardless of EXIF presence.",
+        "D": "Renaming extensions creates deceptive mismatches without protecting privacy."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-09-safe-document-handling-and-metadata.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q027",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-03",
+      "difficulty": "intermediate",
+      "question_type": "protocol_analysis",
+      "question": "Which PNG chunk types commonly store screenshot tool annotations, author strings, or creation timestamps that `osint-redact` removes?",
+      "choices": {
+        "A": "`IHDR` and `IDAT`",
+        "B": "`tEXt`, `iTXt`, `zTXt`, `eXIf`, and `tIME`",
+        "C": "`IEND` only",
+        "D": "`APP1` and `APP13`"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "PNG stores textual and metadata attributes in ancillary chunks (`tEXt`, `iTXt`, `zTXt`, `eXIf`, `tIME`), while `IHDR`/`IDAT`/`IEND` hold essential pixel structure.",
+      "explanation_incorrect": {
+        "A": "`IHDR` and `IDAT` are critical image header and pixel data chunks—stripping them breaks the image.",
+        "C": "`IEND` is the required end-of-file marker chunk.",
+        "D": "`APP1`/`APP13` are JPEG marker segments, not PNG chunk types."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-09-safe-document-handling-and-metadata.md",
+        "02-privacy-and-operational-security/labs/lab-02-05-document-metadata-and-safe-handling/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q028",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "While inspecting a downloaded `.docx` archive offline with `unzip -p`, you discover `TargetMode=\"External\"` pointing to `https://track.example/template.dotx` inside `word/_rels/settings.xml.rels`. What risk does this indicate?",
+      "choices": {
+        "A": "The `.docx` file is simply compressed with ZIP64.",
+        "B": "Opening the document in Word/LibreOffice on a networked host can automatically trigger an external fetch (canary token or remote template payload), exposing your IP and viewer.",
+        "C": "The document has no text content.",
+        "D": "The file was encrypted with GnuPG."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "External OOXML relationships cause Office viewers to issue automatic outbound HTTP/SMB requests on document open, acting as a tracking beacon or payload delivery vector.",
+      "explanation_incorrect": {
+        "A": "`TargetMode=\"External\"` specifies remote URL/UNC retrieval, not compression algorithms.",
+        "C": "Relationship files manage linked resources independently of body text.",
+        "D": "GnuPG-encrypted blobs cannot be unpacked directly as XML by `unzip`."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-10-canary-tokens-and-tracking-mechanisms.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q029",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "Running `osint-dnslog` flags: `[HIGH] 2026-12-16T08:00:08Z a9f3c7e1b4d8290f6c5a.canary.example -> High-entropy subdomain label matches DNS canary pattern`. What does this finding signify?",
+      "choices": {
+        "A": "The DNS resolver returned NXDOMAIN due to a typo.",
+        "B": "A unique, random-looking token subdomain was resolved—characteristic of a DNS canary token alerting the domain's operator when an artifact was opened or prefetched.",
+        "C": "DNSSEC validation succeeded.",
+        "D": "The query was encrypted with DoH."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "DNS canary tokens encode unique per-artifact identifiers as high-entropy first-label subdomains so any stub/recursive DNS resolution triggers an alert on the authoritative server.",
+      "explanation_incorrect": {
+        "A": "High Shannon entropy labels are programmatically generated IDs, not normal typos.",
+        "C": "Subdomain entropy does not indicate DNSSEC cryptographic status.",
+        "D": "DNS canary lookups can fire over Do53 or DoH alike—the domain's authoritative server still sees the query."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-10-canary-tokens-and-tracking-mechanisms.md",
+        "02-privacy-and-operational-security/labs/lab-02-04-dns-and-webrtc-exposure-analysis/README.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q030",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "What does \"defanging\" a URL (`hxxps://canary[.]example/token`) accomplish when documenting suspicious links in Markdown notes or team chat?",
+      "choices": {
+        "A": "Encrypts the URL with AES-256",
+        "B": "Prevents editors, browsers, and chat unfurl bots from rendering the string as a clickable/auto-fetched live hyperlink",
+        "C": "Deletes the remote server's DNS record",
+        "D": "Converts HTTP into SOCKS5"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Defanging breaks automatic URL parsers so neither accidental clicks nor messaging link-preview bots send outbound traffic to suspicious hosts.",
+      "explanation_incorrect": {
+        "A": "Defanging is textual neutralization, not cryptographic encryption.",
+        "C": "Text formatting in local notes has zero effect on remote DNS records.",
+        "D": "Defanging does not configure proxy routing."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-10-canary-tokens-and-tracking-mechanisms.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q031",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "Why should an investigator package evidence into `evidence.tar.gz` before encrypting with `gpg --symmetric --cipher-algo AES256`, and also attach `gpg --detach-sign --armor manifest.json`?",
+      "choices": {
+        "A": "Tarballs conceal internal directory/file names under encryption, and detached OpenPGP signatures prove both who signed the SHA-256 manifest and that it wasn't altered.",
+        "B": "GnuPG cannot encrypt files smaller than 10 MB without tar.",
+        "C": "AES-256 automatically computes SHA-256 manifests without running `osint-manifest`.",
+        "D": "Detached signatures allow anyone without the passphrase to decrypt `evidence.tar.gz.gpg`."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Tar + GPG hides individual filenames inside one encrypted blob; a detached signature binds an analyst's private key to `manifest.json` for authenticity and integrity.",
+      "explanation_incorrect": {
+        "B": "GnuPG encrypts files of any size; tar bundles directories and obscures internal filenames.",
+        "C": "AES-256 provides confidentiality; manifests provide per-file SHA-256 integrity records.",
+        "D": "Detached signatures verify authenticity/integrity and do not grant decryption access."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-11-encryption-and-secure-evidence-storage.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q032",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "tool_selection",
+      "question": "Which free, open-source, offline-first tool is best suited for storing compartmentalized research account passwords, TOTP 2FA secrets, and GnuPG passphrases locally?",
+      "choices": {
+        "A": "Plaintext `passwords.txt` synced to cloud drive",
+        "B": "KeePassXC (`.kdbx` encrypted with AES-256/ChaCha20 and Argon2id)",
+        "C": "Browser built-in password sync tied to a personal email",
+        "D": "Git commit messages"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "KeePassXC keeps encrypted `.kdbx` vaults strictly local using strong Argon2id key derivation without exposing secrets to cloud sync or personal accounts.",
+      "explanation_incorrect": {
+        "A": "Plaintext credential files in cloud folders risk immediate compromise.",
+        "C": "Personal browser sync blends personal identity with research compartments.",
+        "D": "Secrets must never enter Git commit history."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-11-encryption-and-secure-evidence-storage.md",
+        "02-privacy-and-operational-security/tools/keepassxc.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q033",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "command_interpretation",
+      "question": "When verifying a signed evidence manifest with `gpg --verify manifest.json.asc manifest.json`, what must you verify beyond seeing the words `Good signature`?",
+      "choices": {
+        "A": "That the signing key's full cryptographic fingerprint matches the trusted analyst's known key",
+        "B": "That the file ends in `.txt`",
+        "C": "That the signature was created over plaintext HTTP",
+        "D": "That `manifest.json` was deleted afterward"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Any untrusted keypair can produce a mathematically valid `Good signature`; authenticity requires confirming the exact trusted key fingerprint.",
+      "explanation_incorrect": {
+        "B": "File extensions do not validate cryptographic identity.",
+        "C": "Signature verification is local and independent of HTTP.",
+        "D": "Both the manifest and `.asc` signature are needed for verification."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-11-encryption-and-secure-evidence-storage.md",
+        "02-privacy-and-operational-security/tools/gnupg.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q034",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "A practitioner creates two separate research accounts for two completely unrelated investigations, but registers both with their personal mobile phone number for SMS 2FA. What OPSEC failure occurred?",
+      "choices": {
+        "A": "Storage partitioning",
+        "B": "Cross-compartment hard linkage via a shared personally identifiable recovery selector",
+        "C": "Excessive data minimization",
+        "D": "Tor circuit isolation"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Platform anti-abuse graphs link accounts sharing a phone number or recovery email—and tie both compartments directly to the investigator's real identity.",
+      "explanation_incorrect": {
+        "A": "Storage partitioning isolates browser state and does not connect phone numbers.",
+        "C": "Supplying personal phone numbers violates rather than exemplifies data minimization.",
+        "D": "Tor circuit isolation does not hide shared account registration phone numbers."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-12-research-account-and-data-management.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q035",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "tool_selection",
+      "question": "Which self-hosted open-source tool allows investigators to archive full web pages, screenshots, DOM HTML, and WARC snapshots locally—serving as a private alternative to commercial capture SaaS platforms?",
+      "choices": {
+        "A": "ArchiveBox",
+        "B": "tcpdump",
+        "C": "dig",
+        "D": "KeePassXC"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "ArchiveBox is an MIT-licensed self-hosted web archiver storing HTML, DOM, PDFs, screenshots, and WARC snapshots under local analyst control.",
+      "explanation_incorrect": {
+        "B": "tcpdump captures raw network packets rather than web DOM/PDF archives.",
+        "C": "dig performs DNS lookups.",
+        "D": "KeePassXC manages encrypted credentials."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-12-research-account-and-data-management.md",
+        "02-privacy-and-operational-security/tools/archivebox.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q036",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "methodology",
+      "question": "Why does a professional OPSEC workflow mandate running `ip -brief addr show` and `cat /etc/resolv.conf` after a laptop wakes from sleep before resuming an active investigation?",
+      "choices": {
+        "A": "To clear Firefox `localStorage` automatically",
+        "B": "Because VPN tunnels frequently drop or fail to re-bind after sleep, risking silent fallback to residential Wi-Fi IP and ISP DNS resolvers",
+        "C": "To update Tor Browser's security slider",
+        "D": "Because sleep mode changes SHA-256 algorithms to MD5"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Sleep/wake network transitions can tear down tunnel interfaces (`tun0`/`wg0`) while background tabs reconnect directly over the physical interface unless kill-switches and post-wake checks are enforced.",
+      "explanation_incorrect": {
+        "A": "`ip addr` and `resolv.conf` are read-only network diagnostics and do not touch browser storage.",
+        "C": "Tor Browser security levels are configured inside the browser UI.",
+        "D": "System sleep never changes cryptographic hash algorithms."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-02-operational-security-lifecycle.md",
+        "02-privacy-and-operational-security/lessons/02-13-professional-opsec-workflow.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q037",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "While auditing a captured HTTP header file, `osint-headers` outputs `[MEDIUM] Accept-Language: Regional/multilingual preference adds fingerprint entropy: 'en-US,en;q=0.9,hi-IN;q=0.8'`. Why does this matter?",
+      "choices": {
+        "A": "Servers block every browser sending `q=0.9`.",
+        "B": "A multi-language priority list narrows down the user's geographic/linguistic profile and adds distinguishing entropy across sessions.",
+        "C": "Accept-Language contains the user's KeePassXC master password.",
+        "D": "Accept-Language triggers WebRTC UDP STUN requests."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Custom multi-locale `Accept-Language` preferences stand out against uniform `en-US,en;q=0.5` profiles and reveal regional background.",
+      "explanation_incorrect": {
+        "A": "Quality weights (`q=0.9`) are standard HTTP content negotiation syntax and are not blocked.",
+        "C": "KeePassXC secrets are never sent in HTTP headers.",
+        "D": "WebRTC is triggered by JavaScript `RTCPeerConnection`, not `Accept-Language`."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-03-digital-attribution-and-exposure.md",
+        "02-privacy-and-operational-security/lessons/02-04-browser-architecture-and-fingerprinting.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q038",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "You need to verify whether a commercial VPN tunnel is leaking DNS queries on Linux. Which `dig` output clue immediately confirms DNS queries are bypassing the tunnel?",
+      "choices": {
+        "A": "The `ANSWER SECTION` lists an RFC 5737 IP address.",
+        "B": "The `;; SERVER:` footer shows your local ISP router or corporate gateway (e.g., `192.168.1.1#53`) instead of the VPN/isolated resolver.",
+        "C": "The DNS TTL value is `300`.",
+        "D": "The query type is `AAAA`."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "The `;; SERVER:` line in `dig` reports the actual responder IP contacted; seeing your local ISP router while the VPN is up proves DNS traffic exited outside the tunnel.",
+      "explanation_incorrect": {
+        "A": "The returned IP answer reflects the queried domain, not the resolver path.",
+        "C": "TTL=300 is a normal 5-minute caching duration.",
+        "D": "AAAA simply queries IPv6 addresses."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-06-dns-ip-and-webrtc-exposure.md",
+        "02-privacy-and-operational-security/tools/dig.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q039",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "advanced",
+      "question_type": "conceptual",
+      "question": "Why can visiting a plaintext `http://` (non-HTTPS) website over Tor still compromise confidentiality or integrity even though the 3-hop Tor circuit hides your source IP?",
+      "choices": {
+        "A": "Tor disables the Guard relay on `http://` URLs.",
+        "B": "Tor exit relays decrypt the final onion layer and can observe or tamper with unencrypted `http://` traffic between the exit node and the destination server.",
+        "C": "Plaintext HTTP forces WebRTC to reconnect directly to your ISP.",
+        "D": "Exit nodes receive your real physical MAC address over HTTP."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Tor encryption ends at the Exit relay; end-to-end TLS (`https://`) is still mandatory to protect payload confidentiality and integrity between the Exit relay and the target server.",
+      "explanation_incorrect": {
+        "A": "All Tor circuits still traverse Guard, Middle, and Exit hops.",
+        "C": "Tor Browser keeps WebRTC restricted regardless of HTTP vs. HTTPS.",
+        "D": "Exit relays never see your source IP or MAC address."
+      },
+      "lesson_references": ["02-privacy-and-operational-security/lessons/02-07-vpn-proxy-and-tor-architecture.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M02-Q040",
+      "module": "02",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "methodology",
+      "question": "Which step closes the loop on a high-sensitivity investigation conducted inside a VirtualBox research VM after evidence manifests have been signed and archived?",
+      "choices": {
+        "A": "Leave the VM running with all browser tabs open for future unrelated cases.",
+        "B": "Revert the VM to its clean baseline snapshot and purge decrypted temporary working copies.",
+        "C": "Upload the VM virtual disk to a public GitHub repository.",
+        "D": "Disable Full-Disk Encryption on the host."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Reverting to a clean baseline snapshot eliminates residual browser caches, cookies, and temporary files so subsequent unrelated investigations start uncontaminated.",
+      "explanation_incorrect": {
+        "A": "Reusing dirty browser/VM state across cases causes cross-case contamination.",
+        "C": "Publishing investigative VM disks violates confidentiality and privacy policies.",
+        "D": "Disabling host encryption weakens security at rest."
+      },
+      "lesson_references": [
+        "02-privacy-and-operational-security/lessons/02-08-research-environment-isolation.md",
+        "02-privacy-and-operational-security/lessons/02-13-professional-opsec-workflow.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

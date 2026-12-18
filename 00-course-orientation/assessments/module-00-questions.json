@@ -1,0 +1,196 @@
+{
+  "module": "00",
+  "title": "Module 00: Course Orientation & Foundations Assessment",
+  "questions": [
+    {
+      "id": "M00-Q001",
+      "module": "00",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which statement accurately distinguishes raw Publicly Available Information (PAI) from Open-Source Intelligence (OSINT)?",
+      "choices": {
+        "A": "OSINT requires paid commercial subscriptions, whereas PAI is free.",
+        "B": "OSINT is PAI that has been collected, verified, analyzed, and contextualized to answer a specific intelligence requirement.",
+        "C": "PAI excludes government registries and broadcasts, whereas OSINT includes only social media.",
+        "D": "There is no difference; any scraped webpage is immediately finished OSINT."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "OSINT transforms raw Publicly Available Information through validation, correlation, and analytical judgment tailored to an intelligence requirement.",
+      "explanation_incorrect": {
+        "A": "Commercial cost does not define OSINT; most authoritative OSINT relies on free public sources.",
+        "C": "PAI includes all publicly accessible channels including government filings, broadcasts, and technical registries.",
+        "D": "Raw unverified scrapes are raw data (PAI), not analyzed intelligence."
+      },
+      "lesson_references": ["00-course-orientation/lessons/00-01-what-osint-is-and-is-not.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M00-Q002",
+      "module": "00",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "scenario",
+      "question": "During a corporate exposure review, an analyst discovers an internet-facing administrative portal requiring a username and password. Which action remains within lawful OSINT scope?",
+      "choices": {
+        "A": "Testing default vendor credentials from a public manual against the login form.",
+        "B": "Purchasing leaked employee passwords from an underground forum to verify login reuse.",
+        "C": "Documenting the portal's public URL, TLS certificate metadata, and HTTP headers without attempting authentication.",
+        "D": "Running an aggressive vulnerability exploit script to extract the backend database."
+      },
+      "correct_answer": "C",
+      "explanation_correct": "Observing public metadata (URL, TLS certificate, public HTTP response headers) without bypassing authentication stays within lawful passive/public OSINT scope.",
+      "explanation_incorrect": {
+        "A": "Attempting authentication with guessed or default credentials without explicit authorization crosses into unauthorized access.",
+        "B": "Using stolen credentials to access non-public portals is unauthorized computer access and violates ethics and law.",
+        "D": "Exploiting vulnerabilities is active exploitation/penetration testing requiring explicit written authorization, not OSINT."
+      },
+      "lesson_references": ["00-course-orientation/lessons/00-01-what-osint-is-and-is-not.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M00-Q003",
+      "module": "00",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An investigator on a 4 GB RAM laptop must inspect 50 untrusted PDF and image fixtures collected during a case without risking outbound tracking callbacks or host Python pollution. Which setup is most appropriate?",
+      "choices": {
+        "A": "Install analysis packages globally with sudo pip install and open each PDF in the host desktop browser.",
+        "B": "Run static inspection tools inside an ephemeral Docker container configured with --network=none and a memory limit.",
+        "C": "Launch two simultaneous 4 GB GUI virtual machines on the same host.",
+        "D": "Disable the host firewall and email the attachments to an external web service."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "An ephemeral container with --network=none blocks outbound DNS/HTTP tracking callbacks while keeping RAM overhead low on a 4 GB laptop.",
+      "explanation_incorrect": {
+        "A": "Opening untrusted PDFs in a host browser risks tracking beacons and exploits, and sudo pip pollutes system Python.",
+        "C": "Two 4 GB VMs will exhaust physical RAM and cause severe swap thrashing on a 4 GB host.",
+        "D": "Transmitting collected evidence to unvetted external services violates data protection and confidentiality."
+      },
+      "lesson_references": ["00-course-orientation/lessons/00-02-environment-setup-and-virtualization.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M00-Q004",
+      "module": "00",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which IPv4 CIDR block is explicitly reserved by RFC 5737 for safe use in documentation, training exercises, and examples?",
+      "choices": {
+        "A": "8.8.8.0/24",
+        "B": "198.51.100.0/24",
+        "C": "1.1.1.0/24",
+        "D": "172.217.0.0/16"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "RFC 5737 reserves 192.0.2.0/24 (TEST-NET-1), 198.51.100.0/24 (TEST-NET-2), and 203.0.113.0/24 (TEST-NET-3) for documentation and examples.",
+      "explanation_incorrect": {
+        "A": "8.8.8.0/24 is an active public DNS network operated by Google, not a documentation block.",
+        "C": "1.1.1.0/24 is an active public network (Cloudflare/APNIC), not reserved for documentation.",
+        "D": "172.217.0.0/16 belongs to live public internet infrastructure, not RFC 5737."
+      },
+      "lesson_references": ["00-course-orientation/lessons/00-03-linux-networking-python-and-git-foundations.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M00-Q005",
+      "module": "00",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "You run `osint-meta evidence/report.txt --json` and observe `\"detected_format\": \"PDF\"` alongside `\"warnings\": [\"Extension mismatch: filename ends in .txt but signature is PDF\"]`. What does this indicate?",
+      "choices": {
+        "A": "The file is corrupted and contains zero readable bytes.",
+        "B": "The file begins with %PDF- magic bytes despite having a .txt filename extension.",
+        "C": "osint-meta executed embedded JavaScript inside the PDF.",
+        "D": "The file's SHA-256 hash changed during inspection."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "osint-meta inspects leading magic bytes passively; seeing %PDF- on a .txt file reveals a disguised file format without executing it.",
+      "explanation_incorrect": {
+        "A": "A valid PDF header indicates a structured PDF signature, not zero-byte corruption.",
+        "C": "osint-meta reads raw bytes passively and never executes scripts or renders PDFs.",
+        "D": "Read-only inspection does not modify file contents or change its SHA-256 digest."
+      },
+      "lesson_references": [
+        "00-course-orientation/lessons/00-04-investigation-notebooks-and-exam-indexing.md",
+        "00-course-orientation/tools/osint-meta.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M00-Q006",
+      "module": "00",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Why should OSINT analysts record every collection event in UTC (ISO 8601 `Z`) and compute SHA-256 hashes immediately upon acquisition?",
+      "choices": {
+        "A": "UTC timestamps prevent timezone ambiguity in timelines, and SHA-256 digests establish tamper-evident file integrity.",
+        "B": "SHA-256 encrypts the evidence file so unauthorized readers cannot view it.",
+        "C": "UTC timestamps automatically prove the remote website never lied.",
+        "D": "Hashing compresses large video files so they fit inside Git commits."
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Standardizing on UTC avoids cross-timezone timeline errors, while SHA-256 creates a unique fingerprint detecting any subsequent byte modification.",
+      "explanation_incorrect": {
+        "B": "SHA-256 is a one-way cryptographic hash for integrity verification, not encryption for confidentiality.",
+        "C": "Timestamps and hashes record when and what you captured; they do not guarantee the source's truthfulness.",
+        "D": "A hash produces a fixed 64-hex-character digest and does not compress or replace the underlying file."
+      },
+      "lesson_references": ["00-course-orientation/lessons/00-04-investigation-notebooks-and-exam-indexing.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M00-Q007",
+      "module": "00",
+      "objective_id": "GOSI-OBJ-02",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Before running Python scripts inside a Kali Linux VM, an analyst runs `sudo pip install requests`. Why is this discouraged in OSINT-ATLAS?",
+      "choices": {
+        "A": "Python requests cannot run inside a virtual machine.",
+        "B": "Global pip installs risk breaking OS-managed Python packages (PEP 668) and mixing dependencies across cases.",
+        "C": "Virtual environments automatically route all HTTP traffic through Tor.",
+        "D": "Global installs prevent Git from tracking Markdown files."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Installing packages globally with sudo pip can conflict with apt-managed system libraries; project-scoped .venv directories keep dependencies isolated and reproducible.",
+      "explanation_incorrect": {
+        "A": "Python requests runs normally inside VMs when installed inside a virtual environment.",
+        "C": "A Python venv isolates packages only; it does not alter network routing or Tor usage.",
+        "D": "Git tracks text files independently of Python package locations."
+      },
+      "lesson_references": ["00-course-orientation/lessons/00-02-environment-setup-and-virtualization.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M00-Q008",
+      "module": "00",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "output_interpretation",
+      "question": "Running `osint-manifest verify evidence/raw/manifest.json` exits with status code `2` and prints `MISMATCH: registry-summary.txt`. What is the correct immediate response?",
+      "choices": {
+        "A": "Regenerate manifest.json to overwrite the warning and continue.",
+        "B": "Halt reliance on the modified file, determine why its bytes changed since acquisition, and restore from an intact backup if available.",
+        "C": "Switch from SHA-256 to MD5 so minor whitespace edits are ignored.",
+        "D": "Assume the remote corporate registry retroactively edited your local hard drive."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "A hash mismatch proves the local file's bytes changed after manifest creation; overwriting the manifest destroys chain of custody rather than investigating the alteration.",
+      "explanation_incorrect": {
+        "A": "Re-hashing an altered file hides tampering or corruption instead of resolving it.",
+        "C": "Cryptographic hashes intentionally detect every bit change; MD5 is both sensitive to edits and cryptographically broken.",
+        "D": "Remote registries cannot edit static local files; the change happened locally or during transfer."
+      },
+      "lesson_references": [
+        "00-course-orientation/lessons/00-04-investigation-notebooks-and-exam-indexing.md",
+        "00-course-orientation/tools/osint-hash.md"
+      ],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

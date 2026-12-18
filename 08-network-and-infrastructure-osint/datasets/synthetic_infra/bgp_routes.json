@@ -1,0 +1,40 @@
+{
+  "routes": [
+    {
+      "prefix": "198.51.100.0/24",
+      "as_path": [
+        "AS64510",
+        "AS64512",
+        "AS64520"
+      ],
+      "collector": "routeviews-doc01"
+    },
+    {
+      "prefix": "198.51.100.0/25",
+      "as_path": [
+        "AS64510",
+        "AS64512",
+        "AS64520",
+        "AS64520"
+      ],
+      "collector": "ripe-ris-doc00"
+    },
+    {
+      "prefix": "198.51.100.128/25",
+      "as_path": [
+        "AS64510",
+        "AS64515",
+        "AS64599"
+      ],
+      "collector": "ripe-ris-doc00"
+    },
+    {
+      "prefix": "203.0.113.0/24",
+      "as_path": [
+        "AS64510",
+        "AS64530"
+      ],
+      "collector": "routeviews-doc01"
+    }
+  ]
+}

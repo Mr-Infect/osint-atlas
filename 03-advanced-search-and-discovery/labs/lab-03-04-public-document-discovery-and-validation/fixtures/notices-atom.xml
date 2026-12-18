@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Port Authority Procurement Atom Mirror</title>
+  <entry>
+    <title>Award Notice: Northstar Group Dredging Contract 2026-44</title>
+    <link href="HTTPS://port-authority.gov.example:443/tenders/tender-2026-44.pdf" />
+    <updated>2026-12-01T09:00:00Z</updated>
+    <summary>Mirror entry referencing the exact same canonical tender PDF.</summary>
+  </entry>
+</feed>

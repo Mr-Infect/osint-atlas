@@ -1,0 +1,9 @@
+{
+  "engine": "google",
+  "site": "northstar-group.example",
+  "filetype": "pdf",
+  "after": "2024-01-01",
+  "before": "2026-12-31",
+  "any_terms": ["audit", "compliance"],
+  "exclude": ["careers"]
+}

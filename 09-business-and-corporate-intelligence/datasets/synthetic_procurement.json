@@ -1,0 +1,14 @@
+{
+  "awards": [
+    {
+      "contract_id": "OCDS-DOC-2026-01",
+      "buyer": "Municipal Infrastructure Dept",
+      "supplier_name": "Meridian Freight Solutions Ltd.",
+      "jurisdiction": "gb",
+      "company_number": "10948211",
+      "amount_usd": 1450000,
+      "procedure": "open_competitive",
+      "award_date": "2026-05-14"
+    }
+  ]
+}

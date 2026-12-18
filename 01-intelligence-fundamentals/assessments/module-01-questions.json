@@ -1,0 +1,193 @@
+{
+  "module": "01",
+  "title": "Module 01: Intelligence Fundamentals Assessment",
+  "questions": [
+    {
+      "id": "M01-Q001",
+      "module": "01",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "An analyst translates a foreign-language corporate filing into English and converts all dates into ISO 8601 UTC format. Which stage of the intelligence lifecycle is being executed?",
+      "choices": {
+        "A": "Planning and Direction",
+        "B": "Processing and Exploitation",
+        "C": "Dissemination and Integration",
+        "D": "Feedback and Reassessment"
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Processing and Exploitation transforms raw collected data into usable, normalized formats (translation, parsing, UTC normalization, deduplication) prior to analysis.",
+      "explanation_incorrect": {
+        "A": "Planning and Direction defines intelligence requirements and collection scope before acquisition.",
+        "C": "Dissemination delivers finished intelligence products to consumers.",
+        "D": "Feedback and Reassessment evaluates consumer impact and identifies gaps after dissemination."
+      },
+      "lesson_references": ["01-intelligence-fundamentals/lessons/01-01-data-information-intelligence-and-lifecycle.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M01-Q002",
+      "module": "01",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "An anonymous social media account with zero prior posting history publishes a photograph of a public bridge flood. Satellite imagery and local municipal weather feeds corroborate the exact time and location. How should the initial social source claim be graded under the Admiralty Code?",
+      "choices": {
+        "A": "A1 — Completely reliable source, confirmed information.",
+        "B": "F2 — Source reliability cannot be judged, information probably true.",
+        "C": "E5 — Unreliable source, improbable information.",
+        "D": "B6 — Usually reliable source, truth cannot be judged."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "The Admiralty Code separates source track record (F: unknown reliability because it is a brand-new anonymous account) from claim credibility (2: probably true due to independent satellite and weather corroboration).",
+      "explanation_incorrect": {
+        "A": "An unknown anonymous account with zero track record cannot be graded A (completely reliable).",
+        "C": "Corroborated satellite and weather records contradict classifying the claim as improbable (5).",
+        "D": "Neither does the account have a 'usually reliable' history (B) nor is the claim unjudgeable (6)."
+      },
+      "lesson_references": ["01-intelligence-fundamentals/lessons/01-03-source-evaluation-admiralty-code-and-confidence.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M01-Q003",
+      "module": "01",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "Four public threat intelligence blogs all list IP 198.51.100.77 as belonging to the same threat group. On inspection, Blogs 2, 3, and 4 all cite Blog 1 as their sole reference. Which analytical error occurs if an analyst treats this as four independent confirmations?",
+      "choices": {
+        "A": "Circular reporting",
+        "B": "Survivorship bias",
+        "C": "Data minimization",
+        "D": "Cryptographic collision"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Circular reporting occurs when multiple secondary sources derive from a single unverified origin, creating a false illusion of independent corroboration.",
+      "explanation_incorrect": {
+        "B": "Survivorship bias focuses only on visible surviving samples while missing silent failures.",
+        "C": "Data minimization is a privacy practice of collecting only necessary attributes.",
+        "D": "Cryptographic collision occurs when two distinct inputs produce the same hash digest."
+      },
+      "lesson_references": ["01-intelligence-fundamentals/lessons/01-03-source-evaluation-admiralty-code-and-confidence.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M01-Q004",
+      "module": "01",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "conceptual",
+      "question": "In Analysis of Competing Hypotheses (ACH), how should an analyst select the strongest surviving hypothesis?",
+      "choices": {
+        "A": "Select the hypothesis with the highest total count of Consistent (C) evidence cells.",
+        "B": "Select the hypothesis with the fewest Inconsistent (I) refutations against reliable evidence.",
+        "C": "Discard benign hypotheses first so only threat-actor hypotheses remain.",
+        "D": "Choose whichever hypothesis was proposed earliest in the investigation."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "ACH relies on refutation: consistent evidence often fits many hypotheses simultaneously, whereas reliable inconsistent evidence eliminates invalid explanations.",
+      "explanation_incorrect": {
+        "A": "Counting Consistent (C) matches favors non-diagnostic evidence and reinforces confirmation bias.",
+        "C": "Omitting benign explanations violates ACH and inflates false attribution risk.",
+        "D": "Preferring the earliest hypothesis is anchoring bias."
+      },
+      "lesson_references": ["01-intelligence-fundamentals/lessons/01-04-cognitive-biases-ach-and-analytic-tradecraft.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M01-Q005",
+      "module": "01",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which statement represents an observed FACT rather than an analytical INFERENCE?",
+      "choices": {
+        "A": "The registrant intentionally concealed their identity to run a fraud campaign.",
+        "B": "The domain's public RDAP record shows a registration date of 2026-02-11T08:00:00Z.",
+        "C": "Both websites were definitely built by the same developer.",
+        "D": "The hosting provider will ignore abuse notifications."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "An RDAP registration timestamp is directly observable and verifiable in a preserved record, whereas intent, common authorship, and future provider behavior are inferences.",
+      "explanation_incorrect": {
+        "A": "Inferring intent behind privacy redaction goes beyond direct observation.",
+        "C": "Claiming shared authorship requires inference across indicators and may have alternative explanations.",
+        "D": "Predicting future third-party behavior is an assessment/inference, not a directly observed fact."
+      },
+      "lesson_references": ["01-intelligence-fundamentals/lessons/01-04-cognitive-biases-ach-and-analytic-tradecraft.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M01-Q006",
+      "module": "01",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "output_interpretation",
+      "question": "Running `ach_scorer.py` outputs `[A1] E-02 (NON-DIAGNOSTIC): Both domains use Let's Encrypt TLS certificates`. Why is E-02 marked NON-DIAGNOSTIC?",
+      "choices": {
+        "A": "Let's Encrypt certificates are encrypted and cannot be read.",
+        "B": "The evidence received the same rating across every hypothesis in the matrix, so it cannot distinguish between them.",
+        "C": "Admiralty rating A1 means the evidence is invalid.",
+        "D": "The certificate expired before collection."
+      },
+      "correct_answer": "B",
+      "explanation_correct": "Evidence that is equally consistent with all competing hypotheses (common free CA usage across benign and malicious sites) provides zero diagnostic power to differentiate them.",
+      "explanation_incorrect": {
+        "A": "X.509 certificate metadata is public and readable in CT logs.",
+        "C": "A1 denotes completely reliable, confirmed evidence—high reliability does not automatically confer diagnosticity.",
+        "D": "Expiration status does not determine diagnosticity in an ACH matrix."
+      },
+      "lesson_references": [
+        "01-intelligence-fundamentals/lessons/01-04-cognitive-biases-ach-and-analytic-tradecraft.md",
+        "01-intelligence-fundamentals/tools/ach-matrix-helper.md"
+      ],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M01-Q007",
+      "module": "01",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "beginner",
+      "question_type": "conceptual",
+      "question": "Which intelligence discipline focuses specifically on imagery, terrain, and geographically referenced physical features?",
+      "choices": {
+        "A": "HUMINT",
+        "B": "SIGINT",
+        "C": "GEOINT",
+        "D": "MASINT"
+      },
+      "correct_answer": "C",
+      "explanation_correct": "GEOINT (Geospatial Intelligence) analyzes imagery and geospatial reference data; public satellite imagery and OpenStreetMap analysis represent open-source overlaps.",
+      "explanation_incorrect": {
+        "A": "HUMINT derives intelligence from human interpersonal sources.",
+        "B": "SIGINT derives intelligence from electronic signals interception.",
+        "D": "MASINT involves technical measurement and signature phenomena (radar, acoustic, nuclear)."
+      },
+      "lesson_references": ["01-intelligence-fundamentals/lessons/01-02-requirements-collection-planning-and-disciplines.md"],
+      "verification_status": "technically_verified"
+    },
+    {
+      "id": "M01-Q008",
+      "module": "01",
+      "objective_id": "GOSI-OBJ-01",
+      "difficulty": "intermediate",
+      "question_type": "scenario",
+      "question": "After seeing one dramatic ransomware news headline that morning, an analyst immediately attributes an unrelated vendor outage to that ransomware group before checking status pages or DNS records. Which cognitive bias is illustrated?",
+      "choices": {
+        "A": "Availability bias",
+        "B": "Circular reporting",
+        "C": "Collection sprawl",
+        "D": "Data minimization"
+      },
+      "correct_answer": "A",
+      "explanation_correct": "Availability bias causes analysts to overweight vivid, recently recalled events when estimating likelihood instead of evaluating base rates and primary evidence.",
+      "explanation_incorrect": {
+        "B": "Circular reporting involves multiple secondary outlets echoing one unverified origin.",
+        "C": "Collection sprawl is collecting excessive unrelated data due to weak scoping.",
+        "D": "Data minimization is deliberately restricting collection to necessary attributes."
+      },
+      "lesson_references": ["01-intelligence-fundamentals/lessons/01-04-cognitive-biases-ach-and-analytic-tradecraft.md"],
+      "verification_status": "technically_verified"
+    }
+  ]
+}

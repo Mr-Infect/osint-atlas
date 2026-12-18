@@ -1,0 +1,23 @@
+{
+  "records": [
+    {
+      "id": "ML-DE-01",
+      "language": "de",
+      "original_text": "Nordstern GmbH (HRB 99412): Stammkapital 1.250.000,00 EUR. Die Gesellschaft ist mit der Northstar Group Ltd. nicht gesellschaftsrechtlich verbunden.",
+      "flawed_english_summary": "Nordstern GmbH (HRB 99412) has capital of 1,250 EUR and is corporately affiliated with Northstar Group Ltd.",
+      "verified_facts": {
+        "affiliated_with_northstar": false,
+        "share_capital_eur": 1250000.0
+      }
+    },
+    {
+      "id": "ML-ES-01",
+      "language": "es",
+      "original_text": "Estrella Logística S.L. — Registro Mercantil: Fecha de inscripción 04/11/2025.",
+      "flawed_english_summary": "Registered on April 11, 2025 (2025-04-11).",
+      "verified_facts": {
+        "iso_registration_date": "2025-11-04"
+      }
+    }
+  ]
+}

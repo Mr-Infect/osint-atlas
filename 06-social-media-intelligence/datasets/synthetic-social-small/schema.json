@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSINT-ATLAS Synthetic Social Ecosystem",
+  "accounts_count": 100,
+  "posts_count": 1000,
+  "edges_count": 480
+}

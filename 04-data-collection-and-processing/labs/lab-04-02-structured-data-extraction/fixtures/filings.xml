@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<filings>
+  <filing id="F-101"><entity_id>ENT-001</entity_id><filed_utc>2026-10-01T08:00:00Z</filed_utc></filing>
+  <filing id="F-102"><entity_id>ENT-002</entity_id><filed_utc>2026-10-15T12:00:00Z</filed_utc></filing>
+</filings>
